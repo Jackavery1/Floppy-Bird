@@ -143,7 +143,7 @@ describe('sceneA11ySync', () => {
         const { announceAccessibility } =
             await import('../src/ui/a11y/uiDomAccessibilityControls.js');
         announceDeathStarted('pipe');
-        expect(announceAccessibility).toHaveBeenCalledWith('Mort : Collision tuyau.');
+        expect(announceAccessibility).toHaveBeenCalledWith('Mort : Collision ampli.');
         announceDeathStarted('ground', 5);
         expect(announceAccessibility).toHaveBeenCalledWith('Mort : Touché le sol. Score 5.');
     });

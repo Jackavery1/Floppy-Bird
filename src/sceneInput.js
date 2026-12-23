@@ -1,6 +1,8 @@
 import { DIFFICULTY } from './config.js';
 import { GAME_STATE, canReturnToMenu, canTogglePause, isMenuPanelOpen } from './gameState.js';
 import { resumeAudio } from './audio.js';
+import { getMenuPage } from './menuPage.js';
+import { openMenuPage } from './ui/menu/uiMenuPages.js';
 import { skipTutorialIfActive } from './tutorialProgress.js';
 import { loadTutorialComplete } from './tutorialStorage.js';
 import { MENU_SECONDARY_HIT, UI_LAYOUT } from './ui/shared/uiLayout.js';
@@ -23,12 +25,15 @@ function handleEscapeKey(scene) {
             scene.ui.closeAllMenuPanels();
             return;
         }
+        if (getMenuPage() === 'endless') openMenuPage(scene, 'home');
+        return;
     }
     if (canTogglePause(scene.state)) scene.togglePause();
 }
 
 /** @param {SceneContext} scene */
 export function setupSceneInput(scene) {
+    const onEndlessPage = () => scene.state === GAME_STATE.MENU && getMenuPage() === 'endless';
     setAccessibilityEscapeHandler(() => handleEscapeKey(scene));
 
     scene.input.keyboard.on('keydown-SPACE', (event) => {
@@ -68,10 +73,10 @@ export function setupSceneInput(scene) {
         if (scene.state === GAME_STATE.MENU) scene.ui.toggleMenuOptionsPanel();
     });
     scene.input.keyboard.on('keydown-S', () => {
-        if (scene.state === GAME_STATE.MENU) scene.ui.toggleMenuScoresPanel();
+        if (onEndlessPage()) scene.ui.toggleMenuScoresPanel();
     });
     scene.input.keyboard.on('keydown-K', () => {
-        if (scene.state === GAME_STATE.MENU) scene.ui.toggleMenuSkinsPanel();
+        if (onEndlessPage()) scene.ui.toggleMenuSkinsPanel();
     });
 
     scene.input.keyboard.on('keydown-P', () => {

@@ -32,7 +32,7 @@
 
 ### Introduction
 
-**Décibec: Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie de tuyaux. Chaque tuyau franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
+**Décibec: Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie de amplis. Chaque ampli franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
@@ -64,7 +64,7 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 
 #### Objectif
 
-Évitez les tuyaux et le sol/plafond. Chaque tuyau passé = **+1 point**. Battez votre record et débloquez skins et trophées.
+Évitez les amplis et le sol/plafond. Chaque ampli passé = **+1 point**. Battez votre record et débloquez skins et trophées.
 
 #### Contrôles
 
@@ -73,13 +73,13 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | Entrée | Action |
 | ------ | ------ |
 | **Espace** / **tap** | Sauter, démarrer, rejouer ou **reprendre** (si pause) |
-| **1** / **2** / **3** | Difficulté facile / normal / difficile (menu) |
-| **T** | Mode entraînement ACTIVÉ/DÉSACTIVÉ (menu) |
-| **H** | Mode hardcore ACTIVÉ/DÉSACTIVÉ (menu) |
-| **D** | Lancer le défi du jour (menu ou game over) |
-| **S** | Scores (menu) |
+| **1** / **2** / **3** | Difficulté facile / normal / difficile (page « Sans fin ») |
+| **T** | Mode entraînement ACTIVÉ/DÉSACTIVÉ (page « Sans fin ») |
+| **H** | Mode hardcore ACTIVÉ/DÉSACTIVÉ (page « Sans fin ») |
+| **D** | Lancer le défi du jour (page « Sans fin » ou game over) |
+| **S** | Scores (page « Sans fin ») |
 | **O** | Options (menu) |
-| **K** | Skins (menu) |
+| **K** | Skins (page « Sans fin ») |
 | **A** | Aventure (menu) |
 | **←** / **→** | Skin précédent / suivant (panneau skins) |
 | **ESC** | Pause / reprendre (pause automatique si tu quittes la page) |

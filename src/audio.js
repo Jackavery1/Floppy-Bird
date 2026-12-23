@@ -27,6 +27,7 @@ export { isAudioAvailable, resumeAudio, suspendAudio };
 export {
     duckMusic,
     endMusic,
+    musiqueDuMonde,
     hasMusic,
     isMusicEnabled,
     playMusic,

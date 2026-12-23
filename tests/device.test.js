@@ -183,7 +183,7 @@ describe('device', () => {
 
     it('deathCauseLabel décrit la cause de mort', async () => {
         const { deathCauseLabel } = await loadDevice(false);
-        expect(deathCauseLabel('pipe')).toBe('Collision tuyau');
+        expect(deathCauseLabel('pipe')).toBe('Collision ampli');
         expect(deathCauseLabel('ground')).toBe('Touché le sol');
         expect(deathCauseLabel(null)).toBe('');
     });

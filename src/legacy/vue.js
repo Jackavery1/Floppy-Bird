@@ -111,6 +111,7 @@ export function creerVue(scene, etat) {
     oiseau.setScale(TAILLE);
     const eclats = Array.from({ length: 14 }, () => image('pixel', 0, 0, COUCHE.oiseau + 1));
     let eclat = null;
+    let doigt = null;
 
     // Un voile sous les compteurs : ils restent lisibles devant les orgues dorées.
     garder(scene.add.rectangle(L / 2, 21, L, 50, 0x0b0710, 0.55), COUCHE.hud - 1);
@@ -121,6 +122,10 @@ export function creerVue(scene, etat) {
     if (!etat.boss) image('note', L / 2 - 34, 34, COUCHE.hud).setScale(0.7);
     const compteur = etat.boss ? null : texte(L / 2, 34, '', 8, COUCHE.hud);
     if (etat.boss) texte(L / 2, 38, niveau.titre, 10, COUCHE.hud);
+    if (etat.lecon) {
+        // Un doigt qui appuie : le geste se comprend sans lire.
+        doigt = image('doigt', L / 2, 360, COUCHE.texte).setScale(3);
+    }
     const premiere = NIVEAUX.find((autre) => autre.monde === niveau.monde) === niveau;
     let messageJusqua = CONSIGNE_PAS;
     const titre = texte(L / 2, 104, niveau.titre, 13);
@@ -201,6 +206,11 @@ export function creerVue(scene, etat) {
             else boss.clearTint();
             boss.setScale(1 + 0.025 * Math.sin(etat.temps * 0.16));
         }
+        if (doigt) {
+            const presse = etat.temps % 44 < 12;
+            doigt.setVisible(etat.lecon.etape === 0).setY(presse ? 366 : 356);
+            doigt.setScale(presse ? 2.8 : 3);
+        }
         dessinerAttaques();
         dessinerOiseau(reste);
         dessinerJauge();
@@ -221,6 +231,12 @@ export function creerVue(scene, etat) {
 
     return {
         dessiner,
+        /** Remplace le titre et la consigne ; elle reste affichée. */
+        dire(grand, petit) {
+            if (grand !== undefined) titre.setText(grand);
+            if (petit !== undefined) consigne.setText(petit);
+            messageJusqua = Infinity;
+        },
         /** @param {string} nom événement rendu par `avancer` */
         reagir(nom) {
             const { x, y } = etat.oiseau;
@@ -231,7 +247,8 @@ export function creerVue(scene, etat) {
                 titre.setText(MONDES[etat.monde].nom);
                 consigne.setText(VOLS[etat.vol].consigne);
                 messageJusqua = etat.temps + RELAIS_PAS;
-            } else if (nom === 'note') eclater(x + 10, y, 0xffd45a);
+            } else if (nom === 'soin') eclater(x, y, 0xff7d97);
+            else if (nom === 'note') eclater(x + 10, y, 0xffd45a);
             else if (nom === 'riff') {
                 eclater(etat.boss.x, etat.boss.y, 0xffd45a);
                 sceneCameraShake(scene.cameras.main, 220, 0.014);

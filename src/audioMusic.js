@@ -54,6 +54,12 @@ export function resolveTrack(id) {
     return id !== 'menu' && tracks.jeu ? 'jeu' : null;
 }
 
+/** `monde-<nom>.mp3` s'il existe, sinon la piste commune. @param {string} monde @param {TrackId} commune @returns {any} */
+export function musiqueDuMonde(monde, commune) {
+    const propre = `monde-${monde}`;
+    return tracks[propre] ? propre : commune;
+}
+
 export function hasMusic() {
     return Object.keys(tracks).length > 0;
 }

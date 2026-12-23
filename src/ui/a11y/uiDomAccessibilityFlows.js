@@ -13,6 +13,8 @@ import {
     optionsAccessibilityLabel,
     restartHintForMode,
 } from '../../device.js';
+import { menuPageControls } from '../../menuPage.js';
+import { openEndless, openMenuPage } from '../menu/uiMenuPages.js';
 import { GAME_OVER_CONTROL_KEYS, MENU_CONTROL_KEYS } from './uiDomAccessibilityDefs.js';
 import { syncAndFocusAccessibilityLayer } from './uiDomAccessibilityLayer.js';
 import { bindMenuAccessibilityFocusVisuals } from './uiDomAccessibilityFocusVisuals.js';
@@ -31,6 +33,9 @@ export {
 export function setupMenuAccessibility(scene) {
     bindAccessibilityAction('menuStart', () => scene.handlePrimaryAction());
     bindAccessibilityAction('menuAdventure', () => scene.launchAdventure());
+    bindAccessibilityAction('menuEndless', () => openEndless(scene));
+    bindAccessibilityAction('menuBird', () => openEndless(scene, true));
+    bindAccessibilityAction('menuBack', () => openMenuPage(scene, 'home'));
     bindAccessibilityAction('menuDaily', () => scene.launchDailyChallenge());
     bindAccessibilityAction('menuScores', () => scene.ui.toggleMenuScoresPanel());
     bindAccessibilityAction('menuOptions', () => scene.ui.toggleMenuOptionsPanel());
@@ -43,10 +48,11 @@ export function setupMenuAccessibility(scene) {
     setAccessibilityControlLabel('menuDiffEasy', difficultyA11yLabel('easy'));
     setAccessibilityControlLabel('menuDiffNormal', difficultyA11yLabel('normal'));
     setAccessibilityControlLabel('menuDiffHard', difficultyA11yLabel('hard'));
+    const shown = new Set(menuPageControls());
     for (const key of MENU_CONTROL_KEYS) {
         setAccessibilityControlVisible(
             /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            true
+            shown.has(key)
         );
     }
     syncMenuToggleAccessibility(scene);

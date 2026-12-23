@@ -40,6 +40,21 @@ export function saveSelectedSkin(skinId) {
     const meta = readMeta();
     meta.selectedSkin = skinId;
     writeMeta(meta);
+    if (skinId === 'riffbec') return;
+    try {
+        localStorage.setItem(STORAGE_KEYS.lastBirdSkin, skinId);
+    } catch {
+        noteStorageWriteFailure();
+    }
+}
+
+/** Dernière apparence de l'oiseau caché, retrouvée après avoir joué avec Riffbec. */
+export function loadLastBirdSkin() {
+    try {
+        return localStorage.getItem(STORAGE_KEYS.lastBirdSkin) ?? 'classic';
+    } catch {
+        return 'classic';
+    }
 }
 
 export function loadUnlockedAchievements() {

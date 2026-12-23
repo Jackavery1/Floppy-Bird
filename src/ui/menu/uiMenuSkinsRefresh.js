@@ -36,12 +36,10 @@ export function refreshSkinsTab(ui, { keepHint = false } = {}) {
     );
 
     if (!keepHint) {
-        const about =
-            selected === 'classic'
-                ? t('rappuie : Riffbec revient')
-                : getSkinPattern(selected).tagline;
         ui._skinsPatternLine?.setText(
-            birdFound ? `${getSkin(selected).label} · ${about}` : HIDDEN_HINT
+            birdFound
+                ? `${getSkin(selected).label} · ${getSkinPattern(selected).tagline}`
+                : HIDDEN_HINT
         );
     }
 

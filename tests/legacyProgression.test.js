@@ -28,6 +28,7 @@ describe('progression du mode aventure', () => {
         marquerPassee('riffbec-2');
         expect(lireProgression()).toEqual({
             vue: true,
+            tuto: true,
             gagnes: ['riffbec-1'],
             passees: ['riffbec-2'],
             notes: { 'riffbec-1': 12 },
@@ -37,7 +38,13 @@ describe('progression du mode aventure', () => {
     it('repart de zéro si la sauvegarde est illisible', () => {
         for (const abime of ['{', '3', 'null', '{"gagnes":4,"notes":1}']) {
             localStorage.setItem(STORAGE_KEYS.legacy, abime);
-            expect(lireProgression()).toEqual({ vue: false, gagnes: [], passees: [], notes: {} });
+            expect(lireProgression()).toEqual({
+                vue: false,
+                tuto: false,
+                gagnes: [],
+                passees: [],
+                notes: {},
+            });
         }
     });
 });

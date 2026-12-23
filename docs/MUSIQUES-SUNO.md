@@ -113,3 +113,100 @@ Exclure : `vocals, choir, blast beat, drop, climax, guitar solo, fade out`
 
 Tu peux ajouter les pistes une par une. Sans `hardcore` ou `defi`, le jeu utilise `jeu`.
 Les musiques sont téléchargées à la première écoute, puis disponibles hors ligne.
+
+## Les mondes de l'aventure
+
+Une piste par monde, facultative : dépose `monde-<nom>.mp3` et le jeu la prend ; sinon il garde les pistes communes. Les boss gardent `hardcore`. Prépare-les comme les autres, avec `npm run musiques`.
+
+Paroles, pour toutes :
+
+```text
+[Main Riff]
+[Lead Theme]
+[Main Riff]
+[Heavy Groove]
+[Lead Theme]
+[Main Riff]
+```
+
+Exclure, pour toutes : `vocals, choir, ballad, slow intro, fade out, reverb wash`
+
+### `monde-riffbec` — guitare, salle de concert
+
+```text
+Instrumental heavy metal, 150 BPM, 4/4, live concert energy, one huge singalong guitar riff, crowd-ready stomps, raw amp crunch, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-boulonbat` — batterie, usine
+
+```text
+Instrumental industrial metal, 128 BPM, 4/4, drums lead everything, anvil hits, steel pipes, conveyor-belt rhythm, sparse single-note guitar chugs, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-escarbille` — feu de scène, volcan
+
+```text
+Instrumental melodic thrash metal, 160 BPM, 4/4, fast tremolo guitars rising like flames, crackling percussion, hot distorted lead that climbs then glides down, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-hurlotte` — chant, forêt gelée
+
+```text
+Instrumental atmospheric black metal, bright and playful, 145 BPM, 4/4, cold tremolo riff, icy bell synth, howling wind texture, sudden gusts of double kick, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-grondin` — basse, épave
+
+```text
+Instrumental sludge doom metal, 100 BPM, 4/4, huge slow distorted bass riff leads, underwater filtered drums, bubbles, sonar pings on the beat, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-orguepe` — claviers, cathédrale
+
+```text
+Instrumental symphonic metal, 140 BPM, 4/4, pipe organ plays the main riff with zigzag arpeggios, guitars follow the organ, baroque fugue answers, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-theremite` — thérémine, laboratoire
+
+```text
+Instrumental sci-fi synth metal, 135 BPM, 4/4, theremin lead sliding between notes, electric zaps, bubbling synth sequencer, tight staccato guitars, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-accordillo` — accordéon, désert
+
+```text
+Instrumental folk metal, 155 BPM, 4/4, accordion plays a bouncy riff over galloping guitars, desert western feel, hand claps, castanets, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-xylofaon` — xylophone, clairière
+
+```text
+Instrumental playful progressive metal, 150 BPM, 4/4, xylophone and marimba lead in ascending scales, light crunchy guitars, sunny forest mood, nimble drums, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-cornemouette` — cornemuse, falaise
+
+```text
+Instrumental celtic folk metal, 140 BPM, 4/4, bagpipes lead a wide heroic theme, marching snare, sea wind, powerful open chords, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-contrebasset` — contrebasse, opéra
+
+```text
+Instrumental avant-garde theatrical metal, 132 BPM, 4/4, bowed and plucked double bass lead, theatrical string stabs, sneaky quiet bars then heavy hits, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-metrognome` — tempo, horloge
+
+```text
+Instrumental djent, mechanical, 120 BPM, 4/4, clock ticking as the hi-hat, strict mechanical riff, woodblock tick-tock, bells every 4 bars, precise stops, one short catchy motif repeated every 4 bars, steady energy from the first beat, seamless loop, light 8-bit arcade accents, dry modern mix, clear low end
+```
+
+### `monde-final` — le Silence
+
+Les douze instruments se relaient, comme les personnages.
+
+```text
+Instrumental epic industrial metal, 165 BPM, 4/4, drop A 8-string guitars, relentless drums, sudden one-beat silences that cut the music and slam back in, lead passed between organ, accordion, bagpipes, xylophone, theremin and double bass, dramatic, triumphant, maximum intensity from the first beat, dry aggressive mix, clear low end
+```

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { MENU_CONTROL_KEYS } from '../src/ui/a11y/uiDomAccessibilityDefs.js';
 import { UI } from '../src/ui/core/ui.js';
 import { DIFFICULTY } from '../src/config.js';
 import { createBaseScene } from './helpers/phaserMock.js';
@@ -34,6 +35,13 @@ vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn((difficulty, hardcore) => (hardcore ? 99 : 42)),
     loadBestScoreAny: vi.fn(() => 42),
     loadBestHardcoreScore: vi.fn(() => 99),
+}));
+
+// Ces tests portent sur la page « Sans fin » du menu.
+vi.mock('../src/menuPage.js', async (original) => ({
+    ...(await original()),
+    getMenuPage: () => 'endless',
+    menuPageControls: () => MENU_CONTROL_KEYS,
 }));
 
 describe('uiMenu', () => {

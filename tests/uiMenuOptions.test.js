@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { MENU_CONTROL_KEYS } from '../src/ui/a11y/uiDomAccessibilityDefs.js';
 import { UI } from '../src/ui/core/ui.js';
 import { createBaseScene } from './helpers/phaserMock.js';
 import { createRoundState } from '../src/roundState.js';
@@ -37,6 +38,13 @@ vi.mock('../src/ui/a11y/uiDomAccessibilityControls.js', async (importOriginal) =
         setAccessibilityControlDisabled: vi.fn(),
     };
 });
+
+// Ces tests portent sur la page « Sans fin » du menu.
+vi.mock('../src/menuPage.js', async (original) => ({
+    ...(await original()),
+    getMenuPage: () => 'endless',
+    menuPageControls: () => MENU_CONTROL_KEYS,
+}));
 
 describe('uiMenuOptions', () => {
     let scene;

@@ -9,6 +9,8 @@ Dépose ici les fichiers prêts à jouer. Le jeu les détecte tout seul au proch
 | `hardcore.mp3` | Mode hardcore                    |
 | `defi.mp3`     | Défi du jour                     |
 
+`monde-riffbec.mp3`, `monde-boulonbat.mp3`… : une piste par monde de l'aventure, `monde-final.mp3` pour le Silence. Facultatif.
+
 `fin-jeu.mp3`, `fin-hardcore.mp3` et `fin-defi.mp3` sont joués à la mort, puis `menu.mp3` accompagne l'écran de fin.
 
 `boucles.json` donne la durée de chaque boucle, en secondes. Ce qui la précède dans le fichier est joué une seule fois.

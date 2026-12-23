@@ -2,7 +2,27 @@
 import { t } from '../i18n.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { estOuvert, MONDES, NIVEAUX } from './niveaux.js';
+import { creerPartie } from './logique.js';
 import { VOLS } from './vols.js';
+
+const REGLAGES = { easy: t('Facile'), normal: t('Normal'), hard: t('Difficile') };
+
+/** Difficulté de l'aventure : plus ou moins de cœurs, de place et de vitesse. */
+function reglage({ difficulte, regler }) {
+    const boutons = Object.entries(REGLAGES).map(([cle, texte]) => {
+        const bouton = element('button', { type: 'button', textContent: texte });
+        bouton.setAttribute('aria-pressed', String(cle === difficulte));
+        bouton.addEventListener('click', () => cle !== difficulte && regler(cle));
+        return bouton;
+    });
+    const groupe = element('div', { className: 'legacy-reglage' }, boutons);
+    groupe.setAttribute('role', 'group');
+    groupe.setAttribute('aria-label', t('Difficulté'));
+    return groupe;
+}
+
+/** Nombre de notes à attraper dans une épreuve. */
+const notesDe = (niveau) => creerPartie(niveau).notes.length;
 
 const epreuvesDe = (monde) =>
     NIVEAUX.map((niveau, index) => ({ niveau, index })).filter(({ niveau }) =>
@@ -21,7 +41,7 @@ function portrait(scene, cle) {
 }
 
 /**
- * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, quitter: () => void }} Suites
+ * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void }} Suites
  * @param {any} scene @param {ReturnType<typeof import('./progression.js').lireProgression>} progression
  * @param {Suites} suites @param {boolean} libre tout est ouvert, pour essayer
  */
@@ -53,10 +73,11 @@ export function choisirMonde(scene, progression, suites, libre) {
     ]);
     fenetre = ouvrirFenetre({
         titre: 'LEGACY',
-        contenu: [grille],
+        contenu: [reglage(suites), grille],
         actions: [
-            { texte: t('Revoir le film'), action: () => suites.revoir('ouverture') },
             { texte: t('Menu'), action: suites.quitter },
+            { texte: t('Revoir le film'), action: () => suites.revoir('ouverture') },
+            { texte: t('Refaire le tutoriel'), action: suites.apprendre },
         ],
         onEchap: suites.quitter,
     });
@@ -74,7 +95,9 @@ export function choisirEpreuve(scene, monde, progression, suites, libre) {
         texte: [
             gagnes.includes(niveau.id) ? '★' : '',
             niveau.titre,
-            notes[niveau.id] ? `· ${t('{n} notes', { n: notes[niveau.id] })}` : '',
+            notes[niveau.id]
+                ? `· ${t('{n}/{total} notes', { n: notes[niveau.id], total: notesDe(niveau) })}`
+                : '',
         ]
             .filter(Boolean)
             .join(' '),

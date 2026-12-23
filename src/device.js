@@ -139,11 +139,11 @@ export function jumpTutorialText() {
 export function gapTutorialText() {
     return isCoarsePointer()
         ? t('Vise le corridor\n(le sol reste mortel)')
-        : t('Passe entre les tuyaux\n(le sol reste mortel)');
+        : t('Passe entre les amplis\n(le sol reste mortel)');
 }
 
 export function scoreTutorialText() {
-    return t('+1 point par tuyau passé !');
+    return t('+1 point par ampli passé !');
 }
 
 export function trainingSpeedLabel(scale) {
@@ -170,7 +170,7 @@ export function hardcoreTutorialText() {
 export function deathCauseLabel(cause) {
     switch (cause) {
         case 'pipe':
-            return t('Collision tuyau');
+            return t('Collision ampli');
         case 'ground':
             return t('Touché le sol');
         case 'ceiling':

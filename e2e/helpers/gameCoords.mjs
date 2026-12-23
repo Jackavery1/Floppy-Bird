@@ -67,13 +67,18 @@ export async function dismissLandscapeHint(page) {
     });
 }
 
-export async function waitForGameReady(page, { hideLandscapeHint: hideLandscape = false } = {}) {
+/** `accueil` : rester sur l'accueil, au lieu d'ouvrir la page « Sans fin ». */
+export async function waitForGameReady(
+    page,
+    { hideLandscapeHint: hideLandscape = false, accueil = false } = {}
+) {
     if (hideLandscape) await hideLandscapeHint(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
     if (hideLandscape) await dismissLandscapeHint(page);
     await page.locator('#loading').waitFor({ state: 'hidden', timeout: 20_000 });
     await waitForTestSeamReady(page, 20_000);
     await getCanvasBox(page);
+    if (!accueil) await page.evaluate(() => window.__FLOPPY_TEST__.openEndlessPage());
 }
 
 export async function expectGameState(page, state, timeout = 8_000) {

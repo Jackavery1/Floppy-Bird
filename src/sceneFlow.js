@@ -17,6 +17,8 @@ import { cancelPipeSpawnTimer, clearSpawnInvincibility } from './sceneRound.js';
 import { resetCoyoteTime } from './sceneCoyote.js';
 import { requestJump } from './sceneJumpBuffer.js';
 import { beginRound } from './sceneBeginRound.js';
+import { getMenuPage } from './menuPage.js';
+import { isModeOpen } from './unlocks.js';
 import { openMainMenu } from './sceneMenuSync.js';
 import {
     cancelResumeCountdown,
@@ -132,6 +134,11 @@ function restartFromPrimary(scene) {
     startGame(scene);
 }
 
+/** Sur l'accueil, les réglages du mode sans fin ne sont pas affichés : leurs touches ne font rien. */
+function isEndlessPage(scene) {
+    return scene.state !== GAME_STATE.MENU || getMenuPage() === 'endless';
+}
+
 /** @param {SceneContext} scene */
 export function handlePrimaryAction(scene) {
     // Un appui pendant le décompte ne doit ni sauter ni rouvrir la pause.
@@ -147,6 +154,10 @@ export function handlePrimaryAction(scene) {
     if (!canHandlePrimaryAction(scene.state)) return;
 
     if (shouldStartGameOnPrimary(scene.state, scene.ui)) {
+        if (scene.state === GAME_STATE.MENU && getMenuPage() === 'home') {
+            scene.launchAdventure();
+            return;
+        }
         restartFromPrimary(scene);
         requestJump(scene);
     } else if (scene.state === GAME_STATE.PLAYING) {
@@ -156,20 +167,20 @@ export function handlePrimaryAction(scene) {
 
 /** @param {SceneContext} scene */
 export function changeDifficulty(scene, difficulty) {
-    if (!canChangeDifficulty(scene.state)) return;
+    if (!canChangeDifficulty(scene.state) || !isEndlessPage(scene)) return;
     scene.difficulty = difficulty;
     scene.ui.updateDifficultyButtons(difficulty);
 }
 
 /** @param {SceneContext} scene */
 export function toggleTraining(scene) {
-    if (scene.state !== GAME_STATE.MENU) return;
+    if (scene.state !== GAME_STATE.MENU || !isEndlessPage(scene)) return;
     toggleTrainingMode(scene);
 }
 
 /** @param {SceneContext} scene */
 export function toggleHardcore(scene) {
-    if (scene.state !== GAME_STATE.MENU) return;
+    if (scene.state !== GAME_STATE.MENU || !isEndlessPage(scene)) return;
     toggleHardcoreMode(scene);
 }
 
@@ -182,5 +193,6 @@ export function cycleTrainingSpeed(scene) {
 /** @param {SceneContext} scene */
 export function launchDailyChallenge(scene) {
     if (scene.state !== GAME_STATE.MENU && scene.state !== GAME_STATE.GAME_OVER) return;
+    if (!isEndlessPage(scene) || !isModeOpen('daily')) return;
     startDailyChallenge(scene);
 }

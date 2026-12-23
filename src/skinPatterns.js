@@ -24,7 +24,7 @@ const SKIN_PATTERNS = Object.freeze({
         speedMult: 1,
     },
     ruby: {
-        tagline: t('Tuyaux plus rapides'),
+        tagline: t('Amplis plus rapides'),
         goalOffset: 1,
         gravityMult: 1,
         jumpMult: 1,
@@ -94,7 +94,7 @@ const SKIN_PATTERNS = Object.freeze({
         speedMult: 0.98,
     },
     glace: {
-        tagline: t('Glissant · tuyaux rapides'),
+        tagline: t('Glissant · amplis rapides'),
         goalOffset: 1,
         gravityMult: 0.82,
         jumpMult: 1,

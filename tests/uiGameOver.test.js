@@ -90,7 +90,7 @@ describe('uiGameOver', () => {
         const ui = makeUi();
         buildGameOverUI(scene, ui, goOpts({ finalScore: 5, deathCause: 'pipe' }));
         const texts = scene.add.text.mock.calls.map((call) => call[2]);
-        expect(texts).toContain('Collision tuyau');
+        expect(texts).toContain('Collision ampli');
     });
 
     it('skin spécial : classement dédié titré avec le nom du skin, sans icône par entrée', () => {

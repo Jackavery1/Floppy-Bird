@@ -23,8 +23,8 @@ describe('uiDomAccessibilityControlDefs', () => {
         }
     });
 
-    it('expose 33 contrôles a11y', () => {
-        expect(Object.keys(CONTROL_DEFS)).toHaveLength(33);
+    it('expose 36 contrôles a11y', () => {
+        expect(Object.keys(CONTROL_DEFS)).toHaveLength(36);
     });
 
     it('pause resume / menu respectent MIN_CTA_TOUCH', () => {

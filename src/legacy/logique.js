@@ -19,6 +19,8 @@ import { DEMI_H, deplacer, SOL_Y, VOLS } from './vols.js';
 export const OISEAU_X = 72;
 export const LARGEUR_OBSTACLE = 44;
 const INVINCIBLE = 90;
+/** Attraper dix notes rend un cœur perdu. */
+export const NOTES_PAR_COEUR = 10;
 const DEPART_OBSTACLES = 430;
 /** Pas de piège avant ce temps : on découvre d'abord le vol. */
 const DEPART_PIEGES = 200;
@@ -56,6 +58,8 @@ export function creerPartie(niveau, difficulte = 'normal') {
         notes: [],
         boss: null,
         tirs: [],
+        /** Étape du premier vol, voir `tutoriel.js`. @type {null | { etape: number, appuis: number, attente: number, part: number }} */
+        lecon: null,
     };
     if (niveau.type === 'boss') {
         const { pv } = BOSS[niveau.boss];
@@ -108,6 +112,7 @@ export function longueur(etat) {
 
 /** Part du niveau accomplie, de 0 à 1 : la couleur revient avec elle. */
 export function avancement(etat) {
+    if (etat.lecon) return etat.lecon.part;
     if (etat.boss) return 1 - etat.boss.pv / BOSS[etat.boss.id].pv;
     return borner(etat.distance / longueur(etat), 0, 1);
 }
@@ -178,7 +183,12 @@ function avancerParcours(etat, evenements) {
         note.prise = true;
         etat.notesPrises++;
         evenements.push('note');
+        if (etat.notesPrises % NOTES_PAR_COEUR === 0 && etat.coeurs < etat.coeursMax) {
+            etat.coeurs++;
+            evenements.push('soin');
+        }
     }
+    if (etat.lecon) return;
     if (!etat.fini && etat.distance >= longueur(etat)) {
         etat.fini = 'gagne';
         evenements.push('gagne');

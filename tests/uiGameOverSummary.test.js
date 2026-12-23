@@ -44,7 +44,7 @@ describe('uiGameOverSummary', () => {
             activeSkinId: 'classic',
         });
         const texts = scene.add.text.mock.calls.map((call) => call[2]);
-        expect(texts).toContain('Collision tuyau');
+        expect(texts).toContain('Collision ampli');
     });
 
     it('n’affiche pas de libellé coyote au game over', () => {

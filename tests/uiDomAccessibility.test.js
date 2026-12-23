@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
+import { MENU_CONTROL_KEYS } from '../src/ui/a11y/uiDomAccessibilityDefs.js';
 import { GAME_CONFIG } from '../src/config.js';
 import { CONTROL_DEFS } from '../src/ui/a11y/uiDomAccessibilityDefs.js';
 import {
@@ -13,6 +14,13 @@ import {
 } from '../src/ui/a11y/uiDomAccessibility.js';
 
 const CONTROL_COUNT = Object.keys(CONTROL_DEFS).length;
+
+// Ces tests portent sur la page « Sans fin » du menu.
+vi.mock('../src/menuPage.js', async (original) => ({
+    ...(await original()),
+    getMenuPage: () => 'endless',
+    menuPageControls: () => MENU_CONTROL_KEYS,
+}));
 
 describe('uiDomAccessibility', () => {
     afterEach(() => {

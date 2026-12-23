@@ -143,3 +143,23 @@ html.legacy.game-ready body {
 .legacy-portrait canvas {
     height: 64px;
 }
+
+.legacy-reglage {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.legacy-fenetre .legacy-reglage button {
+    padding: 6px 2px;
+    border-color: transparent;
+    background: #2f1d52;
+    font-size: 14px;
+}
+
+.legacy-fenetre .legacy-reglage button[aria-pressed='true'] {
+    border-color: #ffd45a;
+    background: #ffd45a;
+    color: #1a1026;
+}

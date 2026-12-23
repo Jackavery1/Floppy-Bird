@@ -1,3 +1,5 @@
+import { STORAGE_KEYS } from '../storageKeys.js';
+import { openMenuPage } from '../ui/menu/uiMenuPages.js';
 import { setupGameOverAccessibility } from '../ui/a11y/uiDomAccessibilityFlows.js';
 import { preloadGameOverUI } from '../ui/gameOver/uiGameOverLoader.js';
 import { isHapticsEnabled } from '../haptics.js';
@@ -31,6 +33,11 @@ export function createUiSeam(getScene) {
             });
         },
         getGameOverRestartLabel: () => getScene()?.ui?._restartBtnText?.text ?? null,
+        /** Ouvre la page « Sans fin » du menu, comme pour un joueur qui a déjà battu les premiers boss. */
+        openEndlessPage: () => {
+            localStorage.setItem(STORAGE_KEYS.veteran, '1');
+            openMenuPage(getScene(), 'endless');
+        },
         getMenuPanels: () => {
             const scene = getScene();
             const ui = scene?.ui;

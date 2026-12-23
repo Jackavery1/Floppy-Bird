@@ -9,7 +9,7 @@ async function ouvrirAventure(page, progression) {
             localStorage.setItem('legacy-progression', valeur);
         }, JSON.stringify(progression));
     }
-    await waitForGameReady(page);
+    await waitForGameReady(page, { accueil: true });
     // Le bouton HTML est posé sur celui du canvas : même place au doigt et au clavier.
     await page.locator('#a11y-adventure').evaluate((bouton) => bouton.click());
 }
@@ -21,7 +21,7 @@ test.describe('mode aventure', () => {
 
     test('coucher le téléphone met l’épreuve en pause', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium-mobile-portrait', 'téléphone uniquement');
-        await ouvrirAventure(page, { vue: true, gagnes: [], passees: [], notes: {} });
+        await ouvrirAventure(page, { vue: true, tuto: true, gagnes: [], passees: [], notes: {} });
         await page.getByRole('button', { name: /Riffbec/ }).click();
         await page.getByRole('button', { name: 'La répétition' }).click();
         await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
@@ -35,8 +35,11 @@ test.describe('mode aventure', () => {
         const erreurs = [];
         page.on('pageerror', (erreur) => erreurs.push(erreur.message));
         await ouvrirAventure(page);
-        await expect(page.locator('#ui-announcer')).toContainText('héron');
+        await expect(page.locator('#ui-announcer')).toContainText('la musique fait vivre');
         await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('battre des ailes');
+        await page.getByRole('button', { name: 'Pause' }).click();
+        await page.getByRole('button', { name: 'Passer le tutoriel' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('La répétition');
 
         await page.getByRole('button', { name: 'Pause' }).click();
@@ -106,5 +109,29 @@ test.describe('mode aventure', () => {
         await expect(page.locator('#ui-announcer')).toContainText('Boulonbat est en panne');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator(fenetre)).toBeVisible();
+    });
+
+    test('le menu s’ouvre avec l’histoire', async ({ page }) => {
+        const noms = () =>
+            page.locator('button[id^="a11y-"]:visible').evaluateAll((b) => b.map(({ id }) => id));
+        await waitForGameReady(page, { accueil: true });
+        expect(await noms()).toEqual(['a11y-adventure', 'a11y-options']);
+        for (const touche of ['d', 's', 'k']) await page.keyboard.press(touche);
+        expect(await noms()).toEqual(['a11y-adventure', 'a11y-options']);
+
+        await page.evaluate(() =>
+            localStorage.setItem(
+                'legacy-progression',
+                JSON.stringify({ vue: true, gagnes: ['riffbec-boss'], passees: [], notes: {} })
+            )
+        );
+        await waitForGameReady(page, { accueil: true });
+        await page.locator('#a11y-endless').evaluate((bouton) => bouton.click());
+        const sansFin = await noms();
+        expect(sansFin).toContain('a11y-start');
+        expect(sansFin).toContain('a11y-scores');
+        expect(sansFin).not.toContain('a11y-daily');
+        await page.keyboard.press('Escape');
+        expect(await noms()).toContain('a11y-endless');
     });
 });

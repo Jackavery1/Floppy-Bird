@@ -93,9 +93,9 @@ export const EN = Object.freeze({
     '↑  TAP pour sauter': '↑  TAP to jump',
     '↑  ESPACE pour sauter': '↑  SPACE to jump',
     'Vise le corridor\n(le sol reste mortel)': 'Aim for the gap\n(the ground still kills)',
-    'Passe entre les tuyaux\n(le sol reste mortel)':
-        'Fly between the pipes\n(the ground still kills)',
-    '+1 point par tuyau passé !': '+1 point per pipe!',
+    'Passe entre les amplis\n(le sol reste mortel)':
+        'Fly between the amps\n(the ground still kills)',
+    '+1 point par ampli passé !': '+1 point per amp!',
     'Entraînement : {pct} % vitesse,\nfantôme de ton meilleur run':
         'Training: {pct}% speed,\nghost of your best run',
     'Entraînement : chronomètre ×{scale},\nfantôme de ton meilleur run':
@@ -131,7 +131,7 @@ export const EN = Object.freeze({
     MENU: 'MENU',
 
     // Fin de partie
-    'Collision tuyau': 'Hit a pipe',
+    'Collision ampli': 'Hit an amp',
     'Touché le sol': 'Hit the ground',
     'Touché le plafond': 'Hit the ceiling',
     '★ NOUVEAU RECORD ★': '★ NEW RECORD ★',
@@ -206,7 +206,7 @@ export const EN = Object.freeze({
     'Collection complète (15 skins)': 'Full collection (15 skins)',
     Équilibré: 'Balanced',
     'Léger · chute douce': 'Light · soft fall',
-    'Tuyaux plus rapides': 'Faster pipes',
+    'Amplis plus rapides': 'Faster amps',
     'Rythme soutenu': 'Brisk pace',
     'Chute lente · saut ample': 'Slow fall · wide jump',
     'Saut généreux': 'Generous jump',
@@ -216,7 +216,7 @@ export const EN = Object.freeze({
     'Saut explosif': 'Explosive jump',
     'Flambée · saut vif': 'Blazing · sharp jump',
     'Ultra-léger': 'Ultra-light',
-    'Glissant · tuyaux rapides': 'Slippery · fast pipes',
+    'Glissant · amplis rapides': 'Slippery · fast amps',
     'Chaos · chute lourde': 'Chaos · heavy fall',
     'Apesanteur lunaire': 'Moon gravity',
     'Vitesse cyber': 'Cyber speed',
@@ -224,7 +224,7 @@ export const EN = Object.freeze({
     // Trophées
     'Premier vol': 'First flight',
     'Marquer 1 point': 'Score 1 point',
-    'Dix tuyaux': 'Ten pipes',
+    'Dix amplis': 'Ten amps',
     '10 points en une partie': '10 points in one game',
     'Vingt-cinq': 'Twenty-five',
     '25 points en une partie': '25 points in one game',
@@ -371,25 +371,18 @@ export const EN = Object.freeze({
     'Le vent te pousse : regarde la neige': 'The wind pushes you: watch the snow',
     'Glisse le doigt : il suit ta main': 'Slide your finger: he follows it',
     'Maintiens pour plonger et rebondir haut': 'Hold to dive and bounce high',
-    'LES MONDES S’OUVRENT': 'THE WORLDS OPEN UP',
-    'Un vieux héron vole entre des piliers devant ses élèves.':
-        'An old heron flies between pillars in front of his students.',
-    'Il prend la pose. Ses élèves l’adorent.': 'He strikes a pose. His students adore him.',
-    'Les élèves essaient à leur tour, et se cognent partout.':
-        'The students try in turn, and bump into everything.',
-    'Une masse noire arrive. Les couleurs et la musique s’éteignent.':
-        'A black mass arrives. Colours and music fade out.',
-    'Le héron est mis en cage et emporté. Sa baguette tombe au sol.':
-        'The heron is caged and carried away. His baton falls to the ground.',
-    'Riffbec ramasse la baguette. Tous s’envolent pour délivrer leur maître.':
-        'Riffbec picks up the baton. They all take off to free their master.',
-    'La salle retrouve ses couleurs. Le groupe est réuni, le Silence s’enfuit.':
-        'The hall regains its colours. The band is reunited, the Silence flees.',
     'L’oiseau caché est à toi !': 'The hidden bird is yours!',
     Secret: 'Secret',
     'Un très grand score le fera sortir.': 'A very high score will bring him out.',
     'Quelqu’un se cache ici…': 'Someone is hiding here…',
-    'rappuie : Riffbec revient': 'tap again: Riffbec returns',
+    COMMENCER: 'START',
+    'SANS FIN': 'ENDLESS',
+    'Appuie n’importe où pour commencer': 'Tap anywhere to start',
+    'Bats Larsen, le premier boss, pour ouvrir un nouveau mode':
+        'Beat Larsen, the first boss, to open a new mode',
+    'Mode sans fin': 'Endless mode',
+    'Oiseau caché': 'Hidden bird',
+    'Retour à l’accueil': 'Back to the home screen',
     'Un appui, une note plus haut. Attends pour redescendre':
         'One tap, one note higher. Wait to come down',
     'Maintiens pour te gonfler, relâche pour jaillir': 'Hold to inflate, release to shoot up',
@@ -460,11 +453,47 @@ export const EN = Object.freeze({
     'Riffbec et les autres volent entre les piliers. Maestro les regarde, admiratif. Au loin passe une silhouette.':
         'Riffbec and the others fly between the pillars. Maestro watches them in admiration. Far away, a silhouette goes by.',
     'Monde verrouillé': 'Locked world',
-    '{n} notes': '{n} notes',
     'Revoir la scène': 'Watch the scene again',
     Retour: 'Back',
     'Les douze se relaient : chaque note passe la main au suivant.':
         'The twelve take turns: each note hands over to the next one.',
     AVENTURE: 'ADVENTURE',
     Aventure: 'Adventure',
+    'Nouveau !': 'New!',
+    'Continuer l’histoire': 'Continue the story',
+    'Y aller maintenant': 'Go there now',
+    'Refaire le tutoriel': 'Replay the tutorial',
+    Facile: 'Easy',
+    Normal: 'Normal',
+    Difficile: 'Hard',
+    '{n}/{total} notes': '{n}/{total} notes',
+    'Attrape les notes. Dix notes rendent un cœur': 'Catch the notes. Ten notes give a heart back',
+    'Passe entre les piliers sans les toucher': 'Fly between the pillars without touching them',
+    'Bien !': 'Good!',
+    'Presque ! On recommence': 'Almost! Let’s try again',
+    'Tu sais voler !': 'You can fly!',
+    'Le mode sans fin est ouvert : choisis ta difficulté, bats ton record et compare-le en ligne. Il t’attend au menu.':
+        'Endless mode is open: pick your difficulty, beat your best score and compare it online. It is waiting in the menu.',
+    'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.':
+        'The daily challenge is open: a new course every day, in endless mode.',
+    'Décibec. Dans ce pays, la musique fait vivre chaque lieu.':
+        'Decibec. In this land, music keeps every place alive.',
+    'Maestro la dirige. D’un coup de baguette, il réveille les couleurs.':
+        'Maestro conducts it. With a wave of his baton, he wakes the colours.',
+    'Il apprend aussi à voler à ses élèves. Regardez bien : lui ne touche rien.':
+        'He also teaches his pupils to fly. Watch closely: he never touches a thing.',
+    'Eux se cognent partout. Maestro en rit : il est le meilleur, et il le sait.':
+        'They bump into everything. Maestro laughs: he is the best, and he knows it.',
+    'Un soir, la clairière se tait. Le Silence avale les notes, puis les couleurs.':
+        'One evening, the clearing falls quiet. The Silence swallows the notes, then the colours.',
+    'Maestro l’affronte seul, trop sûr de lui. Ses notes disparaissent une à une.':
+        'Maestro faces it alone, too sure of himself. His notes vanish one by one.',
+    'Le Silence l’enferme et l’emporte. Sa baguette tombe.':
+        'The Silence locks him up and takes him away. His baton falls.',
+    'Son souffle disperse les élèves aux quatre coins du pays. Riffbec s’accroche.':
+        'Its breath scatters the pupils to the four corners of the land. Riffbec holds on.',
+    'Riffbec est seul. Il ramasse la baguette… et un peu de couleur revient.':
+        'Riffbec is alone. He picks up the baton… and a little colour comes back.',
+    'Retrouver ses amis, ranimer chaque lieu, délivrer Maestro. L’aventure commence.':
+        'Find his friends, revive every place, free Maestro. The adventure begins.',
 });

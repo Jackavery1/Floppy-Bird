@@ -25,7 +25,7 @@ describe('i18n', () => {
 
     it('traduit en anglais, et garde le français si la traduction manque', () => {
         setLanguageForTests('en');
-        expect(t('Collision tuyau')).toBe('Hit a pipe');
+        expect(t('Collision ampli')).toBe('Hit an amp');
         expect(t('texte inconnu')).toBe('texte inconnu');
     });
 

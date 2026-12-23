@@ -24,6 +24,9 @@ export const STORAGE_KEYS = Object.freeze({
     music: 'floppy-bird-music',
     playerName: 'floppy-bird-player-name',
     legacy: 'legacy-progression',
+    /** « 1 » : le joueur avait déjà des parties avant l'aventure, tout reste ouvert. */
+    veteran: 'legacy-ancien-joueur',
+    lastBirdSkin: 'legacy-derniere-apparence',
     renderScale: 'floppy-bird-render-scale',
 });
 

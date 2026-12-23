@@ -2,18 +2,20 @@
 import { noteStorageWriteFailure } from '../storageFail.js';
 import { STORAGE_KEYS } from '../storageKeys.js';
 
-/** @returns {{ vue: boolean, gagnes: string[], passees: string[], notes: Record<string, number> }} */
+/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number> }} */
 export function lireProgression() {
     try {
         const lu = JSON.parse(localStorage.getItem(STORAGE_KEYS.legacy) ?? '{}') ?? {};
         return {
             vue: lu.vue === true,
+            // Qui a déjà gagné une épreuve sait voler.
+            tuto: lu.tuto === true || (Array.isArray(lu.gagnes) && lu.gagnes.length > 0),
             gagnes: Array.isArray(lu.gagnes) ? lu.gagnes : [],
             passees: Array.isArray(lu.passees) ? lu.passees : [],
             notes: lu.notes && typeof lu.notes === 'object' ? lu.notes : {},
         };
     } catch {
-        return { vue: false, gagnes: [], passees: [], notes: {} };
+        return { vue: false, tuto: false, gagnes: [], passees: [], notes: {} };
     }
 }
 
@@ -27,6 +29,10 @@ function enregistrer(progression) {
 
 export function marquerIntroVue() {
     enregistrer({ ...lireProgression(), vue: true });
+}
+
+export function marquerTuto() {
+    enregistrer({ ...lireProgression(), tuto: true });
 }
 
 /** @param {string} id @param {number} notes notes attrapées pendant l'épreuve */

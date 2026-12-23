@@ -78,6 +78,29 @@ function creerObjets(scene) {
         bloc(c, '#ffe08a', 5, 2, 25, 2);
         disque(c, '#e58a3c', 3, 3, 2);
     });
+    creer(scene, 'lg-doigt', 14, 18, (c) => {
+        const forme = [
+            '....kk........',
+            '...kwwk.......',
+            '...kwwk.......',
+            '...kwwk.......',
+            '...kwwkkk.....',
+            '...kwwkwwkkk..',
+            '...kwwkwwkwwk.',
+            '.kkkwwwwwwwwk.',
+            'kwwkwwwwwwwwwk',
+            'kwwwwwwwwwwwwk',
+            '.kwwwwwwwwwwwk',
+            '..kwwwwwwwwwwk',
+            '..kwwwwwwwwwk.',
+            '...kwwwwwwwwk.',
+            '....kwwwwwwk..',
+            '....kddddddk..',
+            '....kddddddk..',
+            '....kkkkkkkk..',
+        ];
+        lettres(c, forme, { k: '#14091f', w: '#ffffff', d: '#ffd45a' });
+    });
     creer(scene, 'lg-pixel', 3, 3, (c) => bloc(c, '#ffffff', 0, 0, 3, 3));
     creer(scene, 'lg-cage', 84, 100, (c) => {
         polygone(c, '#8c8c9c', [

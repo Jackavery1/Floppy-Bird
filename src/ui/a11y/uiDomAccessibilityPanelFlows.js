@@ -1,3 +1,4 @@
+import { getMenuPage, menuPageControls } from '../../menuPage.js';
 import { t } from '../../i18n.js';
 import { GAME_STATE } from '../../gameState.js';
 import {
@@ -62,6 +63,8 @@ function hideAllSubPanelControls() {
     }
 }
 
+const ENDLESS_OPTIONS = new Set(['menuTraining', 'menuTrainingSpeed', 'menuHardcore']);
+
 /** @param {import('../../sceneTypes.js').SceneContext} scene @param {boolean} open */
 export function setScoresPanelAccessibility(scene, open) {
     const wasOpen = isAnyControlVisible(SCORES_PANEL_CONTROL_KEYS);
@@ -69,7 +72,7 @@ export function setScoresPanelAccessibility(scene, open) {
     for (const key of MENU_CONTROL_KEYS) {
         setAccessibilityControlVisible(
             /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            showMenu
+            showMenu && menuPageControls().includes(key)
         );
     }
     hideAllSubPanelControls();
@@ -91,7 +94,7 @@ export function setSkinsPanelAccessibility(scene, open) {
     for (const key of MENU_CONTROL_KEYS) {
         setAccessibilityControlVisible(
             /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            showMenu
+            showMenu && menuPageControls().includes(key)
         );
     }
     hideAllSubPanelControls();
@@ -124,14 +127,14 @@ export function setOptionsPanelAccessibility(scene, open) {
     for (const key of MENU_CONTROL_KEYS) {
         setAccessibilityControlVisible(
             /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            showMenu
+            showMenu && menuPageControls().includes(key)
         );
     }
     hideAllSubPanelControls();
     for (const key of OPTIONS_CONTROL_KEYS) {
         setAccessibilityControlVisible(
             /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            open
+            open && (getMenuPage() === 'endless' || !ENDLESS_OPTIONS.has(key))
         );
     }
     if (open) {

@@ -10,7 +10,7 @@ export const ACHIEVEMENTS = Object.freeze([
     },
     {
         id: 'ten_pipes',
-        title: t('Dix tuyaux'),
+        title: t('Dix amplis'),
         desc: t('10 points en une partie'),
         check: (ctx) => ctx.score >= 10,
     },

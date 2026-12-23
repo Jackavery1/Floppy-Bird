@@ -5,7 +5,9 @@ import { applyMenuLayout, drawDiffButtons } from './uiMenuLayout.js';
 import { destroyInGameControls } from '../hud/uiHud.js';
 import { buildMenuFooter, buildMenuFirstRunHint, playMenuIntroTween } from './uiMenuBuild.js';
 import { buildMenuHeader, buildMenuDifficulty } from './uiMenuHeader.js';
-import { buildMenuAdventure } from './uiMenuAdventure.js';
+import { getMenuPage } from '../../menuPage.js';
+import { buildMenuPages } from './uiMenuPages.js';
+import { isModeOpen } from '../../unlocks.js';
 import { buildMenuDailyChallenge, refreshDailyChallengeButton } from './uiMenuDailyChallenge.js';
 import {
     buildMenuOptions,
@@ -54,7 +56,7 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
     elements.push(ui.createOverlay(0.22, DEPTH.OVERLAY_DIM));
 
     const title = buildMenuHeader(ui, elements, layout);
-    buildMenuAdventure(ui, elements, layout);
+    const pages = buildMenuPages(ui, elements, layout);
     buildMenuDifficulty(ui, elements, layout, difficulty);
     buildMenuDailyChallenge(ui, elements, layout, difficulty);
     buildMenuFooter(ui, elements, layout);
@@ -68,28 +70,33 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
     applyHardcoreLabel(ui, hardcoreMode, unlocked);
 
     applyMenuLayout(ui, difficulty);
-    ui._menuChromeElements = [
-        ui._menuTitleShadow,
-        title,
+    const daily = [ui._dailyBtnBg, ui._dailyBtnLabel, ui._dailyBtnSubtitle, ui._dailyBtnHit];
+    const options = [ui._optionsBtnBg, ui._optionsBtnLabel, ui._optionsBtnHit];
+    const endless = [
+        ...pages.endless,
         ui._diffBtnGraphics,
         ...(ui._diffBtnLabels ?? []).flatMap(({ label, hitZone }) => [label, hitZone]),
-        ...(ui._adventureElements ?? []),
-        ui._dailyBtnBg,
-        ui._dailyBtnLabel,
-        ui._dailyBtnSubtitle,
-        ui._dailyBtnHit,
         ui._startText,
         ui._startHit,
         ui._firstRunHint,
         ui._scoresBtnBg,
         ui._scoresBtnLabel,
         ui._scoresBtnHit,
-        ui._optionsBtnBg,
-        ui._optionsBtnLabel,
-        ui._optionsBtnHit,
         ui._skinsBtnBg,
         ui._skinsBtnLabel,
         ui._skinsBtnHit,
+        ...(isModeOpen('daily') ? daily : []),
+    ];
+    const home = getMenuPage() === 'home';
+    // L'accueil a son propre Riffbec, en grand.
+    ui.scene.bird?.sprite?.setVisible?.(!home);
+    // Tout est construit une fois ; seule la page ouverte est visible, donc cliquable.
+    for (const el of [...pages.home, ...endless, ...daily]) el?.setVisible?.(false);
+    ui._menuChromeElements = [
+        ui._menuTitleShadow,
+        title,
+        ...options,
+        ...(home ? pages.home : endless),
     ].filter(Boolean);
     closeAllMenuPanels(ui, { force: true });
     setOptionsContentVisible(ui, false);

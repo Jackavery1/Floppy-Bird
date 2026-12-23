@@ -1,10 +1,18 @@
 import { describe, it, expect, vi } from 'vitest';
+import { MENU_CONTROL_KEYS } from '../src/ui/a11y/uiDomAccessibilityDefs.js';
 import { setupSceneInput } from '../src/sceneInput.js';
 import { DIFFICULTY } from '../src/config.js';
 import { GAME_STATE } from '../src/gameState.js';
 import { UI_LAYOUT } from '../src/ui/shared/uiLayout.js';
 
 vi.mock('../src/audio.js', () => ({ resumeAudio: vi.fn() }));
+
+// Ces tests portent sur la page « Sans fin » du menu.
+vi.mock('../src/menuPage.js', async (original) => ({
+    ...(await original()),
+    getMenuPage: () => 'endless',
+    menuPageControls: () => MENU_CONTROL_KEYS,
+}));
 
 describe('sceneInput', () => {
     function makeScene(state = GAME_STATE.MENU) {

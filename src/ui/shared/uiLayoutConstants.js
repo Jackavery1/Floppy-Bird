@@ -101,7 +101,12 @@ export const UI_LAYOUT = {
     scoreHud: 68,
     menu: {
         title: 100,
-        adventureBtn: 148,
+        /** Accueil. */
+        adventureBtn: 206,
+        endlessBtn: 266,
+        birdBtn: 322,
+        /** Page « Sans fin ». */
+        backBtn: 148,
         difficulty: 200,
         start: 278,
         dailyBtn: 318,
@@ -171,6 +176,9 @@ export const UI_LAYOUT = {
 export const TOUCH_TARGETS = Object.freeze({
     menuStart: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.start },
     menuAdventure: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.adventureBtn },
+    menuEndless: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.endlessBtn },
+    menuBird: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.birdBtn },
+    menuBack: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.backBtn },
     menuDaily: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.dailyBtn },
     menuScores: { x: UI_LAYOUT.menu.scoresBtn, y: UI_LAYOUT.menu.menuRow },
     menuOptions: { x: UI_LAYOUT.menu.optionsBtn, y: UI_LAYOUT.menu.menuRow },

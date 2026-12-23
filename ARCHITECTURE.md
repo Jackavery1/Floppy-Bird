@@ -369,14 +369,19 @@ Last updated: 2026-07-17
 | `boss.js`, `attaques.js` | Les 13 boss et leurs attaques |
 | `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
 | `vue.js`, `vueAttaques.js` | Affichent l'état, ne le modifient jamais |
-| `cinematiques.js`, `filmsPassage.js`, `filmOutils.js` | Films sans dialogue, positions calculées selon le temps |
+| `cinematiques.js`, `filmOuverture.js`, `filmsPassage.js`, `filmOutils.js` | Films sans dialogue, avec une phrase en bas ; positions calculées selon le temps |
+| `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |
 | `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
 | `choix.js`, `commandes.js` | Choix du monde et de l'épreuve, boutons et fenêtres HTML |
 | `progression.js` | Films vus, épreuves gagnées ou passées, notes |
 
 Ajouter un monde demande un dessin, un décor, un obstacle, un vol, un boss, un film et une entrée dans `niveaux.js`. `tests/legacyLogique.test.js` cherche alors un trajet sans choc dans les trois difficultés : une épreuve infranchissable fait échouer les tests.
 
-En développement (`npm run dev`), toutes les épreuves sont ouvertes. En ligne, chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer.
+Chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer. En développement, ajoute `?tout` à l'adresse pour ouvrir toutes les épreuves. Dix notes attrapées rendent un cœur perdu.
+
+### Ce que le menu propose
+
+`src/unlocks.js` et `src/menuPage.js`. À la première visite : film, premier vol, puis « La répétition ». L'accueil ne montre que l'aventure et les options. Larsen ouvre le mode sans fin (difficulté, scores, classement en ligne), Marteau-Pilon le défi du jour. L'oiseau caché a ensuite son propre bouton. Un joueur qui avait des parties avant l'aventure, ou qui arrive par le lien d'un ami, trouve tout ouvert.
 
 ### L'oiseau caché
 

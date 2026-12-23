@@ -1,6 +1,7 @@
 /** Passe du menu au mode aventure, et retour. Le reste vit dans `src/legacy/`, chargé à la demande. */
 import { GAME_STATE } from './gameState.js';
 import { t } from './i18n.js';
+import { setMenuPage } from './menuPage.js';
 import { showMenu } from './sceneFlow.js';
 import { exitMenuForRound } from './sceneFlowOverlays.js';
 import { syncShellGameState } from './shellGameState.js';
@@ -27,7 +28,8 @@ export async function launchAdventure(scene, load = () => import('./legacy/Legac
         scene.scene.sleep();
         scene.game.scene.add(KEY, LegacyScene, true, {
             difficulte: scene.difficulty,
-            onQuitter: () => leaveAdventure(scene),
+            onDifficulte: (difficulty) => (scene.difficulty = difficulty),
+            onQuitter: (page = 'home') => leaveAdventure(scene, page),
         });
     } catch {
         announceAccessibility(t('Chargement impossible. Vérifie ta connexion.'));
@@ -36,8 +38,9 @@ export async function launchAdventure(scene, load = () => import('./legacy/Legac
     }
 }
 
-/** @param {import('./sceneTypes.js').SceneContext} scene */
-export function leaveAdventure(scene) {
+/** @param {import('./sceneTypes.js').SceneContext} scene @param {any} [page] page du menu à ouvrir */
+export function leaveAdventure(scene, page = 'home') {
+    setMenuPage(page);
     scene.game.scene.remove(KEY);
     document.documentElement.classList.remove('legacy');
     scene.scene.wake();

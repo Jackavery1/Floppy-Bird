@@ -1,5 +1,6 @@
 import { destroyInGameControls } from '../hud/uiHud.js';
 import { setMenuPanelVisible, syncMenuChromeVisibility } from './uiMenuPanel.js';
+import { getMenuPage } from '../../menuPage.js';
 import { setOptionsContentVisible } from './uiMenuOptionsContent.js';
 import { setMenuOptionsOpen, teardownOptionsPanel } from './uiMenuOptions.js';
 import { setMenuScoresOpen } from './uiMenuScoresPanel.js';
@@ -46,20 +47,17 @@ function forceHideMenuPanels(ui) {
 function ensureMenuActionRowVisible(ui) {
     if (ui._optionsOpen || ui._scoresOpen || ui._skinsOpen) return;
     syncMenuChromeVisibility(ui);
+    for (const el of [ui._optionsBtnBg, ui._optionsBtnLabel, ui._optionsBtnHit]) el?.setAlpha?.(1);
+    if (getMenuPage() === 'home') return;
     for (const el of [
         ui._scoresBtnBg,
         ui._scoresBtnLabel,
         ui._scoresBtnHit,
-        ui._optionsBtnBg,
-        ui._optionsBtnLabel,
-        ui._optionsBtnHit,
         ui._skinsBtnBg,
         ui._skinsBtnLabel,
         ui._skinsBtnHit,
-    ]) {
-        el?.setVisible?.(true);
+    ])
         el?.setAlpha?.(1);
-    }
 }
 
 /** @param {import('../core/ui.js').UI} ui @param {{ force?: boolean }} [opts] */
