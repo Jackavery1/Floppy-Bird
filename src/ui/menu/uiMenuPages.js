@@ -113,7 +113,7 @@ export function buildMenuPages(ui, elements, layout) {
                 ...buildPageButton(ui, elements, {
                     cy: layout.birdBtn,
                     colors: COLORS.bird,
-                    labelText: t('Oiseau caché'),
+                    labelText: 'FLOPPY',
                     focusKey: 'menuBird',
                     onToggle: () => openEndless(scene, true),
                 })

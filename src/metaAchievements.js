@@ -40,7 +40,7 @@ export function notifyNewlyUnlockedSkins(scene) {
     if (ctx.birdFound && scene.round.birdFoundAtStart === false) {
         // Une seule annonce : ses apparences arrivent toutes ensemble.
         revealHiddenBird(scene);
-        const title = t('L’oiseau caché est à toi !');
+        const title = t('Floppy est sorti de l’ombre !');
         return notifyNewlyUnlocked(scene, [{ id: 'hidden-bird', title, kind: 'secret' }]);
     }
     const before = new Set(scene.round.unlockedSkinIdsAtStart ?? []);

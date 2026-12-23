@@ -3,6 +3,7 @@ import { t } from '../i18n.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { estOuvert, MONDES, NIVEAUX } from './niveaux.js';
 import { creerPartie } from './logique.js';
+import { BIOS } from './paroles.js';
 import { VOLS } from './vols.js';
 
 const REGLAGES = { easy: t('Facile'), normal: t('Normal'), hard: t('Difficile') };
@@ -43,16 +44,16 @@ function portrait(scene, cle) {
 /**
  * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void }} Suites
  * @param {any} scene @param {ReturnType<typeof import('./progression.js').lireProgression>} progression
- * @param {Suites} suites @param {boolean} libre tout est ouvert, pour essayer
+ * @param {Suites} suites
  */
-export function choisirMonde(scene, progression, suites, libre) {
+export function choisirMonde(scene, progression, suites) {
     const { gagnes, passees } = progression;
     const reussies = [...gagnes, ...passees];
     let fenetre = null;
     let suivant = null;
     const carte = (monde, nom, cle) => {
         const epreuves = epreuvesDe(monde);
-        const ouvert = libre || estOuvert(epreuves[0].index, reussies);
+        const ouvert = estOuvert(epreuves[0].index, reussies);
         const etoiles = epreuves.filter(({ niveau }) => gagnes.includes(niveau.id)).length;
         const bouton = element('button', { type: 'button', disabled: !ouvert }, [
             portrait(scene, cle),
@@ -63,7 +64,7 @@ export function choisirMonde(scene, progression, suites, libre) {
         else if (!suivant && epreuves.some(({ niveau }) => !reussies.includes(niveau.id)))
             suivant = bouton;
         bouton.addEventListener('click', () =>
-            fenetre.fermerPuis(() => choisirEpreuve(scene, monde, progression, suites, libre))()
+            fenetre.fermerPuis(() => choisirEpreuve(scene, monde, progression, suites))()
         );
         return bouton;
     };
@@ -84,13 +85,13 @@ export function choisirMonde(scene, progression, suites, libre) {
     (suivant ?? grille.querySelector('button')).focus();
 }
 
-/** @param {any} scene @param {string} monde @param {any} progression @param {Suites} suites @param {boolean} libre */
-export function choisirEpreuve(scene, monde, progression, suites, libre) {
+/** @param {any} scene @param {string} monde @param {any} progression @param {Suites} suites */
+export function choisirEpreuve(scene, monde, progression, suites) {
     const { gagnes, passees, notes } = progression;
     const reussies = [...gagnes, ...passees];
     const final = monde === 'final';
     const { nom, role, lieu, vol } = MONDES[final ? 'riffbec' : monde];
-    const retour = () => choisirMonde(scene, progression, suites, libre);
+    const retour = () => choisirMonde(scene, progression, suites);
     const actions = epreuvesDe(monde).map(({ niveau, index }) => ({
         texte: [
             gagnes.includes(niveau.id) ? '★' : '',
@@ -102,7 +103,7 @@ export function choisirEpreuve(scene, monde, progression, suites, libre) {
             .filter(Boolean)
             .join(' '),
         action: () => suites.jouer(index),
-        bloque: !libre && !estOuvert(index, reussies),
+        bloque: !estOuvert(index, reussies),
         faite: reussies.includes(niveau.id),
     }));
     const film = final ? 'final' : `${monde}-boss`;
@@ -115,6 +116,7 @@ export function choisirEpreuve(scene, monde, progression, suites, libre) {
             element('div', { className: 'legacy-portrait' }, [
                 portrait(scene, final ? 'lg-regard' : `lg-${monde}`),
             ]),
+            element('p', { className: 'legacy-critique', textContent: BIOS[monde] }),
             element('p', {
                 textContent: final
                     ? t('Les douze se relaient : chaque note passe la main au suivant.')

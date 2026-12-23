@@ -47,6 +47,35 @@ let source = null;
 /** @type {string | null} */
 let wanted = null;
 let ducked = false;
+const TONE_RAMP_SEC = 0.3;
+const CLEAR = { cutoff: 20000, rate: 1 };
+/** Clarté et hauteur de la musique, voir `legacy/ambianceSonore.js`. */
+let tone = CLEAR;
+let filter = null;
+
+/** @param {{ cutoff: number, rate: number }} [next] sans argument : son normal */
+export function setMusicTone(next = CLEAR) {
+    if (next.cutoff === tone.cutoff && next.rate === tone.rate) return;
+    tone = next;
+    if (!source || source.track.startsWith(FINALE_PREFIX)) return;
+    const now = source.context.currentTime;
+    filter?.frequency.setTargetAtTime(tone.cutoff, now, TONE_RAMP_SEC);
+    source.playbackRate?.setValueAtTime(tone.rate, now);
+}
+
+/** Le filtre reste facultatif : sans lui, la musique joue simplement claire. */
+function connectWithTone(ctx, node, output) {
+    filter = ctx.createBiquadFilter?.() ?? null;
+    if (node.playbackRate) node.playbackRate.value = tone.rate;
+    if (!filter) {
+        node.connect(output);
+        return;
+    }
+    filter.type = 'lowpass';
+    filter.frequency.value = tone.cutoff;
+    node.connect(filter);
+    filter.connect(output);
+}
 
 /** @param {TrackId} id */
 export function resolveTrack(id) {
@@ -155,7 +184,7 @@ export async function playMusic(id, { restart = false, fadeInSec = 0 } = {}) {
         const loop = loops[track];
         source.loopStart = loop ? Math.max(bounds.start, bounds.end - loop) : bounds.start;
         source.loopEnd = bounds.end;
-        source.connect(gainNode);
+        connectWithTone(ctx, source, gainNode);
         source.start(0, bounds.start);
         if (fadeInSec > 0) rampGain(targetGain(), fadeInSec);
         // La musique de partie est prête avant le premier saut.
@@ -180,7 +209,7 @@ export async function endMusic() {
     }
     const ctx = playing.context;
     const rate = playing.playbackRate;
-    rate?.setValueAtTime(1, ctx.currentTime);
+    rate?.setValueAtTime(tone.rate, ctx.currentTime);
     rate?.linearRampToValueAtTime(TAPE_STOP_RATE, ctx.currentTime + TAPE_STOP_SEC);
     stopSource(TAPE_STOP_SEC);
     if (!tracks[finale]) {

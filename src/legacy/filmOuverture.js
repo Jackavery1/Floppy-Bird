@@ -1,7 +1,8 @@
 /* eslint max-lines: off -- des plans, pas de la logique */
 /**
- * Le film d'ouverture, sans dialogue. Il pose, dans l'ordre : le pays et ce que la musique y fait,
- * le maître et ses élèves, le Silence, puis pourquoi chacun est perdu et ce que Riffbec doit faire.
+ * Le film d'ouverture, sans dialogue : un reportage pince-sans-rire sur l'industrie musicale.
+ * Il pose, dans l'ordre : le pays, la vedette et ses élèves, le Silence, puis pourquoi chacun est
+ * perdu et ce que Riffbec doit faire. L'image dit l'histoire, la phrase dit ce qu'il faut en penser.
  */
 import { playMusic, stopMusic } from '../audio.js';
 import { t } from '../i18n.js';
@@ -13,6 +14,9 @@ import { SOL_Y } from './vols.js';
 
 const GRIS = 0x77778a;
 const OR = 0xffd45a;
+const TAMPON = { fond: '#f4ead2', encre: '#c4242f' };
+const surgir = (objet, part) =>
+    objet.setAlpha(part > 0 ? 1 : 0).setScale(1 + 1.6 * (1 - borner(part)) ** 2);
 const COULEURS = [0xffd45a, 0xff4d6d, 0x5ff2ff, 0xc9f26b];
 
 /** Des notes qui montent d'un point et s'effacent, tant que `force` n'est pas nulle. */
@@ -29,7 +33,7 @@ function fontaine(o, nombre = 6) {
 /** Trois lieux, un musicien dans chacun : on comprend que la musique fait vivre le pays. @type {Plan} */
 const PAYS = {
     duree: 8400,
-    legende: t('Décibec. Dans ce pays, la musique fait vivre chaque lieu.'),
+    legende: t('Décibec. Ici, la musique fait vivre tout le monde. Sauf les musiciens.'),
     creer(o) {
         playMusic('menu');
         const lieux = ['xylofaon', 'grondin', 'orguepe'].map((nom) => ({
@@ -37,6 +41,7 @@ const PAYS = {
             musicien: o.image(nom, 0, 0, 2.6),
         }));
         const jouer = fontaine(o);
+        const gains = [0, 1, 2].map(() => o.texte(0, 0, '+0,003 €', 8, '#ffffff'));
         return (p, ms) => {
             // Un arrêt sur chaque lieu, puis on glisse vers le suivant.
             const place = entre(p, 0.28, 0.36) + entre(p, 0.62, 0.7);
@@ -48,7 +53,14 @@ const PAYS = {
                 musicien.setScale(2.6 + tempo * 0.12, 2.6 - tempo * 0.12);
             });
             const ici = Math.round(place);
-            jouer(L / 2 + (ici - place) * L, SOL_Y - 70, ms, 1 - 2 * Math.abs(ici - place), 1.4);
+            const force = 1 - 2 * Math.abs(ici - place);
+            jouer(L / 2 + (ici - place) * L, SOL_Y - 70, ms, force, 1.4);
+            // Chaque note jouée rapporte. Un peu.
+            gains.forEach((gain, i) => {
+                const vie = (ms / 2600 + i / 3) % 1;
+                gain.setPosition(L / 2 + [-62, 66, 6][i], 250 - vie * 80);
+                gain.setAlpha(force * Math.min(1, vie * 5, (1 - vie) * 3));
+            });
         };
     },
 };
@@ -56,19 +68,33 @@ const PAYS = {
 /** Le maître lève sa baguette et la couleur part d'elle. @type {Plan} */
 const MAESTRO = {
     duree: 6600,
-    legende: t('Maestro la dirige. D’un coup de baguette, il réveille les couleurs.'),
+    legende: t('Maestro, légende vivante. C’est écrit sur sa statue. Il l’a commandée.'),
     creer(o) {
         o.decor('couchant', true);
         const couleurs = o.decor('couchant');
-        const maestro = o.image('maestro', 104, SOL_Y, 4).setOrigin(0.5, 1);
+        const socle = o.forme();
+        socle.fillStyle(0x4a3a5c).fillRect(180, 404, 92, SOL_Y - 404);
+        socle.fillStyle(0x6d5a80).fillRect(174, 396, 104, 10);
+        const statue = o.image('maestro', 226, 398, 5.4).setOrigin(0.5, 1).setFlipX(true);
+        o.pancarte(
+            226,
+            432,
+            [
+                ['MAESTRO', 8],
+                [t('par Maestro'), 6],
+            ],
+            { fond: '#ffd45a' }
+        );
+        const maestro = o.image('maestro', 84, SOL_Y, 4).setOrigin(0.5, 1);
         const baguette = o.image('baguette', 0, 0, 2.4).setOrigin(0.1, 0.5);
-        const eclats = COULEURS.map((couleur, i) => o.eclat(172, 350 - i * 26, couleur));
+        const eclats = COULEURS.map((couleur, i) => o.eclat(152, 350 - i * 26, couleur));
         const jouer = fontaine(o, 7);
         const cercles = o.forme();
         return (p, ms) => {
             const leve = entre(p, 0.16, 0.3);
             const mesure = leve * Math.sin(ms / 230) * 0.5;
-            baguette.setPosition(138, melange(420, 406, leve));
+            statue.setTint(couleurs.alpha > 0.5 ? 0xd8b45a : 0x8a8a96);
+            baguette.setPosition(118, melange(420, 406, leve));
             baguette.setRotation(melange(0.3, -0.9, leve) + mesure);
             maestro.setScale(4, 4 + 0.1 * Math.sin(ms / 230));
             couleurs.setAlpha(entre(p, 0.3, 0.5));
@@ -78,9 +104,9 @@ const MAESTRO = {
             for (const debut of [0.3, 0.38, 0.46]) {
                 const part = (p - debut) / 0.24;
                 if (part <= 0 || part >= 1) continue;
-                cercles.lineStyle(5, OR, 1 - part).strokeCircle(166, 366, 20 + part * 260);
+                cercles.lineStyle(5, OR, 1 - part).strokeCircle(146, 366, 20 + part * 260);
             }
-            jouer(186, 350, ms, entre(p, 0.42, 0.54), 1.3);
+            jouer(150, 350, ms, entre(p, 0.42, 0.54), 1.3);
         };
     },
 };
@@ -88,7 +114,7 @@ const MAESTRO = {
 /** Il passe entre les piliers sans effort, les élèves n'en perdent rien. @type {Plan} */
 const LECON = {
     duree: 7000,
-    legende: t('Il apprend aussi à voler à ses élèves. Regardez bien : lui ne touche rien.'),
+    legende: t('Il donne des masterclass. Regarder est inclus. Apprendre est en supplément.'),
     creer(o) {
         o.decor('couchant');
         const centres = [250, 180, 290, 200, 260, 220];
@@ -102,9 +128,13 @@ const LECON = {
         };
         const colonnes = centres.map((y) => o.colonne(0, y, 120));
         const eleves = o.eleves();
-        const coeurs = eleves.map(() => o.image('coeur', 0, 0));
+        const pieces = eleves.map(() => o.image('piece', 0, 0));
         const trace = Array.from({ length: 16 }, () => o.image('pixel', 0, 0).setTint(0xffe9a8));
         const maestro = o.image('maestro-vol', 0, 0, 1.6);
+        o.pancarte(74, 48, [
+            ['MASTERCLASS', 8],
+            ['490 €', 12],
+        ]);
         return (p, ms) => {
             colonnes.forEach((paire, i) =>
                 paire.forEach((c) => c.setX(110 + i * pas - defile(ms)))
@@ -117,10 +147,14 @@ const LECON = {
                 point.setPosition(x - avant * 0.115, hauteur(ms - avant)).setAlpha(1 - i / 16);
             });
             respirer(eleves, ms, 6);
-            coeurs.forEach((coeur, i) => {
-                const vie = (ms / 1300 + i * 0.37) % 1;
-                coeur.setPosition(eleves[i].x, SOL_Y - 34 - vie * 40);
-                coeur.setAlpha(p > 0.35 ? 1 - vie : 0);
+            // L'admiration remonte jusqu'au maître, en monnaie.
+            pieces.forEach((piece, i) => {
+                const vie = (ms / 1500 + i * 0.37) % 1;
+                piece.setPosition(
+                    melange(eleves[i].x, maestro.x, vie * vie),
+                    melange(SOL_Y - 34, maestro.y, vie)
+                );
+                piece.setAlpha(p > 0.2 && p < 0.9 ? 1 : 0);
             });
         };
     },
@@ -129,7 +163,7 @@ const LECON = {
 /** Les élèves essaient : c'est drôle, et on voit ce qu'il reste à apprendre. @type {Plan} */
 const ESSAIS = {
     duree: 5400,
-    legende: t('Eux se cognent partout. Maestro en rit : il est le meilleur, et il le sait.'),
+    legende: t('Ses élèves échouent tous. Selon lui, la méthode est donc trop en avance.'),
     creer(o) {
         o.decor('couchant');
         o.colonne(96, 250, 120);
@@ -137,6 +171,10 @@ const ESSAIS = {
         const sol = SOL_Y - 10;
         const maestro = o.image('maestro', 254, SOL_Y, 2.3).setOrigin(0.5, 1).setFlipX(true);
         const etoiles = [0, 1, 2].map(() => o.image('pixel', 0, 0, 2).setTint(0xffe9a8));
+        o.pancarte(92, 48, [
+            [t('Réussite : 0 %'), 8],
+            [t('Satisfait : 100 %'), 8],
+        ]);
         // Départ, point de choc, moment du choc.
         const vols = [
             { nom: 'riffbec', de: [-20, 300], choc: [62, 160], a: 0.24 },
@@ -170,7 +208,7 @@ const ESSAIS = {
 /** Le même lieu qu'au début s'éteint : on voit ce que le Silence fait. @type {Plan} */
 const PRESAGE = {
     duree: 7000,
-    legende: t('Un soir, la clairière se tait. Le Silence avale les notes, puis les couleurs.'),
+    legende: t('Puis vint le Silence. Il avale les notes, les couleurs, et il est dans son droit.'),
     creer(o) {
         stopMusic(2.5);
         o.decor('xylofaon');
@@ -179,7 +217,13 @@ const PRESAGE = {
         const notes = Array.from({ length: 9 }, () => o.image('note', 0, 0, 1.3));
         const masse = o.image('silence', 0, 0, 1.5);
         const regard = o.image('regard', 0, 0, 1.4);
+        const avis = o.pancarte(130, 300, [
+            [t('AVIS'), 14],
+            [t('Nuisance sonore'), 8],
+            [t('Fermeture immédiate'), 8],
+        ]);
         return (p, ms) => {
+            surgir(avis, (p - 0.76) / 0.06).setRotation(-0.08);
             const arrive = entre(p, 0.14, 0.5);
             const x = melange(L + 190, 226, arrive);
             const y = 170 + 6 * Math.sin(ms / 420);
@@ -206,7 +250,7 @@ const PRESAGE = {
 /** Il part seul, trop sûr de lui, et ses notes ne font rien. @type {Plan} */
 const DUEL = {
     duree: 7600,
-    legende: t('Maestro l’affronte seul, trop sûr de lui. Ses notes disparaissent une à une.'),
+    legende: t('Maestro négocie. En solo, vingt minutes, avec rappel. L’offre est rejetée.'),
     creer(o) {
         o.decor('couchant');
         const gris = o.decor('couchant', true);
@@ -219,6 +263,7 @@ const DUEL = {
             note: o.image('note', 0, 0, 1.5),
             a: 0.3 + i * 0.05,
         }));
+        const rejet = o.pancarte(150, 300, [[t('REFUS'), 20]], TAMPON);
         return (p, ms) => {
             const avance = entre(p, 0.02, 0.24);
             const recul = entre(p, 0.76, 0.92);
@@ -238,6 +283,7 @@ const DUEL = {
                 note.setPosition(melange(x + 48, mx - 20, vol), melange(SOL_Y - 70, y, vol));
                 note.setAlpha(vol > 0 && vol < 1 ? 1 : 0).setScale(1.5 * (1 - vol * 0.6));
             }
+            surgir(rejet, (p - 0.78) / 0.05).setRotation(-0.16);
             gris.setAlpha(entre(p, 0.4, 0.86));
             if (p > 0.7) maestro.setTint(0x9999aa);
             eleves.forEach((eleve, i) => {
@@ -251,7 +297,7 @@ const DUEL = {
 /** @type {Plan} */
 const ENLEVEMENT = {
     duree: 5600,
-    legende: t('Le Silence l’enferme et l’emporte. Sa baguette tombe.'),
+    legende: t('Maestro est saisi. Il demande si la cage existe en plus grand.'),
     creer(o) {
         o.decor('couchant', true);
         const masse = o.image('silence', L / 2, 140, 1.6);
@@ -259,6 +305,7 @@ const ENLEVEMENT = {
         const cage = o.image('cage', 0, 0, 1.3);
         const maestro = o.image('maestro', 0, 0, 1.8);
         const barreaux = o.image('barreaux', 0, 0, 1.3);
+        const saisie = o.pancarte(0, 0, [[t('SAISI'), 14]], TAMPON);
         const eleves = o.eleves();
         eleves.forEach((eleve) => eleve.setTint(GRIS));
         const lueur = o.forme();
@@ -271,6 +318,9 @@ const ENLEVEMENT = {
             cage.setPosition(x, y);
             barreaux.setPosition(x, y - 5);
             maestro.setPosition(x, y + 22);
+            surgir(saisie, (p - 0.2) / 0.06)
+                .setPosition(x + 14, y + 62)
+                .setRotation(-0.14);
             masse.setY(140 - 330 * part);
             regard.setY(120 - 330 * part);
             const chute = borner((p - 0.4) / 0.24);
@@ -285,7 +335,7 @@ const ENLEVEMENT = {
 /** Pourquoi chacun est perdu dans son coin du pays. @type {Plan} */
 const TEMPETE = {
     duree: 6000,
-    legende: t('Son souffle disperse les élèves aux quatre coins du pays. Riffbec s’accroche.'),
+    legende: t('Les élèves sont mutés aux quatre coins du pays. Sans préavis, par voie aérienne.'),
     creer(o) {
         o.decor('couchant', true);
         for (const pilier of o.colonne(60, 330, 150)) pilier.setTint(0xa0a878);
@@ -293,6 +343,7 @@ const TEMPETE = {
         const emportes = Object.keys(MONDES)
             .filter((nom) => nom !== 'riffbec')
             .map((nom, i) => ({ objet: o.image(nom, 0, 0, 1.4).setTint(0xb4b4c4), i }));
+        const courriers = [0, 1, 2].map(() => o.pancarte(0, 0, [[t('MUTATION'), 8]]));
         const riffbec = o.image('riffbec-haut', 0, 0, 2);
         const baguette = o.image('baguette', 214, SOL_Y - 12, 1.6).setRotation(-0.5);
         return (p, ms) => {
@@ -313,6 +364,14 @@ const TEMPETE = {
                 );
                 objet.setRotation(vol * 9).setScale(1.4 * Math.max(0.3, 1 - vol * 0.5));
             }
+            courriers.forEach((courrier, i) => {
+                const vol = p * 2.6 - 0.3 - i * 0.55;
+                courrier.setPosition(
+                    melange(-70, L + 90, vol),
+                    96 + i * 62 + 26 * Math.sin(vol * 7)
+                );
+                courrier.setRotation(0.5 * Math.sin(vol * 9 + i));
+            });
             riffbec.setPosition(96 + force * 12, 250 + force * 6 * Math.sin(ms / 40));
             riffbec.setRotation(-force * (0.9 + 0.12 * Math.sin(ms / 50)));
             baguette.setRotation(-0.5 + force * 0.15 * Math.sin(ms / 30));
@@ -323,7 +382,9 @@ const TEMPETE = {
 /** Seul, il prend la baguette : un cercle de couleur renaît autour de lui. @type {Plan} */
 const ETINCELLE = {
     duree: 7400,
-    legende: t('Riffbec est seul. Il ramasse la baguette… et un peu de couleur revient.'),
+    legende: t(
+        'Reste Riffbec, le stagiaire. Il ramasse la baguette. La couleur revient. Pas la paie.'
+    ),
     creer(o, scene) {
         o.decor('couchant', true);
         const couleurs = o.decor('couchant');
@@ -335,7 +396,10 @@ const ETINCELLE = {
         const baguette = o.image('baguette', 0, 0, 2).setOrigin(0.1, 0.5);
         const eclat = o.eclat(186, SOL_Y - 26, OR);
         const jouer = fontaine(o, 5);
+        const badge = o.pancarte(0, 0, [[t('STAGIAIRE'), 8]]);
         return (p, ms) => {
+            badge.setPosition(melange(56, 130, entre(p, 0.04, 0.34)), SOL_Y - 92);
+            badge.setAlpha(1 - entre(p, 0.4, 0.46));
             const marche = entre(p, 0.04, 0.34);
             const prise = p > 0.42;
             const joie = prise ? Math.abs(Math.sin(ms / 200)) * 12 * entre(p, 0.56, 0.66) : 0;
@@ -364,7 +428,7 @@ const ETINCELLE = {
 /** Le but du jeu, sur une carte : douze lieux éteints, et la cage tout en haut. @type {Plan} */
 const CARTE = {
     duree: 9600,
-    legende: t('Retrouver ses amis, ranimer chaque lieu, délivrer Maestro. L’aventure commence.'),
+    legende: t('Mission : retrouver onze collègues, ranimer douze lieux, délivrer le patron.'),
     creer(o) {
         playMusic('jeu', { restart: true });
         o.forme().fillStyle(0x150b22).fillRect(0, 0, L, H);
@@ -391,7 +455,9 @@ const CARTE = {
         voile.fillStyle(0x150b22, 0.78).fillRect(0, 176, L, 130);
         const petit = o.texte(L / 2, 212, 'Décibec', 13, '#ffffff');
         const titre = o.texte(L / 2, 254, 'LEGACY', 36);
+        const frais = o.texte(L / 2, 290, t('Frais non remboursés'), 8, '#ffffff');
         return (p, ms) => {
+            frais.setAlpha(entre(p, 0.78, 0.84));
             // Le tracé se dessine de lieu en lieu, jusqu'à la cage.
             const points = [...etapes, but];
             const trace = entre(p, 0.06, 0.52) * (points.length - 1);

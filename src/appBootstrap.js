@@ -1,6 +1,7 @@
 import { getRenderScale } from './renderScale.js';
 import { initAdaptiveResolution } from './adaptiveResolution.js';
 import { preloadGameOverUI } from './ui/gameOver/uiGameOverLoader.js';
+import { shouldShowDevButton } from './devMode.js';
 import { initAutoPause } from './autoPause.js';
 import { GAME_CONFIG } from './config.js';
 import { syncShellSky, syncShellTheme } from './shellTheme.js';
@@ -19,6 +20,11 @@ export function shouldInstallTestSeam() {
 function loadTestSeam(game) {
     if (typeof window === 'undefined' || !shouldInstallTestSeam()) return;
     import('./testSeam.js').then(({ installTestSeam }) => installTestSeam(game));
+}
+
+function loadDevButton(game) {
+    if (typeof window === 'undefined' || !shouldShowDevButton()) return;
+    import('./dev/bouton.js').then(({ installDevButton }) => installDevButton(game));
 }
 
 function wait(ms) {
@@ -111,6 +117,7 @@ export function onGameReady(game, { resizeFn = resizeGameCanvas, doc = document 
     attachViewportResize(game, resizeFn);
     initAdaptiveResolution(game, () => resizeFn(game));
     loadTestSeam(game);
+    loadDevButton(game);
     hideLoadingScreen(doc);
     preloadGameOverUI().catch(() => {});
 }

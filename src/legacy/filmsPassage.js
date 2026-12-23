@@ -53,14 +53,14 @@ const RENCONTRES = {
         pose: { teinte: 0x55606a, angle: Math.PI },
         geste: 'coup',
         legende: t(
-            'Boulonbat est en panne. Riffbec le rallume d’un coup de baguette et la lui confie.'
+            'Boulonbat est en panne. Riffbec suit la procédure : taper dessus. Il lui laisse la baguette, et les ennuis.'
         ),
     },
     boulonbat: {
         pose: { teinte: 0x5a4650, sx: 0.8, sy: 0.6 },
         geste: 'coup',
         legende: t(
-            'Escarbille s’éteint. Une étincelle de Boulonbat la ranime. Il lui confie la baguette.'
+            'Escarbille est en burn-out. Boulonbat la rallume. Elle reprend le travail, et la baguette.'
         ),
     },
     escarbille: {
@@ -68,7 +68,7 @@ const RENCONTRES = {
         entrave: 'glace',
         geste: 'coup',
         legende: t(
-            'Hurlotte est prise dans la glace. Escarbille la fait fondre et lui confie la baguette.'
+            'Hurlotte est gelée, comme les salaires. Escarbille règle le premier problème et lui passe la baguette.'
         ),
     },
     hurlotte: {
@@ -76,28 +76,30 @@ const RENCONTRES = {
         entrave: 'filet',
         geste: 'cri',
         legende: t(
-            'Grondin dort dans un filet. Hurlotte crie : il se réveille. Elle lui confie la baguette.'
+            'Grondin dort sur son temps de travail. Hurlotte le réveille, ainsi que trois vallées.'
         ),
     },
     grondin: {
         pose: { y: -110, flotte: true },
         entrave: 'bulle',
         geste: 'coup',
-        legende: t('Orguêpe dérive dans une bulle. Grondin la perce et lui confie la baguette.'),
+        legende: t(
+            'Orguêpe vit dans sa bulle, comme beaucoup d’artistes. Grondin la perce. Elle le prend assez bien.'
+        ),
     },
     orguepe: {
         pose: { teinte: 0x9ab8a0 },
         entrave: 'bocal',
         geste: 'coup',
         legende: t(
-            'Thérémite est enfermé dans un bocal. Orguêpe le casse et lui confie la baguette.'
+            'Thérémite est conservé en bocal, au rayon avant-garde. Orguêpe casse le bocal. Et le rayon.'
         ),
     },
     theremite: {
         pose: { angle: 2.4, sx: 0.8, sy: 0.8, roule: true },
         geste: 'cri',
         legende: t(
-            'Accordillo roule sans pouvoir s’arrêter. Thérémite le freine et lui confie la baguette.'
+            'Accordillo tourne en rond : il appelle ça une tournée. Thérémite l’arrête avant le rappel.'
         ),
     },
     accordillo: {
@@ -105,27 +107,29 @@ const RENCONTRES = {
         perchoir: true,
         geste: 'tremplin',
         legende: t(
-            'Xylofaon n’ose pas descendre. Accordillo lui sert de tremplin et lui confie la baguette.'
+            'Xylofaon est arrivé au sommet, sans plan pour la suite. Accordillo amortit sa chute de carrière.'
         ),
     },
     xylofaon: {
         pose: { sx: 1.35, sy: 0.3 },
         geste: 'saut',
         legende: t(
-            'Cornemouette est à plat. Xylofaon la regonfle en sautant et lui confie la baguette.'
+            'Cornemouette est à plat : trop d’interviews. Xylofaon lui saute dessus. C’est médical.'
         ),
     },
     cornemouette: {
         pose: { y: -330, retourne: true },
         geste: 'cri',
         legende: t(
-            'Contrebasset est collé au plafond. Cornemouette souffle, il retombe. Il reçoit la baguette.'
+            'Contrebasset a touché le plafond de verre. Cornemouette souffle. Il redescend, sans parachute doré.'
         ),
     },
     contrebasset: {
         pose: { teinte: 0x77778a, angle: 0.6 },
         geste: 'coup',
-        legende: t('Métrognome s’est arrêté. Contrebasset le relance et lui confie la baguette.'),
+        legende: t(
+            'Métrognome s’est arrêté à l’heure pile. Contrebasset le relance. Il exige qu’on note le retard.'
+        ),
     },
 };
 
@@ -250,7 +254,7 @@ function passage(heros, ami, boss) {
 const REUNION = {
     duree: 7600,
     legende: t(
-        'Les douze sont réunis et battent la mesure. Au-dessus d’eux, le Silence ouvre les yeux.'
+        'Les douze sont réunis, et à l’heure : une première. Au-dessus d’eux, le Silence ouvre leur dossier.'
     ),
     creer(o) {
         playMusic('menu');
@@ -295,7 +299,7 @@ const REUNION = {
 const LIBERATION = {
     duree: 7800,
     legende: t(
-        'Le Silence éclate. Maestro sort de sa cage. Riffbec lui tend la baguette ; il la lui rend.'
+        'Le Silence est classé sans suite. Maestro félicite le héros du jour, Maestro, puis rend la baguette. Rayée.'
     ),
     creer(o) {
         playMusic('menu');
@@ -357,9 +361,7 @@ const LIBERATION = {
 /** Le miroir de l'ouverture : les élèves volent, le maître regarde. @type {Plan} */
 const HERITAGE = {
     duree: 9000,
-    legende: t(
-        'Riffbec et les autres volent entre les piliers. Maestro les regarde, admiratif. Au loin passe une silhouette.'
-    ),
+    legende: t('Les élèves volent enfin. Maestro prend 30 %. Au loin, quelqu’un passe sans payer.'),
     creer(o, scene) {
         playMusic('jeu', { restart: true });
         o.decor('couchant');
@@ -385,7 +387,7 @@ const HERITAGE = {
             .slice(6)
             .map((nom, i) => o.image(nom, 104 + i * 34, SOL_Y - 14, 1.1));
         const maestro = o.image('maestro', 48, SOL_Y, 2.2).setOrigin(0.5, 1);
-        const coeurs = [0, 1, 2].map(() => o.image('coeur', 0, 0, 1.2));
+        const parts = [0, 1, 2].map(() => o.image('piece', 0, 0, 1.2));
         const petit = o.texte(L / 2, 56, 'Décibec', 12, '#ffffff');
         const titre = o.texte(L / 2, 92, 'LEGACY', 34);
         return (p, ms) => {
@@ -401,10 +403,11 @@ const HERITAGE = {
             baguette.setPosition(tete.x + 18, tete.y).setRotation(-0.6);
             reste.forEach((ami, i) => ami.setY(SOL_Y - 14 - Math.abs(Math.sin(ms / 180 + i)) * 7));
             maestro.setScale(2.2, 2.2 + 0.07 * Math.sin(ms / 170));
-            coeurs.forEach((coeur, i) => {
+            // Sa part descend de chaque passage réussi.
+            parts.forEach((piece, i) => {
                 const vie = (ms / 1500 + i * 0.33) % 1;
-                coeur.setPosition(58 + 6 * Math.sin(vie * 7 + i), SOL_Y - 70 - vie * 50);
-                coeur.setAlpha(1 - vie);
+                piece.setPosition(melange(160, 58, vie), melange(240, SOL_Y - 60, vie * vie));
+                piece.setAlpha(p > 0.16 ? 1 : 0);
             });
             const montre = entre(p, 0.4, 0.5);
             titre.setAlpha(montre).setScale(melange(1.8, 1, montre));

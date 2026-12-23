@@ -3,7 +3,7 @@ import { connectGain, effectiveGain } from './audioEngine.js';
 
 const ATTACK_SEC = 0.008;
 
-function playTone(ctx, { type = 'sine', duration, peakGain, freqAt, freqRamp, delay = 0 }) {
+export function playTone(ctx, { type = 'sine', duration, peakGain, freqAt, freqRamp, delay = 0 }) {
     const t = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();

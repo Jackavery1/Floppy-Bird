@@ -67,6 +67,11 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
         /** Un appui passe au plan suivant. */
         suivant: () => animer && suivant(),
         passer: () => animer && finir(),
+        /** Ferme le film sans passer à la suite. */
+        arreter() {
+            onFin = () => {};
+            if (animer) finir();
+        },
         avancer(delta) {
             if (!animer) return;
             const { duree } = plans[index];

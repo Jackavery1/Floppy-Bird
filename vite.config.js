@@ -182,6 +182,7 @@ export default defineConfig(({ mode }) => {
                     'src/tokensPage.js',
                     'src/testSeam/**',
                     // Affichage de l'aventure : vérifié dans le navigateur (`e2e/adventure.spec.js`).
+                    'src/dev/{bouton,panneau}.js',
                     'src/legacy/{LegacyScene,choix,cinematiques,commandes,decors,dessins,dessinsBoss,filmOutils,filmOuverture,filmsPassage,obstacles,pinceaux,textures,vue,vueAttaques}.js',
                 ],
                 reporter: ['text', 'html', 'lcov'],

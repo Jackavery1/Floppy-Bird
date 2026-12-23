@@ -370,6 +370,8 @@ Last updated: 2026-07-17
 | `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
 | `vue.js`, `vueAttaques.js` | Affichent l'état, ne le modifient jamais |
 | `cinematiques.js`, `filmOuverture.js`, `filmsPassage.js`, `filmOutils.js` | Films sans dialogue, avec une phrase en bas ; positions calculées selon le temps |
+| `paroles.js` | Le ton satirique : biographies, critiques, annonces |
+| `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
 | `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |
 | `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
 | `choix.js`, `commandes.js` | Choix du monde et de l'épreuve, boutons et fenêtres HTML |
@@ -377,12 +379,16 @@ Last updated: 2026-07-17
 
 Ajouter un monde demande un dessin, un décor, un obstacle, un vol, un boss, un film et une entrée dans `niveaux.js`. `tests/legacyLogique.test.js` cherche alors un trajet sans choc dans les trois difficultés : une épreuve infranchissable fait échouer les tests.
 
-Chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer. En développement, ajoute `?tout` à l'adresse pour ouvrir toutes les épreuves. Dix notes attrapées rendent un cœur perdu.
+Chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer. Dix notes attrapées rendent un cœur perdu.
+
+### Mode développeur
+
+`?dev` dans l'adresse, ou `npm run dev` (`?dev=0` cache le bouton). Le bouton DEV ouvre `src/dev/panneau.js` : épreuve, scène de film, score de départ, cœurs infinis, vitesse, sauvegardes toutes faites (`src/dev/profils.js`). La vraie sauvegarde est mise de côté et se reprend d'un bouton. Aucun score n'est publié pendant ce temps.
 
 ### Ce que le menu propose
 
 `src/unlocks.js` et `src/menuPage.js`. À la première visite : film, premier vol, puis « La répétition ». L'accueil ne montre que l'aventure et les options. Larsen ouvre le mode sans fin (difficulté, scores, classement en ligne), Marteau-Pilon le défi du jour. L'oiseau caché a ensuite son propre bouton. Un joueur qui avait des parties avant l'aventure, ou qui arrive par le lien d'un ami, trouve tout ouvert.
 
-### L'oiseau caché
+### L'oiseau caché, Floppy
 
 `src/hiddenBird.js` : Riffbec vole à la place du premier héros du jeu jusqu'à 50 points en mode sans fin (normal, difficile ou hardcore). L'oiseau et ses apparences arrivent alors ensemble. Les identifiants et les records enregistrés n'ont pas changé.

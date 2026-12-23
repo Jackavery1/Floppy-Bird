@@ -18,8 +18,8 @@
 }
 
 html {
-    --herbe: #74bf2e;
-    --collines: #4e7c31;
+    --sol: #7a4a34;
+    --foule: #4a3566;
     overscroll-behavior: none;
     touch-action: none;
     color-scheme: dark light;
@@ -71,7 +71,7 @@ body {
         env(safe-area-inset-left);
 }
 
-/* Autour du canvas : le ciel et l'herbe du jeu continuent, bande par bande. */
+/* Autour du canvas : le ciel, la foule et la scène du jeu continuent, bande par bande. */
 html.game-ready body {
     --y0: var(--jeu-haut, 0px);
     --bande: calc(var(--jeu-hauteur, 100vh) / 512);
@@ -83,8 +83,8 @@ html.game-ready body {
         var(--ciel-3) 0 calc(var(--y0) + 260 * var(--bande)),
         var(--ciel-4) 0 calc(var(--y0) + 380 * var(--bande)),
         var(--ciel-5) 0 calc(var(--y0) + 448 * var(--bande)),
-        var(--collines) 0 calc(var(--y0) + 498 * var(--bande)),
-        var(--herbe) 0
+        var(--foule) 0 calc(var(--y0) + 498 * var(--bande)),
+        var(--sol) 0
     );
 }
 
@@ -124,8 +124,8 @@ html[data-sky='dusk'] {
     --ciel-3: #a94f7c;
     --ciel-4: #e07a5f;
     --ciel-5: #f6b26b;
-    --herbe: #637829;
-    --collines: #424e1b;
+    --sol: #682e1d;
+    --foule: #3f2138;
 }
 
 html[data-sky='night'] {
@@ -137,12 +137,12 @@ html[data-sky='night'] {
 }
 
 html[data-theme='day'][data-sky='night'] {
-    --herbe: #32671c;
-    --collines: #22431e;
+    --sol: #352820;
+    --foule: #201d3e;
 }
 
 html[data-theme='night'] {
-    --collines: #1a2e26;
+    --foule: #17122a;
 }
 
 html[data-sky='aurora'] {
@@ -151,16 +151,16 @@ html[data-sky='aurora'] {
     --ciel-3: #12505a;
     --ciel-4: #1f7a6b;
     --ciel-5: #3fa58a;
-    --herbe: #2b731a;
-    --collines: #1d4b1c;
+    --sol: #2d2d1e;
+    --foule: #1c203a;
 }
 
 html[data-theme='night'][data-sky='dusk'] {
-    --collines: #161d15;
+    --foule: #140b17;
 }
 
 html[data-theme='night'][data-sky='aurora'] {
-    --collines: #0a1c16;
+    --foule: #090b18;
 }
 
 #game-container {

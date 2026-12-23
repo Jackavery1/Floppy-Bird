@@ -6,6 +6,7 @@ export function createGraphicsMock() {
         fillRect: vi.fn(),
         fillCircle: vi.fn(),
         fillEllipse: vi.fn(),
+        fillTriangle: vi.fn(),
         fillRoundedRect: vi.fn(),
         fillPoints: vi.fn(),
         generateTexture: vi.fn(),

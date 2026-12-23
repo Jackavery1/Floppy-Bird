@@ -1,4 +1,5 @@
 /** Appels au classement mondial. Absent de l'hébergement ? Le jeu n'affiche rien. */
+import { isDevUsed } from '../devMode.js';
 import { isSpecialSkin } from '../skins/index.js';
 
 const DELAI_MS = 8000;
@@ -17,7 +18,7 @@ export function jourLocal(date = new Date()) {
 
 /** Tableau de la partie, ou `null` si elle ne compte pas (entraînement, skin aux règles spéciales). */
 export function tableauDePartie(scene) {
-    if (scene.trainingMode) return null;
+    if (scene.trainingMode || isDevUsed()) return null;
     const difficulte = scene.difficulty;
     if (scene.playMode === 'daily') return { mode: 'defi', difficulte, jour: jourLocal() };
     if (isSpecialSkin(scene.activeSkinId ?? 'classic')) return null;

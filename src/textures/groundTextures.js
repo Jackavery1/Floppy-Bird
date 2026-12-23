@@ -1,68 +1,51 @@
+import { getBackgroundPeriod } from '../backgroundPeriod.js';
 import { GAME_CONFIG } from '../config.js';
-import { getBackgroundPeriod } from './backgroundTextures.js';
+import { landPalette } from './hillTextures.js';
 
+/** Rampe de la scène : elle dépasse au-dessus du bord, le plancher commence dessous. */
 export const GROUND_BLADE_H = 10;
-const GRASS_H = 20;
-const DIRT_H = 6;
-export const GROUND_DIRT_COLOR = 0x6d4c2e;
-export const GROUND_TILE_H = GROUND_BLADE_H + GRASS_H + DIRT_H;
+const FLOOR_H = 20;
+const SHADOW_H = 6;
+export const GROUND_DIRT_COLOR = 0x2a1720;
+export const GROUND_TILE_H = GROUND_BLADE_H + FLOOR_H + SHADOW_H;
 
-function hillUnderlayColor() {
-    return getBackgroundPeriod() === 'day' ? 0x4e7c31 : 0x1a2e26;
-}
+const EDGE = 0xffc93c;
+const EDGE_DARK = 0xb87a14;
+const PLANK = 0x7a4a34;
+const PLANK_LIGHT = 0x935c40;
+const PLANK_DARK = 0x57321f;
+const PLANK_W = 32;
 
+/** Le plancher d'une scène en plein air, et ses projecteurs de rampe. */
 export function createGroundTexture(scene) {
     const W = GAME_CONFIG.width;
-
-    let seed = 42317;
-    const rand = () => {
-        seed = (seed * 1664525 + 1013904223) >>> 0;
-        return seed / 0xffffffff;
-    };
-    const randInt = (lo, hi) => Math.floor(rand() * (hi - lo + 1)) + lo;
-
     const g = scene.make.graphics({ x: 0, y: 0, add: false });
-
-    g.fillStyle(hillUnderlayColor(), 1);
-    g.fillRect(0, 0, W, GROUND_BLADE_H);
-
-    g.fillStyle(0x74bf2e, 1);
-    g.fillRect(0, GROUND_BLADE_H, W, GRASS_H);
-
-    g.fillStyle(0x5aad23, 1);
-    g.fillRect(0, GROUND_BLADE_H + GRASS_H - 2, W, 2);
-    g.fillRect(0, GROUND_BLADE_H, W, 2);
-
-    g.fillStyle(GROUND_DIRT_COLOR, 1);
-    g.fillRect(0, GROUND_BLADE_H + GRASS_H, W, DIRT_H);
-    g.fillStyle(0x5a3d24, 1);
-    g.fillRect(0, GROUND_BLADE_H + GRASS_H, W, 2);
-
-    const bladeColors = [0x5aad23, 0x68cc2a];
-    for (let x = 0; x < W; x += 6) {
-        const h = randInt(4, 10);
-        const w = randInt(4, 7);
-        const col = bladeColors[Math.round(rand())];
-        g.fillStyle(col, 1);
-        g.fillRoundedRect(x, GROUND_BLADE_H - h, w, h, 2);
-    }
-
-    const flowers = [
-        { x: 48, color: 0xffeb3b },
-        { x: 130, color: 0xff7043 },
-        { x: 210, color: 0xffeb3b },
-        { x: 268, color: 0xff7043 },
-    ];
-    flowers.forEach(({ x: fx, color }) => {
-        const fy = GROUND_BLADE_H - 4;
+    const rect = (color, x, y, w, h) => {
         g.fillStyle(color, 1);
-        g.fillCircle(fx, fy, 2);
-        g.fillCircle(fx + 4, fy, 2);
-        g.fillCircle(fx + 2, fy - 2, 2);
-        g.fillCircle(fx + 2, fy + 2, 2);
-        g.fillStyle(0xffffff, 1);
-        g.fillCircle(fx + 2, fy, 1.5);
-    });
+        g.fillRect(x, y, w, h);
+    };
+
+    // La foule continue derrière les projecteurs.
+    rect(landPalette(getBackgroundPeriod()).crowd, 0, 0, W, GROUND_BLADE_H);
+    rect(PLANK, 0, GROUND_BLADE_H, W, FLOOR_H);
+    rect(PLANK_LIGHT, 0, GROUND_BLADE_H + 5, W, 2);
+    rect(PLANK_DARK, 0, GROUND_BLADE_H + 13, W, 1);
+    for (let x = 0; x < W; x += PLANK_W) {
+        rect(PLANK_DARK, x, GROUND_BLADE_H + 5, 1, 8);
+        rect(PLANK_DARK, x + PLANK_W / 2, GROUND_BLADE_H + 14, 1, 6);
+        rect(PLANK_DARK, x + 4, GROUND_BLADE_H + 9, 2, 2);
+    }
+    rect(EDGE, 0, GROUND_BLADE_H, W, 3);
+    rect(EDGE_DARK, 0, GROUND_BLADE_H + 3, W, 2);
+    rect(GROUND_DIRT_COLOR, 0, GROUND_BLADE_H + FLOOR_H, W, SHADOW_H);
+
+    // Projecteurs de rampe, posés tous les 48 px : la texture reste raccordable.
+    const gels = [0xff4d6d, 0x5ff2ff, 0xffd45a];
+    for (let i = 0; i * 48 < W; i++) {
+        const x = 16 + i * 48;
+        rect(0x120a18, x, GROUND_BLADE_H - 7, 12, 7);
+        rect(gels[i % gels.length], x + 2, GROUND_BLADE_H - 9, 8, 3);
+    }
 
     g.generateTexture('ground', W, GROUND_TILE_H);
     g.destroy();

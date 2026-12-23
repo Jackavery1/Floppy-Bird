@@ -101,6 +101,11 @@ function creerObjets(scene) {
         ];
         lettres(c, forme, { k: '#14091f', w: '#ffffff', d: '#ffd45a' });
     });
+    creer(scene, 'lg-piece', 11, 11, (c) => {
+        disque(c, '#6b4308', 5, 5, 5);
+        disque(c, '#ffd45a', 5, 5, 4);
+        bloc(c, '#b87a14', 4, 2, 2, 7);
+    });
     creer(scene, 'lg-pixel', 3, 3, (c) => bloc(c, '#ffffff', 0, 0, 3, 3));
     creer(scene, 'lg-cage', 84, 100, (c) => {
         polygone(c, '#8c8c9c', [

@@ -1,3 +1,4 @@
+import { playInstrument } from './audioInstruments.js';
 import { SOUND } from './config.js';
 import {
     getVolume,
@@ -31,6 +32,7 @@ export {
     hasMusic,
     isMusicEnabled,
     playMusic,
+    setMusicTone,
     stopMusic,
     toggleMusic,
 } from './audioMusic.js';
@@ -43,6 +45,17 @@ export function cycleSoundLevel() {
 
 export function formatSoundLabel() {
     return formatVolumeLabel(isAudioAvailable());
+}
+
+/** Note attrapée dans l'aventure. @param {string} musicien @param {number} rang @param {number} [hauteur] */
+export function playNote(musicien, rang, hauteur) {
+    if (getVolume() === 0) return;
+    try {
+        const ctx = getAudioContext();
+        if (ctx) playInstrument(ctx, musicien, rang, hauteur);
+    } catch {
+        markAudioUnavailable();
+    }
 }
 
 export function playSound(soundName, score = 1) {

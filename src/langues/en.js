@@ -371,7 +371,6 @@ export const EN = Object.freeze({
     'Le vent te pousse : regarde la neige': 'The wind pushes you: watch the snow',
     'Glisse le doigt : il suit ta main': 'Slide your finger: he follows it',
     'Maintiens pour plonger et rebondir haut': 'Hold to dive and bounce high',
-    'L’oiseau caché est à toi !': 'The hidden bird is yours!',
     Secret: 'Secret',
     'Un très grand score le fera sortir.': 'A very high score will bring him out.',
     'Quelqu’un se cache ici…': 'Someone is hiding here…',
@@ -381,7 +380,6 @@ export const EN = Object.freeze({
     'Bats Larsen, le premier boss, pour ouvrir un nouveau mode':
         'Beat Larsen, the first boss, to open a new mode',
     'Mode sans fin': 'Endless mode',
-    'Oiseau caché': 'Hidden bird',
     'Retour à l’accueil': 'Back to the home screen',
     'Un appui, une note plus haut. Attends pour redescendre':
         'One tap, one note higher. Wait to come down',
@@ -424,34 +422,6 @@ export const EN = Object.freeze({
     Coucou: 'Cuckoo',
     'Le Silence': 'The Silence',
     'Passer cette épreuve': 'Skip this stage',
-    'Boulonbat est en panne. Riffbec le rallume d’un coup de baguette et la lui confie.':
-        'Boulonbat has broken down. Riffbec restarts him with a tap of the baton and hands it to him.',
-    'Escarbille s’éteint. Une étincelle de Boulonbat la ranime. Il lui confie la baguette.':
-        'Escarbille is going out. A spark from Boulonbat revives her. He hands her the baton.',
-    'Hurlotte est prise dans la glace. Escarbille la fait fondre et lui confie la baguette.':
-        'Hurlotte is trapped in ice. Escarbille melts it and hands her the baton.',
-    'Grondin dort dans un filet. Hurlotte crie : il se réveille. Elle lui confie la baguette.':
-        'Grondin sleeps in a net. Hurlotte howls and he wakes up. She hands him the baton.',
-    'Orguêpe dérive dans une bulle. Grondin la perce et lui confie la baguette.':
-        'Orguêpe drifts in a bubble. Grondin pops it and hands her the baton.',
-    'Thérémite est enfermé dans un bocal. Orguêpe le casse et lui confie la baguette.':
-        'Thérémite is locked in a jar. Orguêpe breaks it and hands him the baton.',
-    'Accordillo roule sans pouvoir s’arrêter. Thérémite le freine et lui confie la baguette.':
-        'Accordillo is rolling and cannot stop. Thérémite slows him down and hands him the baton.',
-    'Xylofaon n’ose pas descendre. Accordillo lui sert de tremplin et lui confie la baguette.':
-        'Xylofaon is afraid to climb down. Accordillo acts as a springboard and hands him the baton.',
-    'Cornemouette est à plat. Xylofaon la regonfle en sautant et lui confie la baguette.':
-        'Cornemouette is deflated. Xylofaon jumps to pump her up and hands her the baton.',
-    'Contrebasset est collé au plafond. Cornemouette souffle, il retombe. Il reçoit la baguette.':
-        'Contrebasset is stuck to the ceiling. Cornemouette blows and he drops down. He receives the baton.',
-    'Métrognome s’est arrêté. Contrebasset le relance et lui confie la baguette.':
-        'Métrognome has stopped. Contrebasset sets him going again and hands him the baton.',
-    'Les douze sont réunis et battent la mesure. Au-dessus d’eux, le Silence ouvre les yeux.':
-        'The twelve are together, beating time. Above them, the Silence opens its eyes.',
-    'Le Silence éclate. Maestro sort de sa cage. Riffbec lui tend la baguette ; il la lui rend.':
-        'The Silence shatters. Maestro leaves his cage. Riffbec offers him the baton; he gives it back.',
-    'Riffbec et les autres volent entre les piliers. Maestro les regarde, admiratif. Au loin passe une silhouette.':
-        'Riffbec and the others fly between the pillars. Maestro watches them in admiration. Far away, a silhouette goes by.',
     'Monde verrouillé': 'Locked world',
     'Revoir la scène': 'Watch the scene again',
     Retour: 'Back',
@@ -472,28 +442,113 @@ export const EN = Object.freeze({
     'Bien !': 'Good!',
     'Presque ! On recommence': 'Almost! Let’s try again',
     'Tu sais voler !': 'You can fly!',
-    'Le mode sans fin est ouvert : choisis ta difficulté, bats ton record et compare-le en ligne. Il t’attend au menu.':
-        'Endless mode is open: pick your difficulty, beat your best score and compare it online. It is waiting in the menu.',
-    'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.':
-        'The daily challenge is open: a new course every day, in endless mode.',
-    'Décibec. Dans ce pays, la musique fait vivre chaque lieu.':
-        'Decibec. In this land, music keeps every place alive.',
-    'Maestro la dirige. D’un coup de baguette, il réveille les couleurs.':
-        'Maestro conducts it. With a wave of his baton, he wakes the colours.',
-    'Il apprend aussi à voler à ses élèves. Regardez bien : lui ne touche rien.':
-        'He also teaches his pupils to fly. Watch closely: he never touches a thing.',
-    'Eux se cognent partout. Maestro en rit : il est le meilleur, et il le sait.':
-        'They bump into everything. Maestro laughs: he is the best, and he knows it.',
-    'Un soir, la clairière se tait. Le Silence avale les notes, puis les couleurs.':
-        'One evening, the clearing falls quiet. The Silence swallows the notes, then the colours.',
-    'Maestro l’affronte seul, trop sûr de lui. Ses notes disparaissent une à une.':
-        'Maestro faces it alone, too sure of himself. His notes vanish one by one.',
-    'Le Silence l’enferme et l’emporte. Sa baguette tombe.':
-        'The Silence locks him up and takes him away. His baton falls.',
-    'Son souffle disperse les élèves aux quatre coins du pays. Riffbec s’accroche.':
-        'Its breath scatters the pupils to the four corners of the land. Riffbec holds on.',
-    'Riffbec est seul. Il ramasse la baguette… et un peu de couleur revient.':
-        'Riffbec is alone. He picks up the baton… and a little colour comes back.',
-    'Retrouver ses amis, ranimer chaque lieu, délivrer Maestro. L’aventure commence.':
-        'Find his friends, revive every place, free Maestro. The adventure begins.',
+    'Floppy est sorti de l’ombre !': 'Floppy is out of the shadows!',
+    'La leçon te sera facturée': 'You will be billed for the lesson',
+    'Boulonbat est en panne. Riffbec suit la procédure : taper dessus. Il lui laisse la baguette, et les ennuis.':
+        'Boulonbat has broken down. Riffbec follows procedure: hit it. He leaves him the baton, and the trouble.',
+    'Escarbille est en burn-out. Boulonbat la rallume. Elle reprend le travail, et la baguette.':
+        'Escarbille has burnt out. Boulonbat relights her. She goes back to work, and takes the baton.',
+    'Hurlotte est gelée, comme les salaires. Escarbille règle le premier problème et lui passe la baguette.':
+        'Hurlotte is frozen, like the wages. Escarbille fixes the first problem and passes her the baton.',
+    'Grondin dort sur son temps de travail. Hurlotte le réveille, ainsi que trois vallées.':
+        'Grondin is asleep on company time. Hurlotte wakes him up, along with three valleys.',
+    'Orguêpe vit dans sa bulle, comme beaucoup d’artistes. Grondin la perce. Elle le prend assez bien.':
+        'Orguêpe lives in a bubble, like many artists. Grondin bursts it. She takes it quite well.',
+    'Thérémite est conservé en bocal, au rayon avant-garde. Orguêpe casse le bocal. Et le rayon.':
+        'Thérémite is kept in a jar, in the avant-garde aisle. Orguêpe breaks the jar. And the aisle.',
+    'Accordillo tourne en rond : il appelle ça une tournée. Thérémite l’arrête avant le rappel.':
+        'Accordillo is going round in circles: he calls it a tour. Thérémite stops him before the encore.',
+    'Xylofaon est arrivé au sommet, sans plan pour la suite. Accordillo amortit sa chute de carrière.':
+        'Xylofaon reached the top with no plan for what comes next. Accordillo cushions his career fall.',
+    'Cornemouette est à plat : trop d’interviews. Xylofaon lui saute dessus. C’est médical.':
+        'Cornemouette is flat: too many interviews. Xylofaon jumps on her. It is medical.',
+    'Contrebasset a touché le plafond de verre. Cornemouette souffle. Il redescend, sans parachute doré.':
+        'Contrebasset hit the glass ceiling. Cornemouette blows. Down he comes, no golden parachute.',
+    'Métrognome s’est arrêté à l’heure pile. Contrebasset le relance. Il exige qu’on note le retard.':
+        'Métrognome stopped exactly on the hour. Contrebasset restarts him. He wants the delay on record.',
+    'Les douze sont réunis, et à l’heure : une première. Au-dessus d’eux, le Silence ouvre leur dossier.':
+        'The twelve are together, and on time: a first. Above them, the Silence opens their file.',
+    'Le Silence est classé sans suite. Maestro félicite le héros du jour, Maestro, puis rend la baguette. Rayée.':
+        'The Silence is dismissed. Maestro congratulates the hero of the day, Maestro, then returns the baton. Scratched.',
+    'Les élèves volent enfin. Maestro prend 30 %. Au loin, quelqu’un passe sans payer.':
+        'The pupils fly at last. Maestro takes 30%. Far away, someone goes by without paying.',
+    'Le mode sans fin est ouvert : difficulté au choix, scores et classement en ligne. Comme une carrière, mais avec des règles.':
+        'Endless mode is open: your choice of difficulty, scores and online ranking. Like a career, but with rules.',
+    'Le défi du jour est ouvert, dans le mode sans fin : un nouveau parcours chaque jour. La gloire expire à minuit.':
+        'The daily challenge is open, in endless mode: a new course every day. Fame expires at midnight.',
+    'Stagiaire. Trois ans d’expérience demandés, zéro payé.':
+        'Intern. Three years of experience required, none paid.',
+    'Refuse tout morceau où la batterie ne passe pas en premier.':
+        'Turns down any song where the drums do not come first.',
+    'Assure l’ambiance. N’est plus assurée elle-même.': 'Sets the room on fire. No longer insured.',
+    'Chante un peu fort. Les voisins ont déménagé, puis le village.':
+        'Sings a little loud. The neighbours moved out, then the village.',
+    'Bassiste. Il est là depuis le début, personne n’a remarqué.':
+        'Bass player. He has been here all along, nobody noticed.',
+    'Formation classique. Le rappelle toutes les quatre minutes.':
+        'Classically trained. Mentions it every four minutes.',
+    'Joue sans toucher l’instrument. Facture quand même la main-d’œuvre.':
+        'Plays without touching the instrument. Still bills for labour.',
+    'Attend le retour en grâce de l’accordéon depuis 1974.':
+        'Has been waiting for the accordion comeback since 1974.',
+    'A percé très jeune. Cherche encore la suite.':
+        'Peaked very young. Still looking for the next bit.',
+    'Un talent immense, surtout de loin.': 'An immense talent, especially from afar.',
+    'Voyage avec son instrument. Paie deux billets.':
+        'Travels with his instrument. Pays for two seats.',
+    'Toujours à l’heure. C’est toute sa personnalité.':
+        'Always on time. That is his whole personality.',
+    'Ne fait rien de mal. Applique le règlement.': 'Does nothing wrong. Applies the rules.',
+    '« Une prestation courte. C’est sa principale qualité. »':
+        '“A short performance. That is its main quality.”',
+    '« L’artiste a rencontré le décor. Le décor a gagné. »':
+        '“The artist met the scenery. The scenery won.”',
+    '« Audacieux : jouer sans arriver au refrain. »':
+        '“Bold: playing without ever reaching the chorus.”',
+    '« Le public en redemande. Du silence, surtout. »':
+        '“The audience wants more. Mostly silence.”',
+    '« On sent le travail. On aurait préféré l’entendre. »':
+        '“You can feel the work. We would rather have heard it.”',
+    '« Une chute remarquable, au sens propre. »': '“A remarkable fall, literally.”',
+    '« Prometteur, écrivions-nous déjà la dernière fois. »':
+        '“Promising, as we already wrote last time.”',
+    'Le public est debout. Il n’y avait pas de sièges.':
+        'The audience is standing. There were no seats.',
+    'Maestro y voit le résultat de son enseignement.': 'Maestro credits his own teaching.',
+    'Une carrière est lancée. Elle rapporte déjà 0,003 €.':
+        'A career is born. It has already earned €0.003.',
+    'Rappel demandé par trois personnes, dont ta mère.':
+        'Three people want an encore, including your mother.',
+    'Un critique a souri. On vérifie.': 'A critic smiled. We are checking.',
+    'Décibec. Ici, la musique fait vivre tout le monde. Sauf les musiciens.':
+        'Decibec. Here, everyone lives off music. Except the musicians.',
+    'Maestro, légende vivante. C’est écrit sur sa statue. Il l’a commandée.':
+        'Maestro, living legend. It says so on his statue. He ordered it.',
+    'par Maestro': 'by Maestro',
+    'Il donne des masterclass. Regarder est inclus. Apprendre est en supplément.':
+        'He gives masterclasses. Watching is included. Learning costs extra.',
+    'Ses élèves échouent tous. Selon lui, la méthode est donc trop en avance.':
+        'All his pupils fail. He concludes that the method is ahead of its time.',
+    'Réussite : 0 %': 'Passed: 0%',
+    'Satisfait : 100 %': 'Satisfied: 100%',
+    'Puis vint le Silence. Il avale les notes, les couleurs, et il est dans son droit.':
+        'Then came the Silence. It swallows the notes, the colours, and it has the paperwork.',
+    AVIS: 'NOTICE',
+    'Nuisance sonore': 'Noise nuisance',
+    'Fermeture immédiate': 'Closed at once',
+    'Maestro négocie. En solo, vingt minutes, avec rappel. L’offre est rejetée.':
+        'Maestro negotiates. Solo, for twenty minutes, with an encore. The offer is rejected.',
+    REFUS: 'REJECTED',
+    'Maestro est saisi. Il demande si la cage existe en plus grand.':
+        'Maestro is seized. He asks whether the cage comes in a larger size.',
+    SAISI: 'SEIZED',
+    'Les élèves sont mutés aux quatre coins du pays. Sans préavis, par voie aérienne.':
+        'The pupils are transferred all over the land. Without notice, by air.',
+    MUTATION: 'TRANSFER',
+    'Reste Riffbec, le stagiaire. Il ramasse la baguette. La couleur revient. Pas la paie.':
+        'That leaves Riffbec, the intern. He picks up the baton. The colour comes back. The pay does not.',
+    STAGIAIRE: 'INTERN',
+    'Mission : retrouver onze collègues, ranimer douze lieux, délivrer le patron.':
+        'Mission: find eleven colleagues, revive twelve places, free the boss.',
+    'Frais non remboursés': 'Expenses not covered',
 });

@@ -29,7 +29,7 @@ export function syncShellTheme(doc = document) {
 }
 
 /**
- * Prolonge le ciel et l'herbe du jeu dans les bandes autour du canvas.
+ * Prolonge le ciel, la foule et la scène du jeu dans les bandes autour du canvas.
  * @param {number} top haut du canvas (px CSS) @param {number} height hauteur du canvas
  */
 export function syncShellSky(top, height, doc = typeof document === 'undefined' ? null : document) {

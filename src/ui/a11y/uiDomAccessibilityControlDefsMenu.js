@@ -29,7 +29,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuBird: {
         id: 'a11y-bird',
-        label: t('Oiseau caché'),
+        label: 'Floppy',
         x: TOUCH_TARGETS.menuBird.x,
         y: TOUCH_TARGETS.menuBird.y,
         width: 228,

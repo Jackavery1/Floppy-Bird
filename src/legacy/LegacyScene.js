@@ -1,27 +1,22 @@
 /** Le mode aventure : cinématiques, choix du monde, épreuves. Chargé à la demande depuis le menu. */
 import Phaser from 'phaser';
-import {
-    duckMusic,
-    endMusic,
-    musiqueDuMonde,
-    playMusic,
-    playSound,
-    resumeAudio,
-} from '../audio.js';
+import { duckMusic, endMusic, playNote, playMusic, playSound, resumeAudio } from '../audio.js';
 import { isPhoneSideways } from '../autoPause.js';
-import { GAME_CONFIG, SOUND } from '../config.js';
+import { GAME_CONFIG } from '../config.js';
+import { cheats } from '../devMode.js';
 import { hapticLight, hapticMedium } from '../haptics.js';
 import { t } from '../i18n.js';
 import { applyRenderScale } from '../renderScale.js';
 import { markTutorialSeen } from '../tutorialStorage.js';
-import { OPENED_BY } from '../unlocks.js';
 import { announceAccessibility } from '../ui/a11y/uiDomAccessibilityControls.js';
+import { eclaircir, pisteDe, sonNormal } from './ambianceSonore.js';
 import { CINEMATIQUES, jouerCinematique } from './cinematiques.js';
 import { choisirEpreuve, choisirMonde } from './choix.js';
 import { creerCommandes, element, ouvrirFenetre } from './commandes.js';
 import { creerDecor } from './decors.js';
-import { avancer, creerPartie } from './logique.js';
+import { avancement, avancer, creerPartie } from './logique.js';
 import { NIVEAUX } from './niveaux.js';
+import { ANNONCES, critique, eloge } from './paroles.js';
 import {
     lireProgression,
     marquerGagne,
@@ -29,6 +24,7 @@ import {
     marquerPassee,
     marquerTuto,
 } from './progression.js';
+import { SONS } from './sons.js';
 import { creerTutoriel, ETAPES, suivreLecon } from './tutoriel.js';
 import { creerTexturesLegacy } from './textures.js';
 import { VOLS } from './vols.js';
@@ -42,39 +38,6 @@ const AVANT_BILAN_MS = 1100;
 const VITESSE_FLECHES = 6;
 /** Personne ne reste bloqué par une façon de voler qui ne lui convient pas. */
 const ECHECS_AVANT_PASSE = 4;
-
-const SONS = {
-    appui: SOUND.JUMP,
-    note: SOUND.SCORE,
-    riff: SOUND.RIFF,
-    soin: SOUND.RIFF,
-    blessure: SOUND.GROUND,
-    perdu: SOUND.GAME_OVER,
-    rayon: SOUND.ALERT,
-    onde: SOUND.WAVE,
-    disques: SOUND.WAVE,
-    double: SOUND.ALERT,
-    pics: SOUND.ALERT,
-    moitie: SOUND.ALERT,
-    etau: SOUND.ALERT,
-    charge: SOUND.ALERT,
-    grille: SOUND.WAVE,
-    bombes: SOUND.WAVE,
-    tete: SOUND.WAVE,
-    serpent: SOUND.WAVE,
-    boomerang: SOUND.WAVE,
-    tir: SOUND.RIFF,
-};
-
-/** Ce que l'histoire ouvre dans le menu. */
-const ANNONCES = {
-    [OPENED_BY.endless]: t(
-        'Le mode sans fin est ouvert : choisis ta difficulté, bats ton record et compare-le en ligne. Il t’attend au menu.'
-    ),
-    [OPENED_BY.daily]: t(
-        'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.'
-    ),
-};
 
 export class LegacyScene extends Phaser.Scene {
     constructor() {
@@ -141,6 +104,7 @@ export class LegacyScene extends Phaser.Scene {
     }
 
     nettoyer() {
+        sonNormal();
         document.getElementById('legacy-fenetre')?.remove();
         this.boutons.detruire();
     }
@@ -159,12 +123,13 @@ export class LegacyScene extends Phaser.Scene {
         this.commandes.tenu = false;
     }
 
-    lancerFilm(nom, suite) {
+    /** @param {string} nom @param {() => void} suite @param {number} [depart] première scène lue */
+    lancerFilm(nom, suite, depart = 0) {
         this.viderEpreuve();
         this.mode = 'film';
         this.boutons.montrer('passer');
         if (nom === 'ouverture') playMusic('menu');
-        this.film = jouerCinematique(this, CINEMATIQUES[nom], {
+        this.film = jouerCinematique(this, CINEMATIQUES[nom].slice(depart), {
             onPlan: ({ legende }) => announceAccessibility(legende),
             onFin: () => {
                 this.film = null;
@@ -175,7 +140,24 @@ export class LegacyScene extends Phaser.Scene {
         });
     }
 
+    /** Arrête ce qui est en cours, sans rien enregistrer (mode développeur). */
+    interrompre() {
+        this.film?.arreter();
+        this.film = null;
+        this.retirerDecompte();
+        document.getElementById('legacy-fenetre')?.remove();
+        this.viderEpreuve();
+        this.mode = 'attente';
+        this.boutons.montrer(null);
+    }
+
+    /** @param {'gagne' | 'perdu'} issue */
+    finir(issue) {
+        if (this.mode === 'jeu') this.partie.fini = issue;
+    }
+
     viderEpreuve() {
+        sonNormal();
         this.vue?.detruire();
         this.vue = null;
         this.partie = null;
@@ -191,8 +173,6 @@ export class LegacyScene extends Phaser.Scene {
         creerDecor(this, 'couchant');
         this.fond = this.add.image(GAME_CONFIG.centerX, GAME_CONFIG.centerY, 'lg-decor-couchant');
         playMusic('menu');
-        // Pendant le développement, `?tout` ouvre chaque épreuve.
-        const libre = import.meta.env?.DEV === true && /[?&]tout\b/.test(location.search);
         const suites = {
             jouer: (index) => this.jouer(index),
             revoir: (film) => this.lancerFilm(film, () => this.choisir()),
@@ -206,8 +186,8 @@ export class LegacyScene extends Phaser.Scene {
             quitter: () => this.onQuitter(),
         };
         const progression = lireProgression();
-        if (monde) choisirEpreuve(this, monde, progression, suites, libre);
-        else choisirMonde(this, progression, suites, libre);
+        if (monde) choisirEpreuve(this, monde, progression, suites);
+        else choisirMonde(this, progression, suites);
     }
 
     /** Le premier vol, puis l'histoire commence. */
@@ -239,10 +219,10 @@ export class LegacyScene extends Phaser.Scene {
         this.reste = 0;
         this.mode = 'jeu';
         this.boutons.montrer('pause');
-        // Les boss gardent la piste la plus dure ; le Silence peut avoir la sienne.
-        const { monde, relais, type, musique } = partie.niveau;
-        const lieu = relais ? 'final' : type === 'boss' ? 'boss' : monde;
-        playMusic(musiqueDuMonde(lieu, musique), { restart: true });
+        const { piste, hauteur } = pisteDe(partie.niveau);
+        this.hauteur = hauteur;
+        eclaircir(partie.monde, avancement(partie), hauteur);
+        playMusic(piste, { restart: true });
     }
 
     mettreEnPause() {
@@ -309,18 +289,20 @@ export class LegacyScene extends Phaser.Scene {
 
     avancerJeu(delta) {
         const { commandes, partie, vue } = this;
-        this.reste += Math.min(delta, RATTRAPAGE_MS) / PAS_MS;
+        this.reste += (Math.min(delta, RATTRAPAGE_MS) / PAS_MS) * cheats.speed;
         while (this.reste >= 1 && !partie.fini) {
             this.reste--;
             if (this.fleches.UP.isDown) commandes.cible -= VITESSE_FLECHES;
             if (this.fleches.DOWN.isDown) commandes.cible += VITESSE_FLECHES;
             commandes.cible = Math.min(GAME_CONFIG.height, Math.max(0, commandes.cible));
+            if (cheats.hearts) partie.coeurs = partie.coeursMax + 1;
             const evenements = avancer(partie, commandes);
             for (const nom of evenements) this.reagir(nom);
             if (partie.lecon) this.enseigner(suivreLecon(partie, evenements));
             commandes.appui = false;
         }
         vue.dessiner(this.reste);
+        if (partie.temps % 15 === 0) eclaircir(partie.monde, avancement(partie), this.hauteur);
         if (!partie.fini) return;
         this.mode = 'bilan';
         this.minuteur = AVANT_BILAN_MS;
@@ -330,6 +312,8 @@ export class LegacyScene extends Phaser.Scene {
 
     reagir(nom) {
         this.vue.reagir(nom);
+        if (nom === 'note' || nom === 'riff')
+            playNote(this.partie.monde, this.partie.notesPrises - 1, this.hauteur);
         if (SONS[nom]) playSound(SONS[nom], 1);
         if (nom === 'appui') hapticLight();
         if (nom === 'blessure') hapticMedium();
@@ -385,7 +369,10 @@ export class LegacyScene extends Phaser.Scene {
         });
         ouvrirFenetre({
             titre: t('Réussi !'),
-            contenu: notes.length ? [element('p', { textContent: bilan })] : [],
+            contenu: [
+                element('p', { className: 'legacy-critique', textContent: eloge() }),
+                ...(notes.length ? [element('p', { textContent: bilan })] : []),
+            ],
             actions: [...suite, choisir, rejouer],
             onEchap: choisir.action,
         });
@@ -422,7 +409,10 @@ export class LegacyScene extends Phaser.Scene {
         }
         ouvrirFenetre({
             titre: t('Raté !'),
-            contenu: [element('p', { textContent: VOLS[this.partie.vol].consigne })],
+            contenu: [
+                element('p', { className: 'legacy-critique', textContent: critique() }),
+                element('p', { textContent: VOLS[this.partie.vol].consigne }),
+            ],
             actions,
             onEchap: actions[1].action,
         });
