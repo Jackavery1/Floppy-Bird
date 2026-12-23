@@ -144,7 +144,7 @@ export const VOLS = {
         piloter(o, { tenu }) {
             o.battement ??= 0;
             if (!tenu) o.battement += 0.045;
-            o.vy = 236 + 200 * Math.sin(o.battement) - o.y;
+            o.vy = 236 + 160 * Math.sin(o.battement) - o.y;
         },
     },
 };

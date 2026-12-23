@@ -76,15 +76,15 @@ const combat = (monde, titre, boss) => ({
 export const NIVEAUX = Object.freeze([
     parcours('riffbec-1', t('La répétition'), 'jeu', {
         vitesse: 2.2,
-        ecart: 138,
+        ecart: 150,
         espacement: 196,
         passages: [236, 270, 210, 180, 230, 290, 320, 260, 200, 250, 310, 240],
     }),
     parcours('riffbec-2', t('Le concert'), 'jeu', {
         vitesse: 2.5,
-        ecart: 130,
+        ecart: 140,
         espacement: 200,
-        balancement: 24,
+        balancement: 18,
         passages: [240, 200, 260, 310, 270, 200, 160, 220, 290, 330, 280, 220, 180, 250, 310, 240],
     }),
     combat('riffbec', t('Larsen'), 'larsen'),
@@ -93,7 +93,7 @@ export const NIVEAUX = Object.freeze([
         vitesse: 2.3,
         ecart: 158,
         espacement: 216,
-        balancement: 44,
+        balancement: 32,
         rythme: 0.045,
         passages: [300, 330, 260, 300, 350, 280, 240, 310, 350, 290, 250, 320],
     }),
@@ -101,7 +101,7 @@ export const NIVEAUX = Object.freeze([
         vitesse: 2.4,
         ecart: 196,
         espacement: 210,
-        pulsation: 0.4,
+        pulsation: 0.3,
         rythme: 0.05,
         passages: [320, 280, 340, 260, 300, 350, 270, 230, 300, 350, 280, 240, 320, 300],
     }),
@@ -125,7 +125,7 @@ export const NIVEAUX = Object.freeze([
 
     parcours('hurlotte-1', t('Le blizzard'), 'jeu', {
         vitesse: 2.1,
-        ecart: 146,
+        ecart: 154,
         espacement: 204,
         passages: [240, 210, 260, 300, 250, 190, 230, 290, 330, 270, 220, 260],
     }),
@@ -157,7 +157,7 @@ export const NIVEAUX = Object.freeze([
 
     parcours('orguepe-1', t('La fugue'), 'defi', {
         vitesse: 2.6,
-        ecart: 122,
+        ecart: 110,
         espacement: 176,
         passages: [240, 180, 260, 330, 270, 180, 120, 200, 290, 350, 280, 200, 260, 330, 250, 180],
     }),
@@ -200,7 +200,7 @@ export const NIVEAUX = Object.freeze([
     parcours('accordillo-2', t('Le canyon'), 'jeu', {
         vitesse: 2.4,
         blocs: true,
-        ecart: 96,
+        ecart: 86,
         espacement: 220,
         passages: [422, 250, 422, 422, 230, 422, 280, 250, 422, 422, 270, 422, 240],
     }),
@@ -208,7 +208,7 @@ export const NIVEAUX = Object.freeze([
 
     parcours('xylofaon-1', t('La gamme'), 'jeu', {
         vitesse: 2.1,
-        ecart: 118,
+        ecart: 108,
         espacement: 190,
         passages: [248, 198, 248, 298, 348, 298, 248, 198, 148, 198, 248, 298, 248],
     }),
@@ -253,19 +253,20 @@ export const NIVEAUX = Object.freeze([
     }),
     combat('contrebasset', t('Le Rideau'), 'rideau'),
 
+    // Hauteurs prises dans l'ordre du balancier : la prochaine ouverture arrive toujours à temps.
     parcours('metrognome-1', t('Tic'), 'defi', {
         vitesse: 2.2,
-        ecart: 146,
-        espacement: 228,
-        passages: [236, 330, 180, 130, 290, 360, 236, 150, 300, 240, 340, 170],
+        ecart: 152,
+        espacement: 236,
+        passages: [335, 290, 140, 345, 290, 130, 330, 230, 145, 340, 245, 130],
     }),
     parcours('metrognome-2', t('Tac'), 'defi', {
         vitesse: 2.3,
-        ecart: 160,
-        espacement: 226,
-        balancement: 40,
+        ecart: 164,
+        espacement: 236,
+        balancement: 26,
         rythme: 0.036,
-        passages: [236, 300, 180, 260, 330, 200, 150, 280, 320, 220, 170, 290, 240, 310],
+        passages: [275, 185, 290, 235, 320, 220, 170, 345, 145, 195, 340, 185],
     }),
     combat('metrognome', t('Coucou'), 'coucou'),
 
