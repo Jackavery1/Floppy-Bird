@@ -14,7 +14,8 @@ function showAchievementToast(scene, achievement) {
     const slot = acquireHudBannerSlot(ui);
     // Fin de manche : au-dessus du panneau, jamais sur ses textes.
     const y = scene.state === GAME_STATE.PLAYING ? slot.y : 20 + (slot.row % 2) * 18;
-    const prefix = achievement.kind === 'skin' ? t('Skin') : t('Succès');
+    const prefixes = { skin: t('Skin'), secret: t('Secret') };
+    const prefix = prefixes[achievement.kind] ?? t('Succès');
     const toast = addCenteredText(
         scene,
         GAME_CONFIG.centerX,
@@ -35,7 +36,8 @@ function showAchievementToast(scene, achievement) {
         alpha: { from: 1, to: 0 },
         y: y - 18,
         duration: 1800,
-        delay: 400,
+        // La découverte de l'oiseau caché reste lisible pendant qu'il traverse l'écran.
+        delay: achievement.kind === 'secret' ? 2400 : 400,
         ease: 'Power2',
         onComplete: () => {
             releaseHudBannerSlot(ui, slot.row);

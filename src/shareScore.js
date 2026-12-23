@@ -13,14 +13,14 @@ const gameUrl = () => new URL('./', location.href).href.split(/[?#]/)[0];
 /** @param {SharedRound} round */
 export function buildShareText({ score, dailyGoal, difficulty, hardcore }) {
     if (dailyGoal > 0) {
-        return t('Défi du jour #{code} de Floppy Bird : {score}/{goal}. À toi !', {
+        return t('Défi du jour #{code} de Décibec: Legacy : {score}/{goal}. À toi !', {
             code: getDailyChallengeCode(),
             score,
             goal: dailyGoal,
         });
     }
     const label = (GAME_CONFIG.difficultyLabels[difficulty] ?? '').toLowerCase();
-    return t('J’ai fait {score} à Floppy Bird ({mode}). Tu fais mieux ?', {
+    return t('J’ai fait {score} à Décibec: Legacy ({mode}). Tu fais mieux ?', {
         score,
         mode: hardcore ? `hardcore ${label}` : label,
     });
@@ -41,7 +41,7 @@ export async function shareRound(round, nav = navigator) {
     const url = buildChallengeUrl(gameUrl(), round);
     try {
         if (nav.share) {
-            await nav.share({ title: 'Floppy Bird', text, url });
+            await nav.share({ title: 'Décibec: Legacy', text, url });
             return 'shared';
         }
         await nav.clipboard.writeText(`${text} ${url}`);

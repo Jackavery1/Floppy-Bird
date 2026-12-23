@@ -12,6 +12,11 @@ vi.mock('../src/textures/index.js', () => ({
     ensureBirdTexture: vi.fn(),
 }));
 
+vi.mock('../src/hiddenBird.js', () => ({
+    isBirdFound: () => true,
+    resolveLook: (skinId) => skinId,
+}));
+
 describe('training', () => {
     let store;
 

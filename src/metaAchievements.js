@@ -1,4 +1,6 @@
 import { evaluateAchievements } from './metaProgress.js';
+import { revealHiddenBird } from './hiddenBirdReveal.js';
+import { t } from './i18n.js';
 import { buildMetaContext } from './metaContext.js';
 import { getSkin, listUnlockedSkins } from './skins/index.js';
 
@@ -23,7 +25,9 @@ export function notifyEndOfRoundAchievements(scene) {
 
 /** Snapshot des skins débloqués au démarrage de manche. @param {SceneContext} scene */
 export function snapshotUnlockedSkins(scene) {
-    scene.round.unlockedSkinIdsAtStart = listUnlockedSkins(buildMetaContext(scene));
+    const ctx = buildMetaContext(scene);
+    scene.round.unlockedSkinIdsAtStart = listUnlockedSkins(ctx);
+    scene.round.birdFoundAtStart = ctx.birdFound;
 }
 
 /**
@@ -32,8 +36,15 @@ export function snapshotUnlockedSkins(scene) {
  */
 export function notifyNewlyUnlockedSkins(scene) {
     if (scene.trainingMode) return [];
+    const ctx = buildMetaContext(scene);
+    if (ctx.birdFound && scene.round.birdFoundAtStart === false) {
+        // Une seule annonce : ses apparences arrivent toutes ensemble.
+        revealHiddenBird(scene);
+        const title = t('L’oiseau caché est à toi !');
+        return notifyNewlyUnlocked(scene, [{ id: 'hidden-bird', title, kind: 'secret' }]);
+    }
     const before = new Set(scene.round.unlockedSkinIdsAtStart ?? []);
-    const newly = listUnlockedSkins(buildMetaContext(scene))
+    const newly = listUnlockedSkins(ctx)
         .filter((id) => !before.has(id))
         .map((id) => ({
             id: `skin-${id}`,

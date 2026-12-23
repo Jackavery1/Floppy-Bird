@@ -75,8 +75,8 @@ function skyRectsSvg(size) {
 }
 
 /** Icône d’app : ciel plein cadre, oiseau large (écran d’accueil / apple-touch). */
-function appIconSvg(size) {
-    const layout = birdLayout(size);
+function appIconSvg(size, opts) {
+    const layout = birdLayout(size, opts);
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   ${skyRectsSvg(size)}
   ${starsSvg(size)}
@@ -114,15 +114,17 @@ fs.mkdirSync(outDir, { recursive: true });
 await writePngFromSvg(appIconSvg(512), 'icon-512.png', 512);
 await writePngFromSvg(appIconSvg(192), 'icon-192.png', 192);
 await writePngFromSvg(appIconSvg(180), 'icon-180.png', 180);
-await writePngFromSvg(appIconSvg(512), 'icon-maskable-512.png', 512);
-await writePngFromSvg(appIconSvg(192), 'icon-maskable-192.png', 192);
+// Android rogne ces icônes : tout reste dans le cercle central (80 %).
+const MASKABLE = { widthFill: 0.58, heightFill: 0.5, yCenter: 0.5 };
+await writePngFromSvg(appIconSvg(512, MASKABLE), 'icon-maskable-512.png', 512);
+await writePngFromSvg(appIconSvg(192, MASKABLE), 'icon-maskable-192.png', 192);
 await writePngFromSvg(faviconSvg(48), 'favicon-48.png', 48);
 await writePngFromSvg(faviconSvg(32), 'favicon-32.png', 32);
 await writePngFromSvg(faviconSvg(16), 'favicon-16.png', 16);
 
 const faviconSvgFile = faviconSvg(32).replace(
     'width="32" height="32"',
-    'width="32" height="32" role="img" aria-label="Floppy Bird"'
+    'width="32" height="32" role="img" aria-label="Décibec: Legacy"'
 );
 fs.writeFileSync(path.join(outDir, 'favicon.svg'), faviconSvgFile, 'utf8');
 

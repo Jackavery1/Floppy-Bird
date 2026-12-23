@@ -6,6 +6,11 @@ import { createRoundState } from '../src/roundState.js';
 import { SKIN_IDS } from '../src/skins/index.js';
 import { DIFFICULTY } from '../src/config.js';
 
+vi.mock('../src/hiddenBird.js', () => ({
+    isBirdFound: () => true,
+    resolveLook: (skinId) => skinId,
+}));
+
 vi.mock('../src/motion.js', () => ({
     sceneTween: vi.fn(),
 }));
@@ -18,6 +23,7 @@ vi.mock('../src/textures/index.js', () => ({
 vi.mock('../src/metaContext.js', () => ({
     buildMetaContext: vi.fn(() => ({
         unlockedSkinCount: 16,
+        birdFound: true,
     })),
 }));
 

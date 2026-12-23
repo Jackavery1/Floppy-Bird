@@ -12,10 +12,16 @@ function setup(state) {
         visibilityState: 'visible',
         addEventListener: (type, fn) => (listeners[type] = fn),
     };
-    const win = { addEventListener: (type, fn) => (listeners[type] = fn) };
+    const win = {
+        addEventListener: (type, fn) => (listeners[type] = fn),
+        matchMedia: () => ({ matches: win.sideways }),
+        sideways: false,
+    };
     const scene = { state, togglePause: vi.fn() };
-    initAutoPause({ scene: { getScene: () => scene } }, doc, win);
-    return { doc, listeners, scene };
+    const adventure = { mettreEnPause: vi.fn() };
+    const getScene = (key) => (key === 'GameScene' ? scene : adventure);
+    initAutoPause({ scene: { getScene } }, doc, win);
+    return { adventure, doc, listeners, scene, win };
 }
 
 describe('autoPause', () => {
@@ -41,6 +47,16 @@ describe('autoPause', () => {
         const menu = setup(GAME_STATE.MENU);
         menu.listeners.blur();
         expect(menu.scene.togglePause).not.toHaveBeenCalled();
+    });
+
+    it('met en pause la partie et l’aventure quand on couche le téléphone', () => {
+        const { adventure, listeners, scene, win } = setup(GAME_STATE.PLAYING);
+        listeners.resize();
+        expect(scene.togglePause).not.toHaveBeenCalled();
+        win.sideways = true;
+        listeners.resize();
+        expect(scene.togglePause).toHaveBeenCalledOnce();
+        expect(adventure.mettreEnPause).toHaveBeenCalledOnce();
     });
 
     it('annule le décompte de reprise si le joueur repart', () => {

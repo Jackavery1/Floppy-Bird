@@ -1,5 +1,6 @@
 import { createBirdSpriteSheet } from './birdTextures.js';
 import { birdAnimKey } from '../skins/index.js';
+import { resolveLook } from '../hiddenBird.js';
 import { loadSelectedSkin } from '../metaStorage.js';
 import { ensurePipeTextures } from './pipeTextures.js';
 import { createBackgroundSprite } from './backgroundTextures.js';
@@ -11,8 +12,7 @@ export { GROUND_BLADE_H, GROUND_DIRT_COLOR, GROUND_TILE_H } from './groundTextur
 export { HILLS_FAR_H, HILLS_NEAR_H } from './hillTextures.js';
 
 function initialBirdSkinIds() {
-    const selected = loadSelectedSkin();
-    return selected === 'classic' ? ['classic'] : ['classic', selected];
+    return [...new Set(['classic', loadSelectedSkin()].map(resolveLook))];
 }
 
 /** @param {import('phaser').Scene} scene @param {string} skinId */

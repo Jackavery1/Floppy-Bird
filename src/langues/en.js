@@ -5,8 +5,8 @@ export const EN = Object.freeze({
     'Aller au jeu': 'Skip to game',
     'Chargement…': 'Loading…',
     'Tourne ton téléphone en portrait pour jouer': 'Rotate your phone to portrait to play',
-    'Jeu arcade Floppy Bird. Tab pour les contrôles clavier ; tap ou espace pour jouer.':
-        'Floppy Bird arcade game. Tab for keyboard controls; tap or space to play.',
+    'Jeu arcade Décibec: Legacy. Tab pour les contrôles clavier ; tap ou espace pour jouer.':
+        'Décibec: Legacy arcade game. Tab for keyboard controls; tap or space to play.',
     'Installer l’appli': 'Install the app',
 
     // Difficultés
@@ -157,10 +157,10 @@ export const EN = Object.freeze({
     'COPIE OK': 'COPIED',
     'Partager le score': 'Share the score',
     'Score copié dans le presse-papiers': 'Score copied to clipboard',
-    'J’ai fait {score} à Floppy Bird ({mode}). Tu fais mieux ?':
-        'I scored {score} in Floppy Bird ({mode}). Can you beat it?',
-    'Défi du jour #{code} de Floppy Bird : {score}/{goal}. À toi !':
-        'Floppy Bird daily challenge #{code}: {score}/{goal}. Your turn!',
+    'J’ai fait {score} à Décibec: Legacy ({mode}). Tu fais mieux ?':
+        'I scored {score} in Décibec: Legacy ({mode}). Can you beat it?',
+    'Défi du jour #{code} de Décibec: Legacy : {score}/{goal}. À toi !':
+        'Décibec: Legacy daily challenge #{code}: {score}/{goal}. Your turn!',
 
     // Scores
     'MEILLEURS SCORES': 'BEST SCORES',
@@ -326,8 +326,6 @@ export const EN = Object.freeze({
 
     // Mode aventure
     Pause: 'Pause',
-    'AVENTURE : LEGACY': 'ADVENTURE: LEGACY',
-    'Aventure : Legacy': 'Adventure: Legacy',
     Passer: 'Skip',
     Reprendre: 'Resume',
     Recommencer: 'Restart',
@@ -387,4 +385,86 @@ export const EN = Object.freeze({
         'Riffbec picks up the baton. They all take off to free their master.',
     'La salle retrouve ses couleurs. Le groupe est réuni, le Silence s’enfuit.':
         'The hall regains its colours. The band is reunited, the Silence flees.',
+    'L’oiseau caché est à toi !': 'The hidden bird is yours!',
+    Secret: 'Secret',
+    'Un très grand score le fera sortir.': 'A very high score will bring him out.',
+    'Quelqu’un se cache ici…': 'Someone is hiding here…',
+    'rappuie : Riffbec revient': 'tap again: Riffbec returns',
+    'Un appui, une note plus haut. Attends pour redescendre':
+        'One tap, one note higher. Wait to come down',
+    'Maintiens pour te gonfler, relâche pour jaillir': 'Hold to inflate, release to shoot up',
+    'Appuie pour tomber dans l’autre sens': 'Tap to fall the other way',
+    'Il balance tout seul : maintiens pour l’arrêter': 'He swings by himself: hold to stop him',
+    xylophone: 'xylophone',
+    'La clairière': 'The clearing',
+    cornemuse: 'bagpipes',
+    'La falaise': 'The cliff',
+    contrebasse: 'double bass',
+    'L’opéra': 'The opera house',
+    tempo: 'tempo',
+    'L’horloge': 'The clock tower',
+    'Les presses': 'The presses',
+    'Marteau-Pilon': 'Power Hammer',
+    'La cheminée': 'The chimney',
+    Fusion: 'Meltdown',
+    'L’avalanche': 'The avalanche',
+    Congère: 'Snowdrift',
+    'Le champ de mines': 'The minefield',
+    'L’Abyssal': 'The Abyssal',
+    'Les grandes orgues': 'The great organ',
+    Cantor: 'Cantor',
+    'Haute tension': 'High voltage',
+    'Court-Jus': 'Short-Circuit',
+    'Le canyon': 'The canyon',
+    Castagnettes: 'Castanets',
+    'La gamme': 'The scale',
+    'Les lames folles': 'The wild bars',
+    'Grand Pic': 'Great Woodpecker',
+    'Le grand large': 'The open sea',
+    'Les bourrasques': 'The gusts',
+    'Corne de Brume': 'Foghorn',
+    'L’envers du décor': 'Behind the scenes',
+    'Le grand air': 'The great aria',
+    'Le Rideau': 'The Curtain',
+    Tic: 'Tick',
+    Tac: 'Tock',
+    Coucou: 'Cuckoo',
+    'Le Silence': 'The Silence',
+    'Passer cette épreuve': 'Skip this stage',
+    'Boulonbat est en panne. Riffbec le rallume d’un coup de baguette et la lui confie.':
+        'Boulonbat has broken down. Riffbec restarts him with a tap of the baton and hands it to him.',
+    'Escarbille s’éteint. Une étincelle de Boulonbat la ranime. Il lui confie la baguette.':
+        'Escarbille is going out. A spark from Boulonbat revives her. He hands her the baton.',
+    'Hurlotte est prise dans la glace. Escarbille la fait fondre et lui confie la baguette.':
+        'Hurlotte is trapped in ice. Escarbille melts it and hands her the baton.',
+    'Grondin dort dans un filet. Hurlotte crie : il se réveille. Elle lui confie la baguette.':
+        'Grondin sleeps in a net. Hurlotte howls and he wakes up. She hands him the baton.',
+    'Orguêpe dérive dans une bulle. Grondin la perce et lui confie la baguette.':
+        'Orguêpe drifts in a bubble. Grondin pops it and hands her the baton.',
+    'Thérémite est enfermé dans un bocal. Orguêpe le casse et lui confie la baguette.':
+        'Thérémite is locked in a jar. Orguêpe breaks it and hands him the baton.',
+    'Accordillo roule sans pouvoir s’arrêter. Thérémite le freine et lui confie la baguette.':
+        'Accordillo is rolling and cannot stop. Thérémite slows him down and hands him the baton.',
+    'Xylofaon n’ose pas descendre. Accordillo lui sert de tremplin et lui confie la baguette.':
+        'Xylofaon is afraid to climb down. Accordillo acts as a springboard and hands him the baton.',
+    'Cornemouette est à plat. Xylofaon la regonfle en sautant et lui confie la baguette.':
+        'Cornemouette is deflated. Xylofaon jumps to pump her up and hands her the baton.',
+    'Contrebasset est collé au plafond. Cornemouette souffle, il retombe. Il reçoit la baguette.':
+        'Contrebasset is stuck to the ceiling. Cornemouette blows and he drops down. He receives the baton.',
+    'Métrognome s’est arrêté. Contrebasset le relance et lui confie la baguette.':
+        'Métrognome has stopped. Contrebasset sets him going again and hands him the baton.',
+    'Les douze sont réunis et battent la mesure. Au-dessus d’eux, le Silence ouvre les yeux.':
+        'The twelve are together, beating time. Above them, the Silence opens its eyes.',
+    'Le Silence éclate. Maestro sort de sa cage. Riffbec lui tend la baguette ; il la lui rend.':
+        'The Silence shatters. Maestro leaves his cage. Riffbec offers him the baton; he gives it back.',
+    'Riffbec et les autres volent entre les piliers. Maestro les regarde, admiratif. Au loin passe une silhouette.':
+        'Riffbec and the others fly between the pillars. Maestro watches them in admiration. Far away, a silhouette goes by.',
+    'Monde verrouillé': 'Locked world',
+    '{n} notes': '{n} notes',
+    'Revoir la scène': 'Watch the scene again',
+    Retour: 'Back',
+    'Les douze se relaient : chaque note passe la main au suivant.':
+        'The twelve take turns: each note hands over to the next one.',
+    AVENTURE: 'ADVENTURE',
+    Aventure: 'Adventure',
 });

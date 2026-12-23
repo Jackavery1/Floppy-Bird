@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { DIFFICULTY, GAME_CONFIG } from './config.js';
+import { isBirdFound } from './hiddenBird.js';
 import { getSkin, SKIN_IDS } from './skins/index.js';
 import { getSkinPattern } from './skinPatterns.js';
 import { isDailyCompletedToday } from './dailyChallengeProgress.js';
@@ -54,7 +55,7 @@ export function getDailyChallengeSummary(difficulty, date = new Date()) {
     return {
         code: getDailyChallengeCode(date),
         skinId,
-        skinLabel: skin.label,
+        skinLabel: isBirdFound() ? skin.label : getSkin('riffbec').label,
         goal: getDailyChallengeGoal(difficulty, date),
         patternTag: pattern.tagline,
         completed: isDailyCompletedToday(date),

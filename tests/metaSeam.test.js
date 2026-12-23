@@ -2,6 +2,11 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createMetaSeam } from '../src/testSeam/metaSeam.js';
 import { GAME_STATE } from '../src/gameState.js';
 
+vi.mock('../src/hiddenBird.js', () => ({
+    isBirdFound: () => true,
+    resolveLook: (skinId) => skinId,
+}));
+
 describe('metaSeam', () => {
     let store;
 

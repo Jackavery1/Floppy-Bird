@@ -1,6 +1,7 @@
 /** Le mode aventure : cinématiques, choix du monde, épreuves. Chargé à la demande depuis le menu. */
 import Phaser from 'phaser';
 import { duckMusic, endMusic, playMusic, playSound, resumeAudio } from '../audio.js';
+import { isPhoneSideways } from '../autoPause.js';
 import { GAME_CONFIG, SOUND } from '../config.js';
 import { hapticLight, hapticMedium } from '../haptics.js';
 import { t } from '../i18n.js';
@@ -107,16 +108,9 @@ export class LegacyScene extends Phaser.Scene {
             else this.mettreEnPause();
         });
         this.fleches = input.keyboard.addKeys('UP,DOWN');
-
-        this.surDepart = () => this.mettreEnPause();
-        this.surVisibilite = () => document.hidden && this.mettreEnPause();
-        window.addEventListener('blur', this.surDepart);
-        document.addEventListener('visibilitychange', this.surVisibilite);
     }
 
     nettoyer() {
-        window.removeEventListener('blur', this.surDepart);
-        document.removeEventListener('visibilitychange', this.surVisibilite);
         document.getElementById('legacy-fenetre')?.remove();
         this.boutons.detruire();
     }
@@ -234,8 +228,10 @@ export class LegacyScene extends Phaser.Scene {
     }
 
     update(_temps, delta) {
-        if (this.mode === 'film') this.film?.avancer(Math.min(delta, RATTRAPAGE_MS));
-        else if (this.mode === 'jeu') this.avancerJeu(delta);
+        if (this.mode === 'film') {
+            // Téléphone couché : le film attend qu'on puisse le voir.
+            if (!isPhoneSideways()) this.film?.avancer(Math.min(delta, RATTRAPAGE_MS));
+        } else if (this.mode === 'jeu') this.avancerJeu(delta);
         else if (this.mode === 'decompte') {
             this.minuteur -= delta;
             if (this.minuteur > 0) {

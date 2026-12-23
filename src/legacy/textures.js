@@ -1,5 +1,6 @@
 /** Dessine une fois pour toutes les personnages et les objets du mode aventure. */
-import { AILES, DESSINS, PALETTE_AILES } from './dessins.js';
+import { AILES, PALETTE_AILES } from './dessinRiffbec.js';
+import { DESSINS } from './dessins.js';
 import { creerBoss } from './dessinsBoss.js';
 import { creerObstacles } from './obstacles.js';
 import { bloc, creer, disque, lettres, polygone, semer } from './pinceaux.js';

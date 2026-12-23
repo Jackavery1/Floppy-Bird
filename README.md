@@ -1,10 +1,10 @@
-# Floppy Bird
+# Décibec: Legacy
 
 [![CI](https://github.com/Jackavery1/Floppy-Bird/actions/workflows/ci.yml/badge.svg)](https://github.com/Jackavery1/Floppy-Bird/actions/workflows/ci.yml)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-A11y%2090%2B%20%7C%20BP%2090%2B-green)](.)
 [![A11y](https://img.shields.io/badge/A11y-WCAG%202.1%20AA-green)](.)
 
-> Jeu arcade 2D inspiré de Flappy Bird — Phaser 3, Vite, PWA progressive. Jouable hors-ligne avec scores locaux persistants.
+> Jeu arcade 2D de vol et de musique — Phaser 3, Vite, PWA progressive. Jouable hors-ligne avec scores locaux persistants.
 
 **Démo en ligne** : [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/)
 
@@ -32,13 +32,13 @@
 
 ### Introduction
 
-**Floppy Bird** est un jeu arcade web où vous guidez un oiseau à travers une série infinie de tuyaux. Chaque tuyau franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
+**Décibec: Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie de tuyaux. Chaque tuyau franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
 ### Aperçu du jeu
 
-![Floppy Bird — aperçu](https://jackavery1.github.io/Floppy-Bird/icons/icon-512.png)
+![Décibec: Legacy — aperçu](https://jackavery1.github.io/Floppy-Bird/icons/icon-512.png)
 
 > Jouez directement sans installation : [ouvrir la démo](https://jackavery1.github.io/Floppy-Bird/)
 
@@ -48,9 +48,9 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | ------- | ------ |
 | **Gameplay** | 60 FPS, coyote time, buffer de saut (6 frames), gaps scriptés puis aléatoires, escalade de difficulté |
 | **Modes** | Classique (3 difficultés), entraînement, hardcore, défi du jour |
-| **Meta** | 16 skins déblocables, 8 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
+| **Meta** | un oiseau caché et ses 16 apparences, 8 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
 | **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
-| **Aventure : Legacy** | Version d’essai : film d’ouverture, huit mondes, une façon de voler par personnage, un boss ([règles](ARCHITECTURE.md#mode-aventure)) |
+| **Aventure** | Douze personnages, douze façons de voler, 24 niveaux et 13 boss ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
 | **Classement mondial** | Top 10 par mode et difficulté, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
 | **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
 | **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |
@@ -80,6 +80,7 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | **S** | Scores (menu) |
 | **O** | Options (menu) |
 | **K** | Skins (menu) |
+| **A** | Aventure (menu) |
 | **←** / **→** | Skin précédent / suivant (panneau skins) |
 | **ESC** | Pause / reprendre (pause automatique si tu quittes la page) |
 | **M** | Menu (pause ou game over) |
@@ -97,6 +98,7 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 
 | Mode | Description |
 | ---- | ----------- |
+| **Aventure** (touche **A**) | Un personnage, une façon de voler et un boss par monde |
 | **Classique** | 3 difficultés (vitesse, écart, intervalle — voir [`src/config.js`](src/config.js)) |
 | **Entraînement** | Ralenti ×0,8, fantôme du meilleur parcours, scores non enregistrés |
 | **Hardcore** | Modificateur : gaps ×0,9, vitesse/gravité ↑, coyote ↓, unlock score ≥ 20, TOP 5 dédié |
@@ -217,7 +219,7 @@ Pour toute question ou suggestion, ouvrez une [issue](https://github.com/Jackave
 
 ## English
 
-**Floppy Bird** is a Phaser 3 / Vite arcade PWA (pipes, difficulties, skins, daily challenge, trophies). Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
+**Décibec: Legacy** is a Phaser 3 / Vite arcade PWA (pipes, difficulties, skins, daily challenge, trophies). Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
 
 Full documentation (controls, modes, setup, CI): see the French sections above and [CONTRIBUTING.md](CONTRIBUTING.md) · [ARCHITECTURE.md](ARCHITECTURE.md).
 

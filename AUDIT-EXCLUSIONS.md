@@ -1,4 +1,4 @@
-# Exclusions audit — Floppy Bird
+# Exclusions audit — Décibec: Legacy
 
 Ce fichier liste les éléments **volontairement exclus** des critères d’audit (architecture, couverture, dette).  
 Les agents d’audit **ne doivent pas** les signaler comme points faibles, dette résiduelle ou recommandations.

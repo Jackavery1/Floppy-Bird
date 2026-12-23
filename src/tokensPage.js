@@ -56,7 +56,7 @@ function renderTypography(root) {
         {
             label: 'Titre arcade — policeTitre',
             className: 'tokens-type-title',
-            text: 'FLOPPY BIRD',
+            text: 'Décibec: Legacy',
         },
         {
             label: 'HUD nuit — accentTitre + contour',

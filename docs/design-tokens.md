@@ -1,4 +1,4 @@
-# Design tokens — Floppy Bird
+# Design tokens — Décibec: Legacy
 
 Référence visuelle pour reprendre l’UI sans parcourir tout le code Phaser.
 

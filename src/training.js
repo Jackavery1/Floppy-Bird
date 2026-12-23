@@ -1,3 +1,4 @@
+import { resolveLook } from './hiddenBird.js';
 import { GAME_CONFIG } from './config.js';
 import { STORAGE_KEYS } from './storageKeys.js';
 import { birdTextureKey } from './skins/index.js';
@@ -107,15 +108,15 @@ export class GhostReplay {
             this.sprite = null;
             return;
         }
-        const skinId = 'fantome';
-        ensureBirdTexture(this.scene, skinId);
+        const look = resolveLook('fantome');
+        ensureBirdTexture(this.scene, look);
         this.sprite = this.scene.add.sprite(
             GAME_CONFIG.bird.startX,
             GAME_CONFIG.centerY,
-            birdTextureKey(skinId),
+            birdTextureKey(look),
             1
         );
-        this.sprite.setScale(birdSpriteScale(GAME_CONFIG.bird.width));
+        this.sprite.setScale(birdSpriteScale(GAME_CONFIG.bird.width, look));
         this.sprite.setAlpha(GAME_CONFIG.training.ghostAlpha);
         this.sprite.setDepth(DEPTH.GHOST);
         this.sprite.setTint(0xaaddff);

@@ -1,7 +1,7 @@
 {
-  "name": "Floppy Bird",
-  "short_name": "Floppy",
-  "description": "Jeu d’arcade gratuit : 16 oiseaux, défi du jour, musique métal, sans pub, jouable hors ligne.",
+  "name": "Décibec: Legacy",
+  "short_name": "Décibec",
+  "description": "Jeu d’arcade gratuit : 12 héros, 12 façons de voler, 13 boss, musique métal. Sans pub, jouable hors ligne.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -18,9 +18,9 @@
   ],
   "categories": ["games", "entertainment"],
   "screenshots": [
-    { "src": "captures/mobile-menu.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Menu et défi du jour" },
-    { "src": "captures/mobile-partie.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Une partie en plein jour" },
-    { "src": "captures/mobile-crepuscule.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Le ciel change avec le score" },
-    { "src": "captures/bureau.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Une partie sur ordinateur" }
+    { "src": "captures/mobile-menu.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Le menu" },
+    { "src": "captures/mobile-aventure.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Xylofaon dans sa clairière" },
+    { "src": "captures/mobile-boss.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Un boss par personnage" },
+    { "src": "captures/bureau.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "L’aventure sur ordinateur" }
   ]
 }

@@ -13,6 +13,11 @@ vi.mock('../src/textures/index.js', () => ({
     ensureBirdTextures: vi.fn(),
 }));
 
+vi.mock('../src/hiddenBird.js', () => ({
+    isBirdFound: () => true,
+    resolveLook: (skinId) => skinId,
+}));
+
 function createMockScene() {
     const sprite = {
         setScale: vi.fn(),

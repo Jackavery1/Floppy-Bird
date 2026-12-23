@@ -30,7 +30,7 @@ export function createPhaserGameConfig(Phaser) {
 
 /** Affiche un message utilisateur si le boot Phaser / WebGL échoue. */
 export function showBootFailure(err) {
-    console.error('[Floppy Bird] Échec du démarrage', err);
+    console.error('[Décibec: Legacy] Échec du démarrage', err);
     const el = document.getElementById('loading');
     if (!el) return;
     el.classList.remove('hidden');

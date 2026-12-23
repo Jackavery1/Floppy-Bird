@@ -2,6 +2,7 @@ import { DIFFICULTY } from './config.js';
 import { loadBestHardcoreScore, loadBestScoreAny, loadHighScore } from './highScores.js';
 import { listUnlockedSkins } from './skins/index.js';
 import { isHardcoreUnlocked } from './hardcoreUnlock.js';
+import { isBirdFound } from './hiddenBird.js';
 import { loadDailyStats } from './dailyChallengeProgress.js';
 import { loadBestTrainingScore } from './trainingStorage.js';
 
@@ -22,6 +23,7 @@ import { loadBestTrainingScore } from './trainingStorage.js';
  * @property {number} dailyCompletionsTotal
  * @property {number} dailyStreak
  * @property {number} unlockedSkinCount
+ * @property {boolean} [birdFound] l'oiseau caché et ses apparences sont trouvés
  */
 
 /** @param {import('./sceneTypes.js').SceneContext} scene */
@@ -46,6 +48,7 @@ export function buildMetaContext(scene) {
         dailyCompletionsTotal: 0,
         dailyStreak: 0,
         unlockedSkinCount: 0,
+        birdFound: isBirdFound(),
         hardcoreUnlocked: false,
     };
     const dailyStats = loadDailyStats();

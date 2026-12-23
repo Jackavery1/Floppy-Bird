@@ -15,6 +15,22 @@ async function ouvrirAventure(page, progression) {
 }
 
 test.describe('mode aventure', () => {
+    test.beforeEach(({ page: _page }, testInfo) => {
+        test.skip(/mobile-landscape/.test(testInfo.project.name), 'le jeu demande le portrait');
+    });
+
+    test('coucher le téléphone met l’épreuve en pause', async ({ page }, testInfo) => {
+        test.skip(testInfo.project.name !== 'chromium-mobile-portrait', 'téléphone uniquement');
+        await ouvrirAventure(page, { vue: true, gagnes: [], passees: [], notes: {} });
+        await page.getByRole('button', { name: /Riffbec/ }).click();
+        await page.getByRole('button', { name: 'La répétition' }).click();
+        await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+        await page.setViewportSize({ width: 844, height: 390 });
+        await expect(page.locator('#landscape-hint')).toBeVisible();
+        await page.setViewportSize({ width: 390, height: 844 });
+        await expect(page.locator(fenetre)).toContainText('Pause');
+    });
+
     test('film, épreuve, pause, reprise et retour au menu', async ({ page }) => {
         const erreurs = [];
         page.on('pageerror', (erreur) => erreurs.push(erreur.message));
@@ -31,32 +47,64 @@ test.describe('mode aventure', () => {
         await expect(page.locator(fenetre)).toContainText('Pause');
 
         await page.getByRole('button', { name: 'Choisir une épreuve' }).click();
-        await expect(page.locator(`${fenetre} li`)).toHaveCount(8);
+        await expect(page.locator(`${fenetre} .legacy-grille button`)).toHaveCount(13);
+        await expect(page.getByRole('button', { name: 'Monde verrouillé' })).toHaveCount(12);
+        await page.getByRole('button', { name: /Riffbec/ }).click();
         await expect(page.getByRole('button', { name: 'Le concert' })).toBeDisabled();
+        await page.locator(fenetre).getByRole('button', { name: 'Retour' }).click();
         await page.locator(fenetre).getByRole('button', { name: 'Menu', exact: true }).click();
         await expect(page.locator('#ui-announcer')).toContainText('Menu principal');
         await expect(page.locator('.legacy-coin')).toHaveCount(0);
         expect(erreurs).toEqual([]);
     });
 
-    test('après le boss, chaque monde se lance avec sa consigne', async ({ page }) => {
+    test('chaque personnage se lance avec sa consigne, puis la bataille finale', async ({
+        page,
+    }) => {
         const erreurs = [];
         page.on('pageerror', (erreur) => erreurs.push(erreur.message));
-        await ouvrirAventure(page, { vue: true, gagnes: ['riffbec-boss'], notes: {} });
-        for (const [titre, consigne] of [
-            ['La chaîne de montage', 'le sol ne blesse pas'],
-            ['La coulée', 'relâche pour planer'],
-            ['Le blizzard', 'regarde la neige'],
-            ['La cale inondée', 'appuie pour plonger'],
-            ['La fugue', 'changer de direction'],
-            ['L’orage en bocal', 'il suit ta main'],
-            ['Le grand bond', 'rebondir haut'],
-        ]) {
-            await page.getByRole('button', { name: titre }).click();
-            await expect(page.locator('#ui-announcer')).toContainText(consigne);
+        const mondes = [
+            ['Boulonbat', 'La chaîne de montage', 'le sol ne blesse pas'],
+            ['Escarbille', 'La coulée', 'relâche pour planer'],
+            ['Hurlotte', 'Le blizzard', 'regarde la neige'],
+            ['Grondin', 'La cale inondée', 'appuie pour plonger'],
+            ['Orguêpe', 'La fugue', 'changer de direction'],
+            ['Thérémite', 'L’orage en bocal', 'il suit ta main'],
+            ['Accordillo', 'Le grand bond', 'rebondir haut'],
+            ['Xylofaon', 'La gamme', 'une note plus haut'],
+            ['Cornemouette', 'Le grand large', 'te gonfler'],
+            ['Contrebasset', 'L’envers du décor', 'dans l’autre sens'],
+            ['Métrognome', 'Tic', 'Il balance'],
+        ];
+        const cles =
+            'riffbec boulonbat escarbille hurlotte grondin orguepe theremite accordillo xylofaon cornemouette contrebasset metrognome';
+        const gagnes = cles.split(' ').flatMap((m) => [`${m}-1`, `${m}-2`, `${m}-boss`]);
+        await ouvrirAventure(page, { vue: true, gagnes, passees: [], notes: {} });
+        const choisir = async (monde, titre) => {
+            await page.getByRole('button', { name: monde }).click();
+            await page.locator(fenetre).getByRole('button', { name: titre }).click();
+        };
+        const revenir = async () => {
             await page.getByRole('button', { name: 'Pause' }).click();
             await page.getByRole('button', { name: 'Choisir une épreuve' }).click();
+        };
+        for (const [monde, titre, consigne] of mondes) {
+            await choisir(monde, new RegExp(`^★ ${titre}`));
+            await expect(page.locator('#ui-announcer')).toContainText(consigne);
+            await revenir();
         }
+        await choisir('Le Silence', 'Le Silence');
+        await expect(page.locator('#ui-announcer')).toContainText('Le Silence');
         expect(erreurs).toEqual([]);
+    });
+
+    test('la scène d’un boss vaincu se revoit et revient au choix', async ({ page }) => {
+        const gagnes = ['riffbec-1', 'riffbec-2', 'riffbec-boss'];
+        await ouvrirAventure(page, { vue: true, gagnes, passees: [], notes: {} });
+        await page.getByRole('button', { name: /Riffbec/ }).click();
+        await page.getByRole('button', { name: 'Revoir la scène' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('Boulonbat est en panne');
+        await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(page.locator(fenetre)).toBeVisible();
     });
 });

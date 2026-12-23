@@ -188,7 +188,7 @@ describe('textures', () => {
         expect(keys).toEqual(
             expect.arrayContaining(['background', 'ground', 'pipe-top', 'pipe-bottom'])
         );
-        expect(keys.filter((k) => k.startsWith('bird-sheet-'))).toEqual(['bird-sheet-classic']);
+        expect(keys.filter((k) => k.startsWith('bird-sheet-'))).toEqual(['bird-sheet-riffbec']);
         expect(keys).not.toEqual(expect.arrayContaining(['sun', 'cloud', 'star']));
         resetBackgroundCache();
     });
@@ -201,7 +201,7 @@ describe('textures', () => {
             g.generateTexture.mock.calls.map((c) => c[0])
         );
         const birdSheets = keys.filter((k) => k.startsWith('bird-sheet-'));
-        expect(birdSheets).toEqual(['bird-sheet-classic']);
+        expect(birdSheets).toEqual(['bird-sheet-riffbec']);
         expect(keys).toEqual(
             expect.arrayContaining([
                 'pipe-top',
@@ -234,6 +234,7 @@ describe('textures', () => {
 
     it('preloadTextures inclut le skin sélectionné hors classic', async () => {
         vi.resetModules();
+        vi.doMock('../../src/hiddenBird.js', () => ({ resolveLook: (skinId) => skinId }));
         vi.doMock('../../src/metaStorage.js', () => ({
             loadSelectedSkin: () => 'ocean',
         }));
@@ -246,6 +247,7 @@ describe('textures', () => {
         );
         const birdSheets = keys.filter((k) => k.startsWith('bird-sheet-'));
         expect(birdSheets.sort()).toEqual(['bird-sheet-classic', 'bird-sheet-ocean']);
+        vi.doUnmock('../../src/hiddenBird.js');
         vi.doUnmock('../../src/metaStorage.js');
         vi.resetModules();
         resetBackgroundCache();

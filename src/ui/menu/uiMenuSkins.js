@@ -1,6 +1,7 @@
 import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { buildMetaContext } from '../../metaContext.js';
+import { loadSelectedSkin } from '../../metaStorage.js';
 import { applySelectedSkin } from '../../skins/skinSelection.js';
 import { ensureBirdTextures } from '../../textures/index.js';
 import {
@@ -167,11 +168,13 @@ export function buildSkinsTab(ui, elements, panelElements) {
             stopUiEvent(event);
             const ctx = buildMetaContext(scene);
             const unlocked = listUnlockedSkins(ctx);
-            if (!unlocked.includes(skinId)) {
+            if (!ctx.birdFound || !unlocked.includes(skinId)) {
                 showLockedSkinHint(ui, skinId);
                 return;
             }
-            applySelectedSkin(scene, skinId);
+            // Rappuyer sur l'oiseau choisi rend la place à Riffbec.
+            const again = skinId === 'classic' && loadSelectedSkin() === 'classic';
+            applySelectedSkin(scene, again ? 'riffbec' : skinId);
             refreshSkinsTab(ui);
         });
         panelElements.push(hit);

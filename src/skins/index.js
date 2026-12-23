@@ -37,7 +37,11 @@ export function birdAnimKey(skinId) {
     return `bird-bat-${skinId}`;
 }
 
+/** Riffbec, une fois l'oiseau caché trouvé : une apparence de plus, aux règles classiques. */
+const HERO = Object.freeze({ ...SKINS.classic, id: 'riffbec', label: 'Riffbec' });
+
 export function getSkin(skinId) {
+    if (skinId === HERO.id) return HERO;
     return SKINS[skinId] ?? SKINS.classic;
 }
 
@@ -47,12 +51,15 @@ export function isSpecialSkin(skinId) {
 
 /** @param {import('../metaContext.js').MetaContext} ctx */
 export function listUnlockedSkins(ctx) {
+    // Les apparences sont celles de l'oiseau caché : rien à choisir avant de l'avoir trouvé.
+    if (ctx.birdFound === false) return ['classic'];
     return SKIN_IDS.filter((id) => SKINS[id].unlock(ctx));
 }
 
 /** @param {import('../metaContext.js').MetaContext} ctx @param {1 | -1} step */
 export function cycleUnlockedSkin(currentId, ctx, step = 1) {
     const unlocked = listUnlockedSkins(ctx);
+    if (ctx.birdFound) unlocked.push(HERO.id);
     if (!unlocked.length) return 'classic';
     const idx = unlocked.indexOf(currentId);
     const base = idx >= 0 ? idx : 0;

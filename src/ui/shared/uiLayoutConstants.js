@@ -224,7 +224,7 @@ export const DIFF_BTN_HOVER = { color: 0xffffff, alpha: 0.38 };
 export const TITLE_MAX_WIDTH = 260;
 export const PANEL_TEXT_MAX_WIDTH = 236;
 export const DAILY_BTN_TEXT_MAX_WIDTH = 216;
-export const GAME_TITLE = 'FLOPPY BIRD';
+export const GAME_TITLE = 'Décibec: Legacy';
 export const FONT = DESIGN_TOKENS.policeInterface;
 export const FONT_TITLE = DESIGN_TOKENS.policeTitre;
 

@@ -5,7 +5,7 @@ import { createRoundState } from '../src/roundState.js';
 import { UI } from '../src/ui/core/ui.js';
 
 vi.mock('../src/metaContext.js', () => ({
-    buildMetaContext: vi.fn(() => ({ unlockedSkinCount: 3 })),
+    buildMetaContext: vi.fn(() => ({ unlockedSkinCount: 3, birdFound: true })),
 }));
 
 vi.mock('../src/metaStorage.js', () => ({
@@ -31,6 +31,7 @@ vi.mock('../src/ui/a11y/uiDomAccessibilityControls.js', () => ({
 
 vi.mock('../src/ui/menu/uiMenuSkinsRefresh.js', () => ({
     refreshSkinsTab: vi.fn(),
+    showLockedSkinHint: vi.fn(),
 }));
 
 describe('uiMenuSkinCycle', () => {
@@ -59,6 +60,18 @@ describe('uiMenuSkinCycle', () => {
         expect(announceAccessibility).not.toHaveBeenCalled();
     });
 
+    it('oiseau caché : les flèches ne montrent que l’indice', async () => {
+        const { applySelectedSkin } = await import('../src/skins/skinSelection.js');
+        const { showLockedSkinHint } = await import('../src/ui/menu/uiMenuSkinsRefresh.js');
+        const { buildMetaContext } = await import('../src/metaContext.js');
+        vi.mocked(buildMetaContext).mockReturnValueOnce({ birdFound: false });
+
+        cycleMenuSkin(ui, 1);
+
+        expect(showLockedSkinHint).toHaveBeenCalledWith(ui, 'classic');
+        expect(applySelectedSkin).not.toHaveBeenCalled();
+    });
+
     it('applique le skin suivant, rafraîchit l’onglet et annonce le libellé', async () => {
         const { cycleUnlockedSkin, getSkin } = await import('../src/skins/index.js');
         const { applySelectedSkin } = await import('../src/skins/skinSelection.js');
@@ -82,6 +95,10 @@ describe('uiMenuSkinCycle', () => {
 
         cycleMenuSkin(ui, -1);
 
-        expect(cycleUnlockedSkin).toHaveBeenCalledWith('classic', { unlockedSkinCount: 3 }, -1);
+        expect(cycleUnlockedSkin).toHaveBeenCalledWith(
+            'classic',
+            { unlockedSkinCount: 3, birdFound: true },
+            -1
+        );
     });
 });

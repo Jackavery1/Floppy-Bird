@@ -13,7 +13,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuAdventure: {
         id: 'a11y-adventure',
-        label: t('Aventure : Legacy'),
+        label: t('Aventure'),
         x: TOUCH_TARGETS.menuAdventure.x,
         y: TOUCH_TARGETS.menuAdventure.y,
         width: 228,

@@ -15,7 +15,9 @@ describe('shareScore', () => {
     });
 
     it('rédige le texte selon le mode', () => {
-        expect(buildShareText(round)).toBe('J’ai fait 23 à Floppy Bird (normal). Tu fais mieux ?');
+        expect(buildShareText(round)).toBe(
+            'J’ai fait 23 à Décibec: Legacy (normal). Tu fais mieux ?'
+        );
         expect(buildShareText({ ...round, hardcore: true })).toContain('(hardcore normal)');
         expect(buildShareText({ ...round, dailyGoal: 21 })).toMatch(
             /^Défi du jour #\d{4} .*23\/21/

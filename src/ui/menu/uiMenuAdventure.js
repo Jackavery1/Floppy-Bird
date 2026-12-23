@@ -14,7 +14,7 @@ export function buildMenuAdventure(ui, elements, layout) {
         color: hexVersPhaser(DESIGN_TOKENS.boutonAventure),
         stroke: hexVersPhaser(DESIGN_TOKENS.boutonAventureStroke),
         hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonAventureHover),
-        labelText: t('AVENTURE : LEGACY'),
+        labelText: t('AVENTURE'),
         labelStroke: DESIGN_TOKENS.contourAventure,
         rounded: true,
         focusKey: 'menuAdventure',
