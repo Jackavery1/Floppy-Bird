@@ -34,7 +34,7 @@
 
 **Floppy Bird** est un jeu arcade web où vous guidez un oiseau à travers une série infinie de tuyaux. Chaque tuyau franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
 
-Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages.
+Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
 ### Aperçu du jeu
 
@@ -48,10 +48,15 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | ------- | ------ |
 | **Gameplay** | 60 FPS, coyote time, buffer de saut (6 frames), gaps scriptés puis aléatoires, escalade de difficulté |
 | **Modes** | Classique (3 difficultés), entraînement, hardcore, défi du jour |
-| **Meta** | 16 skins déblocables, 8 trophées, records et TOP 5 par difficulté |
+| **Meta** | 16 skins déblocables, 8 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
+| **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
+| **Classement mondial** | Top 10 par mode et difficulté, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
+| **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
+| **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |
 | **Responsive** | Letterbox 288×512, mobile / tablette / desktop, safe-area, CTA primaires 48 px |
 | **Accessibilité** | WCAG 2.1 AA, clavier complet, overlay DOM, lecteurs d'écran |
 | **PWA** | Hors-ligne après 1re visite, installation sur l'écran d'accueil |
+| **Vie privée** | Ni compte, ni publicité, ni mesure d’audience ; seuls les scores publiés quittent le navigateur ([page confidentialité](public/confidentialite.html)) |
 | **Performance** | Bundle app ~53 Ko gzip (Phaser vendor ~1,1 Mo, précaché) |
 
 ### Comment jouer
@@ -75,7 +80,7 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | **O** | Options (menu) |
 | **K** | Skins (menu) |
 | **←** / **→** | Skin précédent / suivant (panneau skins) |
-| **ESC** | Pause / reprendre |
+| **ESC** | Pause / reprendre (pause automatique si tu quittes la page) |
 | **M** | Menu (pause ou game over) |
 
 #### Règles et mécaniques
@@ -147,7 +152,8 @@ Une visite en ligne est requise avant le mode hors-ligne. Sans cache Service Wor
 | Tests E2E | Playwright 1.49 (Chromium + WebKit) |
 | Qualité | ESLint 9, Prettier 3, Lighthouse 12 |
 | Langage | JavaScript ES modules |
-| Déploiement | GitHub Pages + GitHub Actions |
+| Classement | Fonctions Vercel (`api/`) + Redis (Upstash), sans dépendance |
+| Déploiement | GitHub Pages + GitHub Actions ; Vercel (`vercel.json`) |
 
 ### Structure du projet
 
@@ -156,6 +162,7 @@ Une visite en ligne est requise avant le mode hors-ligne. Sans cache Service Wor
 | `src/` | Gameplay (`bird`, `pipes`, `scene*`), UI (`src/ui/`), meta, storage |
 | `src/scene*.js` | Orchestration Phaser — `GameScene.js` mince |
 | `src/skins/` | 16 skins et conditions de déblocage |
+| `api/` | Fonctions Vercel du classement mondial |
 | `tests/` | Vitest (miroir des modules métier) |
 | `e2e/` | Playwright (desktop, mobile, tablette) |
 | `public/` | Manifest PWA, `offline.html`, polices |
@@ -179,6 +186,7 @@ Référence visuelle des tokens : `npm run dev:tokens` → [`tokens.html`](token
 ### Développement
 
 ```bash
+npm run dev:classement # Le jeu avec un classement mondial en mémoire
 npm test              # Vitest
 npm run test:coverage # Couverture (seuils CI ≥ 94 % lines)
 npm run test:e2e      # Playwright (viewport + chargement)
@@ -186,6 +194,7 @@ npm run test:e2e:smoke # Smoke CI (desktop + mobile portrait + tablette)
 npm run lint          # ESLint
 npm run format        # Prettier
 npm run icons         # Génère public/icons/
+npm run musiques      # Découpe les morceaux Suno en boucles (ffmpeg)
 npm run measure       # Tailles dist/ (après build)
 npm run clean         # Supprime dist/, coverage/, rapports e2e
 ```

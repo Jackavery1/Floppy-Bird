@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { STORAGE_KEYS } from './storageKeys.js';
 import { noteStorageWriteFailure } from './storageFail.js';
 
@@ -62,7 +63,7 @@ export function cycleSoundLevel() {
 }
 
 export function formatSoundLabel(isAvailable = true) {
-    if (!isAvailable) return 'indisponible';
+    if (!isAvailable) return t('indisponible');
     if (isMuted() || getVolume() === 0) return 'MUET';
     return `${Math.round(getVolume() * 100)} %`;
 }

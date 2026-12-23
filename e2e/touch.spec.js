@@ -13,7 +13,7 @@ import {
     startPlayingFromMenu,
     waitForGameReady,
 } from './helpers/gameCoords.mjs';
-import { getMenuPanels, getOptionsPanel } from './helpers/testSeam.mjs';
+import { getMenuPanels, getOptionsPanel, keepBirdAloft } from './helpers/testSeam.mjs';
 
 test.describe('touch mobile portrait', () => {
     test('ouvre la pause via tap sur le bouton pause', async ({ page }, testInfo) => {
@@ -29,6 +29,7 @@ test.describe('touch mobile portrait', () => {
         const usesTouch = projectUsesTouch(testInfo);
         await waitForGameReady(page);
         await startPlayingFromMenu(page, usesTouch);
+        await keepBirdAloft(page);
         await expect(page.locator('#a11y-pause')).toBeVisible();
         await page.locator('#a11y-pause').tap({ force: true });
         await expectGameState(page, 'paused');

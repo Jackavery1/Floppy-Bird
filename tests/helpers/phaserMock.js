@@ -93,6 +93,8 @@ export function createSpriteMock() {
         setActive: vi.fn().mockReturnThis(),
         setScale: vi.fn().mockReturnThis(),
         setTint: vi.fn().mockReturnThis(),
+        setTexture: vi.fn().mockReturnThis(),
+        destroy: vi.fn(),
         tilePositionX: 0,
     };
 }

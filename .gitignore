@@ -23,3 +23,5 @@ Desktop.ini
 # IDE local
 .vscode/
 
+# Morceaux Suno d'origine (lourds) ; les boucles finales sont dans src/musiques/
+musiques-brutes/

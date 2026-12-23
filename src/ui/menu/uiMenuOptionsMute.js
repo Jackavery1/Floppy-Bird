@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { cycleSoundLevel, formatSoundLabel, isAudioAvailable } from '../../audio.js';
 import { DESIGN_TOKENS, menuTextStyle } from '../../designTokens.js';
 import { FONT_SIZE_HINT } from '../shared/uiLayoutConstants.js';
@@ -11,11 +12,11 @@ import { addCenteredText, DEPTH, MIN_TOUCH, stopUiEvent } from '../shared/uiLayo
 import { GAME_CONFIG } from '../../config.js';
 
 function libelleMute(label) {
-    return `SON · ${label}`;
+    return t('SON · {level}', { level: label });
 }
 
 function muteA11yLabel(label) {
-    return `Son ${label}`;
+    return t('Son {level}', { level: label });
 }
 
 /** @param {import('../core/ui.js').UI} ui */

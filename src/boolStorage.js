@@ -1,11 +1,13 @@
 /** Lecture / écriture de drapeaux booléens `localStorage` (`'1'` / `'0'`). */
 import { noteStorageWriteFailure } from './storageFail.js';
 
-export function loadBoolFlag(key) {
+/** @param {string} key @param {boolean} [fallback] valeur si rien n'est enregistré */
+export function loadBoolFlag(key, fallback = false) {
     try {
-        return localStorage.getItem(key) === '1';
+        const raw = localStorage.getItem(key);
+        return raw == null ? fallback : raw === '1';
     } catch {
-        return false;
+        return fallback;
     }
 }
 

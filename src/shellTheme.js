@@ -27,3 +27,13 @@ export function syncShellTheme(doc = document) {
         doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', fond);
     }
 }
+
+/**
+ * Prolonge le ciel et l'herbe du jeu dans les bandes autour du canvas.
+ * @param {number} top haut du canvas (px CSS) @param {number} height hauteur du canvas
+ */
+export function syncShellSky(top, height, doc = typeof document === 'undefined' ? null : document) {
+    const style = doc?.documentElement?.style;
+    style?.setProperty?.('--jeu-haut', `${top}px`);
+    style?.setProperty?.('--jeu-hauteur', `${height}px`);
+}

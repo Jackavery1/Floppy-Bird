@@ -25,6 +25,8 @@ import {
     showTrainingTutorial,
     dismissTrainingTutorial,
     showScoreStreak,
+    showRivalGoal,
+    showRivalBeaten,
     showGameOverLoading,
     hideGameOverLoading,
 } from '../hud/uiHud.js';
@@ -40,13 +42,12 @@ import { toggleMenuOptions, refreshHardcoreLockState } from '../menu/uiMenuOptio
 import { toggleMenuScores } from '../menu/uiMenuScoresPanel.js';
 import { toggleMenuSkins } from '../menu/uiMenuSkinsPanel.js';
 import { cycleMenuSkin } from '../menu/uiMenuSkinCycle.js';
-import { showPause } from './uiPause.js';
+import { showPause, showResumeCount } from './uiPause.js';
 import {
     clearOverlay,
     setOverlay,
     createOverlay,
     drawGameOverRestartButton,
-    drawGameOverMenuButton,
 } from './uiOverlayHelpers.js';
 
 const HUD_METHODS = {
@@ -59,6 +60,8 @@ const HUD_METHODS = {
     showDailyGoalBrief,
     showDifficultyEscalation,
     showScoreStreak,
+    showRivalGoal,
+    showRivalBeaten,
     showJumpTutorial,
     showGapTutorial,
     showScoreTutorial,
@@ -94,11 +97,11 @@ const PANEL_METHODS = {
 
 const OVERLAY_METHODS = {
     showPause,
+    showResumeCount,
     clearOverlay,
     setOverlay,
     createOverlay,
     drawGameOverRestartButton,
-    drawGameOverMenuButton,
 };
 
 /** Noms des méthodes déléguées sur `scene.ui` (source unique pour tests et doc). */

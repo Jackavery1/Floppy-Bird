@@ -1,11 +1,14 @@
+import { t } from '../../i18n.js';
 import { getSkin } from '../../skins/index.js';
 import { DESIGN_TOKENS, hexVersPhaser, menuTextStyle } from '../../designTokens.js';
 import {
     addCenteredText,
+    addFittedCenteredText,
     DEPTH,
     FONT_SIZE_BADGE,
     FONT_SIZE_HINT,
     FONT_SIZE_SMALL,
+    GAME_OVER_TEXT_MAX_WIDTH,
 } from '../shared/uiLayout.js';
 
 function drawEntrySkinSwatch(scene, x, y, skinId, depth) {
@@ -14,6 +17,13 @@ function drawEntrySkinSwatch(scene, x, y, skinId, depth) {
     swatch.setStrokeStyle(1, hexVersPhaser(DESIGN_TOKENS.contourHud), 0.6);
     swatch.setDepth(depth);
     return swatch;
+}
+
+/** @param {number} missing points manquants, zéro ou moins si l'objectif est atteint */
+function dailyGoalText(missing) {
+    if (missing <= 0) return t("Bravo, défi validé pour aujourd'hui !");
+    if (missing === 1) return t('Encore 1 point pour valider le défi.');
+    return t('Encore {n} points pour valider le défi.', { n: missing });
 }
 
 /**
@@ -51,8 +61,8 @@ export function buildGameOverLeaderboard(scene, opts) {
             addCenteredText(
                 scene,
                 cx,
-                y(168),
-                `— OBJECTIF : ${dailyGoal} —`,
+                y(176),
+                t('— OBJECTIF : {goal} —', { goal: dailyGoal }),
                 menuTextStyle({
                     fontSize: FONT_SIZE_HINT,
                     fill: DESIGN_TOKENS.texteLeaderboard,
@@ -62,47 +72,62 @@ export function buildGameOverLeaderboard(scene, opts) {
             )
         );
         leaderboardElements.push(
-            addCenteredText(
+            addFittedCenteredText(
                 scene,
                 cx,
-                y(183),
-                finalScore >= dailyGoal
-                    ? "Bravo, défi validé pour aujourd'hui !"
-                    : `Encore ${dailyGoal - finalScore} point(s) pour valider le défi.`,
+                y(193),
+                dailyGoalText(dailyGoal - finalScore),
                 menuTextStyle({
                     fontSize: FONT_SIZE_BADGE,
                     fill: DESIGN_TOKENS.texteMuted,
                 }),
-                DEPTH.MENU_RAISED
+                DEPTH.MENU_RAISED,
+                GAME_OVER_TEXT_MAX_WIDTH
             )
         );
         return leaderboardElements;
     }
 
     const boardTitle = special
-        ? `— CLASSEMENT · ${activeSkin.label.toUpperCase()}${hardcoreMode ? ' HC' : ''} —`
+        ? t(hardcoreMode ? '— CLASSEMENT · {skin} HARDCORE —' : '— CLASSEMENT · {skin} —', {
+              skin: activeSkin.label.toUpperCase(),
+          })
         : hardcoreMode
-          ? '— CLASSEMENT HC —'
-          : '— CLASSEMENT · 5 —';
+          ? t('— CLASSEMENT HARDCORE —')
+          : t('— CLASSEMENT · 5 —');
     leaderboardElements.push(
-        addCenteredText(
+        addFittedCenteredText(
             scene,
             cx,
-            y(168),
+            y(176),
             boardTitle,
             menuTextStyle({
                 fontSize: FONT_SIZE_HINT,
                 fill: DESIGN_TOKENS.texteLeaderboard,
                 fontStyle: 'bold',
             }),
-            DEPTH.MENU_RAISED
+            DEPTH.MENU_RAISED,
+            GAME_OVER_TEXT_MAX_WIDTH
         )
     );
+
+    if (!entries.length) {
+        leaderboardElements.push(
+            addCenteredText(
+                scene,
+                cx,
+                y(195),
+                t('Aucun score classé'),
+                menuTextStyle({ fontSize: FONT_SIZE_BADGE, fill: DESIGN_TOKENS.texteMuted }),
+                DEPTH.MENU_RAISED
+            )
+        );
+    }
 
     entries.forEach((entry, i) => {
         const isNew = entry.id === highlightId;
         const rank = i === 0 ? '👑' : `${i + 1}.`;
-        const rowY = y(183 + i * 13);
+        const rowY = y(191 + i * 13);
         if (!special) {
             leaderboardElements.push(
                 drawEntrySkinSwatch(

@@ -158,6 +158,16 @@ export function runCoyoteBoundsScenario(page) {
     return page.evaluate(() => window.__FLOPPY_TEST__?.runCoyoteBoundsScenario?.());
 }
 
+/**
+ * Garde l'oiseau en vol : le test vérifie un bouton, pas l'adresse du joueur.
+ * @param {import('@playwright/test').Page} page
+ */
+export function keepBirdAloft(page) {
+    return page.evaluate(() => {
+        window.setInterval(() => window.__FLOPPY_TEST__?.holdBirdAtCenter?.(), 16);
+    });
+}
+
 /** @param {import('@playwright/test').Page} page */
 export function holdBirdAtCenter(page) {
     return page.evaluate(() => window.__FLOPPY_TEST__?.holdBirdAtCenter?.());

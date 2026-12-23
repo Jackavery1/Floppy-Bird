@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import {
     saveTrainingEnabled,
     cycleTrainingTimeScale,
@@ -33,7 +34,9 @@ export function setTrainingMode(scene, enabled) {
     scene.ui.refreshHardcoreLockState();
     scene.ui.refreshHighScore(scene.difficulty, scene.hardcoreMode);
     syncMenuToggleAccessibility(scene);
-    announceAccessibility(enabled ? 'Mode entraînement activé' : 'Mode entraînement désactivé');
+    announceAccessibility(
+        enabled ? t('Mode entraînement activé') : t('Mode entraînement désactivé')
+    );
 }
 
 /** @param {SceneContext} scene @param {boolean} enabled */
@@ -55,7 +58,7 @@ export function setHardcoreMode(scene, enabled) {
 
     scene.ui.updateHardcoreLabel(enabled);
     syncMenuToggleAccessibility(scene);
-    announceAccessibility(enabled ? 'Mode hardcore activé' : 'Mode hardcore désactivé');
+    announceAccessibility(enabled ? t('Mode hardcore activé') : t('Mode hardcore désactivé'));
 }
 
 /** @param {SceneContext} scene */

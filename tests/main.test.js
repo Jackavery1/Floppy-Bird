@@ -12,7 +12,9 @@ vi.mock('../src/appBootstrap.js', () => ({ onGameReady, ensureTitleFontLoaded })
 describe('main', () => {
     it('bootstrap Phaser et enregistre onGameReady', async () => {
         vi.resetModules();
+        vi.stubGlobal('document', { documentElement: {}, querySelectorAll: () => [] });
         await import('../src/main.js');
+        vi.unstubAllGlobals();
         expect(ensureTitleFontLoaded).toHaveBeenCalled();
         expect(initGame).toHaveBeenCalledWith(Phaser, onGameReady);
     }, 10_000);

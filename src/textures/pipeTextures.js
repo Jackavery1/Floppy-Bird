@@ -41,8 +41,9 @@ function pipeTexturesReady(scene) {
 }
 
 function removePipeTextures(scene) {
-    scene.textures?.remove?.('pipe-top');
-    scene.textures?.remove?.('pipe-bottom');
+    for (const key of ['pipe-top', 'pipe-bottom']) {
+        if (scene.textures?.exists?.(key)) scene.textures.remove(key);
+    }
 }
 
 export function ensurePipeTextures(scene) {

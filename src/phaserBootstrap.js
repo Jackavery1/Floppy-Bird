@@ -1,3 +1,5 @@
+import { getRenderScale } from './renderScale.js';
+import { t } from './i18n.js';
 import { GAME_CONFIG } from './config.js';
 import { getBackgroundCanvasColor } from './textures/index.js';
 import { GameScene } from './GameScene.js';
@@ -6,13 +8,17 @@ export function createPhaserGameConfig(Phaser) {
     return {
         type: Phaser.AUTO,
         parent: 'game-container',
-        width: GAME_CONFIG.width,
-        height: GAME_CONFIG.height,
+        width: GAME_CONFIG.width * getRenderScale(),
+        height: GAME_CONFIG.height * getRenderScale(),
         backgroundColor: getBackgroundCanvasColor(),
         scale: {
             mode: Phaser.Scale.NONE,
             autoCenter: Phaser.Scale.NO_CENTER,
         },
+        // Sans plafond de démarrage : à 30 img/s le jeu garde sa vitesse dès la première image.
+        fps: { panicMax: 0 },
+        // Tout le son passe par `audioEngine.js`.
+        audio: { noAudio: true },
         scene: GameScene,
         render: {
             pixelArt: true,
@@ -29,10 +35,12 @@ export function showBootFailure(err) {
     if (!el) return;
     el.classList.remove('hidden');
     el.innerHTML =
-        'Impossible de démarrer le jeu.<br><br>' +
-        'Vérifie que WebGL ou Canvas est disponible, puis recharge la page.<br>' +
-        'En local : <strong>npm run dev</strong> (Vite), pas Live Server.<br>' +
-        'Après build : <strong>npm run preview</strong>.';
+        `${t('Impossible de démarrer le jeu.')}<br><br>` +
+        `${t('Vérifie que WebGL ou Canvas est disponible, puis recharge la page.')}<br>` +
+        (import.meta.env?.DEV
+            ? 'En local : <strong>npm run dev</strong> (Vite), pas Live Server.<br>' +
+              'Après build : <strong>npm run preview</strong>.'
+            : '');
 }
 
 export function initGame(Phaser, onReady) {

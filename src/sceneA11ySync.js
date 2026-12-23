@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import {
     announceAccessibility,
     hideAllAccessibilityControls,
@@ -17,6 +18,7 @@ import {
     PAUSE_OVERLAY_CONTROL_KEYS,
 } from './ui/a11y/uiDomAccessibilityDefs.js';
 import { deathCauseLabel, firstRunMenuHintText } from './device.js';
+import { rivalMenuHint } from './friendChallenge.js';
 import { loadRoundsStarted, loadTutorialComplete } from './tutorialStorage.js';
 
 /** @typedef {import('./sceneTypes.js').SceneContext} SceneContext */
@@ -27,9 +29,8 @@ export function openMenuAccessibility(scene) {
     setOptionsPanelAccessibility(scene, false);
     setupMenuAccessibility(scene);
     const firstRun = !loadTutorialComplete() && loadRoundsStarted() === 0;
-    announceAccessibility(
-        firstRun ? `Menu principal. ${firstRunMenuHintText()}` : 'Menu principal'
-    );
+    const hint = rivalMenuHint() ?? (firstRun ? firstRunMenuHintText() : null);
+    announceAccessibility(hint ? t('Menu principal. {hint}', { hint }) : t('Menu principal'));
 }
 
 export function hideAccessibilityForRoundStart() {
@@ -38,17 +39,17 @@ export function hideAccessibilityForRoundStart() {
 
 /** @param {SceneContext} scene */
 export function announceRoundStarted(scene) {
-    let mode = 'classique';
-    if (scene.trainingMode) mode = 'entraînement';
-    else if (scene.dailyChallengeMode) mode = 'défi du jour';
-    else if (scene.hardcoreMode) mode = 'hardcore';
-    announceAccessibility(`Partie démarrée. Mode ${mode}.`);
+    let mode = t('classique');
+    if (scene.trainingMode) mode = t('entraînement');
+    else if (scene.dailyChallengeMode) mode = t('défi du jour');
+    else if (scene.hardcoreMode) mode = t('hardcore');
+    announceAccessibility(t('Partie démarrée. Mode {mode}.', { mode }));
 }
 
 /** @param {'pipe' | 'ground' | 'ceiling'} [cause] @param {number} [score] */
 export function announceDeathStarted(cause = 'pipe', score = 0) {
     const label = deathCauseLabel(cause);
-    const causePart = label ? `Mort : ${label}.` : 'Mort.';
+    const causePart = label ? t('Mort : {cause}.', { cause: label }) : t('Mort.');
     if (score > 0) {
         announceAccessibility(`${causePart} Score ${score}.`);
         return;
@@ -90,14 +91,14 @@ function syncPausedControls(game) {
 export function enterPauseAccessibility(scene) {
     hideAllAccessibilityControls();
     syncPausedControls(scene.game);
-    announceAccessibility('Partie en pause');
+    announceAccessibility(t('Partie en pause'));
 }
 
 /** @param {SceneContext} scene */
 export function exitPauseAccessibility(scene) {
     hideAllAccessibilityControls();
     syncPlayingControls(scene);
-    announceAccessibility('Partie reprise');
+    announceAccessibility(t('Partie reprise'));
 }
 
 /** @param {SceneContext} scene @param {{ score: number, isDaily?: boolean }} opts */

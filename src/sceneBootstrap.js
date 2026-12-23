@@ -43,6 +43,10 @@ export function primeAudio(scene, resumeAudio) {
     const resume = () => resumeAudio();
     scene.input.once('pointerdown', resume);
     scene.input.keyboard.once('keydown', resume);
+    // Au doigt, le navigateur n'autorise le son qu'au relâchement : la musique du menu en dépend.
+    if (typeof document !== 'undefined') {
+        document.addEventListener?.('pointerup', resume, { once: true, capture: true });
+    }
 }
 
 /** @param {SceneContext} scene */

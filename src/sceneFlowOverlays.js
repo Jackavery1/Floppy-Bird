@@ -1,3 +1,4 @@
+import { duckMusic } from './audio.js';
 import { GAME_STATE } from './gameState.js';
 import {
     enterPauseAccessibility,
@@ -54,6 +55,7 @@ export function exitGameOverForRound(scene) {
  */
 export function enterPauseOverlay(scene, callbacks) {
     applyPausedState(scene);
+    duckMusic(true);
     const pauseUI = scene.ui.showPause(callbacks);
     scene.ui.setOverlay('pause', pauseUI.elements);
     enterPauseAccessibility(scene);
@@ -62,6 +64,7 @@ export function enterPauseOverlay(scene, callbacks) {
 /** @param {SceneContext} scene */
 export function resumeFromPauseOverlay(scene) {
     applyPlayingState(scene);
+    duckMusic(false);
     clearPauseOverlay(scene);
     exitPauseAccessibility(scene);
 }

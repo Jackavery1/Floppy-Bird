@@ -62,7 +62,7 @@ describe('uiMenuLayout', () => {
 
     it('bestScoreLabel distingue classique et hardcore', () => {
         expect(bestScoreLabel('normal', false)).toBe('MEILLEUR (NORMAL)');
-        expect(bestScoreLabel('hard', true)).toBe('MEILLEUR HC (DIFFICILE)');
+        expect(bestScoreLabel('hard', true)).toBe('MEILLEUR HARDCORE (DIFFICILE)');
     });
 
     it('le layout menu reste dans le canvas', () => {

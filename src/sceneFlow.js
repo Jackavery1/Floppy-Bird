@@ -18,6 +18,11 @@ import { resetCoyoteTime } from './sceneCoyote.js';
 import { requestJump } from './sceneJumpBuffer.js';
 import { beginRound } from './sceneBeginRound.js';
 import { openMainMenu } from './sceneMenuSync.js';
+import {
+    cancelResumeCountdown,
+    isResumeCountdownActive,
+    startResumeCountdown,
+} from './resumeCountdown.js';
 import { skipDyingToGameOver } from './sceneDeath.js';
 import {
     clearPauseOverlay,
@@ -75,6 +80,7 @@ export function startDailyChallenge(scene) {
 /** @param {SceneContext} scene */
 export function returnToMenu(scene) {
     if (!canReturnToMenu(scene.state)) return;
+    cancelResumeCountdown(scene);
     resumeClock(scene);
     cancelPipeSpawnTimer(scene);
     clearSpawnInvincibility(scene);
@@ -88,19 +94,27 @@ export function returnToMenu(scene) {
 }
 
 /** @param {SceneContext} scene */
+function openPause(scene) {
+    enterPauseOverlay(scene, {
+        onResume: () => {
+            if (scene.state === GAME_STATE.PAUSED) togglePause(scene);
+        },
+        onMenu: () => returnToMenu(scene),
+    });
+}
+
+/** @param {SceneContext} scene */
 export function togglePause(scene) {
     if (scene._pauseToggleLock) return;
     scene._pauseToggleLock = true;
     try {
         if (scene.state === GAME_STATE.PLAYING) {
-            enterPauseOverlay(scene, {
-                onResume: () => {
-                    if (scene.state === GAME_STATE.PAUSED) togglePause(scene);
-                },
-                onMenu: () => returnToMenu(scene),
-            });
+            openPause(scene);
+        } else if (isResumeCountdownActive(scene)) {
+            cancelResumeCountdown(scene);
+            openPause(scene);
         } else if (scene.state === GAME_STATE.PAUSED) {
-            resumeFromPauseOverlay(scene);
+            startResumeCountdown(scene, () => resumeFromPauseOverlay(scene));
         }
     } finally {
         queueMicrotask(() => {
@@ -120,6 +134,8 @@ function restartFromPrimary(scene) {
 
 /** @param {SceneContext} scene */
 export function handlePrimaryAction(scene) {
+    // Un appui pendant le décompte ne doit ni sauter ni rouvrir la pause.
+    if (isResumeCountdownActive(scene)) return;
     if (scene.state === GAME_STATE.PAUSED) {
         togglePause(scene);
         return;

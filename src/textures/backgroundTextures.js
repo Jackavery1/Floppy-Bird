@@ -36,6 +36,31 @@ const DAY_BANDS = [
     { y: 780, h: 74, c: 0xc8e6c9 },
 ];
 
+/** @type {SkyBand[]} */
+const DUSK_BANDS = [
+    { y: 0, h: 80, c: 0x3b2a63 },
+    { y: 80, h: 80, c: 0x6a3a78 },
+    { y: 160, h: 100, c: 0xa94f7c },
+    { y: 260, h: 120, c: 0xe07a5f },
+    { y: 380, h: 140, c: 0xf6b26b },
+];
+
+/** @type {SkyBand[]} */
+const AURORA_BANDS = [
+    { y: 0, h: 80, c: 0x0b1030 },
+    { y: 80, h: 80, c: 0x0f2747 },
+    { y: 160, h: 100, c: 0x12505a },
+    { y: 260, h: 120, c: 0x1f7a6b },
+    { y: 380, h: 140, c: 0x3fa58a },
+];
+
+const SKY_BANDS = Object.freeze({
+    day: DAY_BANDS,
+    night: NIGHT_BANDS,
+    dusk: DUSK_BANDS,
+    aurora: AURORA_BANDS,
+});
+
 /** Positions décoratives des étoiles (x, y) en px canvas — sans lien avec les gaps gameplay. */
 export const STAR_POSITIONS = [
     [22, 28],
@@ -95,6 +120,23 @@ export function createBackgroundSprite(scene) {
     g.generateTexture('background', W, H);
     g.destroy();
     cachedBackgroundPeriod = period;
+}
+
+/** Ciel d'un thème, généré à la première demande. @returns {string} clé de texture */
+export function ensureSkyTexture(scene, theme) {
+    const key = `sky-${theme}`;
+    if (scene.textures.exists(key)) return key;
+    const g = scene.make.graphics({ x: 0, y: 0, add: false });
+    drawSkyBands(g, SKY_BANDS[theme]);
+    if (theme === 'night' || theme === 'aurora') drawStars(g);
+    g.generateTexture(key, GAME_CONFIG.width, GAME_CONFIG.height);
+    g.destroy();
+    return key;
+}
+
+/** Couleur du haut du ciel. */
+export function skyTopColor(theme) {
+    return SKY_BANDS[theme][0].c;
 }
 
 /** Couleur de letterbox / chargement alignée sur la période courante. */

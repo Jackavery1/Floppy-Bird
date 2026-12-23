@@ -17,6 +17,9 @@ vi.mock('../src/audio.js', () => ({
     cycleSoundLevel: vi.fn(),
     formatSoundLabel: vi.fn(() => '100 %'),
     isAudioAvailable: vi.fn(() => true),
+    hasMusic: vi.fn(() => false),
+    isMusicEnabled: vi.fn(() => true),
+    toggleMusic: vi.fn(),
 }));
 
 vi.mock('../src/hardcoreUnlock.js', async (importOriginal) => {

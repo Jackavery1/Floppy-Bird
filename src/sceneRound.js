@@ -1,4 +1,6 @@
+import { updateSkyForScore } from './skyThemes.js';
 import { GAME_CONFIG } from './config.js';
+import { takeRivalVictory } from './friendChallenge.js';
 import { GAME_STATE } from './gameState.js';
 import { birdClearedPipeForScore } from './pipeCollision.js';
 import { ensurePipeTextures } from './textures/pipeTextures.js';
@@ -112,9 +114,11 @@ export function checkScorePipes(scene) {
                 onTutorialFirstScore(scene);
             }
             scene.pipes.applySpeedForScore(round.score);
+            updateSkyForScore(scene, round.score);
             playScoreFeedback(round.score, scene);
             handleScoreMilestones(scene, round.score);
             maybeCelebrateDailyGoal(scene);
+            if (takeRivalVictory(scene, round.score)) scene.ui.showRivalBeaten?.();
             if (shouldNotifyRecord(round.score, round.roundHighScore, round.recordNotified)) {
                 round.recordNotified = true;
                 scene.ui.showRecordBroken();

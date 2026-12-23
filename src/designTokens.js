@@ -28,8 +28,8 @@ export const DESIGN_TOKENS = Object.freeze({
     accentGap: '#FFCC80',
     flashPlafond: '#b3e5fc',
     texteHud: '#ffffff',
-    /** Fill HUD score/hints sur ciel jour — contraste fill seul (stroke reste noir). */
-    texteHudJour: '#0d1117',
+    /** Fill HUD score/hints sur ciel jour — blanc, lisible grâce au contour noir. */
+    texteHudJour: '#ffffff',
     contourHud: '#000000',
     texteSecondaire: '#B0BEC5',
     badgeDaily: '#CE93D8',
@@ -50,8 +50,8 @@ export const DESIGN_TOKENS = Object.freeze({
     difficulteNormal: '#ffff00',
     difficulteDifficile: '#ff8888',
     accentTitre: '#FDD835',
-    /** Score HUD en jour — ambre sombre (≥4,5:1 fill seul sur fondJour ; contour renforce AAA). */
-    accentTitreJour: '#7A3500',
+    /** Score HUD en jour — blanc cerclé de noir, lisible sur ciel, nuages et tuyaux. */
+    accentTitreJour: '#ffffff',
     accentTitreContour: '#E65100',
     accentTitreOmbre: '#BF360C',
     badgeDailyContour: '#4A148C',
@@ -61,6 +61,7 @@ export const DESIGN_TOKENS = Object.freeze({
     accentScoreHardcore: '#FFAB91',
     contourOptions: '#0D47A1',
     contourSkins: '#004D40',
+    contourScores: '#311B92',
     /** Titre GAME OVER — AA ≥4,5:1 sur fondPanneauGameOver. */
     texteGameOver: '#FF5252',
     contourGameOver: '#8B0000',

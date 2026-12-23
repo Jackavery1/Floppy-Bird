@@ -1,6 +1,12 @@
 import { DESIGN_TOKENS, panelChromeTextStyle } from '../../designTokens.js';
 import { GAME_STATE } from '../../gameState.js';
-import { DEPTH, MENU_SECONDARY_HIT, MIN_TOUCH, applyFittedLabel } from '../shared/uiLayout.js';
+import {
+    DEPTH,
+    MENU_SECONDARY_HIT,
+    MIN_TOUCH,
+    applyFittedLabel,
+    equalizeFontSizes,
+} from '../shared/uiLayout.js';
 import {
     buildMenuPanelBackdrop,
     buildMenuToggleButton,
@@ -41,6 +47,7 @@ export function createMenuPanelController(ui, cfg) {
                 labelFit.style,
                 labelFit.maxWidth
             );
+            equalizeFontSizes([ui._scoresBtnLabel, ui._optionsBtnLabel, ui._skinsBtnLabel]);
         } else {
             ui[cfg.btnLabelKey].setText(text);
         }

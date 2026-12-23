@@ -1,7 +1,7 @@
 import { SPACING, UI_LAYOUT } from '../shared/uiLayout.js';
 
-/** Marge sous le score HUD (68 + 18 = 86 sans badges). */
-export const HUD_BANNER_SCORE_GAP = 18;
+/** Marge sous le centre du score : son contour et son ombre restent dégagés. */
+export const HUD_BANNER_SCORE_GAP = 26;
 export const HUD_BANNER_BASE_Y = UI_LAYOUT.scoreHud + HUD_BANNER_SCORE_GAP;
 export const HUD_BANNER_ROW_GAP = SPACING.xl - SPACING.xs;
 const MAX_ROWS = 6;

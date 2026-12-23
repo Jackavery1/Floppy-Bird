@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { optionsControlRows } from '../../device.js';
 import {
@@ -9,7 +10,9 @@ import {
 import {
     addCenteredText,
     applyFittedLabel,
+    equalizeFontSizes,
     DEPTH,
+    FONT,
     FONT_SIZE_BODY,
     UI_LAYOUT,
 } from '../shared/uiLayout.js';
@@ -68,7 +71,7 @@ export function buildControlsSection(ui, _elements) {
     const listH = rows.length * rowGap + 10;
     const listLeft = GAME_CONFIG.centerX - panel.w / 2 + 14;
     const listW = panel.w - 28;
-    const badgeSlotW = 118;
+    const badgeSlotW = Math.max(...rows.map(({ key }) => keyBadgeWidth(key)));
     const keyColX = listLeft + 10 + badgeSlotW / 2;
     const actionColX = listLeft + 14 + badgeSlotW;
     const actionMaxW = Math.max(72, listW - badgeSlotW - 28);
@@ -77,7 +80,7 @@ export function buildControlsSection(ui, _elements) {
         scene,
         GAME_CONFIG.centerX,
         panel.controlsTitle,
-        'CONTRÔLES',
+        t('COMMANDES'),
         panelChromeTextStyle({
             fontSize: FONT_SIZE_BODY,
             fill: DESIGN_TOKENS.accentTitre,
@@ -105,12 +108,13 @@ export function buildControlsSection(ui, _elements) {
     listBg.strokeRoundedRect(listLeft, listTop, listW, listH, 8);
     add(listBg);
 
-    rows.forEach((row, index) => {
+    const actions = rows.map((row, index) => {
         const y = firstY + index * rowGap;
         const [badgeBg, badgeLabel] = buildKeyBadge(scene, keyColX, y, row.key);
         add(badgeBg, badgeLabel);
 
         const actionStyle = menuHomeTextStyle({
+            fontFamily: FONT,
             fontSize: FONT_SIZE_BODY,
             fill: DESIGN_TOKENS.texteClair,
         });
@@ -118,5 +122,7 @@ export function buildControlsSection(ui, _elements) {
         action.setOrigin(0, 0.5);
         applyFittedLabel(scene, action, row.action, actionStyle, actionMaxW);
         add(action);
+        return action;
     });
+    equalizeFontSizes(actions);
 }

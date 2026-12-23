@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import {
     DESIGN_TOKENS,
@@ -5,7 +6,8 @@ import {
     panelChromeTextStyle,
     hexVersPhaser,
 } from '../../designTokens.js';
-import { pauseResumeHint, menuHint } from '../../device.js';
+import { sceneTween } from '../../motion.js';
+import { isCoarsePointer, pauseResumeHint, menuHint } from '../../device.js';
 import { bindAccessibilityAction } from '../a11y/uiDomAccessibilityControls.js';
 import { syncAccessibilityLayer } from '../a11y/uiDomAccessibilityLayer.js';
 import { buildPanelPillButton } from '../menu/uiMenuPanelChrome.js';
@@ -13,6 +15,7 @@ import {
     addCenteredText,
     DEPTH,
     FONT_SIZE_HINT,
+    FONT_SIZE_SCORE,
     FONT_SIZE_TITLE,
     FONT_TITLE,
     MENU_BTN_COLOR,
@@ -32,7 +35,7 @@ function buildPauseActionButton(scene, elements, { cy, label, focusKey, onAction
     return buildPanelPillButton(scene, elements, {
         cx: GAME_CONFIG.centerX,
         cy,
-        width: UI_LAYOUT.menuBtn.width,
+        width: UI_LAYOUT.pause.btnW,
         height: MIN_CTA_TOUCH,
         depth: DEPTH.PAUSE_BTN,
         color: MENU_BTN_COLOR,
@@ -49,6 +52,33 @@ function buildPauseActionButton(scene, elements, { cy, label, focusKey, onAction
     });
 }
 
+/** Chiffre du décompte de reprise ; `null` l'efface. @param {import('./ui.js').UI} ui @param {number | null} count */
+export function showResumeCount(ui, count) {
+    ui._resumeCount?.destroy();
+    ui._resumeCount = null;
+    if (count === null) return;
+    ui._resumeCount = addCenteredText(
+        ui.scene,
+        GAME_CONFIG.centerX,
+        UI_LAYOUT.pause.title,
+        String(count),
+        menuTextStyle({
+            fontFamily: FONT_TITLE,
+            fontSize: FONT_SIZE_SCORE,
+            fill: DESIGN_TOKENS.texteMenu,
+            fontStyle: 'normal',
+        }),
+        DEPTH.PAUSE_TITLE
+    );
+    sceneTween(ui.scene, {
+        targets: ui._resumeCount,
+        scaleX: { from: 1.6, to: 1 },
+        scaleY: { from: 1.6, to: 1 },
+        duration: 220,
+        ease: 'Back.easeOut',
+    });
+}
+
 export function showPause(ui, { onResume, onMenu }) {
     const { pause } = UI_LAYOUT;
     const overlay = ui.createOverlay(0.65, DEPTH.PAUSE_OVERLAY);
@@ -58,7 +88,7 @@ export function showPause(ui, { onResume, onMenu }) {
         ui.scene,
         GAME_CONFIG.centerX,
         pause.title,
-        'PAUSE',
+        t('PAUSE'),
         menuTextStyle({
             fontFamily: FONT_TITLE,
             fontSize: FONT_SIZE_TITLE,
@@ -69,29 +99,28 @@ export function showPause(ui, { onResume, onMenu }) {
     );
     elements.push(pauseTitle);
 
-    const pauseHint = addCenteredText(
-        ui.scene,
-        GAME_CONFIG.centerX,
-        pause.title + 22,
-        `${pauseResumeHint()} · ${menuHint()}`,
-        panelChromeTextStyle({
-            fontSize: FONT_SIZE_HINT,
-            fill: DESIGN_TOKENS.texteSecondaire,
-            fontStyle: 'italic',
-        }),
-        DEPTH.PAUSE_TITLE
-    );
-    elements.push(pauseHint);
+    // Au doigt, les deux boutons suffisent : l'aide ne sert qu'au clavier.
+    if (!isCoarsePointer()) {
+        const pauseHint = addCenteredText(
+            ui.scene,
+            GAME_CONFIG.centerX,
+            pause.hint,
+            `${pauseResumeHint()} · ${menuHint()}`,
+            menuTextStyle({ fontSize: FONT_SIZE_HINT, fill: DESIGN_TOKENS.texteClair }),
+            DEPTH.PAUSE_TITLE
+        );
+        elements.push(pauseHint);
+    }
 
     buildPauseActionButton(ui.scene, elements, {
         cy: pause.resumeBtn,
-        label: 'REPRENDRE',
+        label: t('REPRENDRE'),
         focusKey: 'pauseResume',
         onAction: onResume,
     });
     buildPauseActionButton(ui.scene, elements, {
         cy: pause.menuBtn,
-        label: 'MENU',
+        label: t('MENU'),
         focusKey: 'pauseMenu',
         onAction: onMenu,
     });

@@ -1,8 +1,6 @@
 import { GAME_CONFIG } from '../../config.js';
 import { formatDailyHudLabel } from '../../dailyChallenge.js';
-import { getSkin } from '../../skins/index.js';
 import { DESIGN_TOKENS } from '../../designTokens.js';
-import { getBackgroundPeriod } from '../../backgroundPeriod.js';
 import { sceneTween } from '../../motion.js';
 import {
     addReliefText,
@@ -19,18 +17,15 @@ const SCORE_RELIEF = Object.freeze({
     alpha: 0.65,
 });
 
-/** Style score HUD — jaune nuit / ambre jour + contour renforcé de jour. */
-function scoreHudStyle() {
-    const day = getBackgroundPeriod() === 'day';
-    return {
-        fontFamily: FONT_TITLE,
-        fontSize: FONT_SIZE_SCORE,
-        fill: day ? DESIGN_TOKENS.accentTitreJour : DESIGN_TOKENS.accentTitre,
-        fontStyle: 'normal',
-        stroke: day ? DESIGN_TOKENS.contourHud : DESIGN_TOKENS.accentTitreContour,
-        strokeThickness: day ? 6 : 4,
-    };
-}
+/** Blanc cerclé de noir : lisible sur tous les ciels, qui changent en cours de partie. */
+const SCORE_HUD_STYLE = Object.freeze({
+    fontFamily: FONT_TITLE,
+    fontSize: FONT_SIZE_SCORE,
+    fill: DESIGN_TOKENS.accentTitreJour,
+    fontStyle: 'normal',
+    stroke: DESIGN_TOKENS.contourHud,
+    strokeThickness: 6,
+});
 
 function destroyScoreHud(ui) {
     ui.scoreText?.destroy();
@@ -75,7 +70,7 @@ export function createScoreDisplay(ui) {
         GAME_CONFIG.centerX,
         UI_LAYOUT.scoreHud,
         '0',
-        scoreHudStyle(),
+        SCORE_HUD_STYLE,
         DEPTH.SCORE_HUD,
         SCORE_RELIEF
     );
@@ -108,8 +103,6 @@ export function updateScore(ui, newScore) {
         });
     }
     if (ui._dailyBadge && ui.scene?.dailyGoal > 0) {
-        ui._dailyBadge.setText(
-            `${formatDailyHudLabel(newScore, ui.scene.dailyGoal)} · ${getSkin(ui.scene.activeSkinId ?? 'classic').label}`
-        );
+        ui._dailyBadge.setText(formatDailyHudLabel(newScore, ui.scene.dailyGoal));
     }
 }

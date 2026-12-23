@@ -7,7 +7,7 @@ test.describe('viewport PWA et métadonnées', () => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
             'content',
-            /icon-512\.png/
+            /captures\/partage\.png/
         );
         await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
             'content',

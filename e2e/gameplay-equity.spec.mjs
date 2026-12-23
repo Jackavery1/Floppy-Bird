@@ -374,7 +374,7 @@ test.describe('gameplay equity via test seam', () => {
         await bumpScore(page, previewAt);
         await expect
             .poll(async () => getHudBannerText(page, '_escalationPreviewBanner'))
-            .toMatch(/GAPS/i);
+            .toMatch(/Passages plus étroits/i);
         await expect
             .poll(async () => getHudBannerText(page, '_escalationPreviewBanner'))
             .toContain(String(GAME_CONFIG.round.gapTightenAfterScore));

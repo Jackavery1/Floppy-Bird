@@ -37,8 +37,9 @@ describe('appBootstrap', () => {
         const { resizeGameCanvas } = await import('../src/appBootstrap.js');
         const result = resizeGameCanvas({ canvas });
 
-        expect(canvas.width).toBe(GAME_CONFIG.width);
-        expect(canvas.height).toBe(GAME_CONFIG.height);
+        // 600 px de haut pour un monde de 512 : rendu ×2 pour garder des textes nets.
+        expect(canvas.width).toBe(GAME_CONFIG.width * 2);
+        expect(canvas.height).toBe(GAME_CONFIG.height * 2);
         expect(result.targetW).toBeGreaterThan(0);
         expect(result.targetH).toBeGreaterThan(0);
     });

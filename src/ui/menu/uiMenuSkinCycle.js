@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { buildMetaContext } from '../../metaContext.js';
 import { loadSelectedSkin } from '../../metaStorage.js';
 import { applySelectedSkin } from '../../skins/skinSelection.js';
@@ -14,5 +15,5 @@ export function cycleMenuSkin(ui, step) {
     applySelectedSkin(ui.scene, nextId);
     refreshSkinsTab(ui);
     const nextSkin = getSkin(nextId);
-    announceAccessibility(`Apparence sélectionnée : ${nextSkin.label}`);
+    announceAccessibility(t('Apparence sélectionnée : {skin}', { skin: nextSkin.label }));
 }

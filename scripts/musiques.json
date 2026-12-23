@@ -1,0 +1,23 @@
+{
+    "menu": { "bpm": 90, "mesures": 16, "debut": 53.516 },
+    "jeu": {
+        "bpm": 150,
+        "mesures": 40,
+        "debut": 69.02,
+        "intro": true,
+        "fin": { "debut": 176.22, "duree": 5.4 }
+    },
+    "hardcore": {
+        "bpm": 174.02,
+        "mesures": 40,
+        "debut": 58.177,
+        "fin": { "debut": 245.067, "duree": 5 }
+    },
+    "defi": {
+        "bpm": 144,
+        "mesures": 48,
+        "debut": 45,
+        "intro": true,
+        "fin": { "debut": 182.82, "duree": 3.1 }
+    }
+}

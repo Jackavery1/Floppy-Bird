@@ -16,9 +16,7 @@ function makeUi(overrides = {}) {
         createOverlay: vi.fn(() => ({ setAlpha: vi.fn(), destroy: vi.fn() })),
         highScore: 20,
         _currentDifficulty: 'normal',
-        drawGameOverMenuButton: vi.fn(),
         drawGameOverRestartButton: vi.fn(),
-        _menuBtnGraphics: { destroy: vi.fn() },
         _restartBtnGraphics: { destroy: vi.fn() },
         ...overrides,
     };
@@ -55,7 +53,8 @@ describe('uiGameOver', () => {
         );
         expect(elements.length).toBeGreaterThan(5);
         expect(ui.drawGameOverRestartButton).toHaveBeenCalled();
-        expect(ui.drawGameOverMenuButton).toHaveBeenCalled();
+        const texts = scene.add.text.mock.calls.map((call) => call[2]);
+        expect(texts).toEqual(expect.arrayContaining(['REJOUER', 'MENU', 'PARTAGER']));
     });
 
     it('buildGameOverUI affiche le récap daily sans TOP 5', () => {
@@ -131,7 +130,7 @@ describe('uiGameOver', () => {
         expect(scene.add.rectangle.mock.calls.length).toBeGreaterThan(rectBefore);
     });
 
-    it('hardcore affiche HC dans le libellé record spécial', () => {
+    it('hardcore affiche HARDCORE dans le libellé record spécial', () => {
         const scene = createBaseScene();
         const ui = makeUi();
         buildGameOverUI(
@@ -140,6 +139,6 @@ describe('uiGameOver', () => {
             goOpts({ finalScore: 15, hardcoreMode: true, activeSkinId: 'cosmos' })
         );
         const texts = scene.add.text.mock.calls.map((call) => call[2]);
-        expect(texts.some((t) => String(t).includes('HC'))).toBe(true);
+        expect(texts.some((t) => String(t).includes('HARDCORE'))).toBe(true);
     });
 });

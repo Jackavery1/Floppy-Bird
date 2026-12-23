@@ -30,8 +30,7 @@ export function buildGameOverSummary(scene, cx, y, ui, opts) {
         deathCause,
     });
 
-    const medalY = y(58);
-    const { elements: medalElements } = buildGameOverSummaryMedal(scene, cx, medalY, {
+    const { elements: medalElements } = buildGameOverSummaryMedal(scene, cx, y, {
         finalScore,
         isNewRecord,
     });

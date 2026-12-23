@@ -149,7 +149,11 @@ describe('sceneFlow', () => {
         expect(scene.state).toBe(GAME_STATE.PAUSED);
         expect(scene.time.paused).toBe(true);
         await Promise.resolve();
+        vi.useFakeTimers();
         togglePause(scene);
+        expect(scene.state).toBe(GAME_STATE.PAUSED);
+        vi.advanceTimersByTime(3000);
+        vi.useRealTimers();
         expect(scene.state).toBe(GAME_STATE.PLAYING);
         expect(scene.time.paused).toBe(false);
     });
@@ -168,7 +172,13 @@ describe('sceneFlow', () => {
         scene.togglePause = function () {
             togglePause(this);
         };
+        vi.useFakeTimers();
         handlePrimaryAction(scene);
+        // Un second appui pendant le décompte est sans effet.
+        handlePrimaryAction(scene);
+        expect(scene.state).toBe(GAME_STATE.PAUSED);
+        vi.advanceTimersByTime(3000);
+        vi.useRealTimers();
         expect(scene.state).toBe(GAME_STATE.PLAYING);
         expect(scene.round.jumpBufferFrames).toBe(0);
     });

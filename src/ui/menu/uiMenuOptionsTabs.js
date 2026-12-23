@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { DESIGN_TOKENS, hexVersPhaser, panelChromeTextStyle } from '../../designTokens.js';
 import {
     announceAccessibility,
@@ -12,6 +13,7 @@ import {
     UI_LAYOUT,
     addCenteredText,
     applyFittedLabel,
+    equalizeFontSizes,
 } from '../shared/uiLayout.js';
 import { setOptionsSectionVisible } from './uiMenuOptionsSection.js';
 import { drawPanelPillButton } from './uiMenuPanelChrome.js';
@@ -24,8 +26,8 @@ const TAB_STROKE = hexVersPhaser(DESIGN_TOKENS.boutonOptionsStroke);
 const TAB_HOVER = hexVersPhaser(DESIGN_TOKENS.boutonMenuHover);
 
 const TABS = Object.freeze([
-    { id: 'controls', label: 'CTRL', cxKey: 'tabControlsX' },
-    { id: 'preferences', label: 'REGL', cxKey: 'tabPreferencesX' },
+    { id: 'controls', label: t('COMMANDES'), cxKey: 'tabControlsX' },
+    { id: 'preferences', label: t('OPTIONS'), cxKey: 'tabPreferencesX' },
 ]);
 
 const TAB_LABEL_STYLE = panelChromeTextStyle({
@@ -47,7 +49,9 @@ export function setOptionsTab(ui, tab) {
         setOptionsSectionVisible(ui._optionsControlsElements, tab === 'controls');
         setOptionsSectionVisible(ui._optionsSettingsElements, tab === 'preferences');
         if (previous !== tab) {
-            announceAccessibility(tab === 'controls' ? 'Onglet contrôles' : 'Onglet réglages');
+            announceAccessibility(
+                tab === 'controls' ? t('Onglet commandes') : t('Onglet réglages')
+            );
         }
     }
     ui._optionsTabButtons?.forEach(({ id, paint, label }) => {
@@ -110,5 +114,6 @@ export function buildOptionsTabs(ui, pushChrome) {
         ui._optionsTabButtons.push({ id, bg, label: text, hit, paint });
     });
 
+    equalizeFontSizes(ui._optionsTabButtons.map(({ label }) => label));
     setOptionsTab(ui, 'preferences');
 }

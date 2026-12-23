@@ -21,6 +21,9 @@ describe('uiDomAccessibilityDefs', () => {
             ...GAME_OVER_CONTROL_KEYS,
             ...PLAYING_CONTROL_KEYS,
             ...PAUSE_OVERLAY_CONTROL_KEYS,
+            // Présents seulement si le site héberge le classement mondial.
+            'menuScoresWorld',
+            'gameOverWorld',
         ];
         expect(new Set(registries)).toEqual(new Set(keys));
         expect(keys.length).toBe(registries.length);

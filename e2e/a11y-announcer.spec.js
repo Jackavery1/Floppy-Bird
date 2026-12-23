@@ -49,7 +49,7 @@ test.describe('annonces screen reader', () => {
         await page.locator('#a11y-options').click({ force: true });
         await expect(announcer).toContainText(/Panneau options ouvert/i, { timeout: 5_000 });
         await page.locator('#a11y-options-tab-controls').click({ force: true });
-        await expect(announcer).toContainText(/Onglet contrôles/i, { timeout: 5_000 });
+        await expect(announcer).toContainText(/Onglet commandes/i, { timeout: 5_000 });
         await page.locator('#a11y-options-tab-preferences').click({ force: true });
         await expect(announcer).toContainText(/Onglet réglages/i, { timeout: 5_000 });
         await page.locator('#a11y-options-close').click({ force: true });

@@ -28,7 +28,11 @@ Floppy Bird est un clone arcade 2D construit avec **Phaser 3** et **Vite**, dép
 | Domaine | `bird.js`, `pipes*`, `round*`, `highScores.js`, `gapDifficulty.js` | Gameplay + scores |
 | I/O | `storage.js`, `*Storage.js`, `storageKeys.js` | Persistence locale |
 | UI | `uiIndex.js` → `src/ui/**` | Menu / HUD / game over / a11y |
-| Media | `audio*.js`, `haptics.js`, `motion.js` | Son, vibration (option + reduced-motion), motion |
+| Media | `audio*.js`, `haptics.js`, `motion.js` | Bruitages, musique en boucle (`audioMusic.js`, fichiers `src/musiques/`, durée des boucles dans `boucles.json`), vibration, motion |
+| Textes | `i18n.js`, `langues/` | Français dans le code, traductions par langue ; `t('texte français')` |
+| Décor | `skyThemes.js`, `renderScale.js`, `adaptiveResolution.js` | Ciel qui change tous les 15 points, netteté sur écrans denses, résolution baissée si l’appareil ne suit pas |
+| Page | `autoPause.js`, `resumeCountdown.js`, `shareScore.js`, `friendChallenge.js` | Pause en arrière-plan, décompte de reprise, partage du score, défi entre amis lu dans l'adresse |
+| Classement mondial | `classement/service.js`, `classement/dialogue.js`, `api/` | Jeton signé au départ, publication, fenêtre HTML ; masqué si `VITE_CLASSEMENT` est vide |
 | PWA | `pwaInstall.js`, `public/*`, VitePWA | Install, offline, manifest |
 | Tests | `tests/`, `e2e/` | Vitest / Playwright |
 
@@ -157,7 +161,7 @@ uiIndex.js → ui/core/ui.js (façade SceneContext)
 | **Cycles**          | `npm run cycles` (madge) en CI — garde-fou imports circulaires `src/`                                                                   |
 | **Découpage build** | Chunk `ui` (menu/HUD/a11y + skins) ; chunk async `ui-gameover` (hors loader)                                                            |
 
-Cibles tactiles menu : hauteur **48 px** (`MENU_SECONDARY_HIT` / `MIN_CTA_TOUCH`) pour SCORES / OPT. / SKINS ; **44 px** (`MIN_TOUCH`) pour les autres secondaires ; **48 px** pour les CTA primaires (démarrer, sauter, rejouer, pause). Boutons rangée secondaire **80 px** de large (`menuBtnW`) pour les libellés courts **SCORES / OPT. / SKINS** (`applyFittedLabel` dans `ui/menu/uiMenuPanel.js` et `uiMenuPanelController.js`). Raccourcis clavier desktop : panneau **OPTIONS → onglet CTRL** (`optionsControlRows` dans `device.js`, rendu par `uiMenuOptionsControls.js`).
+Cibles tactiles menu : hauteur **48 px** (`MENU_SECONDARY_HIT` / `MIN_CTA_TOUCH`) pour SCORES / OPTIONS / SKINS ; **44 px** (`MIN_TOUCH`) pour les autres secondaires ; **48 px** pour les CTA primaires (démarrer, sauter, rejouer, pause). Boutons rangée secondaire **80 px** de large (`menuBtnW`) pour les libellés **SCORES / OPTIONS / SKINS** (`applyFittedLabel` dans `ui/menu/uiMenuPanel.js` et `uiMenuPanelController.js`). Raccourcis clavier desktop : panneau **OPTIONS → onglet COMMANDES** (`optionsControlRows` dans `device.js`, rendu par `uiMenuOptionsControls.js`).
 
 #### Index modules `ui*`
 

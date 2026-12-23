@@ -59,4 +59,27 @@ describe('sceneModes', () => {
         expect(modes.hardcoreMode).toBe(false);
         expect(saveHardcoreEnabled).toHaveBeenCalledWith(false);
     });
+
+    it('un lien d’ami impose ses conditions sans toucher aux réglages enregistrés', async () => {
+        const { setRivalForTests } = await import('../src/friendChallenge.js');
+        const { loadTrainingEnabled } = await import('../src/trainingStorage.js');
+        const { loadHardcoreEnabled, saveHardcoreEnabled } =
+            await import('../src/hardcoreStorage.js');
+        const { loadBestScoreAny } = await import('../src/highScores.js');
+        vi.mocked(loadBestScoreAny).mockReturnValue(50);
+        vi.mocked(loadTrainingEnabled).mockReturnValueOnce(true);
+        vi.mocked(saveHardcoreEnabled).mockClear();
+        const rival = { score: 9, difficulty: 'hard', daily: false, hardcore: true };
+        setRivalForTests(rival);
+        expect(createSceneModesState()).toMatchObject({
+            difficulty: 'hard',
+            trainingMode: false,
+            hardcoreMode: true,
+        });
+        setRivalForTests({ ...rival, hardcore: false });
+        vi.mocked(loadHardcoreEnabled).mockReturnValueOnce(true);
+        expect(createSceneModesState().hardcoreMode).toBe(false);
+        expect(saveHardcoreEnabled).not.toHaveBeenCalled();
+        setRivalForTests(null);
+    });
 });

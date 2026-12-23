@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { hudBannerFill, hudTextStyle } from '../../designTokens.js';
 import { GAME_CONFIG } from '../../config.js';
 import { formatDailyHudLabel } from '../../dailyChallenge.js';
@@ -18,6 +19,7 @@ import { PLAYING_CONTROL_KEYS } from '../a11y/uiDomAccessibilityDefs.js';
 import { resetHudBannerSlots } from './uiHudBannerStack.js';
 import {
     addCenteredText,
+    addFittedCenteredText,
     DEPTH,
     FONT_SIZE_BADGE,
     FONT_SIZE_HINT,
@@ -31,6 +33,10 @@ import {
 } from '../shared/uiLayout.js';
 import { dismissJumpTutorial } from './uiHudTutorial.js';
 import { showInGameScore } from './uiHudScore.js';
+
+/** Le bouton pause occupe le coin droit : les textes centrés s'arrêtent avant. */
+const BADGE_MAX_WIDTH =
+    2 * (UI_LAYOUT.playing.pauseBtnX - PAUSE_BTN_HIT / 2 - SPACING.xs - GAME_CONFIG.centerX);
 
 export function destroyInGameControls(ui) {
     ui._inGameControlElements.forEach((e) => e?.destroy());
@@ -60,11 +66,12 @@ export function createInGameControls(
     if (dailyMode && dailyGoal > 0) {
         const skinLabel = activeSkinId ? getSkin(activeSkinId).label : '';
         const pattern = activeSkinId ? getSkinPattern(activeSkinId).tagline : '';
+        const detail = [skinLabel, pattern].filter(Boolean).join(' · ');
         ui._dailyBadge = addCenteredText(
             ui.scene,
             GAME_CONFIG.centerX,
             badgeY,
-            `${formatDailyHudLabel(ui.scoreValue ?? 0, dailyGoal)} · ${skinLabel}`,
+            formatDailyHudLabel(ui.scoreValue ?? 0, dailyGoal),
             hudTextStyle({
                 fontSize: FONT_SIZE_BADGE,
                 fill: hudBannerFill('badgeDaily'),
@@ -73,17 +80,18 @@ export function createInGameControls(
             DEPTH.HUD_BADGE
         );
         elements.push(ui._dailyBadge);
-        badgeY += SPACING.md;
-        ui._dailyPatternBadge = addCenteredText(
+        badgeY += SPACING.lg;
+        ui._dailyPatternBadge = addFittedCenteredText(
             ui.scene,
             GAME_CONFIG.centerX,
             badgeY,
-            pattern,
+            detail,
             hudTextStyle({
                 fontSize: FONT_SIZE_HINT,
                 fill: hudBannerFill('badgeDailySecondary'),
             }),
-            DEPTH.HUD_BADGE
+            DEPTH.HUD_BADGE,
+            BADGE_MAX_WIDTH
         );
         elements.push(ui._dailyPatternBadge);
         badgeY += SPACING.md;
@@ -94,7 +102,7 @@ export function createInGameControls(
             ui.scene,
             GAME_CONFIG.centerX,
             badgeY,
-            'ENTRAÎN. · sans record',
+            t('ENTRAÎNEMENT · sans record'),
             hudTextStyle({
                 fontSize: FONT_SIZE_BADGE,
                 fill: hudBannerFill('badgeTraining'),
@@ -111,7 +119,7 @@ export function createInGameControls(
             ui.scene,
             GAME_CONFIG.centerX,
             badgeY,
-            'HC',
+            t('HARDCORE'),
             hudTextStyle({
                 fontSize: FONT_SIZE_BADGE,
                 fill: hudBannerFill('badgeHardcore'),

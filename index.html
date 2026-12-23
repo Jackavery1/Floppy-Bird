@@ -11,29 +11,29 @@
         <meta name="theme-color" content="#1a1a2e" />
         <meta
             name="description"
-            content="Floppy Bird — arcade 2D, scores locaux, mode hors-ligne."
+            content="Floppy Bird : jeu d’arcade gratuit dans le navigateur. 16 oiseaux, défi du jour, musique métal, sans pub et jouable hors ligne."
         />
         <meta property="og:title" content="Floppy Bird" />
         <meta
             property="og:description"
-            content="Évite les tuyaux et bats ton record — PWA jouable hors ligne."
+            content="Évite les tuyaux, bats ton record et défie tes amis. Gratuit, sans pub, jouable hors ligne."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="./" />
-        <meta property="og:image" content="icons/icon-512.png" />
-        <meta property="og:image:width" content="512" />
-        <meta property="og:image:height" content="512" />
+        <meta property="og:image" content="captures/partage.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta
             property="og:image:alt"
-            content="Floppy Bird — oiseau jaune style arcade sur fond sombre"
+            content="Floppy Bird — l’oiseau jaune en vol entre deux tuyaux verts"
         />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Floppy Bird" />
         <meta
             name="twitter:description"
-            content="Évite les tuyaux et bats ton record — PWA jouable hors ligne."
+            content="Évite les tuyaux, bats ton record et défie tes amis. Gratuit, sans pub, jouable hors ligne."
         />
-        <meta name="twitter:image" content="icons/icon-512.png" />
+        <meta name="twitter:image" content="captures/partage.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Floppy Bird" />
@@ -80,22 +80,23 @@
         <link rel="manifest" href="manifest.webmanifest" />
         <link rel="stylesheet" href="./style.css" />
         <link rel="stylesheet" href="./style-pwa.css" />
+        <link rel="stylesheet" href="./style-classement.css" />
     </head>
     <body>
-        <a href="#game-container" class="skip-link">Aller au jeu</a>
+        <a href="#game-container" class="skip-link" data-i18n>Aller au jeu</a>
         <main id="app" aria-label="Floppy Bird">
             <div id="loading" role="status" aria-live="polite">
                 <span class="loading-inner">
-                    <span class="loading-label">Chargement…</span>
+                    <span class="loading-label" data-i18n>Chargement…</span>
                     <span class="loading-dots" aria-hidden="true"
                         ><span></span><span></span><span></span
                     ></span>
                 </span>
             </div>
-            <div id="landscape-hint" role="status" aria-live="polite">
+            <div id="landscape-hint" role="status" aria-live="polite" data-i18n>
                 Tourne ton téléphone en portrait pour jouer
             </div>
-            <p id="game-description" class="visually-hidden">
+            <p id="game-description" class="visually-hidden" data-i18n>
                 Jeu arcade Floppy Bird. Tab pour les contrôles clavier ; tap ou espace pour jouer.
             </p>
             <div id="game-container"></div>
@@ -105,6 +106,7 @@
                 class="pwa-install"
                 hidden
                 aria-hidden="true"
+                data-i18n
             >
                 Installer l’appli
             </button>

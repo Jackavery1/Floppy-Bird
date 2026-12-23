@@ -66,6 +66,6 @@ describe('appBootstrap a11y', () => {
 
         expect(stored['a11y-controls']?.children.length).toBe(CONTROL_COUNT);
         expect(stored['ui-announcer']).toBeTruthy();
-        expect(game.canvas.width).toBe(GAME_CONFIG.width);
+        expect(game.canvas.width).toBe(GAME_CONFIG.width * 2);
     });
 });

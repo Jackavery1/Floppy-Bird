@@ -1,10 +1,11 @@
+import { t } from '../../i18n.js';
 import { MIN_TOUCH, MIN_CTA_TOUCH, TOUCH_TARGETS, UI_LAYOUT } from '../shared/uiLayoutConstants.js';
 
 /** Boutons overlay a11y — menu principal et panneaux. */
 export const MENU_CONTROL_DEFS = Object.freeze({
     menuStart: {
         id: 'a11y-start',
-        label: 'Appuyer pour jouer',
+        label: t('Appuyer pour jouer'),
         x: TOUCH_TARGETS.menuStart.x,
         y: TOUCH_TARGETS.menuStart.y,
         width: 240,
@@ -12,7 +13,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuDaily: {
         id: 'a11y-daily',
-        label: 'Défi du jour',
+        label: t('Défi du jour'),
         x: TOUCH_TARGETS.menuDaily.x,
         y: TOUCH_TARGETS.menuDaily.y,
         width: 228,
@@ -20,7 +21,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuScores: {
         id: 'a11y-scores',
-        label: 'Scores',
+        label: t('Scores'),
         x: TOUCH_TARGETS.menuScores.x,
         y: TOUCH_TARGETS.menuScores.y,
         width: UI_LAYOUT.menu.menuBtnW,
@@ -28,7 +29,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuOptions: {
         id: 'a11y-options',
-        label: 'Options',
+        label: t('Options'),
         x: TOUCH_TARGETS.menuOptions.x,
         y: TOUCH_TARGETS.menuOptions.y,
         width: UI_LAYOUT.menu.menuBtnW,
@@ -36,7 +37,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuSkins: {
         id: 'a11y-skins',
-        label: 'Apparence',
+        label: t('Apparence'),
         x: TOUCH_TARGETS.menuSkins.x,
         y: TOUCH_TARGETS.menuSkins.y,
         width: UI_LAYOUT.menu.menuBtnW,
@@ -44,7 +45,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuDiffEasy: {
         id: 'a11y-diff-easy',
-        label: 'Difficulté facile',
+        label: t('Difficulté facile'),
         x: TOUCH_TARGETS.menuDiffEasy.x,
         y: TOUCH_TARGETS.menuDiffEasy.y,
         width: UI_LAYOUT.diffBtn.width,
@@ -52,7 +53,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuDiffNormal: {
         id: 'a11y-diff-normal',
-        label: 'Difficulté normale',
+        label: t('Difficulté normale'),
         x: TOUCH_TARGETS.menuDiffNormal.x,
         y: TOUCH_TARGETS.menuDiffNormal.y,
         width: UI_LAYOUT.diffBtn.width,
@@ -60,7 +61,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuDiffHard: {
         id: 'a11y-diff-hard',
-        label: 'Difficulté difficile',
+        label: t('Difficulté difficile'),
         x: TOUCH_TARGETS.menuDiffHard.x,
         y: TOUCH_TARGETS.menuDiffHard.y,
         width: UI_LAYOUT.diffBtn.width,
@@ -68,7 +69,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuTraining: {
         id: 'a11y-training',
-        label: 'Mode entraînement',
+        label: t('Mode entraînement'),
         x: TOUCH_TARGETS.menuTraining.x,
         y: TOUCH_TARGETS.menuTraining.y,
         width: 220,
@@ -76,7 +77,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuTrainingSpeed: {
         id: 'a11y-training-speed',
-        label: 'Vitesse entraînement',
+        label: t('Vitesse entraînement'),
         x: TOUCH_TARGETS.menuTrainingSpeed.x,
         y: TOUCH_TARGETS.menuTrainingSpeed.y,
         width: 220,
@@ -84,7 +85,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuHardcore: {
         id: 'a11y-hardcore',
-        label: 'Mode hardcore',
+        label: t('Mode hardcore'),
         x: TOUCH_TARGETS.menuHardcore.x,
         y: TOUCH_TARGETS.menuHardcore.y,
         width: 220,
@@ -92,7 +93,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuOptionsTabControls: {
         id: 'a11y-options-tab-controls',
-        label: 'Onglet contrôles',
+        label: t('Onglet commandes'),
         x: TOUCH_TARGETS.menuOptionsTabControls.x,
         y: TOUCH_TARGETS.menuOptionsTabControls.y,
         width: UI_LAYOUT.optionsPanel.tabBtnW,
@@ -100,7 +101,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuOptionsTabPreferences: {
         id: 'a11y-options-tab-preferences',
-        label: 'Onglet réglages',
+        label: t('Onglet réglages'),
         x: TOUCH_TARGETS.menuOptionsTabPreferences.x,
         y: TOUCH_TARGETS.menuOptionsTabPreferences.y,
         width: UI_LAYOUT.optionsPanel.tabBtnW,
@@ -108,15 +109,31 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuMute: {
         id: 'a11y-mute',
-        label: 'Volume sonore',
+        label: t('Volume sonore'),
         x: TOUCH_TARGETS.menuMute.x,
         y: TOUCH_TARGETS.menuMute.y,
         width: 160,
         height: MIN_TOUCH,
     },
+    menuMusic: {
+        id: 'a11y-music',
+        label: t('Musique'),
+        x: TOUCH_TARGETS.menuMusic.x,
+        y: TOUCH_TARGETS.menuMusic.y,
+        width: 180,
+        height: MIN_TOUCH,
+    },
+    menuLanguage: {
+        id: 'a11y-language',
+        label: t('Changer de langue'),
+        x: TOUCH_TARGETS.menuLanguage.x,
+        y: TOUCH_TARGETS.menuLanguage.y,
+        width: 220,
+        height: MIN_TOUCH,
+    },
     menuHaptics: {
         id: 'a11y-haptics',
-        label: 'Vibration',
+        label: t('Vibration'),
         x: TOUCH_TARGETS.menuHaptics.x,
         y: TOUCH_TARGETS.menuHaptics.y,
         width: 180,
@@ -124,7 +141,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuSkinsPrev: {
         id: 'a11y-skin-prev',
-        label: 'Apparence précédente',
+        label: t('Apparence précédente'),
         x: TOUCH_TARGETS.menuSkinsPrev.x,
         y: TOUCH_TARGETS.menuSkinsPrev.y,
         width: MIN_TOUCH,
@@ -132,7 +149,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuSkinsNext: {
         id: 'a11y-skin-next',
-        label: 'Apparence suivante',
+        label: t('Apparence suivante'),
         x: TOUCH_TARGETS.menuSkinsNext.x,
         y: TOUCH_TARGETS.menuSkinsNext.y,
         width: MIN_TOUCH,
@@ -140,15 +157,23 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuOptionsClose: {
         id: 'a11y-options-close',
-        label: 'Fermer les options',
+        label: t('Fermer les options'),
         x: TOUCH_TARGETS.menuOptionsClose.x,
         y: TOUCH_TARGETS.menuOptionsClose.y,
         width: 160,
         height: MIN_TOUCH,
     },
+    menuScoresWorld: {
+        id: 'a11y-scores-world',
+        label: t('Classement mondial'),
+        x: TOUCH_TARGETS.menuScoresWorld.x,
+        y: TOUCH_TARGETS.menuScoresWorld.y,
+        width: 220,
+        height: MIN_TOUCH,
+    },
     menuScoresClose: {
         id: 'a11y-scores-close',
-        label: 'Fermer les scores',
+        label: t('Fermer les scores'),
         x: TOUCH_TARGETS.menuScoresClose.x,
         y: TOUCH_TARGETS.menuScoresClose.y,
         width: 160,
@@ -156,7 +181,7 @@ export const MENU_CONTROL_DEFS = Object.freeze({
     },
     menuSkinsClose: {
         id: 'a11y-skins-close',
-        label: 'Fermer l’apparence',
+        label: t('Fermer l’apparence'),
         x: TOUCH_TARGETS.menuSkinsClose.x,
         y: TOUCH_TARGETS.menuSkinsClose.y,
         width: 160,

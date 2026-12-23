@@ -44,6 +44,11 @@ body.offline-shell h1 {
     margin: 0 0 1rem;
 }
 
+body.offline-shell h2 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
 body.offline-shell p {
     line-height: 1.5;
     margin: 0 0 0.75rem;

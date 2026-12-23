@@ -4,6 +4,7 @@ import { getBackgroundPeriod } from './backgroundTextures.js';
 export const GROUND_BLADE_H = 10;
 const GRASS_H = 20;
 const DIRT_H = 6;
+export const GROUND_DIRT_COLOR = 0x6d4c2e;
 export const GROUND_TILE_H = GROUND_BLADE_H + GRASS_H + DIRT_H;
 
 function hillUnderlayColor() {
@@ -32,7 +33,7 @@ export function createGroundTexture(scene) {
     g.fillRect(0, GROUND_BLADE_H + GRASS_H - 2, W, 2);
     g.fillRect(0, GROUND_BLADE_H, W, 2);
 
-    g.fillStyle(0x6d4c2e, 1);
+    g.fillStyle(GROUND_DIRT_COLOR, 1);
     g.fillRect(0, GROUND_BLADE_H + GRASS_H, W, DIRT_H);
     g.fillStyle(0x5a3d24, 1);
     g.fillRect(0, GROUND_BLADE_H + GRASS_H, W, 2);

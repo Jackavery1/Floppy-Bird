@@ -52,7 +52,7 @@ export function buildGameOverUI(scene, ui, opts) {
         activeSkinId,
     });
 
-    const dividerTop = drawDivider(scene, cx, y(156), P.w - 64, DEPTH.MENU_RAISED);
+    const dividerTop = drawDivider(scene, cx, y(163), P.w - 64, DEPTH.MENU_RAISED);
 
     const leaderboardElements = buildGameOverLeaderboard(scene, {
         cx,
@@ -67,7 +67,7 @@ export function buildGameOverUI(scene, ui, opts) {
         activeSkin,
     });
 
-    const dividerBottom = drawDivider(scene, cx, y(244), P.w - 64, DEPTH.MENU_RAISED);
+    const dividerBottom = drawDivider(scene, cx, y(254), P.w - 64, DEPTH.MENU_RAISED);
 
     const actionElements = buildGameOverActions(
         scene,
@@ -75,7 +75,7 @@ export function buildGameOverUI(scene, ui, opts) {
         cx,
         y,
         P,
-        { isDaily, fadeIn, finalScore, isNewRecord },
+        { isDaily, finalScore, dailyGoal },
         scoreText
     );
 

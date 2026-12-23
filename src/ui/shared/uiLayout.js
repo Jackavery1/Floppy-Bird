@@ -20,6 +20,7 @@ export {
     FONT_SIZE_DISPLAY,
     FONT_SIZE_SCORE,
     GAME_OVER_PANEL,
+    GAME_OVER_TEXT_MAX_WIDTH,
     UI_LAYOUT,
     TOUCH_TARGETS,
     PAUSE_BTN_COLOR,
@@ -44,7 +45,10 @@ export {
     panelCloseBtnY,
     PANEL_CLOSE_INSET,
     gameOverMenuBtnY,
+    gameOverPairX,
     gameOverRestartBtnY,
+    gameOverWorldBtnY,
+    GAME_OVER_WORLD_BTN_HEIGHT,
     stopUiEvent,
 } from './uiLayoutConstants.js';
 
@@ -56,4 +60,6 @@ export {
     diffLabelColor,
     fitTitleFontSize,
     applyFittedLabel,
+    addFittedCenteredText,
+    equalizeFontSizes,
 } from './uiText.js';

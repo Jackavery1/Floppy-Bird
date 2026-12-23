@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_STATE } from '../../gameState.js';
 import {
     announceAccessibility,
@@ -79,8 +80,8 @@ export function setScoresPanelAccessibility(scene, open) {
         );
     }
     syncAndFocusAccessibilityLayer(scene.game);
-    if (open) announceAccessibility('Panneau scores ouvert');
-    else if (wasOpen) announceAccessibility('Panneau scores fermé');
+    if (open) announceAccessibility(t('Panneau scores ouvert'));
+    else if (wasOpen) announceAccessibility(t('Panneau scores fermé'));
 }
 
 /** @param {import('../../sceneTypes.js').SceneContext} scene @param {boolean} open */
@@ -102,9 +103,9 @@ export function setSkinsPanelAccessibility(scene, open) {
     }
     syncAndFocusAccessibilityLayer(scene.game);
     if (open) {
-        announceAccessibility(`Panneau apparence ouvert. ${skinsCycleHint()}`);
+        announceAccessibility(t('Panneau apparence ouvert. {hint}', { hint: skinsCycleHint() }));
     } else if (wasOpen) {
-        announceAccessibility('Panneau apparence fermé');
+        announceAccessibility(t('Panneau apparence fermé'));
     }
 }
 
@@ -142,10 +143,10 @@ export function setOptionsPanelAccessibility(scene, open) {
         );
         syncMenuToggleAccessibility(scene);
         syncOptionsTabAccessibility(scene.ui);
-        announceAccessibility('Panneau options ouvert');
+        announceAccessibility(t('Panneau options ouvert'));
         syncAndFocusAccessibilityLayer(scene.game);
     } else {
-        if (wasOpen) announceAccessibility('Panneau options fermé');
+        if (wasOpen) announceAccessibility(t('Panneau options fermé'));
         syncAccessibilityLayer(scene.game);
     }
 }

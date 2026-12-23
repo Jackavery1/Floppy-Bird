@@ -9,15 +9,27 @@ import {
     isAudioAvailable,
     markAudioUnavailable,
     resumeAudio,
+    suspendAudio,
 } from './audioEngine.js';
+import { syncMusicVolume } from './audioMusic.js';
 import { playGameOver, playGround, playJump, playScore } from './audioSynthesis.js';
 
 export { getVolume, setVolume, isMuted, setMuted } from './audioVolume.js';
-export { isAudioAvailable, resumeAudio };
+export { isAudioAvailable, resumeAudio, suspendAudio };
+export {
+    duckMusic,
+    endMusic,
+    hasMusic,
+    isMusicEnabled,
+    playMusic,
+    stopMusic,
+    toggleMusic,
+} from './audioMusic.js';
 
 export function cycleSoundLevel() {
     if (!isAudioAvailable()) return;
     cycleVolumeLevel();
+    syncMusicVolume();
 }
 
 export function formatSoundLabel() {

@@ -1,0 +1,71 @@
+/** Appels au classement mondial. Absent de l'hébergement ? Le jeu n'affiche rien. */
+import { isSpecialSkin } from '../skins/index.js';
+
+const DELAI_MS = 8000;
+
+export function classementActif() {
+    return import.meta.env?.VITE_CLASSEMENT === '1';
+}
+
+/** Jour local du joueur, comme le défi du jour. */
+export function jourLocal(date = new Date()) {
+    const deux = (n) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${deux(date.getMonth() + 1)}-${deux(date.getDate())}`;
+}
+
+/** @typedef {{ mode: 'classique' | 'hardcore' | 'defi', difficulte: string, jour?: string }} Tableau */
+
+/** Tableau de la partie, ou `null` si elle ne compte pas (entraînement, skin aux règles spéciales). */
+export function tableauDePartie(scene) {
+    if (scene.trainingMode) return null;
+    const difficulte = scene.difficulty;
+    if (scene.playMode === 'daily') return { mode: 'defi', difficulte, jour: jourLocal() };
+    if (isSpecialSkin(scene.activeSkinId ?? 'classic')) return null;
+    return { mode: scene.hardcoreMode ? 'hardcore' : 'classique', difficulte };
+}
+
+async function appeler(chemin, options) {
+    const reponse = await fetch(new URL(chemin, document.baseURI), {
+        ...options,
+        signal: AbortSignal.timeout(DELAI_MS),
+    });
+    const corps = await reponse.json().catch(() => ({}));
+    if (!reponse.ok) throw new Error(corps.erreur ?? 'indisponible');
+    return corps;
+}
+
+const poster = (chemin, corps) =>
+    appeler(chemin, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corps),
+    });
+
+/** À appeler en début de partie. La promesse vaut `null` hors ligne. */
+export function ouvrirPartie(scene) {
+    scene.round.partieEnLigne = null;
+    if (!classementActif()) return;
+    const tableau = tableauDePartie(scene);
+    if (!tableau) return;
+    scene.round.partieEnLigne = {
+        tableau,
+        publiee: false,
+        jeton: poster('api/partie', {}).then(
+            ({ jeton }) => jeton,
+            () => null
+        ),
+    };
+}
+
+/** @param {Tableau} tableau */
+export function lireClassement(tableau) {
+    return appeler(`api/classement?${new URLSearchParams(tableau)}`);
+}
+
+export async function publier(partie, score, nom) {
+    const jeton = await partie.jeton;
+    if (!jeton) throw new Error('hors-ligne');
+    const resultat = await poster('api/classement', { ...partie.tableau, score, nom, jeton });
+    partie.publiee = true;
+    return resultat;
+}

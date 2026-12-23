@@ -101,6 +101,6 @@ describe('uiHudScore', () => {
         expect(formatDailyHudLabel).toHaveBeenCalledWith(3, 10);
         expect(ui.scoreText.setText).toHaveBeenCalledWith('3');
         expect(ui._scoreTextShadow.setText).toHaveBeenCalledWith('3');
-        expect(ui._dailyBadge.setText).toHaveBeenCalledWith('3/10 · Classic');
+        expect(ui._dailyBadge.setText).toHaveBeenCalledWith('3/10');
     });
 });

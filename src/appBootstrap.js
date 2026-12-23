@@ -1,5 +1,9 @@
+import { getRenderScale } from './renderScale.js';
+import { initAdaptiveResolution } from './adaptiveResolution.js';
+import { preloadGameOverUI } from './ui/gameOver/uiGameOverLoader.js';
+import { initAutoPause } from './autoPause.js';
 import { GAME_CONFIG } from './config.js';
-import { syncShellTheme } from './shellTheme.js';
+import { syncShellSky, syncShellTheme } from './shellTheme.js';
 import { initAccessibilityLayer, syncAccessibilityLayer } from './ui/a11y/uiDomAccessibility.js';
 import {
     computeLetterboxSize,
@@ -46,8 +50,8 @@ export function resizeGameCanvas(game) {
         GAME_CONFIG.height
     );
 
-    canvas.width = GAME_CONFIG.width;
-    canvas.height = GAME_CONFIG.height;
+    canvas.width = GAME_CONFIG.width * getRenderScale();
+    canvas.height = GAME_CONFIG.height * getRenderScale();
     canvas.style.width = `${targetW}px`;
     canvas.style.height = `${targetH}px`;
 
@@ -68,6 +72,7 @@ export function resizeGameCanvas(game) {
         container.style.height = `${targetH}px`;
         container.style.marginTop = '';
         container.style.marginLeft = '';
+        syncShellSky(top, targetH);
     }
 
     if (game) syncAccessibilityLayer(game);
@@ -100,9 +105,12 @@ export function onGameReady(game, { resizeFn = resizeGameCanvas, doc = document 
         canvas.setAttribute('aria-labelledby', 'game-description');
     }
     initAccessibilityLayer(doc);
+    initAutoPause(game, doc);
     syncShellTheme(doc);
     resizeFn(game);
     attachViewportResize(game, resizeFn);
+    initAdaptiveResolution(game, () => resizeFn(game));
     loadTestSeam(game);
     hideLoadingScreen(doc);
+    preloadGameOverUI().catch(() => {});
 }

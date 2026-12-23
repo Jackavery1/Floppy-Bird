@@ -12,6 +12,8 @@ export function createUiSeam(getScene) {
             const dailyGoal = isDaily ? 5 : 0;
             return preloadGameOverUI().then(() => {
                 scene.state = 'gameover';
+                // Comme en vrai : le menu n'est plus sous le panneau de fin.
+                scene.ui.clearOverlay('menu');
                 scene.ui.clearOverlay('gameOver');
                 const { elements } = scene.ui.showGameOver({
                     finalScore: scene.round.score,

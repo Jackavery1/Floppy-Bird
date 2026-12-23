@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { GAME_CONFIG } from '../../src/config.js';
 import { TOUCH_TARGETS } from '../../src/ui/shared/uiLayout.js';
-import { getTestState, waitForTestSeamReady, waitForScoreHud } from './testSeam.mjs';
+import { getTestState, keepBirdAloft, waitForTestSeamReady, waitForScoreHud } from './testSeam.mjs';
 
 export async function getCanvasBox(page) {
     const canvas = page.locator('#game-container canvas');
@@ -11,27 +11,24 @@ export async function getCanvasBox(page) {
     return { canvas, box };
 }
 
-/** @param {boolean} usesTouch @param {{ force?: boolean }} [opts] */
-export async function pointerGameCoord(page, gameX, gameY, usesTouch, opts = {}) {
-    const { canvas, box } = await getCanvasBox(page);
-    const position = {
-        x: gameX * (box.width / GAME_CONFIG.width),
-        y: gameY * (box.height / GAME_CONFIG.height),
-    };
-    if (usesTouch) {
-        await canvas.tap({ position, force: opts.force ?? false });
-    } else {
-        await canvas.click({ position, force: opts.force ?? false });
-    }
+/**
+ * Doigt ou souris à une position du jeu. Vise l'écran et non le canvas : le navigateur choisit
+ * lui-même l'élément touché, comme pour un vrai joueur.
+ * @param {boolean} usesTouch
+ */
+export async function pointerGameCoord(page, gameX, gameY, usesTouch) {
+    const { box } = await getCanvasBox(page);
+    const x = box.x + gameX * (box.width / GAME_CONFIG.width);
+    const y = box.y + gameY * (box.height / GAME_CONFIG.height);
+    if (usesTouch) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
 }
 
-/** @param {boolean} usesTouch @param {{ force?: boolean, attempts?: number }} [opts] */
+/** @param {boolean} usesTouch @param {{ attempts?: number }} [opts] */
 async function pointerUntilState(page, gameX, gameY, usesTouch, expectedState, opts = {}) {
     const attempts = opts.attempts ?? 3;
     for (let attempt = 0; attempt < attempts; attempt++) {
-        await pointerGameCoord(page, gameX, gameY, usesTouch, {
-            force: opts.force ?? attempt > 0,
-        });
+        await pointerGameCoord(page, gameX, gameY, usesTouch);
         const state = await getTestState(page);
         if (state === expectedState) return;
         if (attempt < attempts - 1) {
@@ -95,7 +92,7 @@ export async function startPlayingFromMenu(page, usesTouch) {
         await a11yStart.click();
     } else {
         const { menuStart } = TOUCH_TARGETS;
-        await pointerGameCoord(page, menuStart.x, menuStart.y, true, { force: true });
+        await pointerGameCoord(page, menuStart.x, menuStart.y, true);
     }
     await expectGameState(page, 'playing');
 }
@@ -113,12 +110,13 @@ export async function replayFromGameOver(page, usesTouch) {
 
 /** @param {boolean} usesTouch */
 export async function openPauseFromPlaying(page, usesTouch) {
+    await keepBirdAloft(page);
     if (!usesTouch) {
         await page.keyboard.press('Escape');
     } else {
-        const a11yPause = page.locator('#a11y-pause');
-        await a11yPause.waitFor({ state: 'visible', timeout: 5_000 });
-        await a11yPause.click({ force: true });
+        await page.locator('#a11y-pause').waitFor({ state: 'visible', timeout: 5_000 });
+        const { pauseButton } = TOUCH_TARGETS;
+        await pointerGameCoord(page, pauseButton.x, pauseButton.y, true);
     }
     await expectGameState(page, 'paused');
 }
@@ -127,7 +125,7 @@ export async function openPauseFromPlaying(page, usesTouch) {
 export async function returnToMenuFromPause(page, usesTouch) {
     await expectGameState(page, 'paused');
     const { pauseMenu } = TOUCH_TARGETS;
-    await pointerUntilState(page, pauseMenu.x, pauseMenu.y, usesTouch, 'menu', { force: true });
+    await pointerUntilState(page, pauseMenu.x, pauseMenu.y, usesTouch, 'menu');
     await expectGameState(page, 'menu');
 }
 

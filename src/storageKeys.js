@@ -20,6 +20,10 @@ export const STORAGE_KEYS = Object.freeze({
     trainingTimeScale: 'floppy-bird-training-time-scale',
     roundsStarted: 'floppy-bird-rounds-started',
     meta: 'floppy-bird-meta',
+    language: 'floppy-bird-language',
+    music: 'floppy-bird-music',
+    playerName: 'floppy-bird-player-name',
+    renderScale: 'floppy-bird-render-scale',
 });
 
 export function highScoreKey(difficulty, hardcore = false, skinId = null) {

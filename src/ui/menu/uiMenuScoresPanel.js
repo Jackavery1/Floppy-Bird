@@ -19,7 +19,7 @@ const PANEL_CFG = {
     btnColor: hexVersPhaser(DESIGN_TOKENS.boutonScores),
     btnHover: hexVersPhaser(DESIGN_TOKENS.boutonScoresHover),
     btnStroke: hexVersPhaser(DESIGN_TOKENS.boutonScoresStroke),
-    labelStroke: DESIGN_TOKENS.boutonScoresStroke,
+    labelStroke: DESIGN_TOKENS.contourScores,
 };
 
 const scoresPanel = createSecondaryMenuPanel({

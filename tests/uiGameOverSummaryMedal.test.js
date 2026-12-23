@@ -16,17 +16,22 @@ describe('uiGameOverSummaryMedal', () => {
 
     it('affiche la bannière nouveau record', () => {
         const scene = createBaseScene();
-        const { elements, recordBadge } = buildGameOverSummaryMedal(scene, 144, 120, {
-            finalScore: 30,
-            isNewRecord: true,
-        });
+        const { elements, recordBadge } = buildGameOverSummaryMedal(
+            scene,
+            144,
+            (offset) => 60 + offset,
+            {
+                finalScore: 30,
+                isNewRecord: true,
+            }
+        );
         expect(elements.length).toBe(2);
         expect(recordBadge).toBeTruthy();
     });
 
     it('affiche une médaille pour un score intermédiaire', () => {
         const scene = createBaseScene();
-        const { elements, medal } = buildGameOverSummaryMedal(scene, 144, 120, {
+        const { elements, medal } = buildGameOverSummaryMedal(scene, 144, (offset) => 60 + offset, {
             finalScore: 15,
             isNewRecord: false,
         });
@@ -36,7 +41,7 @@ describe('uiGameOverSummaryMedal', () => {
 
     it('n’affiche ni médaille ni bannière pour un score faible', () => {
         const scene = createBaseScene();
-        const { elements, medal } = buildGameOverSummaryMedal(scene, 144, 120, {
+        const { elements, medal } = buildGameOverSummaryMedal(scene, 144, (offset) => 60 + offset, {
             finalScore: 2,
             isNewRecord: false,
         });

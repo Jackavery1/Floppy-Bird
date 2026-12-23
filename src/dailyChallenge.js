@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { DIFFICULTY, GAME_CONFIG } from './config.js';
 import { getSkin, SKIN_IDS } from './skins/index.js';
 import { getSkinPattern } from './skinPatterns.js';
@@ -63,21 +64,25 @@ export function getDailyChallengeSummary(difficulty, date = new Date()) {
 export function formatDailyMenuButtonLabel(difficulty, date = new Date()) {
     const s = getDailyChallengeSummary(difficulty, date);
     const done = s.completed ? ' ✓' : '';
-    return `Défi du jour${done}`;
+    return `${t('Défi du jour')}${done}`;
 }
 
 export function formatDailyMenuSubtitle(difficulty, date = new Date()) {
     const s = getDailyChallengeSummary(difficulty, date);
     const diff = GAME_CONFIG.difficultyLabels[difficulty] ?? difficulty;
-    return `${s.skinLabel} · ${s.patternTag} · ${s.goal} pts (${diff})`;
+    return t('{skin} · {pattern} · {goal} pts ({difficulty})', {
+        skin: s.skinLabel,
+        pattern: s.patternTag,
+        goal: s.goal,
+        difficulty: diff,
+    });
 }
 
-/** @param {{ skinLabel: string, patternTag: string, goal: number }} brief */
-export function formatDailyStartBanner({ skinLabel, patternTag, goal }) {
-    if (!skinLabel || !patternTag) return `OBJECTIF : ${goal} pts`;
-    return `${skinLabel} · ${patternTag}\nOBJECTIF : ${goal} pts`;
+/** L'oiseau et son effet sont déjà affichés au-dessus du score. @param {number} goal */
+export function formatDailyStartBanner(goal) {
+    return t('OBJECTIF : {goal} pts', { goal });
 }
 
-export function formatDailyHudLabel(score, goal, date = new Date()) {
-    return `DÉFI #${getDailyChallengeCode(date)} · ${score}/${goal}`;
+export function formatDailyHudLabel(score, goal) {
+    return t('DÉFI · {score}/{goal}', { score, goal });
 }
