@@ -1,3 +1,4 @@
+/* eslint max-lines: off -- un dictionnaire */
 /** Anglais — clé : texte français exact affiché par le jeu. */
 export const EN = Object.freeze({
     // Coquille HTML
@@ -322,4 +323,68 @@ export const EN = Object.freeze({
     'Score déjà publié.': 'Score already posted.',
     'Trop de demandes : réessaie dans une minute.': 'Too many requests: try again in a minute.',
     'Classement indisponible pour le moment.': 'Ranking unavailable right now.',
+
+    // Mode aventure
+    Pause: 'Pause',
+    'AVENTURE : LEGACY': 'ADVENTURE: LEGACY',
+    'Aventure : Legacy': 'Adventure: Legacy',
+    Passer: 'Skip',
+    Reprendre: 'Resume',
+    Recommencer: 'Restart',
+    'Choisir une épreuve': 'Choose a stage',
+    'Raté !': 'Failed!',
+    'Réussi !': 'Cleared!',
+    'Épreuve suivante': 'Next stage',
+    'Revoir le film': 'Watch the intro again',
+    Menu: 'Menu',
+    'Notes attrapées : {prises} sur {total}': 'Notes caught: {prises} of {total}',
+    'Chargement impossible. Vérifie ta connexion.': 'Could not load. Check your connection.',
+    guitare: 'guitar',
+    batterie: 'drums',
+    'feu de scène': 'stage fire',
+    chant: 'vocals',
+    basse: 'bass',
+    claviers: 'keyboards',
+    thérémine: 'theremin',
+    accordéon: 'accordion',
+    'La salle de concert': 'The concert hall',
+    'L’usine': 'The factory',
+    'Le volcan': 'The volcano',
+    'La forêt gelée': 'The frozen forest',
+    'L’épave': 'The wreck',
+    'La cathédrale': 'The cathedral',
+    'Le laboratoire': 'The laboratory',
+    'Le désert': 'The desert',
+    'La répétition': 'The rehearsal',
+    'Le concert': 'The concert',
+    Larsen: 'Larsen',
+    'La chaîne de montage': 'The assembly line',
+    'La coulée': 'The lava flow',
+    'Le blizzard': 'The blizzard',
+    'La cale inondée': 'The flooded hold',
+    'La fugue': 'The fugue',
+    'L’orage en bocal': 'The bottled storm',
+    'Le grand bond': 'The big leap',
+    'Appuie pour battre des ailes': 'Tap to flap',
+    'Il pèse lourd : le sol ne blesse pas': 'He is heavy: the ground is safe',
+    'Maintiens pour monter, relâche pour planer': 'Hold to rise, release to glide',
+    'Il flotte : appuie pour plonger': 'He floats: tap to dive',
+    'Appuie pour changer de direction': 'Tap to change direction',
+    'Le vent te pousse : regarde la neige': 'The wind pushes you: watch the snow',
+    'Glisse le doigt : il suit ta main': 'Slide your finger: he follows it',
+    'Maintiens pour plonger et rebondir haut': 'Hold to dive and bounce high',
+    'LES MONDES S’OUVRENT': 'THE WORLDS OPEN UP',
+    'Un vieux héron vole entre des piliers devant ses élèves.':
+        'An old heron flies between pillars in front of his students.',
+    'Il prend la pose. Ses élèves l’adorent.': 'He strikes a pose. His students adore him.',
+    'Les élèves essaient à leur tour, et se cognent partout.':
+        'The students try in turn, and bump into everything.',
+    'Une masse noire arrive. Les couleurs et la musique s’éteignent.':
+        'A black mass arrives. Colours and music fade out.',
+    'Le héron est mis en cage et emporté. Sa baguette tombe au sol.':
+        'The heron is caged and carried away. His baton falls to the ground.',
+    'Riffbec ramasse la baguette. Tous s’envolent pour délivrer leur maître.':
+        'Riffbec picks up the baton. They all take off to free their master.',
+    'La salle retrouve ses couleurs. Le groupe est réuni, le Silence s’enfuit.':
+        'The hall regains its colours. The band is reunited, the Silence flees.',
 });

@@ -63,6 +63,7 @@ export function setupSceneInput(scene) {
             scene.launchDailyChallenge();
         }
     });
+    scene.input.keyboard.on('keydown-A', () => scene.launchAdventure());
     scene.input.keyboard.on('keydown-O', () => {
         if (scene.state === GAME_STATE.MENU) scene.ui.toggleMenuOptionsPanel();
     });

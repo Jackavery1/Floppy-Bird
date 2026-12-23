@@ -11,6 +11,14 @@ export const MENU_CONTROL_DEFS = Object.freeze({
         width: 240,
         height: MIN_CTA_TOUCH,
     },
+    menuAdventure: {
+        id: 'a11y-adventure',
+        label: t('Aventure : Legacy'),
+        x: TOUCH_TARGETS.menuAdventure.x,
+        y: TOUCH_TARGETS.menuAdventure.y,
+        width: 228,
+        height: MIN_TOUCH,
+    },
     menuDaily: {
         id: 'a11y-daily',
         label: t('Défi du jour'),

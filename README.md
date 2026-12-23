@@ -50,6 +50,7 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | **Modes** | Classique (3 difficultés), entraînement, hardcore, défi du jour |
 | **Meta** | 16 skins déblocables, 8 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
 | **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
+| **Aventure : Legacy** | Version d’essai : film d’ouverture, huit mondes, une façon de voler par personnage, un boss ([règles](ARCHITECTURE.md#mode-aventure)) |
 | **Classement mondial** | Top 10 par mode et difficulté, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
 | **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
 | **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |

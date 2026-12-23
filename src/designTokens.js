@@ -61,6 +61,7 @@ export const DESIGN_TOKENS = Object.freeze({
     accentScoreHardcore: '#FFAB91',
     contourOptions: '#0D47A1',
     contourSkins: '#004D40',
+    contourAventure: '#3b0716',
     contourScores: '#311B92',
     /** Titre GAME OVER — AA ≥4,5:1 sur fondPanneauGameOver. */
     texteGameOver: '#FF5252',
@@ -91,6 +92,9 @@ export const DESIGN_TOKENS = Object.freeze({
     boutonSkins: '#00897b',
     boutonSkinsHover: '#26a69a',
     boutonSkinsStroke: '#4db6ac',
+    boutonAventure: '#8c1f3a',
+    boutonAventureHover: '#b02a4b',
+    boutonAventureStroke: '#ffd45a',
     boutonScores: '#5e35b1',
     boutonScoresHover: '#7e57c2',
     boutonScoresStroke: '#b39ddb',

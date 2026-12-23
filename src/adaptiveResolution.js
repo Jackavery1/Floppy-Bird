@@ -1,4 +1,5 @@
 /** Baisse la résolution du canvas quand l'appareil n'arrive pas à suivre. */
+import { isAdventureRunning } from './adventure.js';
 import { GAME_STATE } from './gameState.js';
 import { changeRenderScale, getRenderScale, rememberRenderScale } from './renderScale.js';
 
@@ -60,7 +61,8 @@ export function initAdaptiveResolution(game, onChange, now = () => performance.n
     const onFrame = () => {
         const time = now();
         // Jamais pendant une partie : le changement coûte une image et gênerait un saut.
-        if (game.scene.getScene('GameScene')?.state === GAME_STATE.PLAYING) return restart();
+        const playing = game.scene.getScene('GameScene')?.state === GAME_STATE.PLAYING;
+        if (playing || isAdventureRunning(game)) return restart();
         start ??= time;
         if (last !== null && time - start > WARMUP_MS) deltas.push(time - last);
         last = time;

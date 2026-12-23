@@ -5,6 +5,7 @@ import { applyMenuLayout, drawDiffButtons } from './uiMenuLayout.js';
 import { destroyInGameControls } from '../hud/uiHud.js';
 import { buildMenuFooter, buildMenuFirstRunHint, playMenuIntroTween } from './uiMenuBuild.js';
 import { buildMenuHeader, buildMenuDifficulty } from './uiMenuHeader.js';
+import { buildMenuAdventure } from './uiMenuAdventure.js';
 import { buildMenuDailyChallenge, refreshDailyChallengeButton } from './uiMenuDailyChallenge.js';
 import {
     buildMenuOptions,
@@ -53,6 +54,7 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
     elements.push(ui.createOverlay(0.22, DEPTH.OVERLAY_DIM));
 
     const title = buildMenuHeader(ui, elements, layout);
+    buildMenuAdventure(ui, elements, layout);
     buildMenuDifficulty(ui, elements, layout, difficulty);
     buildMenuDailyChallenge(ui, elements, layout, difficulty);
     buildMenuFooter(ui, elements, layout);
@@ -71,6 +73,7 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
         title,
         ui._diffBtnGraphics,
         ...(ui._diffBtnLabels ?? []).flatMap(({ label, hitZone }) => [label, hitZone]),
+        ...(ui._adventureElements ?? []),
         ui._dailyBtnBg,
         ui._dailyBtnLabel,
         ui._dailyBtnSubtitle,

@@ -30,6 +30,7 @@ export {
 /** @param {import('../../sceneTypes.js').SceneContext} scene */
 export function setupMenuAccessibility(scene) {
     bindAccessibilityAction('menuStart', () => scene.handlePrimaryAction());
+    bindAccessibilityAction('menuAdventure', () => scene.launchAdventure());
     bindAccessibilityAction('menuDaily', () => scene.launchDailyChallenge());
     bindAccessibilityAction('menuScores', () => scene.ui.toggleMenuScoresPanel());
     bindAccessibilityAction('menuOptions', () => scene.ui.toggleMenuOptionsPanel());

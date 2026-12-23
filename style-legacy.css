@@ -1,0 +1,115 @@
+html.legacy.game-ready body {
+    background: #120818;
+}
+
+.legacy-coin {
+    position: absolute;
+    top: 2.2%;
+    right: 6%;
+    z-index: 2;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 2px solid #ffd45a;
+    border-radius: 10px;
+    background: rgb(20 9 31 / 0.82);
+    color: #ffffff;
+    font-family: var(--police-titre);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.legacy-coin[hidden] {
+    display: none;
+}
+
+.legacy-coin:focus-visible,
+.legacy-fenetre button:focus-visible {
+    outline: 3px solid #5ff2ff;
+    outline-offset: 2px;
+}
+
+.legacy-fenetre {
+    width: min(92vw, 400px);
+    max-height: min(92dvh, 760px);
+    margin: auto;
+    padding: 20px;
+    overflow-y: auto;
+    border: 2px solid #ffd45a;
+    border-radius: 12px;
+    background: #1a1026;
+    color: #ffffff;
+    font-family: var(--police-interface);
+    font-size: 16px;
+    line-height: 1.4;
+    touch-action: pan-y;
+}
+
+.legacy-fenetre::backdrop {
+    background: rgb(0 0 0 / 0.6);
+}
+
+.legacy-fenetre h2 {
+    margin-bottom: 16px;
+    color: #ffd45a;
+    font-family: var(--police-titre);
+    font-size: 18px;
+    font-weight: 400;
+    text-align: center;
+}
+
+.legacy-fenetre > p {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.legacy-fenetre button {
+    min-height: 48px;
+    padding: 6px 14px;
+    border: 2px solid #b39ddb;
+    border-radius: 8px;
+    background: #4a2a86;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.legacy-fenetre button:disabled {
+    border-color: transparent;
+    background: #2c2138;
+    color: #a79bb8;
+    cursor: default;
+}
+
+.legacy-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.legacy-actions button:first-child {
+    border-color: #ffd45a;
+    background: #8c1f3a;
+}
+
+.legacy-mondes {
+    margin-bottom: 16px;
+    list-style: none;
+}
+
+.legacy-mondes li {
+    display: grid;
+    gap: 6px;
+    padding: 12px 0;
+    border-top: 1px solid #3f2f58;
+}
+
+.legacy-mondes h3 {
+    color: #ffd45a;
+    font-size: 16px;
+}
+
+.legacy-mondes p {
+    color: #c9bfe0;
+    font-size: 14px;
+}

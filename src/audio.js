@@ -12,7 +12,15 @@ import {
     suspendAudio,
 } from './audioEngine.js';
 import { syncMusicVolume } from './audioMusic.js';
-import { playGameOver, playGround, playJump, playScore } from './audioSynthesis.js';
+import {
+    playAlert,
+    playGameOver,
+    playGround,
+    playJump,
+    playRiff,
+    playScore,
+    playWave,
+} from './audioSynthesis.js';
 
 export { getVolume, setVolume, isMuted, setMuted } from './audioVolume.js';
 export { isAudioAvailable, resumeAudio, suspendAudio };
@@ -54,6 +62,15 @@ export function playSound(soundName, score = 1) {
                 break;
             case SOUND.GROUND:
                 playGround(ctx);
+                break;
+            case SOUND.RIFF:
+                playRiff(ctx);
+                break;
+            case SOUND.ALERT:
+                playAlert(ctx);
+                break;
+            case SOUND.WAVE:
+                playWave(ctx);
                 break;
         }
     } catch {

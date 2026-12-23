@@ -1,0 +1,77 @@
+/** Boutons et fenêtres du mode aventure, en HTML par-dessus le canvas. */
+import { t } from '../i18n.js';
+
+const ECHAP_IGNORE_MS = 150;
+
+/** @param {string} balise @param {Record<string, any>} [proprietes] @param {(Node | string)[]} [enfants] */
+export function element(balise, proprietes = {}, enfants = []) {
+    const noeud = Object.assign(document.createElement(balise), proprietes);
+    noeud.append(...enfants);
+    return noeud;
+}
+
+function bouton(texte, action, className = '') {
+    const noeud = element('button', { type: 'button', textContent: texte, className });
+    noeud.addEventListener('click', (event) => {
+        event.stopPropagation();
+        action();
+    });
+    return noeud;
+}
+
+/** Bouton posé dans le coin du jeu : pause pendant une épreuve, passer pendant un film. */
+export function creerCommandes({ onPause, onPasser }) {
+    const pause = bouton('II', onPause, 'legacy-coin');
+    pause.setAttribute('aria-label', t('Pause'));
+    const passer = bouton(t('Passer'), onPasser, 'legacy-coin');
+    const conteneur = document.getElementById('game-container') ?? document.body;
+    conteneur.append(pause, passer);
+    const montrer = (/** @type {'pause' | 'passer' | null} */ nom) => {
+        pause.hidden = nom !== 'pause';
+        passer.hidden = nom !== 'passer';
+    };
+    montrer(null);
+    return {
+        montrer,
+        detruire() {
+            pause.remove();
+            passer.remove();
+        },
+    };
+}
+
+/**
+ * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, action: () => void }[], onEchap: () => void }} options
+ * La première action reçoit le focus : Espace ou Entrée la lance.
+ */
+export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
+    document.getElementById('legacy-fenetre')?.remove();
+    const fenetre = /** @type {HTMLDialogElement} */ (
+        element('dialog', { id: 'legacy-fenetre', className: 'legacy-fenetre' })
+    );
+    fenetre.setAttribute('aria-labelledby', 'legacy-titre');
+    const fermerPuis = (action) => () => {
+        fenetre.close();
+        fenetre.remove();
+        action();
+    };
+    const boutons = actions.map(({ texte, action }) => bouton(texte, fermerPuis(action)));
+    fenetre.append(
+        element('h2', { id: 'legacy-titre', textContent: titre }),
+        ...contenu,
+        element('div', { className: 'legacy-actions' }, boutons)
+    );
+    // Phaser écoute le clavier sur `window` : ces touches sont pour la fenêtre.
+    for (const type of ['keydown', 'keyup'])
+        fenetre.addEventListener(type, (event) => event.stopPropagation());
+    fenetre.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        // L'appui sur Échap qui ouvre la fenêtre ne doit pas la refermer.
+        if (performance.now() - ouverte > ECHAP_IGNORE_MS) fermerPuis(onEchap)();
+    });
+    document.body.append(fenetre);
+    const ouverte = performance.now();
+    fenetre.showModal();
+    boutons[0]?.focus();
+    return { fermer: () => fermerPuis(() => {})(), fermerPuis };
+}

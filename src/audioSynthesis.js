@@ -172,3 +172,27 @@ export function playGround(ctx) {
         delay: 0.02,
     });
 }
+
+/** Accord de puissance : fondamentale, quinte, octave. */
+export function playRiff(ctx) {
+    for (const freqAt of [110, 165, 220]) {
+        playTone(ctx, {
+            type: 'sawtooth',
+            freqAt,
+            freqRamp: freqAt * 0.97,
+            duration: 0.42,
+            peakGain: 0.13,
+        });
+    }
+    playNoise(ctx, { duration: 0.2, peakGain: 0.3, filterFreq: 900 });
+}
+
+export function playAlert(ctx) {
+    for (const delay of [0, 0.16, 0.32]) {
+        playTone(ctx, { type: 'square', freqAt: 880, duration: 0.07, peakGain: 0.07, delay });
+    }
+}
+
+export function playWave(ctx) {
+    playTone(ctx, { type: 'sawtooth', freqAt: 90, freqRamp: 320, duration: 0.3, peakGain: 0.1 });
+}

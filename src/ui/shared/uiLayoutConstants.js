@@ -100,7 +100,8 @@ export const GAME_OVER_TEXT_MAX_WIDTH = GAME_OVER_PANEL.w - 28;
 export const UI_LAYOUT = {
     scoreHud: 68,
     menu: {
-        title: 108,
+        title: 100,
+        adventureBtn: 148,
         difficulty: 200,
         start: 278,
         dailyBtn: 318,
@@ -169,6 +170,7 @@ export const UI_LAYOUT = {
 /** Coordonnées jeu (288×512) pour les tests e2e tactile / pointer. */
 export const TOUCH_TARGETS = Object.freeze({
     menuStart: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.start },
+    menuAdventure: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.adventureBtn },
     menuDaily: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.menu.dailyBtn },
     menuScores: { x: UI_LAYOUT.menu.scoresBtn, y: UI_LAYOUT.menu.menuRow },
     menuOptions: { x: UI_LAYOUT.menu.optionsBtn, y: UI_LAYOUT.menu.menuRow },

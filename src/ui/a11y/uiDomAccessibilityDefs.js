@@ -6,6 +6,7 @@ export const MENU_CONTROL_KEYS = Object.freeze([
     'menuDiffEasy',
     'menuDiffNormal',
     'menuDiffHard',
+    'menuAdventure',
     'menuStart',
     'menuDaily',
     'menuScores',

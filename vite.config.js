@@ -181,6 +181,8 @@ export default defineConfig(({ mode }) => {
                     'src/sceneTypes.js',
                     'src/tokensPage.js',
                     'src/testSeam/**',
+                    // Affichage de l'aventure : vérifié dans le navigateur (`e2e/adventure.spec.js`).
+                    'src/legacy/{LegacyScene,cinematiques,commandes,decors,dessins,obstacles,pinceaux,textures,vue}.js',
                 ],
                 reporter: ['text', 'html', 'lcov'],
                 thresholds: { lines: 94, functions: 91, branches: 82, statements: 94 },

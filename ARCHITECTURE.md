@@ -357,3 +357,21 @@ Versions et rôles des packages : [package.json](package.json). Lint, format, te
 ---
 
 Last updated: 2026-07-17
+
+## Mode aventure
+
+`src/adventure.js` endort `GameScene` et lance `LegacyScene`, chargée à la demande. Tout le reste vit dans `src/legacy/` :
+
+| Fichier | Rôle |
+| --- | --- |
+| `vols.js` | Une façon de voler par personnage : c'est ici qu'on règle les sensations |
+| `niveaux.js` | Mondes et épreuves, sous forme de données |
+| `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
+| `vue.js` | Affiche l'état, ne le modifie jamais |
+| `cinematiques.js` | Films sans dialogue, positions calculées selon le temps |
+| `dessins.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
+| `commandes.js` | Boutons et fenêtres HTML |
+
+Ajouter un monde demande un dessin, un décor, un obstacle, un vol et une entrée dans `niveaux.js`. `tests/legacyLogique.test.js` cherche alors un trajet sans choc dans les trois difficultés : une épreuve infranchissable fait échouer les tests.
+
+En développement (`npm run dev`), toutes les épreuves sont ouvertes. En ligne, le boss de Riffbec ouvre les autres mondes.

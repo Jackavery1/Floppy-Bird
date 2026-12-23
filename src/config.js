@@ -7,6 +7,10 @@ export const SOUND = Object.freeze({
     SCORE: 'score',
     GAME_OVER: 'gameover',
     GROUND: 'ground',
+    /** Mode aventure : note qui frappe, rayon annoncé, onde lancée. */
+    RIFF: 'riff',
+    ALERT: 'alert',
+    WAVE: 'wave',
 });
 
 export const DIFFICULTY = Object.freeze({
