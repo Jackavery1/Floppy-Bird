@@ -2,10 +2,11 @@ import { GAME_STATE } from './gameState.js';
 import { isResumeCountdownActive } from './resumeCountdown.js';
 import { resumeAudio, suspendAudio } from './audio.js';
 
-/** Même condition que `#landscape-hint` dans style.css. */
-const SIDEWAYS = '(orientation: landscape) and (pointer: coarse) and (max-height: 520px)';
-
-export const isPhoneSideways = (win = window) => Boolean(win.matchMedia?.(SIDEWAYS).matches);
+/** Le message « Tourne ton téléphone » cache-t-il le jeu ? style.css décide quand l'afficher. */
+export function isPhoneSideways(doc = document, win = window) {
+    const hint = doc.getElementById?.('landscape-hint');
+    return Boolean(hint) && win.getComputedStyle(hint).display !== 'none';
+}
 
 /**
  * Met la partie en pause quand le joueur quitte l'onglet, l'application ou la fenêtre, ou couche
@@ -31,5 +32,5 @@ export function initAutoPause(game, doc = document, win = doc.defaultView) {
     };
     doc.addEventListener?.('visibilitychange', onVisibility);
     win?.addEventListener?.('blur', pause);
-    win?.addEventListener?.('resize', () => isPhoneSideways(win) && pause());
+    win?.addEventListener?.('resize', () => isPhoneSideways(doc, win) && pause());
 }

@@ -16,7 +16,10 @@ test.describe('régressions tactiles', () => {
         page,
         context,
     }, testInfo) => {
-        test.skip(!isMobilePortraitProject(testInfo.project.name), 'mobile portrait uniquement');
+        test.skip(
+            testInfo.project.name !== 'chromium-mobile-portrait',
+            'mesure faite par le protocole de Chromium'
+        );
         await waitForGameReady(page);
         await startPlayingFromMenu(page, true);
         // Laisse retomber le saut de départ.

@@ -9,12 +9,13 @@ import { resumeAudio, suspendAudio } from '../src/audio.js';
 function setup(state) {
     const listeners = {};
     const doc = {
+        getElementById: () => ({}),
         visibilityState: 'visible',
         addEventListener: (type, fn) => (listeners[type] = fn),
     };
     const win = {
         addEventListener: (type, fn) => (listeners[type] = fn),
-        matchMedia: () => ({ matches: win.sideways }),
+        getComputedStyle: () => ({ display: win.sideways ? 'flex' : 'none' }),
         sideways: false,
     };
     const scene = { state, togglePause: vi.fn() };

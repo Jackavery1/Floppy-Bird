@@ -12,7 +12,7 @@ test.describe('défi entre amis', () => {
         await page.goto('./?score=%3Cimg%3E&mode=toString');
         await expect(page.locator('#ui-announcer')).toContainText('Menu principal');
         await expect(page.locator('#ui-announcer')).not.toContainText('ami');
-        await waitForGameReady(page);
+        await waitForGameReady(page, { hideLandscapeHint: true });
         await startPlayingFromMenu(page);
     });
 

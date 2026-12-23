@@ -11,7 +11,8 @@ test.describe('PWA hors ligne', () => {
             .toBe(true);
     });
 
-    test('charge le jeu hors ligne après precache', async ({ browser }) => {
+    test('charge le jeu hors ligne après precache', async ({ browser, browserName }) => {
+        test.skip(browserName === 'webkit', 'WebKit ne simule pas la coupure du réseau');
         // Precache (≤45s) + reload hors ligne + boot jeu : au-delà du timeout global 45s.
         test.setTimeout(120_000);
         const context = await browser.newContext();

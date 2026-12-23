@@ -33,7 +33,8 @@ test.describe('rotation en cours de partie', () => {
             testInfo.project.name !== 'chromium-mobile-portrait',
             'mobile portrait uniquement'
         );
-        await waitForGameReady(page);
+        // Message masqué : sinon le jeu se met en pause, ce que vérifie `adventure.spec.js`.
+        await waitForGameReady(page, { hideLandscapeHint: true });
         await startPlayingFromMenu(page, true);
         await expectGameState(page, 'playing');
         await assertRotationMidGame(page);
@@ -44,7 +45,8 @@ test.describe('rotation en cours de partie', () => {
             testInfo.project.name !== 'webkit-mobile-portrait',
             'WebKit mobile portrait uniquement'
         );
-        await waitForGameReady(page);
+        // Message masqué : sinon le jeu se met en pause, ce que vérifie `adventure.spec.js`.
+        await waitForGameReady(page, { hideLandscapeHint: true });
         await startPlayingFromMenu(page, true);
         await expectGameState(page, 'playing');
         await assertRotationMidGame(page);
