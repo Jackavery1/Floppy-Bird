@@ -2,9 +2,11 @@
 import { GAME_CONFIG } from '../config.js';
 import { sceneCameraShake } from '../motion.js';
 import { creerDecor } from './decors.js';
-import { avancement, HAUTEUR_RAYON, LARGEUR_OBSTACLE, PV_BOSS, RAYON_ALERTE } from './logique.js';
-import { NIVEAUX } from './niveaux.js';
+import { BOSS } from './boss.js';
+import { avancement, LARGEUR_OBSTACLE, vitesseDe } from './logique.js';
+import { MONDES, NIVEAUX } from './niveaux.js';
 import { SOL_Y, ventA, VOLS } from './vols.js';
+import { creerVueAttaques } from './vueAttaques.js';
 
 const L = GAME_CONFIG.width;
 const H = GAME_CONFIG.height;
@@ -23,6 +25,9 @@ const COUCHE = {
 /** Agrandissement des personnages, dessinés sur 28 pixels. */
 const TAILLE = 1.25;
 const CONSIGNE_PAS = 60 * 4;
+/** Force du gris au départ : le monde reste reconnaissable. */
+const ETEINT = 0.8;
+const RELAIS_PAS = 60 * 2.5;
 const POLICE = '"Press Start 2P"';
 /** Ce qui flotte dans l'air de chaque monde, en pixels par pas. */
 const AMBIANCES = {
@@ -32,6 +37,11 @@ const AMBIANCES = {
     boulonbat: { couleur: 0xffcf5a, nombre: 14, vx: -1.2, vy: 1.2 },
     accordillo: { couleur: 0xffe3b0, nombre: 24, vx: -3.4, vy: 0.1 },
     theremite: { couleur: 0xc9f26b, nombre: 16, vx: -0.6, vy: -0.3 },
+    xylofaon: { couleur: 0xfff6cf, nombre: 18, vx: -0.8, vy: 0.4 },
+    cornemouette: { couleur: 0xffffff, nombre: 20, vx: -4.2, vy: 0.2 },
+    contrebasset: { couleur: 0xffe59a, nombre: 14, vx: -0.4, vy: 0.3 },
+    metrognome: { couleur: 0xf0c052, nombre: 12, vx: -0.7, vy: -0.4 },
+    silence: { couleur: 0x8f7bff, nombre: 30, vx: -1.6, vy: -0.5 },
 };
 
 const modulo = (valeur, max) => ((valeur % max) + max) % max;
@@ -39,7 +49,7 @@ const modulo = (valeur, max) => ((valeur % max) + max) % max;
 /** @param {any} scene @param {ReturnType<typeof import('./logique.js').creerPartie>} etat */
 export function creerVue(scene, etat) {
     const { niveau } = etat;
-    const { monde } = niveau;
+    const monde = niveau.decor ?? niveau.monde;
     const objets = [];
     const garder = (objet, couche) => {
         objets.push(objet);
@@ -91,15 +101,19 @@ export function creerVue(scene, etat) {
     });
     const notes = etat.notes.map((note) => ({ note, objet: image('note', 0, 0, COUCHE.note) }));
 
-    const boss = etat.boss ? image('larsen', 0, 0, COUCHE.boss) : null;
-    const attaques = garder(scene.add.graphics(), COUCHE.tir);
-    const projectiles = Array.from({ length: 6 }, () => image('vinyle', 0, 0, COUCHE.tir));
+    const boss = etat.boss ? image(`boss-${etat.boss.id}`, 0, 0, COUCHE.boss) : null;
+    const dessinerAttaques = creerVueAttaques(etat, {
+        graphique: garder(scene.add.graphics(), COUCHE.tir),
+        image: (cle) => image(cle, 0, 0, COUCHE.tir),
+    });
 
-    const oiseau = image(monde === 'riffbec' ? 'riffbec-milieu' : monde, 0, 0, COUCHE.oiseau);
+    const oiseau = image(etat.monde, 0, 0, COUCHE.oiseau);
     oiseau.setScale(TAILLE);
     const eclats = Array.from({ length: 14 }, () => image('pixel', 0, 0, COUCHE.oiseau + 1));
     let eclat = null;
 
+    // Un voile sous les compteurs : ils restent lisibles devant les orgues dorées.
+    garder(scene.add.rectangle(L / 2, 21, L, 50, 0x0b0710, 0.55), COUCHE.hud - 1);
     const coeurs = Array.from({ length: etat.coeursMax }, (_, i) =>
         image('coeur', 18 + i * 17, 20, COUCHE.hud)
     );
@@ -107,9 +121,10 @@ export function creerVue(scene, etat) {
     if (!etat.boss) image('note', L / 2 - 34, 34, COUCHE.hud).setScale(0.7);
     const compteur = etat.boss ? null : texte(L / 2, 34, '', 8, COUCHE.hud);
     if (etat.boss) texte(L / 2, 38, niveau.titre, 10, COUCHE.hud);
-    const premiere = NIVEAUX.find((autre) => autre.monde === monde) === niveau;
+    const premiere = NIVEAUX.find((autre) => autre.monde === niveau.monde) === niveau;
+    let messageJusqua = CONSIGNE_PAS;
     const titre = texte(L / 2, 104, niveau.titre, 13);
-    const consigne = texte(L / 2, 142, premiere ? VOLS[niveau.vol].consigne : '', 9);
+    const consigne = texte(L / 2, 142, premiere ? VOLS[etat.vol].consigne : '', 9);
 
     /** @param {number} x @param {number} y @param {number} couleur */
     function eclater(x, y, couleur) {
@@ -122,54 +137,35 @@ export function creerVue(scene, etat) {
         oiseau.setPosition(x, etat.fini ? y : y + vy * reste * 0.9);
         oiseau.setAlpha(etat.invincible > 0 && etat.temps % 10 < 5 && !etat.fini ? 0.35 : 1);
         const depuis = etat.temps - dernierAppui;
-        if (monde === 'riffbec') {
+        if (etat.monde === 'riffbec') {
             const aile = depuis < 5 ? 'haut' : depuis < 12 ? 'bas' : 'milieu';
-            oiseau.setTexture(`lg-riffbec-${aile}`);
+            oiseau.setTexture(`lg-riffbec-${aile}`).setScale(TAILLE);
         } else {
-            // Les autres s'étirent quand on appuie.
+            // Les autres s'étirent quand on appuie ; la cornemuse, elle, gonfle.
             const ressort = depuis < 14 ? Math.sin((depuis / 14) * Math.PI) * 0.22 : 0;
-            oiseau.setScale(TAILLE - ressort * 0.6, TAILLE + ressort);
+            const gonfle = (etat.oiseau.air ?? 0) * 0.011;
+            oiseau.setTexture(`lg-${etat.monde}`);
+            oiseau.setScale(TAILLE - ressort * 0.6 + gonfle, TAILLE + ressort + gonfle);
         }
-        if (niveau.vol === 'rebond') oiseau.setRotation(etat.temps * 0.16);
+        oiseau.setFlipY(etat.vol === 'inverse' && etat.oiseau.sens < 0);
+        if (etat.vol === 'rebond') oiseau.setRotation(etat.temps * 0.16);
         else oiseau.setRotation(Math.max(-0.45, Math.min(0.8, vy * 0.055)));
     }
 
-    function dessinerAttaques() {
-        attaques.clear();
-        let libre = 0;
-        for (const tir of etat.tirs) {
-            if (tir.type === 'rayon') {
-                const y = tir.y - HAUTEUR_RAYON / 2;
-                if (tir.age < RAYON_ALERTE) {
-                    const force = 0.12 + 0.2 * ((tir.age % 16) / 16);
-                    attaques.fillStyle(0xff3d5e, force).fillRect(0, y, L, HAUTEUR_RAYON);
-                    attaques.fillStyle(0xff3d5e, 0.9).fillRect(0, y, L, 2);
-                    attaques.fillRect(0, y + HAUTEUR_RAYON - 2, L, 2);
-                } else {
-                    attaques.fillStyle(0x6b5cff, 1).fillRect(0, y, L, HAUTEUR_RAYON);
-                    attaques.fillStyle(0xefeaff, 1).fillRect(0, y + 9, L, HAUTEUR_RAYON - 18);
-                }
-            } else if (tir.type === 'onde') {
-                for (let y = 0; y < SOL_Y; y += 8) {
-                    if (Math.abs(y + 4 - tir.y) < tir.ecart / 2) continue;
-                    const x = tir.x + 4 * Math.sin(y * 0.09 + etat.temps * 0.3);
-                    attaques.fillStyle(0x6b5cff, 1).fillRect(x - 1, y, 14, 8);
-                    attaques.fillStyle(0xefeaff, 1).fillRect(x + 3, y, 6, 8);
-                }
-            } else if (libre < projectiles.length) {
-                const objet = projectiles[libre++];
-                objet.setTexture(tir.type === 'note' ? 'lg-note' : 'lg-vinyle').setVisible(true);
-                objet.setScale(tir.type === 'note' ? 1.7 + 0.2 * Math.sin(etat.temps * 0.2) : 1);
-                objet.setPosition(tir.x, tir.y);
-                objet.setRotation(tir.type === 'note' ? 0 : -etat.temps * 0.2);
-            }
-        }
-        for (; libre < projectiles.length; libre++) projectiles[libre].setVisible(false);
+    /** Une ouverture entre deux colonnes, ou un bloc qui tient au sol, au plafond ou en l'air. */
+    function placer({ obstacle: { y, ecart }, haut, bas }, x) {
+        const visible = x > -LARGEUR_OBSTACLE - 4 && x < L + 4;
+        const [dessus, dessous] = [y - ecart / 2, y + ecart / 2];
+        const auPlafond = niveau.blocs && dessus <= 0;
+        haut.setVisible(visible && (!niveau.blocs || auPlafond));
+        haut.setPosition(x, auPlafond ? dessous : dessus);
+        bas.setVisible(visible && !auPlafond).setPosition(x, niveau.blocs ? dessus : dessous);
+        if (niveau.blocs) bas.setCrop(0, 0, LARGEUR_OBSTACLE, ecart);
     }
 
     function dessinerJauge() {
         jauge.clear();
-        const part = etat.boss ? etat.boss.pv / PV_BOSS : avancement(etat);
+        const part = etat.boss ? etat.boss.pv / BOSS[etat.boss.id].pv : avancement(etat);
         const [x, y, l] = etat.boss ? [84, 18, 144] : [94, 17, 124];
         jauge.fillStyle(0x14091f, 1).fillRect(x - 2, y - 2, l + 4, 11);
         jauge.fillStyle(0x4a3f55, 1).fillRect(x, y, l, 7);
@@ -181,25 +177,20 @@ export function creerVue(scene, etat) {
     /** @param {number} [reste] fraction de pas écoulée, pour un défilement régulier à 120 Hz */
     function dessiner(reste = 0) {
         const part = avancement(etat);
-        eteint.setAlpha(1 - part);
-        sols[1].setAlpha(1 - part);
-        const vitesse = etat.boss ? 2.4 : niveau.vitesse * etat.reglage.vitesse;
+        eteint.setAlpha((1 - part) * ETEINT);
+        sols[1].setAlpha((1 - part) * ETEINT);
+        const vitesse = vitesseDe(etat);
         const elan = etat.fini ? 0 : reste * vitesse;
         const distance = (etat.boss ? etat.temps * vitesse : etat.distance) + elan;
         reperes.forEach((repere, i) => repere.setX(modulo(i * 48 - distance, L + 48) - 24));
-        for (const { obstacle, haut, bas } of obstacles) {
-            const x = obstacle.x - distance;
-            const visible = x > -LARGEUR_OBSTACLE - 4 && x < L + 4;
-            haut.setVisible(visible).setPosition(x, obstacle.y - obstacle.ecart / 2);
-            bas.setVisible(visible).setPosition(x, obstacle.y + obstacle.ecart / 2);
-        }
+        obstacles.forEach((colonne) => placer(colonne, colonne.obstacle.x - distance));
         for (const { note, objet } of notes) {
             const x = note.x - distance;
             objet.setVisible(!note.prise && x > -20 && x < L + 20);
             objet.setPosition(x, note.y + 3 * Math.sin(etat.temps * 0.08 + note.x));
         }
         for (const flocon of flocons) {
-            const vent = monde === 'hurlotte' ? ventA(etat.temps) * 22 : 0;
+            const vent = etat.vol === 'blizzard' ? ventA(etat.temps) * 22 : 0;
             flocon.x = modulo(flocon.x + ambiance.vx, L);
             flocon.y = modulo(flocon.y + ambiance.vy + vent, SOL_Y);
         }
@@ -213,7 +204,7 @@ export function creerVue(scene, etat) {
         dessinerAttaques();
         dessinerOiseau(reste);
         dessinerJauge();
-        const reveil = Math.min(1, Math.max(0, (CONSIGNE_PAS - etat.temps) / 30));
+        const reveil = Math.min(1, Math.max(0, (messageJusqua - etat.temps) / 30));
         titre.setAlpha(reveil);
         consigne.setAlpha(reveil);
         const age = eclat ? (etat.temps - eclat.debut) / 26 : 1;
@@ -236,6 +227,10 @@ export function creerVue(scene, etat) {
             if (nom === 'blessure') {
                 eclater(x, y, 0xff3d5e);
                 sceneCameraShake(scene.cameras.main, 160, 0.012);
+            } else if (nom === 'relais') {
+                titre.setText(MONDES[etat.monde].nom);
+                consigne.setText(VOLS[etat.vol].consigne);
+                messageJusqua = etat.temps + RELAIS_PAS;
             } else if (nom === 'note') eclater(x + 10, y, 0xffd45a);
             else if (nom === 'riff') {
                 eclater(etat.boss.x, etat.boss.y, 0xffd45a);

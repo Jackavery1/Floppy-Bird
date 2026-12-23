@@ -1,85 +1,18 @@
-/* eslint max-lines: off -- des dessins et des plans, pas de la logique */
+/* eslint max-lines: off -- des plans, pas de la logique */
 /**
  * Cinématiques sans dialogue. Chaque plan place ses objets puis les anime selon le temps écoulé :
  * aucune position ne dépend du nombre d'images par seconde.
  */
 import { playMusic, stopMusic } from '../audio.js';
-import { GAME_CONFIG } from '../config.js';
 import { t } from '../i18n.js';
-import { creerDecor } from './decors.js';
+import { borner, entre, H, L, melange, outils, respirer } from './filmOutils.js';
+import { FINALE, PASSAGES } from './filmsPassage.js';
 import { SOL_Y } from './vols.js';
 
-const L = GAME_CONFIG.width;
-const H = GAME_CONFIG.height;
 const FONDU_MS = 260;
 const ELEVES = ['hurlotte', 'riffbec', 'boulonbat', 'orguepe', 'grondin', 'escarbille'];
 
-const borner = (v) => Math.min(1, Math.max(0, v));
-/** Part accomplie entre `debut` et `fin`, adoucie. */
-const entre = (p, debut, fin) => {
-    const x = borner((p - debut) / (fin - debut));
-    return x * x * (3 - 2 * x);
-};
-const melange = (a, b, x) => a + (b - a) * x;
-
-/** @typedef {{ duree: number, legende: string, creer: (o: ReturnType<typeof outils>) => (p: number, ms: number) => void }} Plan */
-
-/** Objets d'un plan, retirés ensemble à la fin. */
-function outils(scene) {
-    const objets = [];
-    const garder = (objet) => {
-        objets.push(objet);
-        return objet;
-    };
-    const image = (cle, x, y, echelle = 1) =>
-        garder(scene.add.image(x, y, `lg-${cle}`)).setScale(echelle);
-    return {
-        image,
-        decor(nom, gris = false) {
-            creerDecor(scene, nom);
-            return image(`decor-${nom}${gris ? '-gris' : ''}`, L / 2, H / 2);
-        },
-        /** Les élèves, posés au sol. */
-        eleves: (y = SOL_Y - 14) =>
-            ELEVES.map((nom, i) => image(nom, 26 + i * 47, y, 1.5).setData('y', y)),
-        colonne(x, y, ecart) {
-            const haut = image('obstacle-pilier', x, y - ecart / 2)
-                .setOrigin(0.5, 1)
-                .setFlipY(true);
-            const bas = image('obstacle-pilier', x, y + ecart / 2).setOrigin(0.5, 0);
-            return [haut, bas];
-        },
-        forme: () => garder(scene.add.graphics()),
-        texte: (x, y, contenu, taille, couleur = '#fdd835') =>
-            garder(
-                scene.add.text(x, y, contenu, {
-                    fontFamily: '"Press Start 2P"',
-                    fontSize: `${taille}px`,
-                    color: couleur,
-                    stroke: '#14091f',
-                    strokeThickness: Math.round(taille / 3),
-                    align: 'center',
-                    wordWrap: { width: L - 24 },
-                })
-            ).setOrigin(0.5),
-        eclat(x, y, couleur = 0xfff0b8) {
-            const points = Array.from({ length: 10 }, () => image('pixel', x, y).setTint(couleur));
-            return (part) =>
-                points.forEach((point, i) => {
-                    const angle = (i * Math.PI) / 5;
-                    const loin = 8 + 34 * part;
-                    point.setPosition(x + loin * Math.cos(angle), y + loin * Math.sin(angle));
-                    point.setAlpha(part > 0 && part < 1 ? 1 - part : 0);
-                });
-        },
-        vider: () => objets.splice(0).forEach((objet) => objet.destroy()),
-    };
-}
-
-const respirer = (eleves, ms, force = 3) =>
-    eleves.forEach((eleve, i) =>
-        eleve.setY(eleve.getData('y') - Math.abs(Math.sin(ms / 170 + i * 1.3)) * force)
-    );
+/** @typedef {import('./filmOutils.js').Plan} Plan */
 
 /** @type {Plan} */
 const DEMONSTRATION = {
@@ -278,8 +211,12 @@ const DEPART = {
             ['orguepe', 214, 306],
             ['grondin', 52, 366],
             ['escarbille', 232, 220],
-            ['theremite', 150, 384],
-            ['accordillo', 238, 392],
+            ['theremite', 150, 372],
+            ['accordillo', 238, 388],
+            ['xylofaon', 42, 430],
+            ['cornemouette', 96, 418],
+            ['contrebasset', 206, 436],
+            ['metrognome', 150, 442],
         ].map(([nom, x, y], i) => ({ objet: o.image(nom, x, y, 1.2), x, y, i }));
         const riffbec = o.image('riffbec-milieu', 0, 0);
         const baguette = o.image('baguette', 0, 0, 1.6).setOrigin(0.1, 0.5);
@@ -299,7 +236,7 @@ const DEPART = {
             baguette.setPosition(prise ? x + 13 * taille : L / 2, prise ? y : SOL_Y - 12);
             baguette.setRotation(prise ? -0.7 : -0.5);
             for (const { objet, x: x1, y: y1, i } of groupe) {
-                const arrive = entre(p, 0.26 + i * 0.03, 0.5 + i * 0.03);
+                const arrive = entre(p, 0.26 + i * 0.02, 0.5 + i * 0.02);
                 objet.setPosition(x1, melange(H + 40, y1, arrive) + 5 * Math.sin(ms / 230 + i));
             }
             const montre = entre(p, 0.48, 0.58);
@@ -309,52 +246,11 @@ const DEPART = {
     },
 };
 
-/** @type {Plan} */
-const DELIVRANCE = {
-    duree: 5600,
-    legende: t('La salle retrouve ses couleurs. Le groupe est réuni, le Silence s’enfuit.'),
-    creer(o) {
-        o.decor('riffbec', true);
-        const salle = o.decor('riffbec');
-        const masse = o.image('silence', 0, 0);
-        const regard = o.image('regard', 0, 0);
-        const confettis = Array.from({ length: 34 }, (_, i) =>
-            o.image('pixel', 0, 0).setTint([0xff4d6d, 0xffd45a, 0x5ff2ff, 0xc9f26b][i % 4])
-        );
-        const groupe = ELEVES.concat('theremite', 'accordillo').map((nom, i) => ({
-            objet: o.image(nom, 0, 0, nom === 'riffbec' ? 2 : 1.3),
-            x: nom === 'riffbec' ? 144 : [38, 0, 246, 92, 196, 250, 40, 146][i],
-            y: nom === 'riffbec' ? 330 : [330, 0, 330, 400, 400, 250, 250, 420][i],
-            i,
-        }));
-        const texte = o.texte(L / 2, 96, t('LES MONDES S’OUVRENT'), 15);
-        return (p, ms) => {
-            salle.setAlpha(entre(p, 0.05, 0.3));
-            const fuite = entre(p, 0.05, 0.42);
-            masse
-                .setPosition(melange(190, 330, fuite), melange(170, -70, fuite))
-                .setScale(1 - fuite / 2);
-            regard.setPosition(masse.x, masse.y).setScale(1 - fuite / 2);
-            for (const { objet, x, y, i } of groupe) {
-                const cote = x < L / 2 ? -40 : L + 40;
-                const arrive = entre(p, 0.2 + i * 0.03, 0.42 + i * 0.03);
-                const saut = Math.abs(Math.sin(ms / 200 + i)) * 14;
-                objet.setPosition(melange(cote, x, arrive), y - saut);
-            }
-            confettis.forEach((c, i) => {
-                const vie = (ms / 2600 + i * 0.137) % 1;
-                c.setPosition((i * 61) % L, vie * SOL_Y).setRotation(ms / 200 + i);
-                c.setAlpha(entre(p, 0.3, 0.4) * (1 - vie));
-            });
-            texte.setAlpha(entre(p, 0.45, 0.55));
-        };
-    },
-};
-
 /** @type {Record<string, Plan[]>} */
 export const CINEMATIQUES = {
     ouverture: [DEMONSTRATION, VANTARDISE, ESSAIS, SILENCE, ENLEVEMENT, DEPART],
-    delivrance: [DELIVRANCE],
+    ...PASSAGES,
+    final: FINALE,
 };
 
 /**
@@ -379,7 +275,7 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
         index++;
         ms = 0;
         if (index >= plans.length) return finir();
-        animer = plans[index].creer(o);
+        animer = plans[index].creer(o, scene);
         animer(0, 0);
         onPlan?.(plans[index]);
     };

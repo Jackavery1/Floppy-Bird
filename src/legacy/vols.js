@@ -17,6 +17,13 @@ const GRAVITE_REBOND = 0.42;
 const PETIT_REBOND = -6.4;
 const GRAND_REBOND = -14.6;
 
+/** Les lames du xylophone : l'oiseau monte de l'une à l'autre. */
+const LAMES = 9;
+const HAUT_LAME = 50;
+const lameY = (rang) => SOL_Y - 22 - rang * HAUT_LAME;
+const GLISSE_PAS = 34;
+const SOUFFLE_MAX = 46;
+
 /** Le vent pousse vers le haut puis vers le bas ; la neige du décor montre son sens. */
 export const ventA = (temps) => 0.17 * Math.sin(temps * 0.021);
 
@@ -87,6 +94,57 @@ export const VOLS = {
             }
             if (!tenu) o.replonge = true;
             o.vy = tenu && o.replonge ? Math.max(o.vy, 9) : Math.min(o.vy + GRAVITE_REBOND, 12);
+        },
+    },
+    echelle: {
+        consigne: t('Un appui, une note plus haut. Attends pour redescendre'),
+        solSur: true,
+        piloter(o, { appui }) {
+            o.rang ??= 4;
+            o.glisse = (o.glisse ?? 0) + 1;
+            if (appui) {
+                o.rang = Math.min(LAMES - 1, o.rang + 1);
+                o.glisse = 0;
+            } else if (o.glisse >= GLISSE_PAS) {
+                o.rang = Math.max(0, o.rang - 1);
+                o.glisse = 0;
+            }
+            o.vy = (lameY(o.rang) - o.y) * 0.24;
+        },
+    },
+    souffle: {
+        consigne: t('Maintiens pour te gonfler, relâche pour jaillir'),
+        solSur: true,
+        piloter(o, { tenu }) {
+            o.air ??= 0;
+            if (tenu) {
+                o.air = Math.min(SOUFFLE_MAX, o.air + 1);
+                o.vy = Math.min(o.vy + 0.2, 1.5);
+                return;
+            }
+            if (o.air > 0) {
+                o.vy = -3.4 - o.air * 0.15;
+                o.air = 0;
+            }
+            o.vy = Math.min(o.vy + 0.3, 6);
+        },
+    },
+    inverse: {
+        consigne: t('Appuie pour tomber dans l’autre sens'),
+        solSur: true,
+        piloter(o, { appui }) {
+            o.sens ??= 1;
+            if (appui) o.sens = -o.sens;
+            o.vy = Math.max(-7.5, Math.min(7.5, o.vy + 0.52 * o.sens));
+        },
+    },
+    metronome: {
+        consigne: t('Il balance tout seul : maintiens pour l’arrêter'),
+        solSur: true,
+        piloter(o, { tenu }) {
+            o.battement ??= 0;
+            if (!tenu) o.battement += 0.045;
+            o.vy = 236 + 200 * Math.sin(o.battement) - o.y;
         },
     },
 };

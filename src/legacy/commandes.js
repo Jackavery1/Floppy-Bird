@@ -41,8 +41,8 @@ export function creerCommandes({ onPause, onPasser }) {
 }
 
 /**
- * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, action: () => void }[], onEchap: () => void }} options
- * La première action reçoit le focus : Espace ou Entrée la lance.
+ * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, action: () => void, bloque?: boolean, faite?: boolean }[], onEchap: () => void }} options
+ * La première action encore à faire reçoit le focus : Espace ou Entrée la lance.
  */
 export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
     document.getElementById('legacy-fenetre')?.remove();
@@ -55,7 +55,9 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
         fenetre.remove();
         action();
     };
-    const boutons = actions.map(({ texte, action }) => bouton(texte, fermerPuis(action)));
+    const boutons = actions.map(({ texte, action, bloque = false }) =>
+        Object.assign(bouton(texte, fermerPuis(action)), { disabled: bloque })
+    );
     fenetre.append(
         element('h2', { id: 'legacy-titre', textContent: titre }),
         ...contenu,
@@ -72,6 +74,7 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
     document.body.append(fenetre);
     const ouverte = performance.now();
     fenetre.showModal();
-    boutons[0]?.focus();
+    const prochain = actions.findIndex(({ bloque, faite }) => !bloque && !faite);
+    boutons[Math.max(0, prochain)]?.focus();
     return { fermer: () => fermerPuis(() => {})(), fermerPuis };
 }

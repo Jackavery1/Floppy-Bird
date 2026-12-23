@@ -2,17 +2,18 @@
 import { noteStorageWriteFailure } from '../storageFail.js';
 import { STORAGE_KEYS } from '../storageKeys.js';
 
-/** @returns {{ vue: boolean, gagnes: string[], notes: Record<string, number> }} */
+/** @returns {{ vue: boolean, gagnes: string[], passees: string[], notes: Record<string, number> }} */
 export function lireProgression() {
     try {
         const lu = JSON.parse(localStorage.getItem(STORAGE_KEYS.legacy) ?? '{}') ?? {};
         return {
             vue: lu.vue === true,
             gagnes: Array.isArray(lu.gagnes) ? lu.gagnes : [],
+            passees: Array.isArray(lu.passees) ? lu.passees : [],
             notes: lu.notes && typeof lu.notes === 'object' ? lu.notes : {},
         };
     } catch {
-        return { vue: false, gagnes: [], notes: {} };
+        return { vue: false, gagnes: [], passees: [], notes: {} };
     }
 }
 
@@ -30,10 +31,16 @@ export function marquerIntroVue() {
 
 /** @param {string} id @param {number} notes notes attrapées pendant l'épreuve */
 export function marquerGagne(id, notes) {
-    const { vue, gagnes, notes: records } = lireProgression();
+    const progression = lireProgression();
     enregistrer({
-        vue,
-        gagnes: [...new Set([...gagnes, id])],
-        notes: { ...records, [id]: Math.max(notes, records[id] ?? 0) },
+        ...progression,
+        gagnes: [...new Set([...progression.gagnes, id])],
+        notes: { ...progression.notes, [id]: Math.max(notes, progression.notes[id] ?? 0) },
     });
+}
+
+/** Épreuve passée après plusieurs échecs : la suite s'ouvre, sans étoile. @param {string} id */
+export function marquerPassee(id) {
+    const progression = lireProgression();
+    enregistrer({ ...progression, passees: [...new Set([...progression.passees, id])] });
 }

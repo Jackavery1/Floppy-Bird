@@ -125,6 +125,52 @@ const OBSTACLES = {
         disque(c, '#ff5c93', 22, 4, 4);
         disque(c, '#ffd45a', 22, 4, 1);
     },
+    xylofaon(c) {
+        contour(c, '#2a140c', '#7a4a2a', 9, 0, 26, HAUT_OBSTACLE);
+        for (let y = 24; y < HAUT_OBSTACLE; y += 26) bloc(c, '#5a3218', 13 + (y % 3) * 4, y, 8, 2);
+        const couleurs = ['#ff4d6d', '#ffab2e', '#ffd45a', '#5fd38a', '#4db8ff', '#8f7bff'];
+        for (let i = 0; i * 13 < HAUT_OBSTACLE; i++) {
+            contour(c, '#2a140c', couleurs[i % 6], 2, i * 13, 40, 9);
+            bloc(c, '#ffffff', 5, i * 13 + 2, 10, 2);
+        }
+    },
+    cornemouette(c) {
+        const des = semer(21);
+        for (let y = 0; y < HAUT_OBSTACLE; y += 12) {
+            const retrait = y ? des(0, 4) : 0;
+            contour(c, '#1f2c33', '#5d7078', retrait, y, 44 - retrait - (y ? des(0, 4) : 0), 13);
+            bloc(c, '#83969c', retrait + 4, y + 3, des(8, 20), 2);
+            bloc(c, '#44565d', des(14, 28), y + 8, des(5, 12), 2);
+        }
+        bloc(c, '#4f9a4a', 0, 0, 44, 6);
+        for (let x = 1; x < 44; x += 6) bloc(c, '#79c25c', x, 0, 3, 9);
+    },
+    contrebasset(c) {
+        contour(c, '#3b0a14', '#8e1f33', 4, 0, 36, HAUT_OBSTACLE);
+        for (const x of [9, 17, 25, 33]) {
+            bloc(c, '#b8354a', x, 0, 3, HAUT_OBSTACLE);
+            bloc(c, '#5f1222', x + 4, 0, 2, HAUT_OBSTACLE);
+        }
+        contour(c, '#5c3a10', '#e0b04a', 0, 0, 44, 11);
+        bloc(c, '#fff0b8', 3, 3, 38, 2);
+        for (let x = 2; x < 44; x += 6) bloc(c, '#e0b04a', x, 11, 3, 6);
+    },
+    metrognome(c) {
+        contour(c, '#1a1020', '#6a4a2c', 14, 0, 16, HAUT_OBSTACLE);
+        bloc(c, '#8f6a42', 17, 0, 3, HAUT_OBSTACLE);
+        for (let y = 48; y < HAUT_OBSTACLE; y += 46) {
+            for (let a = 0; a < 8; a++) {
+                const angle = (a * Math.PI) / 4;
+                const [x, z] = [22 + 17 * Math.cos(angle), y + 17 * Math.sin(angle)];
+                disque(c, '#b9822e', Math.round(x), Math.round(z), 4);
+            }
+            disque(c, '#b9822e', 22, y, 16);
+            disque(c, '#f0c052', 22, y, 13);
+            disque(c, '#6a4a2c', 22, y, 5);
+        }
+        contour(c, '#1a1020', '#d9a441', 0, 0, 44, 20);
+        bloc(c, '#ffe59a', 4, 4, 36, 3);
+    },
     pilier(c) {
         contour(c, '#362a57', '#5b4a86', 5, 0, 34, HAUT_OBSTACLE);
         bloc(c, '#8a75bd', 10, 0, 4, HAUT_OBSTACLE);

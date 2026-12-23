@@ -92,24 +92,52 @@ html.legacy.game-ready body {
     background: #8c1f3a;
 }
 
-.legacy-mondes {
-    margin-bottom: 16px;
-    list-style: none;
-}
-
-.legacy-mondes li {
+.legacy-grille {
     display: grid;
-    gap: 6px;
-    padding: 12px 0;
-    border-top: 1px solid #3f2f58;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
 }
 
-.legacy-mondes h3 {
+.legacy-grille button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 92px;
+    padding: 8px 2px;
+    background: #2f1d52;
+    font-size: 13px;
+}
+
+.legacy-grille button:last-child {
+    grid-column: 1 / -1;
+    background: #0b0912;
+}
+
+.legacy-grille canvas,
+.legacy-portrait canvas {
+    height: 40px;
+    image-rendering: pixelated;
+}
+
+.legacy-grille button:disabled canvas {
+    filter: brightness(0);
+}
+
+.legacy-grille small {
+    min-height: 1.2em;
     color: #ffd45a;
-    font-size: 16px;
+    font-size: 12px;
 }
 
-.legacy-mondes p {
-    color: #c9bfe0;
-    font-size: 14px;
+.legacy-portrait {
+    display: grid;
+    justify-items: center;
+    margin-bottom: 12px;
+}
+
+.legacy-portrait canvas {
+    height: 64px;
 }

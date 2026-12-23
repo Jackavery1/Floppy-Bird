@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { launchAdventure, leaveAdventure } from '../src/adventure.js';
-import { lireProgression, marquerGagne, marquerIntroVue } from '../src/legacy/progression.js';
+import {
+    lireProgression,
+    marquerGagne,
+    marquerIntroVue,
+    marquerPassee,
+} from '../src/legacy/progression.js';
 import { STORAGE_KEYS } from '../src/storageKeys.js';
 
 vi.mock('../src/sceneFlow.js', () => ({ showMenu: vi.fn() }));
@@ -19,9 +24,12 @@ describe('progression du mode aventure', () => {
         marquerIntroVue();
         marquerGagne('riffbec-1', 12);
         marquerGagne('riffbec-1', 5);
+        marquerPassee('riffbec-2');
+        marquerPassee('riffbec-2');
         expect(lireProgression()).toEqual({
             vue: true,
             gagnes: ['riffbec-1'],
+            passees: ['riffbec-2'],
             notes: { 'riffbec-1': 12 },
         });
     });
@@ -29,7 +37,7 @@ describe('progression du mode aventure', () => {
     it('repart de zéro si la sauvegarde est illisible', () => {
         for (const abime of ['{', '3', 'null', '{"gagnes":4,"notes":1}']) {
             localStorage.setItem(STORAGE_KEYS.legacy, abime);
-            expect(lireProgression()).toEqual({ vue: false, gagnes: [], notes: {} });
+            expect(lireProgression()).toEqual({ vue: false, gagnes: [], passees: [], notes: {} });
         }
     });
 });

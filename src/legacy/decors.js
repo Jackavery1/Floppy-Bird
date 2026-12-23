@@ -261,6 +261,170 @@ const DECORS = {
             }
         },
     },
+    xylofaon: {
+        sol: '#2c5a36',
+        bord: '#8fdc6a',
+        dessiner(c) {
+            bandes(c, ['#8fd3c8', '#a8dfb8', '#c4e8a4', '#9ccf86', '#6fae6c']);
+            disque(c, '#fff6cf', 216, 92, 26);
+            relief(c, '#5b9a63', 330, 16, 40, 1);
+            const des = semer(17);
+            for (const [couleur, tronc, base] of [
+                ['#3f7d50', '#5a4632', 26],
+                ['#2c5f3e', '#46341f', 0],
+            ]) {
+                for (let x = -14 + base; x < L; x += 62) {
+                    const y = 270 + des(-20, 34) + (base ? 0 : 40);
+                    bloc(c, tronc, x + 20, y, 9, SOL_Y - y);
+                    for (const [dx, dy, r] of [
+                        [10, 0, 20],
+                        [38, 2, 19],
+                        [24, -20, 23],
+                    ])
+                        disque(c, couleur, x + dx, y + dy, r);
+                }
+            }
+            for (let x = 6; x < L; x += 26)
+                disque(c, ['#ff8fa3', '#ffd45a', '#ffffff'][(x / 2) % 3], x, SOL_Y - 4, 2);
+        },
+    },
+    cornemouette: {
+        sol: '#3f7a45',
+        bord: '#8bc96a',
+        dessiner(c) {
+            bandes(c, ['#6d8fb0', '#87a8c2', '#a6c2d1', '#c6d8dc', '#dfe6e0']);
+            for (const [x, y, r] of [
+                [40, 90, 18],
+                [62, 84, 22],
+                [88, 92, 16],
+                [206, 150, 16],
+                [226, 144, 20],
+                [248, 152, 14],
+            ])
+                disque(c, '#f2f6f6', x, y, r);
+            bloc(c, '#3f6f8c', 0, 356, L, SOL_Y - 356);
+            for (let y = 366; y < SOL_Y; y += 14)
+                for (let x = (y * 3) % 30; x < L; x += 44) bloc(c, '#7fa8bd', x, y, 16, 2);
+            polygone(c, '#4a5b62', [
+                [-10, SOL_Y],
+                [-10, 300],
+                [34, 292],
+                [58, 340],
+                [74, SOL_Y],
+            ]);
+            polygone(c, '#5fa354', [
+                [-10, 300],
+                [34, 290],
+                [44, 306],
+                [-10, 312],
+            ]);
+            bloc(c, '#f4f0ea', 12, 214, 16, 80);
+            for (const y of [230, 258]) bloc(c, '#c4283f', 12, y, 16, 12);
+            bloc(c, '#ffe08a', 13, 202, 14, 12);
+            bloc(c, '#2b3338', 10, 196, 20, 6);
+        },
+    },
+    contrebasset: {
+        sol: '#5a2f1c',
+        bord: '#e0b04a',
+        dessiner(c) {
+            bandes(c, ['#2a0d1c', '#3d1226', '#541a31', '#6d243b', '#7f2e42']);
+            for (let i = 0; i < 3; i++) {
+                const y = 96 + i * 92;
+                for (const x of [-6, 208]) {
+                    contour(c, '#5c3a10', '#b98a35', x, y + 38, 86, 14);
+                    for (let q = 0; q < 3; q++) {
+                        bloc(c, '#1c0812', x + 7 + q * 27, y, 20, 38);
+                        disque(c, '#3d1226', x + 17 + q * 27, y + 26, 6);
+                        bloc(c, '#ffe59a', x + 15 + q * 27, y + 43, 4, 4);
+                    }
+                }
+            }
+            for (let i = 0; i < 9; i++)
+                disque(
+                    c,
+                    i % 2 ? '#ffe59a' : '#fff6da',
+                    100 + i * 11,
+                    52 + Math.round(9 * Math.sin((i / 8) * Math.PI)),
+                    4
+                );
+            bloc(c, '#b98a35', 143, 0, 3, 50);
+            c.globalAlpha = 0.13;
+            polygone(c, '#fff0b8', [
+                [110, 60],
+                [178, 60],
+                [240, SOL_Y],
+                [48, SOL_Y],
+            ]);
+            c.globalAlpha = 1;
+        },
+    },
+    metrognome: {
+        sol: '#3a2618',
+        bord: '#d9a441',
+        dessiner(c) {
+            bandes(c, ['#1a1430', '#251b40', '#33254e', '#443059', '#573d60']);
+            disque(c, '#14102a', 144, 170, 98);
+            disque(c, '#f3e2b0', 144, 170, 90);
+            disque(c, '#fff6d8', 144, 170, 80);
+            for (let i = 0; i < 12; i++) {
+                const angle = (i * Math.PI) / 6;
+                disque(
+                    c,
+                    '#3a2618',
+                    Math.round(144 + 70 * Math.cos(angle)),
+                    Math.round(170 + 70 * Math.sin(angle)),
+                    i % 3 ? 3 : 6
+                );
+            }
+            polygone(c, '#3a2618', [
+                [140, 172],
+                [148, 172],
+                [146, 112],
+                [142, 112],
+            ]);
+            polygone(c, '#3a2618', [
+                [142, 166],
+                [142, 174],
+                [190, 200],
+                [193, 196],
+            ]);
+            disque(c, '#c4283f', 144, 170, 6);
+            for (const [x, y, r] of [
+                [36, 392, 34],
+                [250, 410, 44],
+                [108, 430, 22],
+            ]) {
+                disque(c, '#241a3a', x, y, r);
+                for (let a = 0; a < 10; a++) {
+                    const angle = (a * Math.PI) / 5;
+                    disque(
+                        c,
+                        '#241a3a',
+                        Math.round(x + r * Math.cos(angle)),
+                        Math.round(y + r * Math.sin(angle)),
+                        6
+                    );
+                }
+                disque(c, '#443059', x, y, Math.round(r * 0.4));
+            }
+        },
+    },
+    silence: {
+        sol: '#08070d',
+        bord: '#6b5cff',
+        dessiner(c) {
+            bandes(c, ['#07060c', '#0d0a18', '#151027', '#1e1738', '#2a2050']);
+            const des = semer(33);
+            for (let i = 0; i < 70; i++)
+                bloc(c, i % 5 ? '#4a3f80' : '#efeaff', des(0, L), des(0, 400), 2, 2);
+            for (let i = 0; i < 9; i++) {
+                const h = des(40, 190);
+                bloc(c, '#0b0912', i * 34 - 4, SOL_Y - h, 24, h);
+                bloc(c, '#1c1633', i * 34 - 4, SOL_Y - h, 24, 2);
+            }
+        },
+    },
     couchant: {
         sol: '#1a1230',
         bord: '#3a2c5c',

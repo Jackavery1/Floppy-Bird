@@ -2,53 +2,35 @@
  * Règles du mode aventure, sans affichage : un état, avancé par pas de 1/60 s.
  * Aucun hasard : une même suite d'appuis donne toujours la même partie.
  */
+import {
+    ALERTE,
+    AVANCER,
+    BOSS_X,
+    CREER,
+    RAYON_NOTE,
+    toucheBloc,
+    toucheColonne,
+    touchePoint,
+} from './attaques.js';
+import { ACCELERATION, BOSS } from './boss.js';
+import { MONDES } from './niveaux.js';
 import { DEMI_H, deplacer, SOL_Y, VOLS } from './vols.js';
 
 export const OISEAU_X = 72;
 export const LARGEUR_OBSTACLE = 44;
-export const HAUTEUR_RAYON = 60;
-export const RAYON_ALERTE = 62;
-export const RAYON_DUREE = 30;
-export const PV_BOSS = 6;
-const DEMI_L = 10;
 const INVINCIBLE = 90;
-const RAYON_NOTE = 20;
-const RAYON_DISQUE = 10;
 const DEPART_OBSTACLES = 430;
-const NOTES_PAR_INTERVALLE = 3;
-const BOSS_X = 226;
+/** Pas de piège avant ce temps : on découvre d'abord le vol. */
+const DEPART_PIEGES = 200;
 
 const REGLAGES = {
     easy: { vitesse: 0.88, ecart: 1.14, coeurs: 5 },
     normal: { vitesse: 1, ecart: 1, coeurs: 3 },
-    hard: { vitesse: 1.14, ecart: 0.9, coeurs: 2 },
+    hard: { vitesse: 1.12, ecart: 0.93, coeurs: 2 },
 };
-
-/** Le boss change de rythme quand ses points de vie descendent sous `sous`. */
-const PHASES = [
-    {
-        sous: 2,
-        pause: 78,
-        vitesse: 3.1,
-        ecart: 132,
-        suite: ['rayon', 'disques', 'note', 'onde', 'rayon', 'note'],
-    },
-    {
-        sous: 4,
-        pause: 88,
-        vitesse: 2.8,
-        ecart: 142,
-        suite: ['onde', 'rayon', 'note', 'disques', 'note'],
-    },
-    {
-        sous: PV_BOSS,
-        pause: 98,
-        vitesse: 2.5,
-        ecart: 152,
-        suite: ['onde', 'note', 'rayon', 'note'],
-    },
-];
-const HAUTEURS = [230, 300, 180, 320, 250, 200, 280];
+/** Annoncées par une bande rouge avant de frapper. */
+const AVEC_ALERTE = new Set(['rayon', 'etau', 'charge']);
+const RELAIS = Object.keys(MONDES);
 
 const borner = (valeur, min, max) => Math.min(max, Math.max(min, valeur));
 
@@ -58,13 +40,16 @@ export function creerPartie(niveau, difficulte = 'normal') {
     const etat = {
         niveau,
         reglage,
+        /** Personnage en vol. Il change en cours de combat contre le Silence. */
+        monde: niveau.monde,
+        vol: MONDES[niveau.monde].vol,
         temps: 0,
         distance: 0,
         /** @type {null | 'gagne' | 'perdu'} */
         fini: null,
         oiseau: { x: OISEAU_X, y: 230, vy: 0, dernierAppui: -99 },
-        coeurs: reglage.coeurs,
-        coeursMax: reglage.coeurs,
+        coeurs: reglage.coeurs + (niveau.relais ? 2 : 0),
+        coeursMax: reglage.coeurs + (niveau.relais ? 2 : 0),
         invincible: 60,
         notesPrises: 0,
         obstacles: [],
@@ -73,7 +58,17 @@ export function creerPartie(niveau, difficulte = 'normal') {
         tirs: [],
     };
     if (niveau.type === 'boss') {
-        etat.boss = { x: BOSS_X, y: 230, pv: PV_BOSS, attente: 80, etape: 0, tour: 0, sonne: 0 };
+        const { pv } = BOSS[niveau.boss];
+        etat.boss = {
+            id: niveau.boss,
+            x: BOSS_X,
+            y: 230,
+            pv,
+            attente: 80,
+            etape: 0,
+            tour: 0,
+            sonne: 0,
+        };
     } else {
         poserParcours(etat);
     }
@@ -81,20 +76,24 @@ export function creerPartie(niveau, difficulte = 'normal') {
 }
 
 function poserParcours(etat) {
-    const { passages, ecart, espacement } = etat.niveau;
+    const { passages, ecart, espacement, blocs = false, notesTous = 1, notesPar = 3 } = etat.niveau;
+    // Un bloc est plus petit quand le jeu est plus facile ; une ouverture, plus grande.
+    const taille = blocs ? ecart / etat.reglage.ecart : ecart * etat.reglage.ecart;
     etat.obstacles = passages.map((y, i) => ({
         x: DEPART_OBSTACLES + i * espacement,
         y,
         centre: y,
-        ecart: ecart * etat.reglage.ecart,
+        ecart: taille,
+        taille,
         phase: i * 1.7,
     }));
-    for (let i = 0; i < passages.length - 1; i++) {
-        for (let n = 1; n <= NOTES_PAR_INTERVALLE; n++) {
-            const part = n / (NOTES_PAR_INTERVALLE + 1);
+    for (let i = 0; i < passages.length - 1; i += notesTous) {
+        for (let n = 1; n <= notesPar; n++) {
+            const part = n / (notesPar + 1);
+            const y = passages[i] + (passages[i + 1] - passages[i]) * part;
             etat.notes.push({
                 x: DEPART_OBSTACLES + LARGEUR_OBSTACLE / 2 + (i + part) * espacement,
-                y: passages[i] + (passages[i + 1] - passages[i]) * part,
+                y,
                 prise: false,
             });
         }
@@ -109,8 +108,14 @@ export function longueur(etat) {
 
 /** Part du niveau accomplie, de 0 à 1 : la couleur revient avec elle. */
 export function avancement(etat) {
-    if (etat.boss) return 1 - etat.boss.pv / PV_BOSS;
+    if (etat.boss) return 1 - etat.boss.pv / BOSS[etat.boss.id].pv;
     return borner(etat.distance / longueur(etat), 0, 1);
+}
+
+/** Vitesse de défilement à cet instant. */
+export function vitesseDe({ niveau, reglage, temps }) {
+    const { vitesse = 2.4, elan = 0 } = niveau;
+    return vitesse * reglage.vitesse * (1 + elan * Math.sin(temps * 0.017));
 }
 
 /**
@@ -129,11 +134,12 @@ export function avancer(etat, commandes = {}) {
         evenements.push('appui');
     }
     const y = etat.oiseau.y;
-    if (deplacer(etat.oiseau, etat.niveau.vol, commandes, etat.temps)) blesser(etat, evenements);
-    if (VOLS[etat.niveau.vol].solSur && etat.oiseau.y >= SOL_Y - DEMI_H && y < etat.oiseau.y)
+    if (deplacer(etat.oiseau, etat.vol, commandes, etat.temps)) blesser(etat, evenements);
+    if (VOLS[etat.vol].solSur && etat.oiseau.y >= SOL_Y - DEMI_H && y < etat.oiseau.y)
         evenements.push('sol');
     if (etat.boss) avancerBoss(etat, evenements);
     else avancerParcours(etat, evenements);
+    avancerTirs(etat, evenements);
     return evenements;
 }
 
@@ -148,25 +154,24 @@ function blesser(etat, evenements) {
     }
 }
 
-/** L'oiseau touche-t-il une colonne ouverte entre `y - ecart/2` et `y + ecart/2` ? */
-function toucheColonne({ oiseau }, x, y, ecart, largeur) {
-    if (oiseau.x + DEMI_L < x || oiseau.x - DEMI_L > x + largeur) return false;
-    return oiseau.y - DEMI_H < y - ecart / 2 || oiseau.y + DEMI_H > y + ecart / 2;
-}
-
-const touchePoint = ({ oiseau }, x, y, rayon) =>
-    Math.hypot(oiseau.x - x, oiseau.y - y) < rayon + DEMI_H;
-
 function avancerParcours(etat, evenements) {
-    const { niveau } = etat;
-    etat.distance += niveau.vitesse * etat.reglage.vitesse;
+    const { niveau, temps } = etat;
+    const { balancement = 0, rythme = 0.03, pulsation = 0, blocs, piege } = niveau;
+    etat.distance += vitesseDe(etat);
+    const touche = blocs ? toucheBloc : toucheColonne;
     for (const obstacle of etat.obstacles) {
-        obstacle.y =
-            obstacle.centre +
-            niveau.balancement * Math.sin(etat.temps * (niveau.rythme ?? 0.03) + obstacle.phase);
+        const angle = temps * rythme + obstacle.phase;
+        obstacle.y = obstacle.centre + balancement * Math.sin(angle);
+        obstacle.ecart = obstacle.taille * (1 - pulsation * (0.5 + 0.5 * Math.sin(angle * 1.3)));
         const x = obstacle.x - etat.distance;
-        if (toucheColonne(etat, x, obstacle.y, obstacle.ecart, LARGEUR_OBSTACLE))
+        if (touche(etat, x, obstacle.y, obstacle.ecart, LARGEUR_OBSTACLE))
             blesser(etat, evenements);
+    }
+    if (piege && temps > DEPART_PIEGES && temps % piege.tous === 0) {
+        const tour = temps / piege.tous;
+        const vitesse = piege.vitesse * etat.reglage.vitesse;
+        etat.tirs.push(...CREER[piege.type](etat, { x: 310, tour, vitesse, ecart: 170 }));
+        evenements.push('disques');
     }
     for (const note of etat.notes) {
         if (note.prise || !touchePoint(etat, note.x - etat.distance, note.y, RAYON_NOTE)) continue;
@@ -180,72 +185,55 @@ function avancerParcours(etat, evenements) {
     }
 }
 
-const phaseDe = (boss) => PHASES.find(({ sous }) => boss.pv <= sous);
-
 function avancerBoss(etat, evenements) {
     const { boss } = etat;
-    boss.y = 230 + 46 * Math.sin(etat.temps * 0.018);
+    const [amplitude, rythme] = BOSS[boss.id].vague;
+    if (!etat.tirs.some(({ type }) => type === 'charge')) {
+        const y = 230 + amplitude * Math.sin(etat.temps * rythme);
+        boss.y += borner(y - boss.y, -3, 3);
+        boss.x += (BOSS_X - boss.x) * 0.2;
+    }
     if (boss.sonne > 0) boss.sonne--;
     else if (--boss.attente <= 0) attaquer(etat, evenements);
-    // Une note attrapée efface les autres attaques, même plus loin dans la liste.
-    for (const tir of etat.tirs) if (!tir.mort) avancerTir(etat, tir, evenements);
-    etat.tirs = etat.tirs.filter((tir) => !tir.mort);
 }
 
 function attaquer(etat, evenements) {
-    const { boss, oiseau, reglage } = etat;
-    const phase = phaseDe(boss);
-    const type = phase.suite[boss.etape % phase.suite.length];
-    const y = HAUTEURS[boss.tour % HAUTEURS.length];
-    const vitesse = phase.vitesse * reglage.vitesse;
+    const { boss, reglage } = etat;
+    const fiche = BOSS[boss.id];
+    const phase = Math.min(2, Math.floor((1 - boss.pv / fiche.pv) * 3));
+    const suite = fiche.phases[phase];
+    const type = suite[boss.etape % suite.length];
+    const elan = (1 + phase * ACCELERATION) * reglage.vitesse;
+    const depart = {
+        x: BOSS_X,
+        tour: boss.tour,
+        vitesse: fiche.vitesse * elan,
+        ecart: fiche.ecart * reglage.ecart,
+    };
     boss.etape++;
-    boss.tour++;
-    boss.attente = phase.pause / reglage.vitesse;
+    // Une note ne fait pas avancer le motif : l'attaque suivante change bien de côté.
+    if (type !== 'note') boss.tour++;
+    boss.attente = fiche.pause / elan;
+    etat.tirs.push(...CREER[type](etat, depart));
     evenements.push(type);
-    if (type === 'onde') {
-        etat.tirs.push({ type, x: boss.x, y, ecart: phase.ecart * reglage.ecart, vitesse });
-    } else if (type === 'note') {
-        etat.tirs.push({ type, x: boss.x - 20, y, base: y, vitesse: 2.1, age: 0 });
-    } else if (type === 'rayon') {
-        etat.tirs.push({ type, x: 0, y: borner(oiseau.y, 70, SOL_Y - 50), age: 0 });
-    } else {
-        for (const [i, decalage] of [0, -118, 118].entries()) {
-            etat.tirs.push({
-                type: 'disque',
-                x: boss.x + i * 34,
-                y: borner(oiseau.y + decalage, 30, SOL_Y - 30),
-                vitesse,
-            });
-        }
-    }
 }
 
-function avancerTir(etat, tir, evenements) {
-    if (tir.type === 'rayon') {
-        tir.age++;
-        if (tir.age === RAYON_ALERTE) evenements.push('tir');
-        const actif = tir.age >= RAYON_ALERTE;
-        if (actif && Math.abs(etat.oiseau.y - tir.y) < HAUTEUR_RAYON / 2 + DEMI_H - 3)
-            blesser(etat, evenements);
-        tir.mort = tir.age > RAYON_ALERTE + RAYON_DUREE;
-        return;
+function avancerTirs(etat, evenements) {
+    for (const tir of etat.tirs) {
+        // Une note attrapée efface les autres attaques, même plus loin dans la liste.
+        if (tir.mort) continue;
+        const touche = AVANCER[tir.type](etat, tir);
+        if (tir.age === ALERTE && AVEC_ALERTE.has(tir.type)) evenements.push('tir');
+        if (touche) blesser(etat, evenements);
+        if (tir.type === 'note' && touchePoint(etat, tir.x, tir.y, RAYON_NOTE))
+            riposter(etat, tir, evenements);
     }
-    tir.x -= tir.vitesse;
-    tir.mort = tir.x < -60;
-    if (tir.type === 'onde') {
-        if (toucheColonne(etat, tir.x, tir.y, tir.ecart, 12)) blesser(etat, evenements);
-    } else if (tir.type === 'disque') {
-        if (touchePoint(etat, tir.x, tir.y, RAYON_DISQUE)) blesser(etat, evenements);
-    } else {
-        tir.age++;
-        tir.y = tir.base + 14 * Math.sin(tir.age * 0.07);
-        if (touchePoint(etat, tir.x, tir.y, RAYON_NOTE)) riposter(etat, tir, evenements);
-    }
+    etat.tirs = etat.tirs.filter((tir) => !tir.mort);
 }
 
 /** La note attrapée devient un riff : le boss encaisse et ses attaques s'effacent. */
 function riposter(etat, note, evenements) {
-    const { boss } = etat;
+    const { boss, niveau, oiseau } = etat;
     note.mort = true;
     boss.pv--;
     boss.sonne = 46;
@@ -256,5 +244,13 @@ function riposter(etat, note, evenements) {
     if (boss.pv <= 0) {
         etat.fini = 'gagne';
         evenements.push('gagne');
+    } else if (niveau.relais) {
+        etat.monde = RELAIS[(RELAIS.indexOf(etat.monde) + 1) % RELAIS.length];
+        etat.vol = MONDES[etat.monde].vol;
+        // Le suivant prend le relais au même endroit, un instant protégé.
+        etat.oiseau = { x: oiseau.x, y: oiseau.y, vy: 0, dernierAppui: -99 };
+        etat.invincible = Math.max(etat.invincible, INVINCIBLE);
+        boss.attente = 75;
+        evenements.push('relais');
     }
 }

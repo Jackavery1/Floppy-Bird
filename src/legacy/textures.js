@@ -1,5 +1,6 @@
 /** Dessine une fois pour toutes les personnages et les objets du mode aventure. */
 import { AILES, DESSINS, PALETTE_AILES } from './dessins.js';
+import { creerBoss } from './dessinsBoss.js';
 import { creerObstacles } from './obstacles.js';
 import { bloc, creer, disque, lettres, polygone, semer } from './pinceaux.js';
 
@@ -58,14 +59,6 @@ function creerObjets(scene) {
         trace('#ffd45a', 1);
         bloc(c, '#fff6cf', 3, 12, 2, 1);
     });
-    creer(scene, 'lg-vinyle', 26, 26, (c) => {
-        disque(c, '#efeaff', 13, 13, 12);
-        disque(c, '#15101f', 13, 13, 11);
-        disque(c, '#3a2f55', 13, 13, 8);
-        disque(c, '#15101f', 13, 13, 7);
-        disque(c, '#ff2e4d', 13, 13, 4);
-        bloc(c, '#efeaff', 12, 12, 2, 2);
-    });
     creer(scene, 'lg-coeur', 13, 11, (c) => {
         const forme = [
             '.kkk...kkk.',
@@ -108,43 +101,11 @@ function creerObjets(scene) {
     });
 }
 
-/** Larsen : un ampli géant que le Silence a avalé. */
-function creerLarsen(scene) {
-    creer(scene, 'lg-larsen', 104, 128, (c) => {
-        const des = semer(5);
-        for (let i = 0; i < 16; i++) disque(c, '#050508', des(10, 94), des(8, 26), des(6, 12));
-        bloc(c, '#050508', 4, 18, 96, 108);
-        bloc(c, '#2a2134', 8, 22, 88, 100);
-        bloc(c, '#c9a227', 12, 26, 80, 10);
-        for (let i = 0; i < 6; i++) bloc(c, '#17131c', 18 + i * 13, 29, 4, 4);
-        for (const x of [30, 74]) {
-            disque(c, '#6b5d78', x, 62, 19);
-            disque(c, '#0c0a10', x, 62, 17);
-            bloc(c, '#6b5cff', x - 5, 50, 10, 24);
-            bloc(c, '#efeaff', x - 3, 52, 6, 20);
-        }
-        bloc(c, '#0c0a10', 20, 90, 64, 24);
-        for (let i = 0; i < 8; i++) {
-            polygone(c, '#efeaff', [
-                [20 + i * 8, 90],
-                [28 + i * 8, 90],
-                [24 + i * 8, 99],
-            ]);
-            polygone(c, '#efeaff', [
-                [20 + i * 8, 114],
-                [28 + i * 8, 114],
-                [24 + i * 8, 105],
-            ]);
-        }
-        for (const x of [14, 58, 82]) bloc(c, '#050508', x, 118, 6, 10);
-    });
-}
-
 /** @param {any} scene */
 export function creerTexturesLegacy(scene) {
     creerPersonnages(scene);
     creerSilence(scene);
     creerObjets(scene);
-    creerLarsen(scene);
+    creerBoss(scene);
     creerObstacles(scene);
 }

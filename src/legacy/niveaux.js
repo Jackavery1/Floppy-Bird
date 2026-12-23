@@ -1,132 +1,177 @@
-/** Les mondes du mode aventure : un personnage, une façon de voler, un décor, des épreuves. */
+/** Les mondes du mode aventure : un personnage, une façon de voler, deux niveaux et un boss. */
 import { t } from '../i18n.js';
 
 /**
- * `passages` : hauteur du centre de chaque ouverture. `balancement` : les obstacles montent et
- * descendent de tant de pixels.
- * @typedef {{ id: string, type: 'parcours' | 'boss', titre: string, monde: string, vol: string, musique: 'jeu' | 'hardcore' | 'defi', vitesse?: number, ecart?: number, espacement?: number, balancement?: number, rythme?: number, passages?: number[] }} Niveau
+ * `passages` : hauteur du centre de chaque ouverture. Le reste est facultatif :
+ * `balancement` les obstacles montent et descendent, `pulsation` les ouvertures se resserrent,
+ * `blocs` l'obstacle est au centre et on passe autour, `elan` le défilement accélère et ralentit,
+ * `piege` des projectiles traversent l'écran.
+ * @typedef {{ id: string, type: 'parcours' | 'boss', titre: string, monde: string, musique: 'jeu' | 'hardcore' | 'defi', decor?: string, boss?: string, relais?: boolean, vitesse?: number, ecart?: number, espacement?: number, balancement?: number, rythme?: number, pulsation?: number, blocs?: boolean, elan?: number, piege?: { type: string, tous: number, vitesse: number, dessin: string }, notesTous?: number, notesPar?: number, passages?: number[] }} Niveau
  */
 
 export const MONDES = Object.freeze({
-    riffbec: { nom: 'Riffbec', role: t('guitare'), lieu: t('La salle de concert') },
-    boulonbat: { nom: 'Boulonbat', role: t('batterie'), lieu: t('L’usine') },
-    escarbille: { nom: 'Escarbille', role: t('feu de scène'), lieu: t('Le volcan') },
-    hurlotte: { nom: 'Hurlotte', role: t('chant'), lieu: t('La forêt gelée') },
-    grondin: { nom: 'Grondin', role: t('basse'), lieu: t('L’épave') },
-    orguepe: { nom: 'Orguêpe', role: t('claviers'), lieu: t('La cathédrale') },
-    theremite: { nom: 'Thérémite', role: t('thérémine'), lieu: t('Le laboratoire') },
-    accordillo: { nom: 'Accordillo', role: t('accordéon'), lieu: t('Le désert') },
+    riffbec: {
+        nom: 'Riffbec',
+        role: t('guitare'),
+        lieu: t('La salle de concert'),
+        vol: 'battement',
+    },
+    boulonbat: { nom: 'Boulonbat', role: t('batterie'), lieu: t('L’usine'), vol: 'lourd' },
+    escarbille: { nom: 'Escarbille', role: t('feu de scène'), lieu: t('Le volcan'), vol: 'plane' },
+    hurlotte: { nom: 'Hurlotte', role: t('chant'), lieu: t('La forêt gelée'), vol: 'blizzard' },
+    grondin: { nom: 'Grondin', role: t('basse'), lieu: t('L’épave'), vol: 'nage' },
+    orguepe: { nom: 'Orguêpe', role: t('claviers'), lieu: t('La cathédrale'), vol: 'zigzag' },
+    theremite: {
+        nom: 'Thérémite',
+        role: t('thérémine'),
+        lieu: t('Le laboratoire'),
+        vol: 'theremine',
+    },
+    accordillo: { nom: 'Accordillo', role: t('accordéon'), lieu: t('Le désert'), vol: 'rebond' },
+    xylofaon: { nom: 'Xylofaon', role: t('xylophone'), lieu: t('La clairière'), vol: 'echelle' },
+    cornemouette: {
+        nom: 'Cornemouette',
+        role: t('cornemuse'),
+        lieu: t('La falaise'),
+        vol: 'souffle',
+    },
+    contrebasset: {
+        nom: 'Contrebasset',
+        role: t('contrebasse'),
+        lieu: t('L’opéra'),
+        vol: 'inverse',
+    },
+    metrognome: { nom: 'Métrognome', role: t('tempo'), lieu: t('L’horloge'), vol: 'metronome' },
+});
+
+/** Un couloir continu, qui serpente. */
+const tunnel = (nombre, amplitude, periode) =>
+    Array.from({ length: nombre }, (_, i) =>
+        Math.round(
+            236 +
+                Math.min(1, i / 8) *
+                    amplitude *
+                    (0.72 * Math.sin(i / periode) + 0.28 * Math.sin((i / periode) * 2.3))
+        )
+    );
+
+const parcours = (id, titre, musique, reglages) => ({
+    id,
+    type: 'parcours',
+    titre,
+    monde: id.split('-')[0],
+    musique,
+    ...reglages,
+});
+const combat = (monde, titre, boss) => ({
+    id: `${monde}-boss`,
+    type: 'boss',
+    titre,
+    monde,
+    boss,
+    musique: 'hardcore',
 });
 
 /** @type {readonly Niveau[]} */
 export const NIVEAUX = Object.freeze([
-    {
-        id: 'riffbec-1',
-        type: 'parcours',
-        titre: t('La répétition'),
-        monde: 'riffbec',
-        vol: 'battement',
-        musique: 'jeu',
+    parcours('riffbec-1', t('La répétition'), 'jeu', {
         vitesse: 2.2,
         ecart: 138,
         espacement: 196,
-        balancement: 0,
         passages: [236, 270, 210, 180, 230, 290, 320, 260, 200, 250, 310, 240],
-    },
-    {
-        id: 'riffbec-2',
-        type: 'parcours',
-        titre: t('Le concert'),
-        monde: 'riffbec',
-        vol: 'battement',
-        musique: 'jeu',
+    }),
+    parcours('riffbec-2', t('Le concert'), 'jeu', {
         vitesse: 2.5,
         ecart: 130,
         espacement: 200,
         balancement: 24,
         passages: [240, 200, 260, 310, 270, 200, 160, 220, 290, 330, 280, 220, 180, 250, 310, 240],
-    },
-    {
-        id: 'riffbec-boss',
-        type: 'boss',
-        titre: t('Larsen'),
-        monde: 'riffbec',
-        vol: 'battement',
-        musique: 'hardcore',
-    },
-    {
-        id: 'boulonbat-1',
-        type: 'parcours',
-        titre: t('La chaîne de montage'),
-        monde: 'boulonbat',
-        vol: 'lourd',
-        musique: 'hardcore',
+    }),
+    combat('riffbec', t('Larsen'), 'larsen'),
+
+    parcours('boulonbat-1', t('La chaîne de montage'), 'hardcore', {
         vitesse: 2.3,
         ecart: 158,
         espacement: 216,
         balancement: 44,
         rythme: 0.045,
         passages: [300, 330, 260, 300, 350, 280, 240, 310, 350, 290, 250, 320],
-    },
-    {
-        id: 'escarbille-1',
-        type: 'parcours',
-        titre: t('La coulée'),
-        monde: 'escarbille',
-        vol: 'plane',
-        musique: 'defi',
+    }),
+    parcours('boulonbat-2', t('Les presses'), 'hardcore', {
+        vitesse: 2.4,
+        ecart: 196,
+        espacement: 210,
+        pulsation: 0.4,
+        rythme: 0.05,
+        passages: [320, 280, 340, 260, 300, 350, 270, 230, 300, 350, 280, 240, 320, 300],
+    }),
+    combat('boulonbat', t('Marteau-Pilon'), 'pilon'),
+
+    parcours('escarbille-1', t('La coulée'), 'defi', {
         vitesse: 2.5,
         ecart: 122,
         espacement: 168,
-        balancement: 0,
         passages: [240, 200, 160, 200, 260, 310, 350, 310, 250, 190, 150, 210, 270, 320, 260, 200],
-    },
-    {
-        id: 'hurlotte-1',
-        type: 'parcours',
-        titre: t('Le blizzard'),
-        monde: 'hurlotte',
-        vol: 'blizzard',
-        musique: 'jeu',
+    }),
+    parcours('escarbille-2', t('La cheminée'), 'defi', {
+        vitesse: 2.5,
+        ecart: 176,
+        espacement: 44,
+        notesTous: 3,
+        notesPar: 1,
+        passages: tunnel(78, 120, 6.5),
+    }),
+    combat('escarbille', t('Fusion'), 'fusion'),
+
+    parcours('hurlotte-1', t('Le blizzard'), 'jeu', {
         vitesse: 2.1,
         ecart: 146,
         espacement: 204,
-        balancement: 0,
         passages: [240, 210, 260, 300, 250, 190, 230, 290, 330, 270, 220, 260],
-    },
-    {
-        id: 'grondin-1',
-        type: 'parcours',
-        titre: t('La cale inondée'),
-        monde: 'grondin',
-        vol: 'nage',
-        musique: 'defi',
+    }),
+    parcours('hurlotte-2', t('L’avalanche'), 'jeu', {
+        vitesse: 2.1,
+        ecart: 172,
+        espacement: 250,
+        piege: { type: 'tete', tous: 190, vitesse: 3.4, dessin: 'congere' },
+        passages: [240, 280, 220, 300, 250, 200, 270, 310, 240, 210, 280],
+    }),
+    combat('hurlotte', t('Congère'), 'congere'),
+
+    parcours('grondin-1', t('La cale inondée'), 'defi', {
         vitesse: 2,
         ecart: 134,
         espacement: 190,
         balancement: 12,
         passages: [240, 290, 340, 300, 230, 170, 140, 210, 280, 340, 270, 200],
-    },
-    {
-        id: 'orguepe-1',
-        type: 'parcours',
-        titre: t('La fugue'),
-        monde: 'orguepe',
-        vol: 'zigzag',
-        musique: 'defi',
+    }),
+    parcours('grondin-2', t('Le champ de mines'), 'defi', {
+        vitesse: 2.1,
+        blocs: true,
+        ecart: 84,
+        espacement: 156,
+        balancement: 40,
+        passages: [240, 330, 160, 270, 380, 210, 120, 300, 230, 350, 170, 260, 390, 200, 290],
+    }),
+    combat('grondin', t('L’Abyssal'), 'abysse'),
+
+    parcours('orguepe-1', t('La fugue'), 'defi', {
         vitesse: 2.6,
         ecart: 122,
         espacement: 176,
-        balancement: 0,
         passages: [240, 180, 260, 330, 270, 180, 120, 200, 290, 350, 280, 200, 260, 330, 250, 180],
-    },
-    {
-        id: 'theremite-1',
-        type: 'parcours',
-        titre: t('L’orage en bocal'),
-        monde: 'theremite',
-        vol: 'theremine',
-        musique: 'defi',
+    }),
+    parcours('orguepe-2', t('Les grandes orgues'), 'defi', {
+        vitesse: 2.7,
+        ecart: 158,
+        espacement: 44,
+        notesTous: 3,
+        notesPar: 1,
+        passages: tunnel(84, 130, 5.4),
+    }),
+    combat('orguepe', t('Cantor'), 'cantor'),
+
+    parcours('theremite-1', t('L’orage en bocal'), 'defi', {
         vitesse: 3,
         ecart: 92,
         espacement: 150,
@@ -136,31 +181,113 @@ export const NIVEAUX = Object.freeze([
             240, 160, 260, 360, 300, 180, 110, 220, 330, 390, 280, 170, 260, 350, 220, 130, 240,
             340, 260, 200,
         ],
-    },
-    {
-        id: 'accordillo-1',
-        type: 'parcours',
-        titre: t('Le grand bond'),
-        monde: 'accordillo',
-        vol: 'rebond',
-        musique: 'jeu',
+    }),
+    parcours('theremite-2', t('Haute tension'), 'defi', {
+        vitesse: 2.9,
+        ecart: 112,
+        espacement: 190,
+        piege: { type: 'disques', tous: 130, vitesse: 3.8, dessin: 'courtjus' },
+        passages: [240, 180, 300, 370, 250, 140, 230, 340, 290, 160, 250, 360, 240, 170, 290],
+    }),
+    combat('theremite', t('Court-Jus'), 'courtjus'),
+
+    parcours('accordillo-1', t('Le grand bond'), 'jeu', {
         vitesse: 2.3,
         ecart: 176,
         espacement: 230,
-        balancement: 0,
         passages: [382, 382, 270, 382, 270, 270, 382, 270, 382, 382, 270, 270],
+    }),
+    parcours('accordillo-2', t('Le canyon'), 'jeu', {
+        vitesse: 2.4,
+        blocs: true,
+        ecart: 96,
+        espacement: 220,
+        passages: [422, 250, 422, 422, 230, 422, 280, 250, 422, 422, 270, 422, 240],
+    }),
+    combat('accordillo', t('Castagnettes'), 'crotale'),
+
+    parcours('xylofaon-1', t('La gamme'), 'jeu', {
+        vitesse: 2.1,
+        ecart: 118,
+        espacement: 190,
+        passages: [248, 198, 248, 298, 348, 298, 248, 198, 148, 198, 248, 298, 248],
+    }),
+    parcours('xylofaon-2', t('Les lames folles'), 'jeu', {
+        vitesse: 2.1,
+        ecart: 164,
+        espacement: 184,
+        pulsation: 0.34,
+        rythme: 0.04,
+        passages: [248, 298, 198, 148, 248, 348, 298, 198, 148, 98, 198, 298, 348, 248],
+    }),
+    combat('xylofaon', t('Grand Pic'), 'grandpic'),
+
+    parcours('cornemouette-1', t('Le grand large'), 'jeu', {
+        vitesse: 2,
+        ecart: 160,
+        espacement: 214,
+        passages: [260, 220, 280, 330, 270, 210, 180, 250, 320, 280, 220, 260],
+    }),
+    parcours('cornemouette-2', t('Les bourrasques'), 'jeu', {
+        vitesse: 2.2,
+        ecart: 166,
+        espacement: 220,
+        elan: 0.4,
+        passages: [260, 320, 250, 190, 260, 330, 290, 210, 260, 340, 270, 200, 250],
+    }),
+    combat('cornemouette', t('Corne de Brume'), 'brume'),
+
+    parcours('contrebasset-1', t('L’envers du décor'), 'defi', {
+        vitesse: 2.6,
+        blocs: true,
+        ecart: 230,
+        espacement: 230,
+        passages: [390, 80, 390, 390, 80, 390, 80, 80, 390, 80, 390, 80, 390],
+    }),
+    parcours('contrebasset-2', t('Le grand air'), 'defi', {
+        vitesse: 2.5,
+        ecart: 176,
+        espacement: 212,
+        balancement: 20,
+        passages: [300, 180, 290, 340, 200, 140, 260, 330, 210, 150, 280, 320, 190, 250],
+    }),
+    combat('contrebasset', t('Le Rideau'), 'rideau'),
+
+    parcours('metrognome-1', t('Tic'), 'defi', {
+        vitesse: 2.2,
+        ecart: 146,
+        espacement: 228,
+        passages: [236, 330, 180, 130, 290, 360, 236, 150, 300, 240, 340, 170],
+    }),
+    parcours('metrognome-2', t('Tac'), 'defi', {
+        vitesse: 2.3,
+        ecart: 160,
+        espacement: 226,
+        balancement: 40,
+        rythme: 0.036,
+        passages: [236, 300, 180, 260, 330, 200, 150, 280, 320, 220, 170, 290, 240, 310],
+    }),
+    combat('metrognome', t('Coucou'), 'coucou'),
+
+    {
+        id: 'final',
+        type: 'boss',
+        titre: t('Le Silence'),
+        monde: 'riffbec',
+        decor: 'silence',
+        boss: 'silence',
+        relais: true,
+        musique: 'hardcore',
     },
 ]);
 
-const DERNIER_DE_RIFFBEC = 'riffbec-boss';
-
 /**
- * Riffbec d'abord, une épreuve après l'autre ; son boss ouvre tous les autres mondes.
+ * Chaque épreuve ouvre la suivante, d'un monde à l'autre : la baguette passe de main en main.
+ * Les douze boss vaincus, le Silence se montre.
  * @param {number} index @param {readonly string[]} gagnes identifiants des épreuves réussies
  */
 export function estOuvert(index, gagnes) {
-    if (index === 0) return true;
-    const niveau = NIVEAUX[index];
-    if (niveau.monde === 'riffbec') return gagnes.includes(NIVEAUX[index - 1].id);
-    return gagnes.includes(DERNIER_DE_RIFFBEC);
+    return (
+        index === 0 || gagnes.includes(NIVEAUX[index].id) || gagnes.includes(NIVEAUX[index - 1].id)
+    );
 }
