@@ -4,7 +4,7 @@ on:
     pull_request:
         branches: [main]
     push:
-        branches: [main]
+        branches: [main, legacy]
     workflow_dispatch:
 
 concurrency:
@@ -102,7 +102,7 @@ jobs:
             - run: npm ci
             - run: npm run icons
             - run: npm run icons:optimize
-            - run: npx playwright install chromium webkit
+            - run: npx playwright install --with-deps chromium webkit
             - run: npm run build
               env:
                   BASE_PATH: /Floppy-Bird/
@@ -138,7 +138,8 @@ jobs:
     deploy:
         # Gate smoke (4 VP) : la matrice e2e 8 VP reste signal (souvent flaky / snapshots CI).
         needs: [check, lighthouse, e2e-smoke]
-        if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        # `legacy` est testée comme `main`, mais seule `main` est publiée.
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         runs-on: ubuntu-latest
         permissions:
             contents: write

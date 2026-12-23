@@ -375,7 +375,8 @@ html.game-ready #loading {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 9998;
+    /* Au-dessus des boutons d'accessibilité : rien n'est cliquable à travers ce message. */
+    z-index: 10003;
     align-items: center;
     justify-content: center;
     padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
