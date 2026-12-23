@@ -18,6 +18,8 @@
 }
 
 html {
+    --herbe: #74bf2e;
+    --collines: #4e7c31;
     overscroll-behavior: none;
     touch-action: none;
     color-scheme: dark light;
@@ -69,10 +71,109 @@ body {
         env(safe-area-inset-left);
 }
 
+/* Autour du canvas : le ciel et l'herbe du jeu continuent, bande par bande. */
+html.game-ready body {
+    --y0: var(--jeu-haut, 0px);
+    --bande: calc(var(--jeu-hauteur, 100vh) / 512);
+    background: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--ciel-1) 72%, #000000) var(--y0),
+        var(--ciel-1) 0 calc(var(--y0) + 80 * var(--bande)),
+        var(--ciel-2) 0 calc(var(--y0) + 160 * var(--bande)),
+        var(--ciel-3) 0 calc(var(--y0) + 260 * var(--bande)),
+        var(--ciel-4) 0 calc(var(--y0) + 380 * var(--bande)),
+        var(--ciel-5) 0 calc(var(--y0) + 448 * var(--bande)),
+        var(--collines) 0 calc(var(--y0) + 498 * var(--bande)),
+        var(--herbe) 0
+    );
+}
+
+/* Même assombrissement que le voile du jeu (menu, pause, fin de partie). */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    opacity: 0;
+    pointer-events: none;
+}
+
+html[data-game-state='menu'] body::before {
+    opacity: 0.22;
+}
+
+html[data-game-state='paused'] body::before {
+    opacity: 0.65;
+}
+
+html[data-game-state='gameover'] body::before {
+    opacity: 0.75;
+}
+
+html[data-sky='day'] {
+    --ciel-1: #0288d1;
+    --ciel-2: #039be5;
+    --ciel-3: #29b6f6;
+    --ciel-4: #4fc3f7;
+    --ciel-5: #81d4fa;
+}
+
+html[data-sky='dusk'] {
+    --ciel-1: #3b2a63;
+    --ciel-2: #6a3a78;
+    --ciel-3: #a94f7c;
+    --ciel-4: #e07a5f;
+    --ciel-5: #f6b26b;
+    --herbe: #637829;
+    --collines: #424e1b;
+}
+
+html[data-sky='night'] {
+    --ciel-1: #1a1a4e;
+    --ciel-2: #1c2460;
+    --ciel-3: #1e3a6e;
+    --ciel-4: #2d5a8e;
+    --ciel-5: #4a82b8;
+}
+
+html[data-theme='day'][data-sky='night'] {
+    --herbe: #32671c;
+    --collines: #22431e;
+}
+
+html[data-theme='night'] {
+    --collines: #1a2e26;
+}
+
+html[data-sky='aurora'] {
+    --ciel-1: #0b1030;
+    --ciel-2: #0f2747;
+    --ciel-3: #12505a;
+    --ciel-4: #1f7a6b;
+    --ciel-5: #3fa58a;
+    --herbe: #2b731a;
+    --collines: #1d4b1c;
+}
+
+html[data-theme='night'][data-sky='dusk'] {
+    --collines: #161d15;
+}
+
+html[data-theme='night'][data-sky='aurora'] {
+    --collines: #0a1c16;
+}
+
 #game-container {
     position: fixed;
     z-index: 1;
     touch-action: none;
+}
+
+/* Écran large : le décor se fond dans les marges au lieu de s'arrêter net. */
+@media (min-aspect-ratio: 3 / 4) {
+    #game-container {
+        mask-image: linear-gradient(to right, transparent, #000 4.8%, #000 95.2%, transparent);
+    }
 }
 
 .visually-hidden {
@@ -298,7 +399,6 @@ html.game-ready #loading {
 
 canvas {
     display: block;
-    image-rendering: pixelated;
     touch-action: none;
 }
 

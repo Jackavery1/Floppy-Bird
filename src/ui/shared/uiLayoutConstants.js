@@ -52,9 +52,22 @@ export function gameOverMenuBtnY(panel = GAME_OVER_PANEL) {
     return panelCloseBtnY(panel.y, panel.h, PANEL_CLOSE_INSET, MIN_CTA_TOUCH);
 }
 
+/** Centre des deux boutons côte à côte sous REJOUER. @param {-1 | 1} side */
+export function gameOverPairX(side) {
+    return GAME_CONFIG.centerX + side * (UI_LAYOUT.menuBtn.width / 2 + SPACING.xs);
+}
+
 /** @param {{ y: number, h: number }} [panel] */
 export function gameOverRestartBtnY(panel = GAME_OVER_PANEL) {
     return gameOverMenuBtnY(panel) - MIN_CTA_TOUCH - SPACING.sm;
+}
+
+/** Bande entre le classement local et REJOUER. */
+export const GAME_OVER_WORLD_BTN_HEIGHT = 32;
+
+/** @param {{ y: number, h: number }} [panel] */
+export function gameOverWorldBtnY(panel = GAME_OVER_PANEL) {
+    return gameOverRestartBtnY(panel) - MIN_CTA_TOUCH / 2 - GAME_OVER_WORLD_BTN_HEIGHT / 2 - 6;
 }
 
 /** @param {{ panelTop: number, panelH: number }} panel */
@@ -82,6 +95,7 @@ function withOptionsTabs(panel) {
 }
 
 export const GAME_OVER_PANEL = { x: 24, y: 60, w: 240, h: 400, radius: 12 };
+export const GAME_OVER_TEXT_MAX_WIDTH = GAME_OVER_PANEL.w - 28;
 
 export const UI_LAYOUT = {
     scoreHud: 68,
@@ -101,18 +115,20 @@ export const UI_LAYOUT = {
     },
     optionsPanel: withPanelCloseBtn(
         withOptionsTabs({
-            panelTop: 88,
-            panelH: 400,
+            panelTop: 72,
+            panelH: 416,
             w: 268,
-            tabRow: 112,
-            controlsTitle: 156,
-            controlsFirst: 190,
+            tabRow: 100,
+            controlsTitle: 144,
+            controlsFirst: 180,
             controlsGap: SPACING.xl,
-            settingsMute: 180,
-            settingsHaptics: 224,
-            training: 268,
-            trainingSpeed: 312,
-            hardcore: 356,
+            settingsMute: 146,
+            settingsMusic: 190,
+            settingsHaptics: 234,
+            settingsLanguage: 278,
+            training: 322,
+            trainingSpeed: 366,
+            hardcore: 410,
         })
     ),
     scoresPanel: withPanelCloseBtn({
@@ -125,6 +141,7 @@ export const UI_LAYOUT = {
         scoresHardcoreFirst: 268,
         scoresHardcoreGap: SPACING.xl + SPACING.xs,
         scoresAchievements: 360,
+        worldBtn: 404,
     }),
     skinsPanel: withPanelCloseBtn({
         panelTop: 80,
@@ -132,10 +149,10 @@ export const UI_LAYOUT = {
         w: 268,
         skinsTitle: 118,
         skinsSubtitle: 140,
-        skinsPattern: 164,
-        skinsRow1: 208,
+        skinsPattern: 160,
+        skinsRow1: 196,
     }),
-    pause: { title: 210, resumeBtn: 250, menuBtn: 302 },
+    pause: { title: 176, hint: 204, resumeBtn: 250, menuBtn: 306, btnW: 140 },
     playing: {
         trainingBadgeY: 30,
         hardcoreBadgeY: 44,
@@ -157,6 +174,8 @@ export const TOUCH_TARGETS = Object.freeze({
     menuOptions: { x: UI_LAYOUT.menu.optionsBtn, y: UI_LAYOUT.menu.menuRow },
     menuSkins: { x: UI_LAYOUT.menu.skinsBtn, y: UI_LAYOUT.menu.menuRow },
     menuMute: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.settingsMute },
+    menuMusic: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.settingsMusic },
+    menuLanguage: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.settingsLanguage },
     menuHaptics: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.settingsHaptics },
     menuTraining: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.training },
     menuTrainingSpeed: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.trainingSpeed },
@@ -170,6 +189,7 @@ export const TOUCH_TARGETS = Object.freeze({
         y: UI_LAYOUT.optionsPanel.tabRow,
     },
     menuOptionsClose: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.optionsPanel.closeBtn },
+    menuScoresWorld: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.scoresPanel.worldBtn },
     menuScoresClose: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.scoresPanel.closeBtn },
     menuSkinsClose: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.skinsPanel.closeBtn },
     menuDiffEasy: { x: diffButtonCenter(0), y: UI_LAYOUT.menu.difficulty },
@@ -181,12 +201,14 @@ export const TOUCH_TARGETS = Object.freeze({
     pauseResume: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.pause.resumeBtn },
     pauseMenu: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.pause.menuBtn },
     tutorialSkip: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.playing.tutorialSkipY },
+    gameOverWorld: { x: GAME_CONFIG.centerX, y: gameOverWorldBtnY() },
     gameOverRestart: { x: GAME_CONFIG.centerX, y: gameOverRestartBtnY() },
-    gameOverMenu: { x: GAME_CONFIG.centerX, y: gameOverMenuBtnY() },
+    gameOverMenu: { x: gameOverPairX(-1), y: gameOverMenuBtnY() },
+    gameOverShare: { x: gameOverPairX(1), y: gameOverMenuBtnY() },
     scoreHud: { x: GAME_CONFIG.centerX, y: UI_LAYOUT.scoreHud },
 });
 
-export const GAME_OVER_RESTART_BTN_WIDTH = 100;
+export const GAME_OVER_RESTART_BTN_WIDTH = 208;
 export const GAME_OVER_RESTART_BTN_HEIGHT = MIN_CTA_TOUCH;
 export const GAME_OVER_RESTART_BTN_COLOR = hexVersPhaser(DESIGN_TOKENS.accent);
 export const GAME_OVER_RESTART_BTN_HOVER = hexVersPhaser(DESIGN_TOKENS.accentHover);

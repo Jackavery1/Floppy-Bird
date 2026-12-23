@@ -15,6 +15,7 @@ vi.mock('../src/motion.js', () => ({
 
 vi.mock('../src/device.js', () => ({
     gameOverRestartLabel: vi.fn(() => 'REJOUER'),
+    isCoarsePointer: vi.fn(() => false),
 }));
 
 describe('uiGameOverActions', () => {
@@ -25,7 +26,6 @@ describe('uiGameOverActions', () => {
         });
         const ui = {
             drawGameOverRestartButton: vi.fn(),
-            drawGameOverMenuButton: vi.fn(),
         };
         const P = { x: 72, y: 120, w: 144, h: 200 };
 
@@ -37,9 +37,8 @@ describe('uiGameOverActions', () => {
             P,
             {
                 isDaily: false,
-                fadeIn: true,
                 finalScore: 12,
-                isNewRecord: false,
+                dailyGoal: 0,
             },
             null
         );
@@ -48,7 +47,8 @@ describe('uiGameOverActions', () => {
         expect(ui._gameOverRestartBtnY).toBeDefined();
         expect(ui._gameOverMenuBtnY).toBeDefined();
         expect(ui.drawGameOverRestartButton).toHaveBeenCalled();
-        expect(ui.drawGameOverMenuButton).toHaveBeenCalled();
+        const texts = scene.add.text.mock.calls.map((call) => call[2]);
+        expect(texts).toEqual(expect.arrayContaining(['MENU', 'PARTAGER']));
     });
 
     it('animateGameOverReveal anime le score jusqu’à la valeur finale', () => {

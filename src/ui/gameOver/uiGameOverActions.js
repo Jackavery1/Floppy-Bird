@@ -1,23 +1,37 @@
+import { t } from '../../i18n.js';
 import { gameOverRestartLabel } from '../../device.js';
 import { sceneTween } from '../../motion.js';
 import {
     DESIGN_TOKENS,
+    hexVersPhaser,
     panelChromeTextStyle,
     yellowChromeButtonTextStyle,
 } from '../../designTokens.js';
-import { bindUnifiedInteractiveFocus } from '../a11y/uiDomAccessibilityControls.js';
+import {
+    announceAccessibility,
+    bindAccessibilityAction,
+    bindUnifiedInteractiveFocus,
+} from '../a11y/uiDomAccessibilityControls.js';
+import { ouvrirClassement } from '../../classement/dialogue.js';
+import { classementActif } from '../../classement/service.js';
+import { shareRound } from '../../shareScore.js';
+import { buildPanelPillButton } from '../menu/uiMenuPanelChrome.js';
 import { spawnConfetti } from './uiGameOverDecor.js';
 import {
     addCenteredText,
     applyFittedLabel,
     DEPTH,
     FONT_SIZE_HINT,
+    FONT_SIZE_SMALL,
     GAME_OVER_RESTART_BTN_COLOR,
     GAME_OVER_RESTART_BTN_HOVER,
     GAME_OVER_RESTART_BTN_WIDTH,
     GAME_OVER_RESTART_BTN_HEIGHT,
     gameOverMenuBtnY,
+    gameOverPairX,
     gameOverRestartBtnY,
+    gameOverWorldBtnY,
+    GAME_OVER_WORLD_BTN_HEIGHT,
     MENU_BTN_COLOR,
     MENU_BTN_HOVER,
     MIN_CTA_TOUCH,
@@ -34,7 +48,7 @@ const RESTART_LABEL_STYLE = yellowChromeButtonTextStyle({ fontSize: FONT_SIZE_HI
  * @param {number} cx
  * @param {(offset: number) => number} y
  * @param {{ x: number, y: number, w: number, h: number }} P
- * @param {{ isDaily: boolean, fadeIn: boolean, finalScore: number, isNewRecord: boolean }} opts
+ * @param {{ isDaily: boolean, finalScore: number, dailyGoal: number }} opts
  * @param {import('phaser').GameObjects.Text} scoreText
  */
 export function buildGameOverActions(scene, ui, cx, y, P, opts, _scoreText) {
@@ -95,55 +109,92 @@ export function buildGameOverActions(scene, ui, cx, y, P, opts, _scoreText) {
 
     elements.push(restartBtnShadow, ui._restartBtnGraphics, restartBtnText, restartHitZone);
 
+    if (classementActif()) elements.push(...buildWorldButton(scene, ui, cx, P, opts));
+
     const menuBtnY = gameOverMenuBtnY(P);
     ui._gameOverMenuBtnY = menuBtnY;
-    const menuBtnShadow = scene.add.graphics().setDepth(DEPTH.MENU_RAISED);
-    const { menuBtn } = UI_LAYOUT;
-    menuBtnShadow.fillStyle(0x000000, 0.35);
-    menuBtnShadow.fillRoundedRect(
-        cx - menuBtn.width / 2,
-        menuBtnY - menuBtn.height / 2 + 3,
-        menuBtn.width,
-        menuBtn.height,
-        menuBtn.radius
-    );
-    ui._menuBtnGraphics = scene.add.graphics().setDepth(DEPTH.MENU_BTN_BG);
-    ui.drawGameOverMenuButton(menuBtnY, MENU_BTN_COLOR);
-
-    const menuBtnText = addCenteredText(
-        scene,
-        cx,
-        menuBtnY,
-        'MENU',
-        panelChromeTextStyle({
-            fontSize: FONT_SIZE_HINT,
-            fill: DESIGN_TOKENS.texteMenu,
-        }),
-        DEPTH.MENU_BTN_BG
-    );
-
-    const menuHitZone = scene.add.rectangle(
-        cx,
-        menuBtnY,
-        menuBtn.width,
-        menuBtn.height,
-        0x000000,
-        0
-    );
-    menuHitZone.setDepth(DEPTH.MENU_HIT);
-    menuHitZone.setInteractive({ useHandCursor: true });
-    bindUnifiedInteractiveFocus(
-        'gameOverMenu',
-        () => ui.drawGameOverMenuButton(menuBtnY, MENU_BTN_HOVER),
-        () => ui.drawGameOverMenuButton(menuBtnY, MENU_BTN_COLOR)
-    ).attachHit(menuHitZone);
-    menuHitZone.on('pointerdown', (_p, _lx, _ly, event) => {
-        stopUiEvent(event);
-        scene.returnToMenu();
+    const pairButton = (cfg) =>
+        buildPanelPillButton(scene, elements, {
+            cy: menuBtnY,
+            width: UI_LAYOUT.menuBtn.width,
+            height: MIN_CTA_TOUCH,
+            depth: DEPTH.MENU_BTN_BG,
+            color: MENU_BTN_COLOR,
+            stroke: hexVersPhaser(DESIGN_TOKENS.contourMenu),
+            hoverColor: MENU_BTN_HOVER,
+            labelStroke: DESIGN_TOKENS.contourMenu,
+            labelStyle: panelChromeTextStyle({
+                fontSize: FONT_SIZE_SMALL,
+                fill: DESIGN_TOKENS.texteMenu,
+            }),
+            ...cfg,
+        });
+    pairButton({
+        cx: gameOverPairX(-1),
+        labelText: t('MENU'),
+        focusKey: 'gameOverMenu',
+        onToggle: () => scene.returnToMenu(),
+    });
+    const share = pairButton({
+        cx: gameOverPairX(1),
+        labelText: t('PARTAGER'),
+        focusKey: 'gameOverShare',
+        // Le partage n'est autorisé qu'au relâchement du doigt.
+        activateOn: 'pointerup',
+        onToggle: () => shareScore(),
     });
 
-    elements.push(menuBtnShadow, ui._menuBtnGraphics, menuBtnText, menuHitZone);
+    const shareScore = async () => {
+        const result = await shareRound({
+            score: opts.finalScore,
+            dailyGoal: isDaily ? opts.dailyGoal : 0,
+            difficulty: ui._currentDifficulty,
+            hardcore: Boolean(scene.hardcoreMode),
+        });
+        if (result !== 'copied' || !share.label.active) return;
+        share.label.setText(t('COPIE OK'));
+        announceAccessibility(t('Score copié dans le presse-papiers'));
+        scene.time.delayedCall(1600, () => {
+            if (share.label.active) share.label.setText(t('PARTAGER'));
+        });
+    };
+    bindAccessibilityAction('gameOverShare', shareScore);
 
+    return elements;
+}
+
+/** Publier la partie, ou consulter le classement si elle ne compte pas. */
+function buildWorldButton(scene, ui, cx, P, { finalScore, isDaily }) {
+    const elements = [];
+    const partie = scene.round?.partieEnLigne ?? null;
+    const ouvrir = () =>
+        ouvrirClassement({
+            mode: isDaily ? 'defi' : scene.hardcoreMode ? 'hardcore' : 'classique',
+            difficulte: ui._currentDifficulty,
+            partie,
+            score: finalScore,
+        });
+    buildPanelPillButton(scene, elements, {
+        cx,
+        cy: gameOverWorldBtnY(P),
+        width: GAME_OVER_RESTART_BTN_WIDTH,
+        height: GAME_OVER_WORLD_BTN_HEIGHT,
+        minHeight: GAME_OVER_WORLD_BTN_HEIGHT,
+        depth: DEPTH.MENU_BTN_BG,
+        color: hexVersPhaser(DESIGN_TOKENS.boutonScores),
+        stroke: hexVersPhaser(DESIGN_TOKENS.boutonScoresStroke),
+        hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonScoresHover),
+        labelStroke: DESIGN_TOKENS.contourScores,
+        labelText: partie && finalScore > 0 ? t('PUBLIER MON SCORE') : t('CLASSEMENT MONDIAL'),
+        labelStyle: panelChromeTextStyle({
+            fontSize: FONT_SIZE_SMALL,
+            fill: DESIGN_TOKENS.texteMenu,
+        }),
+        focusKey: 'gameOverWorld',
+        activateOn: 'pointerup',
+        onToggle: ouvrir,
+    });
+    bindAccessibilityAction('gameOverWorld', ouvrir);
     return elements;
 }
 

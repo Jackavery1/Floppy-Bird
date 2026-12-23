@@ -69,11 +69,9 @@ describe('device', () => {
 
     it('firstRunMenuHintText adapte le libellé', async () => {
         const { firstRunMenuHintText } = await loadDevice(true);
-        expect(firstRunMenuHintText()).toMatch(/TAP/);
-        expect(firstRunMenuHintText()).toMatch(/SKINS/);
+        expect(firstRunMenuHintText()).toMatch(/touche l’écran/);
         const { firstRunMenuHintText: fine } = await loadDevice(false);
         expect(fine()).toMatch(/ESPACE/);
-        expect(fine()).toMatch(/S \/ O \/ K/);
     });
 
     it('difficultyA11yLabel mentionne les touches clavier', async () => {
@@ -97,16 +95,16 @@ describe('device', () => {
         expect(fine()).toBe('H : hardcore');
     });
 
-    it('hardcoreToggleLabel indique ACTIVÉ/DÉSACTIVÉ sans détail invincibilité', async () => {
+    it('hardcoreToggleLabel indique ON/OFF sans détail invincibilité', async () => {
         const { hardcoreToggleLabel } = await loadDevice(false);
-        expect(hardcoreToggleLabel(true)).toBe('HC · ACTIVÉ');
-        expect(hardcoreToggleLabel(false)).toBe('HC · DÉSACTIVÉ');
+        expect(hardcoreToggleLabel(true)).toBe('HARDCORE · ON');
+        expect(hardcoreToggleLabel(false)).toBe('HARDCORE · OFF');
     });
 
-    it('hardcoreToggleLabel mobile utilise HC (≠ Difficile)', async () => {
+    it('hardcoreToggleLabel mobile écrit HARDCORE en entier', async () => {
         const { hardcoreToggleLabel } = await loadDevice(true);
-        expect(hardcoreToggleLabel(true)).toBe('HC · ACTIVÉ');
-        expect(hardcoreToggleLabel(false, false)).toMatch(/^HC · score ≥/);
+        expect(hardcoreToggleLabel(true)).toBe('HARDCORE · ON');
+        expect(hardcoreToggleLabel(false, false)).toBe('HARDCORE · dès 20 points');
     });
 
     it('trainingTutorialText mentionne le ralenti', async () => {
@@ -130,7 +128,7 @@ describe('device', () => {
 
     it('trainingSpeedLabel n’affiche pas de hint tap au clavier', async () => {
         const { trainingSpeedLabel } = await loadDevice(false);
-        expect(trainingSpeedLabel(0.8)).toBe('VITESSE ENTRAÎNEMENT : 80 %');
+        expect(trainingSpeedLabel(0.8)).toBe('VITESSE ENTRAÎNEMENT · 80 %');
         expect(trainingSpeedLabel(0.8)).not.toMatch(/tap/i);
     });
 
@@ -155,12 +153,12 @@ describe('device', () => {
         const { optionsControlRows } = await loadDevice(true);
         const rows = optionsControlRows();
         expect(rows.some((r) => r.key === 'TAP' && r.action === 'sauter · reprendre')).toBe(true);
-        expect(rows.some((r) => r.key === 'DIFF.' && r.action === 'difficulté')).toBe(true);
         expect(rows.some((r) => r.key === 'PAUSE' && r.action === 'mettre en pause')).toBe(true);
-        expect(rows.some((r) => r.key === 'ENTR.' && r.action === 'entraînement')).toBe(true);
-        expect(rows.some((r) => r.key === '···' && r.action === 'scores · skins · options')).toBe(
+        expect(rows.some((r) => r.key === 'OPTIONS' && r.action === 'modes et réglages')).toBe(
             true
         );
+        // Pas d'abréviation : chaque ligne nomme un vrai bouton.
+        expect(rows.every((r) => !r.key.includes('.'))).toBe(true);
     });
 
     it('dailyReplayHint et restartHintForMode distinguent le mode daily', async () => {

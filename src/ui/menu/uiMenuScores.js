@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG, DIFFICULTY_ORDER } from '../../config.js';
 import {
     DESIGN_TOKENS,
@@ -15,6 +16,9 @@ import {
     FONT_SIZE_HINT,
     UI_LAYOUT,
 } from '../shared/uiLayout.js';
+import { ouvrirClassement } from '../../classement/dialogue.js';
+import { classementActif } from '../../classement/service.js';
+import { bindAccessibilityAction } from '../a11y/uiDomAccessibilityControls.js';
 import { buildMenuToggleButton } from './uiMenuPanel.js';
 
 const SCORES_BTN_COLOR = hexVersPhaser(DESIGN_TOKENS.boutonScores);
@@ -43,7 +47,7 @@ export function buildScoresTab(ui, elements, panelElements) {
         scene,
         GAME_CONFIG.centerX,
         panel.scoresTitle,
-        'MEILLEURS SCORES',
+        t('MEILLEURS SCORES'),
         panelChromeTextStyle({
             fontSize: FONT_SIZE_HINT,
             fill: DESIGN_TOKENS.accentTitre,
@@ -121,6 +125,33 @@ export function buildScoresTab(ui, elements, panelElements) {
     elements.push(ui._achievementsScoreLine);
     ui._scoresTabElements.push(ui._achievementsScoreLine);
 
+    if (classementActif()) {
+        const ouvrir = () =>
+            ouvrirClassement({
+                mode: scene.hardcoreMode ? 'hardcore' : 'classique',
+                difficulte: ui._currentDifficulty,
+            });
+        const worldBtn = buildMenuToggleButton(scene, elements, {
+            cx: GAME_CONFIG.centerX,
+            cy: panel.worldBtn,
+            width: 220,
+            depth: DEPTH.PANEL_FRAME,
+            color: SCORES_BTN_COLOR,
+            stroke: SCORES_BTN_STROKE,
+            hoverColor: SCORES_BTN_HOVER,
+            labelText: t('CLASSEMENT MONDIAL'),
+            labelStroke: DESIGN_TOKENS.contourScores,
+            rounded: true,
+            focusKey: 'menuScoresWorld',
+            // Ouvrir au relâchement : sinon le doigt se lève sur la fenêtre et la referme.
+            activateOn: 'pointerup',
+            onToggle: ouvrir,
+        });
+        bindAccessibilityAction('menuScoresWorld', ouvrir);
+        panelElements.push(worldBtn.bg, worldBtn.label, worldBtn.hit);
+        ui._scoresTabElements.push(worldBtn.bg, worldBtn.label, worldBtn.hit);
+    }
+
     const closeBtn = buildMenuToggleButton(scene, elements, {
         cx: GAME_CONFIG.centerX,
         cy: panel.closeBtn,
@@ -129,8 +160,8 @@ export function buildScoresTab(ui, elements, panelElements) {
         color: SCORES_BTN_COLOR,
         stroke: SCORES_BTN_STROKE,
         hoverColor: SCORES_BTN_HOVER,
-        labelText: '◂ RETOUR',
-        labelStroke: DESIGN_TOKENS.boutonScoresStroke,
+        labelText: t('◂ RETOUR'),
+        labelStroke: DESIGN_TOKENS.contourScores,
         rounded: true,
         focusKey: 'menuScoresClose',
         onToggle: () => ui._scoresPanelController?.setOpen(false),
@@ -152,12 +183,12 @@ function formatScoreLine(diff) {
 function formatHardcoreScoreLine(diff) {
     const label = GAME_CONFIG.difficultyLabels[diff];
     const score = loadHighScore(diff, true);
-    return `HC ${label} · ${score}`;
+    return t('HARDCORE {difficulty} · {score}', { difficulty: label, score });
 }
 
 function formatAchievementsLine() {
     const n = loadUnlockedAchievements().length;
-    return `★ TROPHÉES · ${n}/${ACHIEVEMENTS.length}`;
+    return t('★ TROPHÉES · {n}/{total}', { n, total: ACHIEVEMENTS.length });
 }
 
 /** @param {import('../core/ui.js').UI} ui */

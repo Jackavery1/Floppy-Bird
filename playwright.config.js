@@ -22,6 +22,7 @@ export default defineConfig({
     workers: process.env.CI ? 1 : undefined,
     use: {
         baseURL: previewBaseUrl(),
+        locale: 'fr-FR',
         trace: 'on-first-retry',
         serviceWorkers: 'allow',
     },

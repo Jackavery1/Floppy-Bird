@@ -5,9 +5,10 @@ import { createBaseScene } from './helpers/phaserMock.js';
 
 vi.mock('../src/sceneBackground.js', () => ({
     initClouds: vi.fn(() => []),
-    initCelestial: vi.fn(() => ({ setDepth: vi.fn() })),
-    createHills: vi.fn(() => ({ far: {}, near: {} })),
-    createGround: vi.fn(() => ({ setDepth: vi.fn() })),
+    initCelestial: vi.fn(() => ({ setTexture: vi.fn(), setTint: vi.fn() })),
+    createDecorMargins: vi.fn(),
+    createHills: vi.fn(() => ({ far: { setTint: vi.fn() }, near: { setTint: vi.fn() } })),
+    createGround: vi.fn(() => ({ setTint: vi.fn() })),
 }));
 
 vi.mock('../src/sceneInput.js', () => ({

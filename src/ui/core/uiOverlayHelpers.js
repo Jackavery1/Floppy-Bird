@@ -5,7 +5,6 @@ import {
     GAME_OVER_RESTART_BTN_COLOR,
     GAME_OVER_RESTART_BTN_WIDTH,
     GAME_OVER_RESTART_BTN_HEIGHT,
-    MENU_BTN_COLOR,
     UI_LAYOUT,
 } from '../shared/uiLayout.js';
 
@@ -59,21 +58,5 @@ export function drawGameOverRestartButton(
         GAME_OVER_RESTART_BTN_WIDTH,
         GAME_OVER_RESTART_BTN_HEIGHT,
         UI_LAYOUT.menuBtn.radius
-    );
-}
-
-/** @param {import('./ui.js').UI} ui @param {number} menuBtnY @param {number} [fillColor] */
-export function drawGameOverMenuButton(ui, menuBtnY, fillColor = MENU_BTN_COLOR) {
-    const { menuBtn } = UI_LAYOUT;
-    const g = ui._menuBtnGraphics;
-    if (!g) return;
-    g.clear();
-    g.fillStyle(fillColor, 1);
-    g.fillRoundedRect(
-        GAME_CONFIG.centerX - menuBtn.width / 2,
-        menuBtnY - menuBtn.height / 2,
-        menuBtn.width,
-        menuBtn.height,
-        menuBtn.radius
     );
 }

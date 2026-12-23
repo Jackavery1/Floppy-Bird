@@ -26,17 +26,27 @@ function drawSunTexture(g) {
     }
 }
 
+/**
+ * Croissant : cercle dont on retire un second cercle décalé. Tracé en polygone pour rester
+ * transparent sur tous les ciels.
+ */
+function crescentPoints(cx, cy, r, dx, dy, cutR, steps = 48) {
+    const circle = (ox, oy, radius) =>
+        Array.from({ length: steps }, (_, i) => {
+            const angle = (i / steps) * Math.PI * 2;
+            return { x: ox + Math.cos(angle) * radius, y: oy + Math.sin(angle) * radius };
+        });
+    const outer = circle(0, 0, r).filter((p) => Math.hypot(p.x - dx, p.y - dy) >= cutR);
+    const inner = circle(dx, dy, cutR).filter((p) => Math.hypot(p.x, p.y) <= r);
+    return [...outer, ...inner.reverse()].map((p) => ({ x: cx + p.x, y: cy + p.y }));
+}
+
 /** @param {import('phaser').GameObjects.Graphics} g */
 function drawMoonTexture(g) {
     const cx = MOON_W / 2;
     const cy = MOON_H / 2;
     g.fillStyle(0xfffde7, 1);
-    g.fillCircle(cx, cy, 15);
-    g.fillStyle(0xe8eaf6, 0.45);
-    g.fillCircle(cx - 5, cy - 4, 4);
-    g.fillCircle(cx + 4, cy + 3, 3);
-    g.fillStyle(0x1e3a6e, 1);
-    g.fillCircle(cx + 7, cy - 5, 13);
+    g.fillPoints(crescentPoints(cx, cy, 15, 7, -5, 13), true);
 }
 
 /** @param {import('phaser').Scene} scene */
@@ -55,8 +65,8 @@ export function createCelestialTextures(scene) {
     }
 }
 
-/** Position coin haut-droit — hors de la trajectoire de l'oiseau. */
-const CELESTIAL_ANCHOR = Object.freeze({ x: 238, y: 54 });
+/** Haut gauche : le coin droit appartient au bouton pause. */
+const CELESTIAL_ANCHOR = Object.freeze({ x: 52, y: 52 });
 
 /** @param {import('phaser').Scene} scene */
 export function createCelestialSprite(scene) {

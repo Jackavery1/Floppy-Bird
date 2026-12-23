@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { buildMetaContext } from '../../metaContext.js';
 import { applySelectedSkin } from '../../skins/skinSelection.js';
@@ -21,13 +22,14 @@ import {
     DEPTH,
     FONT_SIZE_COMPACT,
     FONT_SIZE_HINT,
+    FONT_SIZE_SMALL,
     MIN_TOUCH,
     SPACING,
     stopUiEvent,
     UI_LAYOUT,
 } from '../shared/uiLayout.js';
 import { buildMenuToggleButton } from './uiMenuPanel.js';
-import { refreshSkinsTab } from './uiMenuSkinsRefresh.js';
+import { refreshSkinsTab, showLockedSkinHint } from './uiMenuSkinsRefresh.js';
 
 export { refreshSkinsTab } from './uiMenuSkinsRefresh.js';
 export { cycleMenuSkin } from './uiMenuSkinCycle.js';
@@ -56,7 +58,7 @@ export function buildSkinsTab(ui, elements, panelElements) {
         scene,
         GAME_CONFIG.centerX,
         panel.skinsTitle,
-        'APPARENCE',
+        t('APPARENCE'),
         panelChromeTextStyle({
             fontSize: FONT_SIZE_HINT,
             fill: DESIGN_TOKENS.texteChargement,
@@ -116,7 +118,7 @@ export function buildSkinsTab(ui, elements, panelElements) {
         ui._skinsTabElements.push(frame);
 
         const preview = scene.add.sprite(cx, cy - 2, birdTextureKey(skinId), 1);
-        preview.setScale(1.35);
+        preview.setScale(1);
         preview.setDepth(DEPTH.PANEL_PREVIEW);
         panelElements.push(preview);
         elements.push(preview);
@@ -126,9 +128,9 @@ export function buildSkinsTab(ui, elements, panelElements) {
         const nameLabel = addCenteredText(
             scene,
             cx,
-            cy + 24,
+            cy + 32,
             skin.label,
-            menuTextStyle({ fontSize: FONT_SIZE_HINT, fill: DESIGN_TOKENS.texteSkinLabel }),
+            menuTextStyle({ fontSize: FONT_SIZE_SMALL, fill: DESIGN_TOKENS.texteSkinLabel }),
             DEPTH.PANEL_PREVIEW
         );
         panelElements.push(nameLabel);
@@ -140,9 +142,9 @@ export function buildSkinsTab(ui, elements, panelElements) {
             recordLabel = addCenteredText(
                 scene,
                 cx,
-                cy + 34,
+                cy + 17,
                 '',
-                menuTextStyle({ fontSize: FONT_SIZE_COMPACT, fill: DESIGN_TOKENS.accent }),
+                menuTextStyle({ fontSize: FONT_SIZE_SMALL, fill: DESIGN_TOKENS.accent }),
                 DEPTH.PANEL_PREVIEW
             );
             panelElements.push(recordLabel);
@@ -159,13 +161,16 @@ export function buildSkinsTab(ui, elements, panelElements) {
             frame.setStrokeStyle(3, hexVersPhaser(DESIGN_TOKENS.accentHover));
         });
         hit.on('pointerout', () => {
-            refreshSkinsTab(ui);
+            refreshSkinsTab(ui, { keepHint: true });
         });
         hit.on('pointerdown', (_p, _lx, _ly, event) => {
             stopUiEvent(event);
             const ctx = buildMetaContext(scene);
             const unlocked = listUnlockedSkins(ctx);
-            if (!unlocked.includes(skinId)) return;
+            if (!unlocked.includes(skinId)) {
+                showLockedSkinHint(ui, skinId);
+                return;
+            }
             applySelectedSkin(scene, skinId);
             refreshSkinsTab(ui);
         });
@@ -184,7 +189,7 @@ export function buildSkinsTab(ui, elements, panelElements) {
         color: SKINS_BTN_COLOR,
         stroke: SKINS_BTN_STROKE,
         hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonSkinsHover),
-        labelText: '◂ RETOUR',
+        labelText: t('◂ RETOUR'),
         labelStroke: DESIGN_TOKENS.contourSkins,
         rounded: true,
         focusKey: 'menuSkinsClose',

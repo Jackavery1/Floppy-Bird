@@ -1,3 +1,5 @@
+import { classementActif } from '../../classement/service.js';
+
 export { CONTROL_DEFS } from './uiDomAccessibilityControlDefs.js';
 
 export const MENU_CONTROL_KEYS = Object.freeze([
@@ -22,11 +24,16 @@ export const OPTIONS_CONTROL_KEYS = Object.freeze([
     'menuTrainingSpeed',
     'menuHardcore',
     'menuMute',
+    'menuMusic',
     'menuHaptics',
+    'menuLanguage',
     'menuOptionsClose',
 ]);
 
-export const SCORES_PANEL_CONTROL_KEYS = Object.freeze(['menuScoresClose']);
+export const SCORES_PANEL_CONTROL_KEYS = Object.freeze([
+    ...(classementActif() ? ['menuScoresWorld'] : []),
+    'menuScoresClose',
+]);
 
 export const SKINS_PANEL_CONTROL_KEYS = Object.freeze([
     'menuSkinsPrev',
@@ -34,7 +41,12 @@ export const SKINS_PANEL_CONTROL_KEYS = Object.freeze([
     'menuSkinsClose',
 ]);
 
-export const GAME_OVER_CONTROL_KEYS = Object.freeze(['gameOverRestart', 'gameOverMenu']);
+export const GAME_OVER_CONTROL_KEYS = Object.freeze([
+    ...(classementActif() ? ['gameOverWorld'] : []),
+    'gameOverRestart',
+    'gameOverMenu',
+    'gameOverShare',
+]);
 
 export const PLAYING_CONTROL_KEYS = Object.freeze(['pause', 'playJump', 'playTutorialSkip']);
 

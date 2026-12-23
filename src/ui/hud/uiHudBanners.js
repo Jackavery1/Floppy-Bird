@@ -8,6 +8,8 @@ export {
     showRecordBroken,
     showDifficultyEscalation,
     showScoreStreak,
+    showRivalGoal,
+    showRivalBeaten,
     showDailyGoalBrief,
     showSpeedBoostPreview,
     showDifficultyEscalationPreview,

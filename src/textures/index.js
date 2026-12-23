@@ -7,7 +7,7 @@ import { createGroundTexture } from './groundTextures.js';
 
 export { getBackgroundPeriod } from '../backgroundPeriod.js';
 export { resetBackgroundCache, getBackgroundCanvasColor } from './backgroundTextures.js';
-export { GROUND_BLADE_H, GROUND_TILE_H } from './groundTextures.js';
+export { GROUND_BLADE_H, GROUND_DIRT_COLOR, GROUND_TILE_H } from './groundTextures.js';
 export { HILLS_FAR_H, HILLS_NEAR_H } from './hillTextures.js';
 
 function initialBirdSkinIds() {

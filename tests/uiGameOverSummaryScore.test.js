@@ -50,7 +50,7 @@ describe('uiGameOverSummaryScore', () => {
         });
         const texts = scene.add.text.mock.calls.map((call) => call[2]);
         expect(texts).toContain('✓ RÉUSSI');
-        expect(texts).toContain('OBJECTIF DU JOUR · hors TOP 5 classique');
+        expect(texts).toContain('OBJECTIF DU JOUR · hors classement');
     });
 
     it('initialise le compteur à 0 en fadeIn', () => {

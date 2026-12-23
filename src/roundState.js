@@ -19,6 +19,8 @@ export function createRoundState() {
         unlockedSkinIdsAtStart: [],
         startedAt: 0,
         lastDeathMetrics: null,
+        /** Partie publiable au classement mondial (`src/classement/service.js`). */
+        partieEnLigne: null,
 
         resetForRound() {
             this.score = 0;

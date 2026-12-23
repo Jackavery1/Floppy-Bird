@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { localApi } from './scripts/api-locale.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const base = process.env.BASE_PATH || './';
@@ -27,11 +28,10 @@ function socialMetaUrls(basePath) {
             : basePath.endsWith('/')
               ? basePath.slice(0, -1)
               : basePath;
-    const siteUrl = (process.env.SITE_URL || `https://jackavery1.github.io${sitePath}`).replace(
-        /\/$/,
-        ''
-    );
-    return { siteUrl, imageUrl: `${siteUrl}/icons/icon-512.png` };
+    const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const defaultUrl = vercel ? `https://${vercel}` : `https://jackavery1.github.io${sitePath}`;
+    const siteUrl = (process.env.SITE_URL || defaultUrl).replace(/\/$/, '');
+    return { siteUrl, imageUrl: `${siteUrl}/captures/partage.png` };
 }
 
 export default defineConfig(({ mode }) => {
@@ -39,6 +39,12 @@ export default defineConfig(({ mode }) => {
 
     return {
         base,
+        define: {
+            // Le classement mondial a besoin des fonctions de `api/` : Vercel, ou serveur local.
+            'import.meta.env.VITE_CLASSEMENT': JSON.stringify(
+                process.env.VERCEL || process.env.CLASSEMENT_MEMOIRE ? '1' : ''
+            ),
+        },
         resolve: {
             alias: useVendorPhaser ? { phaser: path.join(root, 'src/phaser-shim.js') } : {},
         },
@@ -77,6 +83,7 @@ export default defineConfig(({ mode }) => {
             },
         },
         plugins: [
+            localApi(),
             {
                 name: 'inject-phaser-vendor',
                 transformIndexHtml: {
@@ -95,6 +102,7 @@ export default defineConfig(({ mode }) => {
                             /* copy-phaser.mjs produit le SRI avant vite build */
                         }
                         return html
+                            .replaceAll('https://jackavery1.github.io/Floppy-Bird/', `${siteUrl}/`)
                             .replace(
                                 /(\s*<script type="module")/,
                                 `\n    <script src="${phaserScriptSrc(base)}"${integrityAttr} crossorigin="anonymous"></script>$1`
@@ -126,14 +134,29 @@ export default defineConfig(({ mode }) => {
                     globPatterns: ['**/*.{js,css,html,png,json,ico,webp,svg,webmanifest,woff2}'],
                     globIgnores: [
                         '**/tokens.html',
+                        // Images de partage et d'installation : inutiles en jeu.
+                        'captures/**',
                         '**/assets/tokens-*.js',
                         '**/assets/tokens-*.css',
                         // Prod : pas de chunk seam. CI e2e (VITE_ENABLE_TEST_SEAM) : precache
                         // requis pour le reload hors ligne (import dynamique).
                         ...(enableTestSeam ? [] : ['**/assets/testSeam-*.js']),
                     ],
+                    // Musiques : hors du précache (trop lourdes), gardées après la première écoute.
+                    runtimeCaching: [
+                        {
+                            urlPattern: /\.mp3$/,
+                            handler: 'CacheFirst',
+                            options: { cacheName: 'musiques', expiration: { maxEntries: 16 } },
+                        },
+                    ],
                     navigateFallback: pwaScope === './' ? 'index.html' : `${pwaScope}index.html`,
-                    navigateFallbackDenylist: [/\/offline\.html$/, /\/tokens\.html$/],
+                    navigateFallbackDenylist: [
+                        /\/offline\.html$/,
+                        /\/tokens\.html$/,
+                        /\/confidentialite\.html$/,
+                        /\/api\//,
+                    ],
                 },
                 devOptions: {
                     enabled: true,
@@ -145,6 +168,7 @@ export default defineConfig(({ mode }) => {
             testTimeout: 20_000,
             hookTimeout: 20_000,
             environment: 'node',
+            setupFiles: ['tests/setup.js'],
             exclude: ['e2e/**', 'node_modules/**'],
             coverage: {
                 provider: 'v8',

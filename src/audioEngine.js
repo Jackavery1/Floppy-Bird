@@ -67,3 +67,8 @@ export function resumeAudio() {
         markAudioUnavailable();
     }
 }
+
+/** Coupe tout le son quand l'onglet passe en arrière-plan (sans créer de contexte). */
+export function suspendAudio() {
+    if (audioCtx?.state === 'running') audioCtx.suspend().catch(() => {});
+}

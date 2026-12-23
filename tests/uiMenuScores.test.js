@@ -72,9 +72,9 @@ describe('uiMenuScores hardcore par difficulté', () => {
         buildScoresTab(ui, elements, panelElements);
 
         expect(ui._hardcoreScoreLines).toHaveLength(3);
-        expect(texts.some((t) => t === 'HC FACILE · 4')).toBe(true);
-        expect(texts.some((t) => t === 'HC NORMAL · 5')).toBe(true);
-        expect(texts.some((t) => t === 'HC DIFFICILE · 6')).toBe(true);
+        expect(texts.some((t) => t === 'HARDCORE FACILE · 4')).toBe(true);
+        expect(texts.some((t) => t === 'HARDCORE NORMAL · 5')).toBe(true);
+        expect(texts.some((t) => t === 'HARDCORE DIFFICILE · 6')).toBe(true);
         expect(texts.some((t) => t === 'HARDCORE · 6')).toBe(false);
 
         vi.mocked(loadHighScore).mockImplementation((diff, hardcore) => {
@@ -82,7 +82,9 @@ describe('uiMenuScores hardcore par difficulté', () => {
             return { easy: 7, normal: 8, hard: 9 }[diff] ?? 0;
         });
         refreshScoresTab(ui);
-        expect(ui._hardcoreScoreLines[0].label.setText).toHaveBeenCalledWith('HC FACILE · 7');
-        expect(ui._hardcoreScoreLines[2].label.setText).toHaveBeenCalledWith('HC DIFFICILE · 9');
+        expect(ui._hardcoreScoreLines[0].label.setText).toHaveBeenCalledWith('HARDCORE FACILE · 7');
+        expect(ui._hardcoreScoreLines[2].label.setText).toHaveBeenCalledWith(
+            'HARDCORE DIFFICILE · 9'
+        );
     });
 });

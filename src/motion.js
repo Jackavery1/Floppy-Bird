@@ -45,5 +45,6 @@ export function sceneTween(scene, config) {
 /** Secousse caméra — ignorée si `prefers-reduced-motion`. */
 export function sceneCameraShake(camera, duration, intensity) {
     if (prefersReducedMotion() || !camera?.shake) return;
-    camera.shake(duration, intensity);
+    // Phaser compte la largeur du canvas puis le zoom : sans correction, un rendu ×3 secoue 9 fois trop.
+    camera.shake(duration, intensity / (camera.zoom ?? 1) ** 2);
 }

@@ -9,6 +9,7 @@ import {
 import {
     getLastDeathMetrics,
     getMenuPanels,
+    keepBirdAloft,
     getTutorialState,
     triggerDeath,
 } from './helpers/testSeam.mjs';
@@ -25,7 +26,7 @@ test.describe('tutoriel première partie', () => {
         await expect(page.locator('#ui-announcer')).toContainText(/Première partie/i);
         const menu = await getMenuPanels(page);
         expect(menu?.firstRunHintVisible).toBe(true);
-        expect(menu?.firstRunHintText).toMatch(/ESPACE|TAP/i);
+        expect(menu?.firstRunHintText).toMatch(/ESPACE|touche l’écran/i);
         await startPlayingFromMenu(page, usesTouch);
 
         const tutorial = await getTutorialState(page);
@@ -39,7 +40,7 @@ test.describe('tutoriel première partie', () => {
         await expect(page.locator('#ui-announcer')).toContainText(/Première partie/i);
         const menu = await getMenuPanels(page);
         expect(menu?.firstRunHintVisible).toBe(true);
-        expect(menu?.firstRunHintText).toMatch(/TAP/i);
+        expect(menu?.firstRunHintText).toMatch(/touche l’écran/i);
     });
 
     test('tutoriel actif en mobile portrait', async ({ page }, testInfo) => {
@@ -57,6 +58,7 @@ test.describe('tutoriel première partie', () => {
         const usesTouch = projectUsesTouch(testInfo);
         await waitForGameReady(page);
         await startPlayingFromMenu(page, usesTouch);
+        await keepBirdAloft(page);
         await expect(page.locator('#a11y-tutorial-skip')).toBeVisible({ timeout: 5_000 });
         const skipBox = await page.locator('#a11y-tutorial-skip').boundingBox();
         const jumpBox = await page.locator('#a11y-jump').boundingBox();

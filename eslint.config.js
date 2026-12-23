@@ -7,6 +7,7 @@ export default [
     },
     {
         files: [
+            'api/**/*.js',
             'src/**/*.js',
             'tests/**/*.js',
             'e2e/**/*.js',

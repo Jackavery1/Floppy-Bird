@@ -2,7 +2,13 @@ import { GAME_CONFIG } from '../../config.js';
 import { DESIGN_TOKENS, hexVersPhaser, panelChromeTextStyle } from '../../designTokens.js';
 import { bindUnifiedInteractiveFocus } from '../a11y/uiDomAccessibilityControls.js';
 import { drawPanelPillButton } from '../shared/uiPhaserComponents.js';
-import { addCenteredText, DEPTH, MIN_TOUCH, stopUiEvent } from '../shared/uiLayout.js';
+import {
+    addCenteredText,
+    applyFittedLabel,
+    DEPTH,
+    MIN_TOUCH,
+    stopUiEvent,
+} from '../shared/uiLayout.js';
 
 export const PANEL_SHELL_RADIUS = 10;
 
@@ -63,17 +69,18 @@ export function buildStyledPanelBackdrop(scene, panel, theme) {
  * @param {import('phaser').GameObjects.GameObject[]} elements
  * @param {{
  *   cx: number, cy: number, width: number, depth: number,
- *   height?: number,
+ *   height?: number, minHeight?: number,
  *   color: number, stroke: number, hoverColor?: number,
  *   labelText: string, labelStroke: string,
  *   labelStyle?: Phaser.Types.GameObjects.Text.TextStyle,
  *   focusKey?: keyof typeof import('../a11y/uiDomAccessibilityControlDefs.js').CONTROL_DEFS,
+ *   activateOn?: 'pointerdown' | 'pointerup',
  *   onToggle: () => void,
  * }} cfg
  */
 export function buildPanelPillButton(scene, elements, cfg) {
     const touchW = Math.max(cfg.width, MIN_TOUCH);
-    const h = Math.max(cfg.height ?? MIN_TOUCH, MIN_TOUCH);
+    const h = Math.max(cfg.height ?? MIN_TOUCH, cfg.minHeight ?? MIN_TOUCH);
     const bg = scene.add.graphics().setDepth(cfg.depth);
     const hoverColor = cfg.hoverColor ?? hexVersPhaser(DESIGN_TOKENS.boutonMenuHover);
 
@@ -90,6 +97,7 @@ export function buildPanelPillButton(scene, elements, cfg) {
             stroke: cfg.labelStroke,
         });
     const label = addCenteredText(scene, cfg.cx, cfg.cy, cfg.labelText, labelStyle, cfg.depth + 1);
+    applyFittedLabel(scene, label, cfg.labelText, labelStyle, cfg.width - 12);
     elements.push(bg, label);
 
     const hit = scene.add.rectangle(cfg.cx, cfg.cy, touchW, h, 0x000000, 0);
@@ -103,10 +111,12 @@ export function buildPanelPillButton(scene, elements, cfg) {
         hit.on('pointerover', onFocus);
         hit.on('pointerout', onBlur);
     }
+    const activateOn = cfg.activateOn ?? 'pointerdown';
     hit.on('pointerdown', (_p, _lx, _ly, event) => {
         stopUiEvent(event);
-        cfg.onToggle();
+        if (activateOn === 'pointerdown') cfg.onToggle();
     });
+    if (activateOn !== 'pointerdown') hit.on(activateOn, () => cfg.onToggle());
     elements.push(hit);
 
     return { bg, label, hit, paint };

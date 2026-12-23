@@ -1,3 +1,5 @@
+import { playMusic } from './audio.js';
+import { resetSky } from './skyThemes.js';
 /** @typedef {import('./sceneTypes.js').SceneContext} SceneContext */
 
 import { GAME_STATE } from './gameState.js';
@@ -26,4 +28,6 @@ export function openMainMenu(scene) {
     const elements = scene.ui.showMenu(scene.difficulty, scene.trainingMode, scene.hardcoreMode);
     scene.ui.setOverlay('menu', elements);
     openMenuAccessibility(scene);
+    resetSky(scene);
+    playMusic('menu');
 }

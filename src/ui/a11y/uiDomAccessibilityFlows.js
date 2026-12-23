@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { DIFFICULTY } from '../../config.js';
 import {
     bindAccessibilityAction,
@@ -65,6 +66,8 @@ export function setupGameOverAccessibility(scene, { score, isDaily = false }) {
     }
     setAccessibilityControlLabel('gameOverRestart', restartHintForMode(isDaily));
     syncAndFocusAccessibilityLayer(scene.game);
-    const mode = isDaily ? 'défi du jour' : 'partie';
-    announceAccessibility(`Partie terminée. Score ${score}. ${mode}. Rejouer ou retour au menu.`);
+    const mode = isDaily ? t('défi du jour') : t('partie');
+    announceAccessibility(
+        t('Partie terminée. Score {score}. {mode}. Rejouer ou retour au menu.', { score, mode })
+    );
 }

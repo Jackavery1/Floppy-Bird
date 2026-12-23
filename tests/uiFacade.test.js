@@ -26,6 +26,8 @@ const hud = vi.hoisted(() => ({
     showTrainingTutorial: vi.fn(),
     dismissTrainingTutorial: vi.fn(() => false),
     showScoreStreak: vi.fn(),
+    showRivalGoal: vi.fn(),
+    showRivalBeaten: vi.fn(),
     showGameOverLoading: vi.fn(),
     hideGameOverLoading: vi.fn(),
 }));
@@ -48,7 +50,10 @@ vi.mock('../src/ui/menu/uiMenuOptions.js', () => ({
 vi.mock('../src/ui/menu/uiMenuScoresPanel.js', () => ({ toggleMenuScores: vi.fn() }));
 vi.mock('../src/ui/menu/uiMenuSkinsPanel.js', () => ({ toggleMenuSkins: vi.fn() }));
 vi.mock('../src/ui/menu/uiMenuSkinCycle.js', () => ({ cycleMenuSkin: vi.fn() }));
-vi.mock('../src/ui/core/uiPause.js', () => ({ showPause: vi.fn(() => ({ elements: [] })) }));
+vi.mock('../src/ui/core/uiPause.js', () => ({
+    showPause: vi.fn(() => ({ elements: [] })),
+    showResumeCount: vi.fn(),
+}));
 vi.mock('../src/ui/gameOver/uiGameOverLoader.js', () => ({
     preloadGameOverUI: vi.fn(() => Promise.resolve()),
     buildGameOverUI: vi.fn(() => ({ elements: [] })),
@@ -143,13 +148,10 @@ describe('UI façade — délégation', () => {
         expect(buildGameOverUI).toHaveBeenCalled();
     });
 
-    it('drawGameOverRestartButton et drawGameOverMenuButton dessinent si graphics présents', () => {
+    it('drawGameOverRestartButton dessine si graphics présents', () => {
         ui._restartBtnGraphics = createGraphicsMock();
-        ui._menuBtnGraphics = createGraphicsMock();
         ui.drawGameOverRestartButton(300);
-        ui.drawGameOverMenuButton(360);
         expect(ui._restartBtnGraphics.clear).toHaveBeenCalled();
-        expect(ui._menuBtnGraphics.fillRoundedRect).toHaveBeenCalled();
     });
 
     it('drawGameOverRestartButton est no-op sans graphics', () => {
@@ -157,7 +159,7 @@ describe('UI façade — délégation', () => {
     });
 
     it('expose les méthodes déléguées via uiFacadeBind', () => {
-        expect(UI_FACADE_METHODS).toHaveLength(41);
+        expect(UI_FACADE_METHODS).toHaveLength(43);
         for (const name of UI_FACADE_METHODS) {
             expect(typeof ui[name]).toBe('function');
         }

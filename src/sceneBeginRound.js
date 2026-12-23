@@ -1,9 +1,12 @@
+import { ouvrirPartie } from './classement/service.js';
+import { playMusic } from './audio.js';
+import { resetSky } from './skyThemes.js';
 import { GAME_CONFIG, getDifficultyForRound } from './config.js';
 import { getDailyChallengeSeed, getDailyChallengeGoal } from './dailyChallenge.js';
 import { applyDailyRoundDifficulty } from './dailyChallengeDifficulty.js';
+import { getRival, isRivalRound } from './friendChallenge.js';
 import { GAME_STATE } from './gameState.js';
 import { loadHighScore } from './highScores.js';
-import { getSkin } from './skins/index.js';
 import {
     showTutorialForProgress,
     showHardcoreTutorialIfNeeded,
@@ -13,7 +16,6 @@ import { incrementRoundsStarted } from './tutorialStorage.js';
 import { applyTrainingTimeScale } from './sceneBootstrap.js';
 import { resetCoyoteTime } from './sceneCoyote.js';
 import { resolvePlaySkin } from './playSkin.js';
-import { getSkinPattern } from './skinPatterns.js';
 import { Utils } from './utils.js';
 import { ensurePipeTextures } from './textures/index.js';
 import {
@@ -32,9 +34,15 @@ import { snapshotUnlockedSkins } from './metaAchievements.js';
 
 /** @typedef {import('./sceneTypes.js').SceneContext} SceneContext */
 
+/** @param {SceneContext} scene @returns {import('./audioMusic.js').TrackId} */
+function trackForRound(scene) {
+    if (scene.playMode === 'daily') return 'defi';
+    return scene.hardcoreMode ? 'hardcore' : 'jeu';
+}
+
 /** @param {SceneContext} scene @param {{ resetBird?: boolean }} [opts] */
 export function beginRound(scene, { resetBird = false } = {}) {
-    preloadGameOverUI();
+    preloadGameOverUI().catch(() => {});
     clearStaleOverlays(scene);
     cancelPipeSpawnTimer(scene);
     clearSpawnInvincibility(scene);
@@ -91,10 +99,14 @@ export function beginRound(scene, { resetBird = false } = {}) {
         onJump: () => scene.handlePrimaryAction(),
     });
 
+    resetSky(scene);
+    playMusic(trackForRound(scene), { restart: true });
+
     ensurePipeTextures(scene);
     scene.state = GAME_STATE.PLAYING;
     scene.round.startedAt = scene.time?.now ?? 0;
     syncShellGameState(GAME_STATE.PLAYING);
+    ouvrirPartie(scene);
     announceRoundStarted(scene);
     scene.time.paused = false;
     scheduleFirstPipe(scene);
@@ -111,12 +123,9 @@ export function beginRound(scene, { resetBird = false } = {}) {
     showHardcoreTutorialIfNeeded(scene);
     showTrainingTutorialIfNeeded(scene);
     if (scene.dailyChallengeMode && scene.dailyGoal > 0) {
-        const pattern = getSkinPattern(skinId);
-        scene.ui.showDailyGoalBrief(scene.dailyGoal, {
-            skinLabel: getSkin(skinId).label,
-            patternTag: pattern.tagline,
-        });
+        scene.ui.showDailyGoalBrief(scene.dailyGoal);
     }
+    if (isRivalRound(scene)) scene.ui.showRivalGoal?.(getRival().score);
     if (scene.trainingMode) {
         scene.ghost.beginRound({ record: true });
     }

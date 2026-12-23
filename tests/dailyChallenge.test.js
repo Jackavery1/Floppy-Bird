@@ -55,20 +55,11 @@ describe('dailyChallenge', () => {
         expect(sub).toMatch(/\d+ pts/);
     });
 
-    it('formatDailyStartBanner inclut skin et pattern', () => {
-        const summary = getDailyChallengeSummary(DIFFICULTY.NORMAL, date);
-        const banner = formatDailyStartBanner({
-            skinLabel: summary.skinLabel,
-            patternTag: summary.patternTag,
-            goal: summary.goal,
-        });
-        expect(banner).toContain(summary.skinLabel);
-        expect(banner).toContain(summary.patternTag);
-        expect(banner).toContain(`OBJECTIF : ${summary.goal} pts`);
+    it('formatDailyStartBanner annonce l’objectif', () => {
+        expect(formatDailyStartBanner(21)).toBe('OBJECTIF : 21 pts');
     });
 
-    it('formatDailyHudLabel inclut le code du jour', () => {
-        const code = getDailyChallengeCode(date);
-        expect(formatDailyHudLabel(3, 10, date)).toBe(`DÉFI #${code} · 3/10`);
+    it('formatDailyHudLabel affiche la progression', () => {
+        expect(formatDailyHudLabel(3, 10)).toBe('DÉFI · 3/10');
     });
 });

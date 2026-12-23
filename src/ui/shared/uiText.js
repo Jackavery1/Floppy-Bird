@@ -137,3 +137,10 @@ export function addFittedCenteredText(
     applyFittedLabel(scene, label, text, style, maxWidth);
     return label;
 }
+
+/** Boutons voisins : même corps de texte, celui du plus long. */
+export function equalizeFontSizes(labels) {
+    const sizes = labels.map((label) => parseInt(String(label?.style?.fontSize ?? ''), 10));
+    const smallest = Math.min(...sizes.filter(Number.isFinite));
+    if (Number.isFinite(smallest)) labels.forEach((label) => label?.setFontSize?.(smallest));
+}

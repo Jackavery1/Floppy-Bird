@@ -1,5 +1,13 @@
+import { applyRenderScale } from './renderScale.js';
+import { resetSky } from './skyThemes.js';
 import { GAME_CONFIG } from './config.js';
-import { initClouds, initCelestial, createHills, createGround } from './sceneBackground.js';
+import {
+    initClouds,
+    initCelestial,
+    createDecorMargins,
+    createHills,
+    createGround,
+} from './sceneBackground.js';
 import { setupSceneInput } from './sceneInput.js';
 import { syncShellTheme } from './shellTheme.js';
 import { Bird } from './bird.js';
@@ -22,12 +30,15 @@ import { DESIGN_TOKENS } from './designTokens.js';
 /** @param {SceneContext} scene */
 export function setupSceneWorld(scene) {
     warnFileProtocol();
+    applyRenderScale(scene);
     primeAudio(scene, resumeAudio);
     setupSceneInput(scene);
 
     const bg = scene.add.sprite(GAME_CONFIG.centerX, GAME_CONFIG.centerY, 'background');
     bg.setDisplaySize(GAME_CONFIG.width, GAME_CONFIG.height);
     bg.setDepth(DEPTH.WORLD_BG);
+    scene._sky = bg;
+    scene._skyMargin = createDecorMargins(scene);
 
     scene._celestial = initCelestial(scene);
     scene._hills = createHills(scene);
@@ -45,6 +56,7 @@ export function setupSceneWorld(scene) {
 
     applyTrainingTimeScale(scene);
     syncShellTheme();
+    resetSky(scene);
     showMenu(scene);
 
     if (GAME_CONFIG.debug) {

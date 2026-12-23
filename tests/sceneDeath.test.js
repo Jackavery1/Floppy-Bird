@@ -199,4 +199,29 @@ describe('sceneDeath', () => {
         skipDyingToGameOver(scene);
         expect(scene.ui.showGameOver).toHaveBeenCalledTimes(1);
     });
+
+    it('sans écran de fin disponible, revient au menu au lieu de figer la partie', async () => {
+        const { preloadGameOverUI } = await import('../src/ui/gameOver/uiGameOverLoader.js');
+        vi.mocked(preloadGameOverUI).mockRejectedValueOnce(new Error('réseau'));
+        const round = createRoundState();
+        round.dyingFalling = true;
+        const scene = {
+            state: GAME_STATE.DYING,
+            playMode: 'classic',
+            round,
+            game: { loop: { delta: 16.67 } },
+            bird: {
+                y: 489,
+                x: 50,
+                velocityY: 0,
+                applyFall: vi.fn(),
+                sprite: { setPosition: vi.fn() },
+            },
+            ui: { hideGameOverLoading: vi.fn(), showGameOver: vi.fn() },
+            returnToMenu: vi.fn(),
+        };
+        updateDying(scene);
+        await vi.waitFor(() => expect(scene.returnToMenu).toHaveBeenCalled());
+        expect(scene.ui.showGameOver).not.toHaveBeenCalled();
+    });
 });

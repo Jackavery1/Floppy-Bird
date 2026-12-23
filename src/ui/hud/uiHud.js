@@ -10,6 +10,8 @@ export {
     showDailyGoalReached,
     showDifficultyEscalation,
     showScoreStreak,
+    showRivalGoal,
+    showRivalBeaten,
     showSpeedBoostPreview,
     showDifficultyEscalationPreview,
     showFlash,

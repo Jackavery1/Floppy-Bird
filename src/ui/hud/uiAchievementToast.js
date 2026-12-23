@@ -1,3 +1,5 @@
+import { GAME_STATE } from '../../gameState.js';
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { DESIGN_TOKENS, menuTextStyle } from '../../designTokens.js';
 import { sceneTween } from '../../motion.js';
@@ -10,13 +12,14 @@ function showAchievementToast(scene, achievement) {
     const ui = scene.ui;
     if (!ui) return;
     const slot = acquireHudBannerSlot(ui);
-    const y = slot.y;
-    const prefix = achievement.kind === 'skin' ? 'Skin' : 'Succès';
+    // Fin de manche : au-dessus du panneau, jamais sur ses textes.
+    const y = scene.state === GAME_STATE.PLAYING ? slot.y : 20 + (slot.row % 2) * 18;
+    const prefix = achievement.kind === 'skin' ? t('Skin') : t('Succès');
     const toast = addCenteredText(
         scene,
         GAME_CONFIG.centerX,
         y,
-        `${prefix} · ${achievement.title}`,
+        t('{kind} · {title}', { kind: prefix, title: achievement.title }),
         menuTextStyle({
             fontSize: FONT_SIZE_CHROME,
             fill: DESIGN_TOKENS.accentTitre,
@@ -26,7 +29,7 @@ function showAchievementToast(scene, achievement) {
         DEPTH.ACHIEVEMENT_TOAST
     );
     toast.__bannerRow = slot.row;
-    announceAccessibility(`${prefix} : ${achievement.title}`);
+    announceAccessibility(t('{kind} : {title}', { kind: prefix, title: achievement.title }));
     sceneTween(scene, {
         targets: toast,
         alpha: { from: 1, to: 0 },
@@ -43,8 +46,10 @@ function showAchievementToast(scene, achievement) {
 
 /** @param {import('../../sceneTypes.js').SceneContext} scene @param {Array<{ title: string, kind?: string }>} achievements */
 export function showAchievementToasts(scene, achievements) {
+    // Fin de manche : deux lignes au plus, l'espace au-dessus du panneau est court.
+    const staggerMs = scene.state === GAME_STATE.PLAYING ? 450 : 1150;
     achievements.forEach((achievement, index) => {
-        scene.time.delayedCall(index * 450, () => {
+        scene.time.delayedCall(index * staggerMs, () => {
             showAchievementToast(scene, achievement);
         });
     });

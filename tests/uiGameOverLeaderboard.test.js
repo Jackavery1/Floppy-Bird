@@ -58,6 +58,33 @@ describe('uiGameOverLeaderboard', () => {
             hardcoreMode: true,
             activeSkin: { label: 'Classic' },
         });
-        expect(scene.add.text.mock.calls.some((c) => c[2] === '— CLASSEMENT HC —')).toBe(true);
+        expect(scene.add.text.mock.calls.some((c) => c[2] === '— CLASSEMENT HARDCORE —')).toBe(
+            true
+        );
+    });
+
+    it('accorde le nombre de points manquants et signale un classement vide', () => {
+        const base = {
+            cx: 144,
+            y: (offset) => 100 + offset,
+            entries: [],
+            highlightId: null,
+            dailyGoal: 10,
+            special: false,
+            hardcoreMode: false,
+            activeSkin: { label: 'Classic' },
+        };
+        const textsOf = (opts) => {
+            const scene = createBaseScene();
+            buildGameOverLeaderboard(scene, { ...base, ...opts });
+            return scene.add.text.mock.calls.map((call) => call[2]);
+        };
+        expect(textsOf({ isDaily: true, finalScore: 9 })).toContain(
+            'Encore 1 point pour valider le défi.'
+        );
+        expect(textsOf({ isDaily: true, finalScore: 7 })).toContain(
+            'Encore 3 points pour valider le défi.'
+        );
+        expect(textsOf({ isDaily: false, finalScore: 0 })).toContain('Aucun score classé');
     });
 });

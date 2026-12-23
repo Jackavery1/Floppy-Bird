@@ -197,3 +197,23 @@ Vérifier qu’elles restent ignorées : `git check-ignore -v public/icons/icon-
 - **`SceneContext`** : contrat JSDoc dans `src/sceneTypes.js` — tout module `scene*` reçoit ce contexte ; ne pas accéder à la physique ou au storage depuis `ui*.js`. Résumé dans [ARCHITECTURE.md](ARCHITECTURE.md#contrat-scenecontext-srcscenetypesjs). Carte clusters : [ARCHITECTURE.md — Carte des modules](ARCHITECTURE.md#carte-des-modules-onboarding).
 - **`TOUCH_TARGETS`** (`src/ui/shared/uiLayoutConstants.js`) : coordonnées jeu pour les e2e — chaque clé doit être couverte par au moins une spec Playwright (`e2e/touch.spec.js`, `e2e/touchTargets.spec.js`, `e2e/keyboard.spec.js`, `e2e/tutorial.spec.mjs`, ou helper `e2e/helpers/gameCoords.mjs`).
 - **Format** : Prettier sur `src/`, `tests/`, `e2e/`, `scripts/` (`npm run format` avant une PR si le diff touche plusieurs fichiers).
+
+## Vercel et classement mondial
+
+`vercel.json` contient déjà les réglages de build et de cache. Une seule fois :
+
+1. Sur [vercel.com/new](https://vercel.com/new), connecter GitHub et importer `Floppy-Bird`, sans rien changer aux réglages proposés.
+2. Dans le projet, onglet **Storage**, créer une base **Upstash for Redis** (offre gratuite) et la relier au projet.
+3. Dans **Deployments**, relancer le dernier déploiement : les fonctions reçoivent alors l'accès à la base.
+
+Chaque `git push` sur `main` met ensuite le site à jour. Vercel n'attend pas les tests GitHub Actions.
+
+En local, `npm run dev:classement` lance le jeu avec un classement en mémoire, vidé à l'arrêt.
+
+### Règles du classement
+
+- Une partie reçoit un jeton signé au départ. Il sert une seule fois, pendant deux heures.
+- Un score est refusé s'il demanderait moins de 0,6 s par point. Un tricheur patient peut encore publier un faux score.
+- Le pseudo n'est pas réservé : deux joueurs avec le même pseudo partagent une ligne, celle du meilleur score.
+- L'entraînement et les skins aux règles spéciales ne sont pas classés.
+- Pour effacer un score, ouvrir la base dans Upstash et lancer `ZREM floppy:classique:normal "pseudo"`.

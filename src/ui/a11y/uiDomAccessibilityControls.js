@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { CONTROL_DEFS } from './uiDomAccessibilityDefs.js';
 import {
     blurHandlers,
@@ -94,7 +95,7 @@ export function setAccessibilityControlDisabled(key, disabled) {
     if (!btn) return;
     if (disabled) {
         btn.setAttribute('aria-disabled', 'true');
-        btn.setAttribute('aria-label', `${def.label} (verrouillé)`);
+        btn.setAttribute('aria-label', t('{label} (verrouillé)', { label: def.label }));
         btn.disabled = true;
         btn.tabIndex = -1;
     } else {

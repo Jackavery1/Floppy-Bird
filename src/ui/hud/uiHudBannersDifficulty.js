@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { formatDailyStartBanner } from '../../dailyChallenge.js';
 import { DESIGN_TOKENS, hexVersPhaser, hudBannerFill, hudTextStyle } from '../../designTokens.js';
@@ -9,6 +10,7 @@ import {
     FONT_SIZE_HINT,
     FONT_SIZE_SMALL,
 } from '../shared/uiLayoutConstants.js';
+import { announceAccessibility } from '../a11y/uiDomAccessibilityControls.js';
 import { showFlash, showTransientBanner } from './uiHudBannerCore.js';
 
 export function showRecordBroken(ui) {
@@ -16,7 +18,7 @@ export function showRecordBroken(ui) {
     showTransientBanner(
         ui,
         '_recordBanner',
-        'NOUVEAU RECORD !',
+        t('NOUVEAU RECORD !'),
         hudTextStyle({
             fontSize: FONT_SIZE_EMPHASIS,
             fill: DESIGN_TOKENS.accent,
@@ -31,7 +33,7 @@ export function showDifficultyEscalation(ui) {
     showTransientBanner(
         ui,
         '_escalationBanner',
-        'GAPS RESSERRÉS',
+        t('PASSAGES RESSERRÉS'),
         hudTextStyle({
             fontSize: FONT_SIZE_HINT,
             fill: hudBannerFill('bannerEscalation'),
@@ -44,14 +46,12 @@ export function showDifficultyEscalation(ui) {
 export function showScoreStreak(ui, score) {
     hapticMedium();
     const labels = {
-        10: 'SÉRIE ×10',
-        15: 'EN FEU !',
-        20: 'SÉRIE ×20',
-        30: 'INCROYABLE !',
-        40: 'LÉGENDE !',
-        50: 'MAÎTRE !',
+        15: t('EN FEU !'),
+        30: t('INCROYABLE !'),
+        40: t('LÉGENDE !'),
+        50: t('MAÎTRE !'),
     };
-    const label = labels[score] ?? `SÉRIE ×${score}`;
+    const label = labels[score] ?? t('SÉRIE ×{score}', { score });
     showTransientBanner(
         ui,
         '_streakBanner',
@@ -64,17 +64,47 @@ export function showScoreStreak(ui, score) {
     );
 }
 
-/** @param {import('../core/ui.js').UI} ui @param {number} goal @param {{ skinLabel?: string, patternTag?: string }} [brief] */
-export function showDailyGoalBrief(ui, goal, brief = {}) {
+/** @param {import('../core/ui.js').UI} ui @param {number} goal */
+export function showDailyGoalBrief(ui, goal) {
     showTransientBanner(
         ui,
         '_dailyBriefBanner',
-        formatDailyStartBanner({ ...brief, goal }),
+        formatDailyStartBanner(goal),
         hudTextStyle({
             fontSize: FONT_SIZE_BODY,
             fill: hudBannerFill('badgeDaily'),
             fontStyle: 'bold',
-            align: 'center',
+        })
+    );
+}
+
+/** @param {import('../core/ui.js').UI} ui @param {number} score */
+export function showRivalGoal(ui, score) {
+    showTransientBanner(
+        ui,
+        '_rivalGoalBanner',
+        t('À BATTRE : {score} pts', { score }),
+        hudTextStyle({
+            fontSize: FONT_SIZE_BODY,
+            fill: hudBannerFill('bannerStreak'),
+            fontStyle: 'bold',
+        })
+    );
+}
+
+/** @param {import('../core/ui.js').UI} ui */
+export function showRivalBeaten(ui) {
+    hapticMedium();
+    const text = t('AMI BATTU !');
+    announceAccessibility(text);
+    showTransientBanner(
+        ui,
+        '_rivalBeatenBanner',
+        text,
+        hudTextStyle({
+            fontSize: FONT_SIZE_EMPHASIS,
+            fill: DESIGN_TOKENS.bannerSuccess,
+            fontStyle: 'bold',
         })
     );
 }
@@ -85,7 +115,7 @@ export function showSpeedBoostPreview(ui) {
     showTransientBanner(
         ui,
         '_speedBoostPreviewBanner',
-        `VITESSE +${speedPct}% au score ${at}`,
+        t('VITESSE +{pct} % à {at} points', { pct: speedPct, at }),
         hudTextStyle({
             fontSize: FONT_SIZE_SMALL,
             fill: hudBannerFill('bannerStreak'),
@@ -96,11 +126,10 @@ export function showSpeedBoostPreview(ui) {
 
 export function showDifficultyEscalationPreview(ui) {
     const at = GAME_CONFIG.round.gapTightenAfterScore;
-    const step = GAME_CONFIG.round.gapTightenStep;
     showTransientBanner(
         ui,
         '_escalationPreviewBanner',
-        `GAPS ↓ au score ${at} (−${step}px)`,
+        t('Passages plus étroits à {at} points', { at }),
         hudTextStyle({
             fontSize: FONT_SIZE_SMALL,
             fill: hudBannerFill('accentGap'),

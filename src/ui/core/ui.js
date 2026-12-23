@@ -18,7 +18,6 @@ export class UI {
         this._diffBtnGraphics = null;
         this._diffBtnLabels = [];
         this._currentDifficulty = DIFFICULTY.NORMAL;
-        this._menuBtnGraphics = null;
         this._pauseBtnGraphics = null;
         this._trainingBadge = null;
         this._hoveredDifficulty = null;
@@ -48,7 +47,6 @@ export class UI {
         this.clearOverlay('pause');
         this.clearOverlay('gameOver');
         if (this._diffBtnGraphics) this._diffBtnGraphics.destroy();
-        if (this._menuBtnGraphics) this._menuBtnGraphics.destroy();
         if (this._restartBtnGraphics) this._restartBtnGraphics.destroy();
         this._restartBtnGraphics = null;
         this._restartBtnText = null;

@@ -43,7 +43,7 @@ export function updateSceneFrame(scene) {
     const step = frameStep(scene);
 
     if (shouldAnimateBackground(scene.state)) {
-        updateClouds(scene._clouds);
+        updateClouds(scene._clouds, step);
         updateHills(scene.state, scene._hills, scene.pipes?.pipeSpeed ?? 0, step);
     }
     updateGround(scene.state, scene._groundSprite, scene.pipes?.pipeSpeed ?? 0, step);
@@ -68,8 +68,8 @@ export function updateSceneFrame(scene) {
                 } else if (scene.bird.isOutOfBounds() && !hasCoyoteGrace(scene)) {
                     scene.triggerDeath('ceiling');
                 }
-                break;
             }
+            if (!shouldUpdateGameplay(scene.state)) break;
         }
         updateSpawnInvincibilityVisual(scene);
         tickJumpBuffer(scene);

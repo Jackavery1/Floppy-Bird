@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { Utils } from './utils.js';
 import { DESIGN_TOKENS } from './designTokens.js';
 
@@ -150,9 +151,9 @@ export const GAME_CONFIG = {
     },
 
     difficultyLabels: {
-        easy: 'FACILE',
-        normal: 'NORMAL',
-        hard: 'DIFFICILE',
+        easy: t('FACILE'),
+        normal: t('NORMAL'),
+        hard: t('DIFFICILE'),
     },
 
     difficultyColors: {

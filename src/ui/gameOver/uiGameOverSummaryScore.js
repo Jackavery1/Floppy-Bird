@@ -1,14 +1,17 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { DESIGN_TOKENS, menuTextStyle } from '../../designTokens.js';
 import { bestScoreLabel } from '../../scoreLabels.js';
 import {
     addCenteredText,
+    addFittedCenteredText,
     DEPTH,
     FONT_SIZE_BADGE,
     FONT_SIZE_CHROME,
     FONT_SIZE_DISPLAY,
     FONT_SIZE_EMPHASIS,
     FONT_SIZE_HINT,
+    GAME_OVER_TEXT_MAX_WIDTH,
 } from '../shared/uiLayout.js';
 
 /**
@@ -46,8 +49,8 @@ export function buildGameOverSummaryScore(scene, cx, y, ui, opts) {
         addCenteredText(
             scene,
             cx,
-            y(82),
-            'POINTS',
+            y(94),
+            t('POINTS'),
             menuTextStyle({ fontSize: FONT_SIZE_BADGE, fill: DESIGN_TOKENS.texteMenu }),
             DEPTH.MENU_RAISED
         )
@@ -56,7 +59,7 @@ export function buildGameOverSummaryScore(scene, cx, y, ui, opts) {
     const scoreText = addCenteredText(
         scene,
         cx,
-        y(102),
+        y(113),
         fadeIn ? '0' : String(finalScore),
         menuTextStyle({
             fontSize: FONT_SIZE_DISPLAY,
@@ -68,17 +71,26 @@ export function buildGameOverSummaryScore(scene, cx, y, ui, opts) {
     elements.push(scoreText);
 
     elements.push(
-        addCenteredText(
+        addFittedCenteredText(
             scene,
             cx,
-            y(125),
+            y(134),
             isDaily
-                ? 'OBJECTIF DU JOUR · hors TOP 5 classique'
+                ? t('OBJECTIF DU JOUR · hors classement')
                 : special
-                  ? `MEILLEUR${hardcoreMode ? ' HC' : ''} · ${activeSkin.label} (${GAME_CONFIG.difficultyLabels[ui._currentDifficulty] ?? ''})`
+                  ? t(
+                        hardcoreMode
+                            ? 'MEILLEUR HARDCORE · {skin} ({difficulty})'
+                            : 'MEILLEUR · {skin} ({difficulty})',
+                        {
+                            skin: activeSkin.label,
+                            difficulty: GAME_CONFIG.difficultyLabels[ui._currentDifficulty] ?? '',
+                        }
+                    )
                   : bestScoreLabel(ui._currentDifficulty, hardcoreMode),
             menuTextStyle({ fontSize: FONT_SIZE_HINT, fill: DESIGN_TOKENS.accentTitre }),
-            DEPTH.MENU_RAISED
+            DEPTH.MENU_RAISED,
+            GAME_OVER_TEXT_MAX_WIDTH
         )
     );
 
@@ -86,8 +98,12 @@ export function buildGameOverSummaryScore(scene, cx, y, ui, opts) {
         addCenteredText(
             scene,
             cx,
-            y(143),
-            isDaily ? (finalScore >= dailyGoal ? '✓ RÉUSSI' : '✗ RATÉ') : String(ui.highScore),
+            y(150),
+            isDaily
+                ? finalScore >= dailyGoal
+                    ? t('✓ RÉUSSI')
+                    : t('✗ RATÉ')
+                : String(ui.highScore),
             menuTextStyle({
                 fontSize: isDaily ? FONT_SIZE_CHROME : FONT_SIZE_EMPHASIS,
                 fill: isDaily

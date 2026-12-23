@@ -90,10 +90,10 @@ describe('designTokens', () => {
         ).toBeGreaterThanOrEqual(4.5);
     });
 
-    it('texte HUD blanc seul sous AA sur fond jour — fill jour + contour noir', async () => {
+    it('texte HUD de jour : blanc cerclé de noir', async () => {
         expect(contrastRatio(DESIGN_TOKENS.texteHud, DESIGN_TOKENS.fondJour)).toBeLessThan(4.5);
         expect(
-            contrastRatio(DESIGN_TOKENS.texteHudJour, DESIGN_TOKENS.fondJour)
+            contrastRatio(DESIGN_TOKENS.texteHudJour, DESIGN_TOKENS.contourHud)
         ).toBeGreaterThanOrEqual(4.5);
         expect(
             contrastRatio(DESIGN_TOKENS.contourHud, DESIGN_TOKENS.fondJour)
@@ -111,13 +111,10 @@ describe('designTokens', () => {
         getBackgroundPeriod.mockReturnValue('night');
     });
 
-    it('accentTitreJour atteint AA fill seul sur fond jour', () => {
-        expect(DESIGN_TOKENS.accentTitreJour).toBe('#7A3500');
-        expect(relativeLuminance(DESIGN_TOKENS.accentTitreJour)).toBeLessThan(
-            relativeLuminance(DESIGN_TOKENS.accentTitre)
-        );
+    it('le score de jour contraste avec son contour, quel que soit le décor', () => {
+        expect(DESIGN_TOKENS.accentTitreJour).toBe('#ffffff');
         expect(
-            contrastRatio(DESIGN_TOKENS.accentTitreJour, DESIGN_TOKENS.fondJour)
+            contrastRatio(DESIGN_TOKENS.accentTitreJour, DESIGN_TOKENS.contourHud)
         ).toBeGreaterThanOrEqual(4.5);
         expect(
             contrastRatio(DESIGN_TOKENS.contourHud, DESIGN_TOKENS.fondJour)

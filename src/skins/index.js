@@ -1,3 +1,4 @@
+import { t } from '../i18n.js';
 import { SKIN_ACCESSORIES } from './skinAccessories.js';
 import { SKIN_DEFINITIONS } from './skinDefinitions.js';
 import { SKIN_IDS } from './skinIds.js';
@@ -13,8 +14,8 @@ for (const id of SKIN_IDS) {
     const accessory = def.accessoryKey ? SKIN_ACCESSORIES[def.accessoryKey] : undefined;
     skins[id] = {
         id,
-        label: def.label,
-        hint: def.hint,
+        label: t(def.label),
+        hint: t(def.hint),
         family: def.family,
         palette: def.palette,
         ...(accessory ? { accessory } : {}),

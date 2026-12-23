@@ -94,4 +94,13 @@ describe('motion', () => {
         sceneCameraShake({ shake }, 200, 0.015);
         expect(shake).not.toHaveBeenCalled();
     });
+
+    it('la secousse garde la même amplitude quel que soit le rendu', async () => {
+        const { sceneCameraShake } = await import('../src/motion.js');
+        const shake = vi.fn();
+        sceneCameraShake({ shake, zoom: 1 }, 260, 0.018);
+        sceneCameraShake({ shake, zoom: 3 }, 260, 0.018);
+        expect(shake.mock.calls[0][1]).toBeCloseTo(0.018);
+        expect(shake.mock.calls[1][1]).toBeCloseTo(0.002);
+    });
 });

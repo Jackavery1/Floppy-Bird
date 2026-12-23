@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { CONTROL_DEFS } from './uiDomAccessibilityDefs.js';
 import { bindAccessibilityFocusTrap } from './uiDomAccessibilityFocusTrap.js';
@@ -30,7 +31,7 @@ export function initAccessibilityLayer(doc = getDocument()) {
 
     const layer = doc.createElement('div');
     layer.id = 'a11y-controls';
-    layer.setAttribute('aria-label', 'Contrôles du jeu');
+    layer.setAttribute('aria-label', t('Contrôles du jeu'));
 
     for (const def of Object.values(CONTROL_DEFS)) {
         const btn = doc.createElement('button');
@@ -46,6 +47,10 @@ export function initAccessibilityLayer(doc = getDocument()) {
         btn.addEventListener('pointerdown', (event) => {
             event.stopPropagation();
         });
+        if (def.id === 'a11y-jump') {
+            // Le saut n'a pas d'objet Phaser dédié : il part dès l'appui, pas au relâchement.
+            btn.addEventListener('touchstart', () => handlers[def.id]?.(), { passive: true });
+        }
         btn.addEventListener('keydown', (event) => {
             if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
@@ -71,7 +76,24 @@ export function initAccessibilityLayer(doc = getDocument()) {
     }
 
     doc.body.appendChild(layer);
+    blockGhostClicks();
     bindAccessibilityFocusTrap(doc);
+}
+
+/**
+ * Un toucher = une action. Phaser traite déjà le toucher sur l'objet visible ; sans ce blocage,
+ * le navigateur rejoue ensuite un clic sur le bouton invisible (pause refermée, réglage
+ * basculé deux fois). L'écouteur est posé sur `window` après ceux de Phaser, qui ignore les
+ * `touchend` déjà annulés et garderait sinon le doigt « appuyé ».
+ */
+function blockGhostClicks(win = typeof window === 'undefined' ? undefined : window) {
+    win?.addEventListener?.(
+        'touchend',
+        (event) => {
+            if (event.target?.classList?.contains('a11y-btn')) event.preventDefault();
+        },
+        { passive: false }
+    );
 }
 
 /** @param {import('phaser').Game} game */

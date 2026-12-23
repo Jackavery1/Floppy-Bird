@@ -7,10 +7,17 @@ let loadPromise = null;
 export function preloadGameOverUI() {
     if (buildFn) return Promise.resolve(buildFn);
     if (!loadPromise) {
-        loadPromise = import('./uiGameOver.js').then((m) => {
-            buildFn = m.buildGameOverUI;
-            return buildFn;
-        });
+        loadPromise = import('./uiGameOver.js').then(
+            (m) => {
+                buildFn = m.buildGameOverUI;
+                return buildFn;
+            },
+            (error) => {
+                // Réseau coupé ou nouvelle version en ligne : le prochain appel réessaiera.
+                loadPromise = null;
+                throw error;
+            }
+        );
     }
     return loadPromise;
 }

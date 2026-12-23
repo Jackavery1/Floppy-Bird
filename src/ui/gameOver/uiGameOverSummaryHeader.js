@@ -42,7 +42,7 @@ export function buildGameOverSummaryHeader(scene, cx, y, opts) {
             addCenteredText(
                 scene,
                 cx,
-                y(52),
+                y(55),
                 deathLabel,
                 menuTextStyle({
                     fontSize: FONT_SIZE_BADGE,

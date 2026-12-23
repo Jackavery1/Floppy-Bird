@@ -1,7 +1,7 @@
 {
   "name": "Floppy Bird",
   "short_name": "Floppy",
-  "description": "Floppy Bird — arcade portrait sur téléphone ; tablette paysage supportée.",
+  "description": "Jeu d’arcade gratuit : 16 oiseaux, défi du jour, musique métal, sans pub, jouable hors ligne.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -15,5 +15,12 @@
     { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["games", "entertainment"],
+  "screenshots": [
+    { "src": "captures/mobile-menu.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Menu et défi du jour" },
+    { "src": "captures/mobile-partie.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Une partie en plein jour" },
+    { "src": "captures/mobile-crepuscule.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Le ciel change avec le score" },
+    { "src": "captures/bureau.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Une partie sur ordinateur" }
   ]
 }

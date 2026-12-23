@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { isHapticsEnabled, toggleHaptics } from '../../haptics.js';
 import { DESIGN_TOKENS, menuTextStyle } from '../../designTokens.js';
 import { FONT_SIZE_HINT } from '../shared/uiLayoutConstants.js';
@@ -15,11 +16,11 @@ function formatHapticsLabel(enabled) {
 }
 
 function libelleHaptics(enabled) {
-    return `VIBRATION · ${formatHapticsLabel(enabled)}`;
+    return t('VIBRATION · {state}', { state: formatHapticsLabel(enabled) });
 }
 
 function hapticsA11yLabel(enabled) {
-    return `Vibration ${formatHapticsLabel(enabled)}`;
+    return t('Vibration {state}', { state: formatHapticsLabel(enabled) });
 }
 
 /** @param {import('../core/ui.js').UI} ui */

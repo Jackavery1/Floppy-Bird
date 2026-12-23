@@ -1,3 +1,5 @@
+import { announceAccessibility } from '../a11y/uiDomAccessibilityControls.js';
+import { t } from '../../i18n.js';
 import { buildMetaContext } from '../../metaContext.js';
 import { loadSelectedSkin } from '../../metaStorage.js';
 import { loadHighScore } from '../../highScores.js';
@@ -5,24 +7,30 @@ import { getSkin, listUnlockedSkins, SKIN_IDS } from '../../skins/index.js';
 import { getSkinPattern } from '../../skinPatterns.js';
 import { DESIGN_TOKENS, hexVersPhaser } from '../../designTokens.js';
 
-/** @param {import('../core/ui.js').UI} ui */
-export function refreshSkinsTab(ui) {
+/** Explique comment débloquer une apparence. @param {import('../core/ui.js').UI} ui @param {string} skinId */
+export function showLockedSkinHint(ui, skinId) {
+    const { label, hint } = getSkin(skinId);
+    const text = t('{skin} · verrouillé : {hint}', { skin: label, hint });
+    ui._skinsPatternLine?.setText(text);
+    announceAccessibility(text);
+}
+
+/** @param {import('../core/ui.js').UI} ui @param {{ keepHint?: boolean }} [opts] */
+export function refreshSkinsTab(ui, { keepHint = false } = {}) {
     if (!ui._skinCells) return;
     const scene = ui.scene;
     const ctx = buildMetaContext(scene);
     const unlocked = new Set(listUnlockedSkins(ctx));
     const selected = loadSelectedSkin();
 
-    ui._skinsCountLine?.setText(`${ctx.unlockedSkinCount}/${SKIN_IDS.length} débloqués`);
-
-    const selectedSkin = getSkin(selected);
-    const selectedPattern = getSkinPattern(selected);
-    const selectedUnlocked = unlocked.has(selected);
-    ui._skinsPatternLine?.setText(
-        selectedUnlocked
-            ? `${selectedSkin.label} · ${selectedPattern.tagline}`
-            : `Verrouillé · ${selectedSkin.hint}`
+    ui._skinsCountLine?.setText(
+        t('{n}/{total} débloqués', { n: ctx.unlockedSkinCount, total: SKIN_IDS.length })
     );
+
+    if (!keepHint) {
+        const { label } = getSkin(selected);
+        ui._skinsPatternLine?.setText(`${label} · ${getSkinPattern(selected).tagline}`);
+    }
 
     ui._skinCells.forEach(({ skinId, frame, preview, nameLabel, recordLabel }) => {
         const isUnlocked = unlocked.has(skinId);

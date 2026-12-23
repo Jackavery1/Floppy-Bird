@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { DESIGN_TOKENS, hexVersPhaser } from '../../designTokens.js';
 import { DEPTH, MENU_BTN_COLOR, UI_LAYOUT } from '../shared/uiLayout.js';
@@ -46,7 +47,7 @@ export function buildOptionsContent(ui, elements) {
         color: MENU_BTN_COLOR,
         stroke: OPTIONS_BTN_STROKE,
         hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonMenuHover),
-        labelText: '◂ RETOUR',
+        labelText: t('◂ RETOUR'),
         labelStroke: DESIGN_TOKENS.contourOptions,
         rounded: true,
         focusKey: 'menuOptionsClose',

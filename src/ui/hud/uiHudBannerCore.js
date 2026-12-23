@@ -1,3 +1,4 @@
+import { t } from '../../i18n.js';
 import { GAME_CONFIG } from '../../config.js';
 import { DESIGN_TOKENS, hexVersPhaser, hudTextStyle } from '../../designTokens.js';
 import { hapticMedium } from '../../haptics.js';
@@ -71,7 +72,7 @@ export function showDailyGoalReached(ui) {
         ui.scene,
         GAME_CONFIG.centerX,
         y,
-        'OBJECTIF ATTEINT !',
+        t('OBJECTIF ATTEINT !'),
         hudTextStyle({
             fontSize: FONT_SIZE_BANNER,
             fill: DESIGN_TOKENS.bannerSuccess,
@@ -156,7 +157,7 @@ export function showGameOverLoading(ui) {
         ui.scene,
         GAME_CONFIG.centerX,
         GAME_CONFIG.centerY,
-        'Chargement…',
+        t('Chargement…'),
         hudTextStyle({
             fontSize: FONT_SIZE_CHROME,
             fill: DESIGN_TOKENS.texteHintMenu,
@@ -165,7 +166,7 @@ export function showGameOverLoading(ui) {
         DEPTH.RECORD_BANNER + 1
     );
     ui._gameOverLoadingText.setAlpha(0.85);
-    announceAccessibility('Chargement de l’écran de fin…');
+    announceAccessibility(t('Chargement de l’écran de fin…'));
 
     const pulseTargets = [ui._gameOverLoadingText, skeleton];
     if (!prefersReducedMotion()) {

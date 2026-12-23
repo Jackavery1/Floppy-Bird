@@ -1,3 +1,5 @@
+import { endMusic } from './audio.js';
+import { t } from './i18n.js';
 import { GAME_CONFIG } from './config.js';
 import { GAME_STATE, canTriggerDeath } from './gameState.js';
 import { frameStep } from './sceneBootstrap.js';
@@ -33,6 +35,7 @@ export function triggerDeath(scene, cause = 'pipe') {
     };
     scene.round.resetDeathAnimation();
 
+    endMusic();
     playDeathImpactFeedback(scene, cause);
     scene.bird.velocityY = 0;
     scene.ghost.finishRound(scene.round.score);
@@ -81,31 +84,43 @@ function finishDying(scene) {
     notifyNewlyUnlockedSkins(scene);
     if (consumeStorageWriteFailure()) {
         announceAccessibility(
-            'Sauvegarde locale indisponible. Les scores peuvent ne pas être conservés.'
+            t('Sauvegarde locale indisponible. Les scores peuvent ne pas être conservés.')
         );
     }
     scene.ui.highScore = round.roundHighScore;
     scene.ui.showGameOverLoading?.();
-    preloadGameOverUI().then(() => {
-        scene.ui.hideGameOverLoading?.();
-        if (scene.state !== GAME_STATE.DYING && scene.state !== GAME_STATE.GAME_OVER) return;
-        scene.state = GAME_STATE.GAME_OVER;
-        syncShellGameState(GAME_STATE.GAME_OVER);
-        const { elements } = scene.ui.showGameOver({
-            finalScore: round.score,
-            leaderboardData: round.leaderboardData,
-            fadeIn: true,
-            isNewRecord: round.isNewRecord,
-            hardcoreMode: scene.hardcoreMode,
-            dailyGoal: scene.playMode === 'daily' ? scene.dailyGoal : 0,
-            activeSkinId: scene.activeSkinId ?? 'classic',
-            deathCause: round.deathCause,
-        });
-        scene.ui.setOverlay('gameOver', elements);
-        openGameOverAccessibility(scene, {
-            score: round.score,
-            isDaily: scene.playMode === 'daily',
-        });
+    preloadGameOverUI().then(
+        () => showGameOverScreen(scene),
+        () => {
+            // Écran de fin introuvable : retour au menu plutôt qu'une partie figée.
+            scene.ui.hideGameOverLoading?.();
+            scene.state = GAME_STATE.GAME_OVER;
+            scene.returnToMenu();
+        }
+    );
+}
+
+/** @param {SceneContext} scene */
+function showGameOverScreen(scene) {
+    const { round } = scene;
+    scene.ui.hideGameOverLoading?.();
+    if (scene.state !== GAME_STATE.DYING && scene.state !== GAME_STATE.GAME_OVER) return;
+    scene.state = GAME_STATE.GAME_OVER;
+    syncShellGameState(GAME_STATE.GAME_OVER);
+    const { elements } = scene.ui.showGameOver({
+        finalScore: round.score,
+        leaderboardData: round.leaderboardData,
+        fadeIn: true,
+        isNewRecord: round.isNewRecord,
+        hardcoreMode: scene.hardcoreMode,
+        dailyGoal: scene.playMode === 'daily' ? scene.dailyGoal : 0,
+        activeSkinId: scene.activeSkinId ?? 'classic',
+        deathCause: round.deathCause,
+    });
+    scene.ui.setOverlay('gameOver', elements);
+    openGameOverAccessibility(scene, {
+        score: round.score,
+        isDaily: scene.playMode === 'daily',
     });
 }
 

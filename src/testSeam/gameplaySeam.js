@@ -27,6 +27,7 @@ export function createGameplaySeam(getScene) {
                     : GAME_CONFIG.round.spawnInvincibilityMs,
                 pipeSpawnDelayMs: GAME_CONFIG.round.pipeSpawnDelayMs,
                 hasCoyoteGrace: scene.round.coyoteFrames > 0,
+                birdVelocityY: scene.bird?.velocityY ?? 0,
             };
         },
         requestJump: () => {

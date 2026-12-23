@@ -23,16 +23,19 @@ function extractHtmlClasses(html) {
 }
 
 describe('cssStaticPages', () => {
-    it('offline.html référence des classes définies dans offline-page.css', () => {
-        const html = readFileSync(resolve(ROOT, 'public/offline.html'), 'utf8');
-        const css = readFileSync(resolve(ROOT, 'public/offline-page.css'), 'utf8');
-        const defined = extractCssClasses(css);
-        const referenced = extractHtmlClasses(html);
-        const missing = [...referenced].filter((name) => !defined.has(name));
-        expect(missing, `classes offline sans règle: ${missing.join(', ')}`).toEqual([]);
-        expect(html).toContain('href="offline-page.css"');
-        expect(html).toContain('href="shell-tokens.css"');
-    });
+    it.each(['offline.html', 'confidentialite.html'])(
+        '%s : classes définies dans offline-page.css',
+        (page) => {
+            const html = readFileSync(resolve(ROOT, 'public', page), 'utf8');
+            const css = readFileSync(resolve(ROOT, 'public/offline-page.css'), 'utf8');
+            const defined = extractCssClasses(css);
+            const referenced = extractHtmlClasses(html);
+            const missing = [...referenced].filter((name) => !defined.has(name));
+            expect(missing, `classes offline sans règle: ${missing.join(', ')}`).toEqual([]);
+            expect(html).toContain('href="offline-page.css"');
+            expect(html).toContain('href="shell-tokens.css"');
+        }
+    );
 
     it('tokens.html référence des classes définies dans tokensPage.css', () => {
         const html = readFileSync(resolve(ROOT, 'tokens.html'), 'utf8');
