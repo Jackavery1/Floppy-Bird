@@ -1,6 +1,7 @@
 /** Outils communs aux films : objets d'un plan, courbes et petits effets. */
 import { GAME_CONFIG } from '../config.js';
 import { prefersReducedMotion } from '../motion.js';
+import { prolongerDecor } from './coquille.js';
 import { creerDecor } from './decors.js';
 import { SOL_Y } from './vols.js';
 
@@ -37,6 +38,8 @@ export function outils(scene) {
         objet: garder,
         decor(nom, gris = false) {
             creerDecor(scene, nom);
+            // Le premier décor d'un plan est celui du fond.
+            if (!objets.length) prolongerDecor(scene, nom, gris ? 0 : 1);
             return image(`decor-${nom}${gris ? '-gris' : ''}`, L / 2, H / 2);
         },
         /** Les élèves, posés au sol. */

@@ -4,6 +4,8 @@ import { cycleSoundLevel, formatSoundLabel, isMusicEnabled, toggleMusic } from '
 import { GAME_STATE } from '../gameState.js';
 import { insecables, t } from '../i18n.js';
 import { syncShellViewport } from '../shellViewport.js';
+import { ETAPES } from './tutoriel.js';
+import { VOLS } from './vols.js';
 
 const ECHAP_IGNORE_MS = 150;
 
@@ -109,4 +111,22 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart, l
     if (lire) fenetre.scrollTop = 0;
     else conseille?.scrollIntoView({ block: 'nearest' });
     return { fermer: () => fermerPuis(() => {})(), fermerPuis };
+}
+
+/** @param {any} scene épreuve en cours */
+export function ouvrirPause(scene) {
+    const { lecon, vol } = scene.partie;
+    const consigne = lecon ? ETAPES[Math.min(lecon.etape, 2)] : VOLS[vol].consigne;
+    ouvrirFenetre({
+        titre: t('Pause'),
+        contenu: [element('p', { textContent: consigne }), reglagesDuSon()],
+        actions: [
+            { texte: t('Reprendre'), action: () => scene.reprendre() },
+            { texte: t('Recommencer'), action: () => scene.recommencer() },
+            lecon
+                ? { texte: t('Passer le tutoriel'), action: () => scene.finirTutoriel() }
+                : { texte: t('Choisir une épreuve'), action: () => scene.choisir() },
+        ],
+        onEchap: () => scene.reprendre(),
+    });
 }

@@ -22,7 +22,7 @@ export function reculer(game, win = window) {
         return true;
     }
     if (game.scene.isActive('LegacyScene')) {
-        echap(win);
+        game.scene.getScene('LegacyScene').reculer();
         return true;
     }
     const scene = game.scene.getScene('GameScene');

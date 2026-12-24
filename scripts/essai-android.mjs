@@ -53,7 +53,7 @@ try {
         'refusé'
     );
 
-    // Première partie : le film d'ouverture, puis Retour pour le passer.
+    // Première partie : le film d'ouverture, puis Retour, qui ramène au menu.
     await page.evaluate(() => document.getElementById('a11y-adventure').click());
     await attendre(4000);
     photo('2-film');

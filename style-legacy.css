@@ -2,6 +2,21 @@ html.legacy.game-ready body {
     background: #120818;
 }
 
+/* Le décor du monde continue autour du canvas, éteint puis ranimé avec lui. */
+html.legacy.game-ready body::before,
+html.legacy.game-ready body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: var(--decor-gris, none);
+    pointer-events: none;
+}
+
+html.legacy.game-ready body::after {
+    background: var(--decor, none);
+    opacity: var(--decor-vie, 1);
+}
+
 .legacy-coin {
     position: absolute;
     top: 2.2%;

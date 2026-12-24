@@ -5,7 +5,6 @@ import { isPhoneSideways } from '../autoPause.js';
 import { GAME_CONFIG } from '../config.js';
 import { cheats } from '../devMode.js';
 import { hapticLight, hapticMedium } from '../haptics.js';
-import { t } from '../i18n.js';
 import { applyRenderScale } from '../renderScale.js';
 import { markTutorialSeen } from '../tutorialStorage.js';
 import { announceAccessibility } from '../ui/a11y/uiDomAccessibilityControls.js';
@@ -13,7 +12,8 @@ import { eclaircir, pisteDe, sonNormal } from './ambianceSonore.js';
 import { bilanTournee, montrerBilan } from './bilans.js';
 import { CINEMATIQUES, jouerCinematique } from './cinematiques.js';
 import { choisirEpreuve, choisirMonde, creerSuites } from './choix.js';
-import { creerCommandes, element, ouvrirFenetre, reglagesDuSon } from './commandes.js';
+import { creerCommandes, ouvrirPause } from './commandes.js';
+import { prolongerDecor, rendreCoquille } from './coquille.js';
 import { creerDecompte } from './decompte.js';
 import { creerDecor } from './decors.js';
 import { ecouter } from './ecoute.js';
@@ -33,6 +33,7 @@ const PAS_MS = 1000 / 60;
 /** Après un gel de l'onglet, on ne rattrape pas plus que ce temps. */
 const RATTRAPAGE_MS = 120;
 const VITESSE_FLECHES = 6;
+const FOND = '#120818';
 
 export class LegacyScene extends Phaser.Scene {
     constructor() {
@@ -64,6 +65,8 @@ export class LegacyScene extends Phaser.Scene {
 
     create() {
         applyRenderScale(this);
+        // Ce que montrent les secousses au bord de l'image.
+        this.cameras.main.setBackgroundColor(FOND);
         creerTexturesLegacy(this);
         this.boutons = creerCommandes({
             onPause: () => this.mettreEnPause(),
@@ -80,6 +83,7 @@ export class LegacyScene extends Phaser.Scene {
 
     nettoyer() {
         sonNormal();
+        rendreCoquille();
         document.getElementById('legacy-fenetre')?.remove();
         this.boutons.detruire();
     }
@@ -130,6 +134,14 @@ export class LegacyScene extends Phaser.Scene {
         this.boutons.montrer(null);
     }
 
+    /** Bouton Retour du téléphone. Pendant un film, il rentre au menu : l'histoire n'est pas sautée. */
+    reculer() {
+        if (this.mode === 'film') {
+            this.interrompre();
+            this.onQuitter();
+        } else this.mettreEnPause();
+    }
+
     /** @param {'gagne' | 'perdu'} issue */
     finir(issue) {
         if (this.mode === 'jeu') this.partie.fini = issue;
@@ -151,6 +163,7 @@ export class LegacyScene extends Phaser.Scene {
         this.mode = 'attente';
         this.boutons.montrer(null);
         creerDecor(this, 'couchant');
+        prolongerDecor(this, 'couchant');
         this.fond = this.add.image(GAME_CONFIG.centerX, GAME_CONFIG.centerY, 'lg-decor-couchant');
         playMusic('menu');
         const suites = creerSuites(this);
@@ -219,20 +232,7 @@ export class LegacyScene extends Phaser.Scene {
         this.mode = 'pause';
         this.relacher();
         duckMusic(true);
-        const { lecon, vol } = this.partie;
-        const consigne = lecon ? ETAPES[Math.min(lecon.etape, 2)] : VOLS[vol].consigne;
-        ouvrirFenetre({
-            titre: t('Pause'),
-            contenu: [element('p', { textContent: consigne }), reglagesDuSon()],
-            actions: [
-                { texte: t('Reprendre'), action: () => this.reprendre() },
-                { texte: t('Recommencer'), action: () => this.recommencer() },
-                lecon
-                    ? { texte: t('Passer le tutoriel'), action: () => this.finirTutoriel() }
-                    : { texte: t('Choisir une épreuve'), action: () => this.choisir() },
-            ],
-            onEchap: () => this.reprendre(),
-        });
+        ouvrirPause(this);
     }
 
     reprendre() {

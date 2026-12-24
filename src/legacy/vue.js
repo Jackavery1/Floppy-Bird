@@ -2,6 +2,7 @@
 import { GAME_CONFIG } from '../config.js';
 import { t } from '../i18n.js';
 import { sceneCameraShake } from '../motion.js';
+import { prolongerDecor, ranimerCoquille } from './coquille.js';
 import { creerDecor } from './decors.js';
 import { BOSS } from './boss.js';
 import { avancement, LARGEUR_OBSTACLE, vitesseDe } from './logique.js';
@@ -76,6 +77,7 @@ export function creerVue(scene, etat) {
         ).setOrigin(0.5);
 
     creerDecor(scene, monde);
+    prolongerDecor(scene, monde, 1 - ETEINT);
     image(`decor-${monde}`, L / 2, H / 2, COUCHE.decor);
     const eteint = image(`decor-${monde}-gris`, L / 2, H / 2, COUCHE.decor + 1);
     // Le sol passe devant le pied des obstacles.
@@ -136,7 +138,10 @@ export function creerVue(scene, etat) {
     let messageJusqua = CONSIGNE_PAS;
     let instant = 0;
     const titre = texte(L / 2, 104, niveau.titre, 13);
-    const consigne = texte(L / 2, 142, premiere ? VOLS[etat.vol].consigne : '', 9);
+    const consigne = texte(L / 2, 126, premiere ? VOLS[etat.vol].consigne : '', 9).setOrigin(
+        0.5,
+        0
+    );
 
     /** @param {number} x @param {number} y @param {number} couleur */
     function eclater(x, y, couleur) {
@@ -193,6 +198,7 @@ export function creerVue(scene, etat) {
     function dessiner(reste = 0) {
         const part = avancement(etat);
         eteint.setAlpha((1 - part) * ETEINT);
+        if (etat.temps % 15 === 0) ranimerCoquille(1 - (1 - part) * ETEINT);
         sols[1].setAlpha((1 - part) * ETEINT);
         const vitesse = vitesseDe(etat);
         const elan = etat.fini ? 0 : reste * vitesse;

@@ -11,7 +11,21 @@ const target = join(targetDir, 'phaser.min.js');
 const sriPath = join(targetDir, 'phaser.min.js.sri');
 
 mkdirSync(targetDir, { recursive: true });
-copyFileSync(source, target);
+
+/**
+ * Phaser compare des valeurs interpolées par « == ». Sur certains téléphones, elles arrivent à
+ * 1,9999 : des pixels parasites apparaissent au bord des boutons. On compare avec une marge.
+ */
+const COMPARAISONS = [
+    ['if (outTintEffect == 1.0)', 'if (abs(outTintEffect - 1.0) < 0.5)'],
+    ['if (outTintEffect == 2.0)', 'if (outTintEffect > 1.5)'],
+];
+let code = readFileSync(source, 'utf8');
+for (const [exacte, tolerante] of COMPARAISONS) {
+    if (!code.includes(exacte)) throw new Error(`Phaser a changé : « ${exacte} » introuvable`);
+    code = code.replaceAll(exacte, tolerante);
+}
+writeFileSync(target, code);
 
 const hash = createHash('sha384').update(readFileSync(target)).digest('base64');
 writeFileSync(sriPath, `sha384-${hash}\n`);

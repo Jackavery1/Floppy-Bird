@@ -21,7 +21,7 @@ function monter({ etat = 'menu', ui = {}, aventure = false, fenetres = [] } = {}
         history: { pushState: vi.fn(), back: vi.fn() },
     };
     win.parent = win;
-    const scene = { state: etat, ui, returnToMenu: vi.fn() };
+    const scene = { state: etat, ui, returnToMenu: vi.fn(), reculer: vi.fn() };
     const game = { scene: { isActive: () => aventure, getScene: () => scene } };
     const touches = () => win.dispatchEvent.mock.calls.map(([e]) => `${e.type} ${e.keyCode}`);
     return { win, game, scene, ecoutes, touches };
@@ -69,6 +69,11 @@ describe('bouton Retour', () => {
         const aventure = monter({ fenetres: [autonome], aventure: true });
         reculer(aventure.game, aventure.win);
         expect(autonome.close).not.toHaveBeenCalled();
+        expect(aventure.scene.reculer).not.toHaveBeenCalled();
+
+        const enVol = monter({ aventure: true });
+        expect(reculer(enVol.game, enVol.win)).toBe(true);
+        expect(enVol.scene.reculer).toHaveBeenCalledOnce();
     });
 
     it("dans le navigateur, garde une étape d'avance puis laisse partir", () => {
