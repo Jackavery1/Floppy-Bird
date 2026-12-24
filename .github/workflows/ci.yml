@@ -27,6 +27,8 @@ jobs:
             - run: npm run cycles
             - run: npm run format:check
             - run: npm run sync:tokens:check
+            # Pour tester le classement sur un vrai Redis.
+            - run: sudo apt-get update -qq && sudo apt-get install -y -qq redis-server
             - run: npm test
             - run: npm run test:coverage
             - run: npm run build

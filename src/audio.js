@@ -15,11 +15,16 @@ import {
 import { syncMusicVolume } from './audioMusic.js';
 import {
     playAlert,
+    playBump,
+    playClash,
     playGameOver,
     playGround,
     playJump,
+    playLaugh,
     playRiff,
+    playRoar,
     playScore,
+    playScratch,
     playWave,
 } from './audioSynthesis.js';
 
@@ -85,6 +90,21 @@ export function playSound(soundName, score = 1) {
                 break;
             case SOUND.WAVE:
                 playWave(ctx);
+                break;
+            case SOUND.ROAR:
+                playRoar(ctx);
+                break;
+            case SOUND.CLASH:
+                playClash(ctx);
+                break;
+            case SOUND.SCRATCH:
+                playScratch(ctx);
+                break;
+            case SOUND.BUMP:
+                playBump(ctx);
+                break;
+            case SOUND.LAUGH:
+                playLaugh(ctx);
                 break;
         }
     } catch {

@@ -11,6 +11,12 @@ export const SOUND = Object.freeze({
     RIFF: 'riff',
     ALERT: 'alert',
     WAVE: 'wave',
+    /** Films de l'aventure. */
+    ROAR: 'roar',
+    CLASH: 'clash',
+    SCRATCH: 'scratch',
+    BUMP: 'bump',
+    LAUGH: 'laugh',
 });
 
 export const DIFFICULTY = Object.freeze({

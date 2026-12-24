@@ -4,6 +4,7 @@
  * raconte ce que Maestro avait oublié de dire.
  */
 import { playMusic } from '../audio.js';
+import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { HIDDEN_BIRD_SCORE } from '../hiddenBird.js';
 import { createBirdSpriteSheet } from '../textures/birdTextures.js';
@@ -204,6 +205,11 @@ const SOUVENIR = {
     legende: t(
         'Floppy, un vieil ami ! C’est lui qui a appris à Maestro à voler. Entre des tuyaux.'
     ),
+    sons: [
+        [0.3, SOUND.BUMP],
+        [0.52, SOUND.BUMP],
+        [0.78, SOUND.RIFF],
+    ],
     creer(o, scene) {
         o.decor('couchant');
         const xs = [250, 420, 590, 760, 930, 1100];
@@ -266,6 +272,7 @@ const SOUVENIR = {
 const GENE = {
     duree: 8200,
     legende: t('Maestro avait oublié d’en parler. Ses élèves, eux, ne l’oublieront plus jamais.'),
+    sons: [0.34, 0.5, 0.66, 0.82].map((part) => [part, SOUND.LAUGH]),
     creer(o, scene) {
         o.decor('couchant');
         const eleves = NOMS.map((nom, i) => ({

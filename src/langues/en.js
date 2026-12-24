@@ -673,4 +673,5 @@ export const EN = Object.freeze({
     'Les films': 'The films',
     'Le début de l’histoire': 'How it all began',
     'Revoir les films': 'Watch the films again',
+    'Rejouer avec les cœurs infinis': 'Play again with endless hearts',
 });

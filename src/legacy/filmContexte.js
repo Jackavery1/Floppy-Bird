@@ -1,5 +1,6 @@
 /* eslint max-lines: off -- des plans, pas de la logique */
 /** Le pays, la place du Silence, et pourquoi il se fâche. Quatre plans du film d'ouverture. */
+import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { creerPartition, creerSilence, fontaine } from './filmActeurs.js';
 import { borner, entre, H, L, melange } from './filmOutils.js';
@@ -15,6 +16,9 @@ export const FONCTIONS = {
     duree: 7600,
     legende: t(
         'Une note, et le volcan chauffe, l’usine tourne, l’horloge avance. Sans musique, tout s’arrête.'
+    ),
+    sons: BANDES.flatMap((nom, i) =>
+        [0, 1, 2, 3].map((n) => [0.1 + i * 0.2 + n * 0.03, [nom, n * 2]])
     ),
     creer(o) {
         const hauteur = 152;
@@ -91,6 +95,7 @@ export const RATURE = {
     legende: t(
         'Maestro veut toujours plus de notes. Un jour, il raye tous les silences de la partition.'
     ),
+    sons: [0, 1, 2, 3, 4, 5].map((i) => [0.17 + i * 0.083, SOUND.SCRATCH]),
     creer(o) {
         o.decor('couchant');
         const partition = creerPartition(o, L / 2, 170, 236);
@@ -130,6 +135,12 @@ export const RALLIEMENT = {
     legende: t(
         'Chassé, il rallie les objets épuisés par le bruit. « Avec moi, vous aurez enfin la paix. »'
     ),
+    sons: [
+        [0.16, SOUND.WAVE],
+        [0.36, SOUND.WAVE],
+        [0.56, SOUND.WAVE],
+        [0.84, SOUND.ROAR],
+    ],
     creer(o) {
         o.forme().fillStyle(0x0b0713).fillRect(0, 0, L, H);
         const lueur = o.forme();

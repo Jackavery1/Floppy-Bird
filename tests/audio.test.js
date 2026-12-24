@@ -243,4 +243,12 @@ describe('audio', () => {
         playSound('unknown');
         expect(mockCtx.createOscillator).not.toHaveBeenCalled();
     });
+
+    it('les sons des films se jouent tous', () => {
+        for (const nom of ['ROAR', 'CLASH', 'SCRATCH', 'BUMP', 'LAUGH']) {
+            mockCtx.createGain.mockClear();
+            playSound(SOUND[nom]);
+            expect(mockCtx.createGain, nom).toHaveBeenCalled();
+        }
+    });
 });

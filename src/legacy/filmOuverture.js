@@ -5,6 +5,7 @@
  * Silence se fâche, et le ton change. Chacun est perdu, Riffbec a une mission.
  */
 import { playMusic, stopMusic } from '../audio.js';
+import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { borner, entre, H, L, melange, respirer } from './filmOutils.js';
 import { MONDES } from './niveaux.js';
@@ -177,6 +178,11 @@ const LECON = {
 const ESSAIS = {
     duree: 5400,
     legende: t('À leur tour ! Les piliers, eux, n’ont pas bougé.'),
+    sons: [
+        [0.12, SOUND.BUMP],
+        [0.34, SOUND.BUMP],
+        [0.6, SOUND.LAUGH],
+    ],
     creer(o) {
         o.decor('couchant');
         o.colonne(96, 250, 120);
@@ -221,6 +227,10 @@ const ESSAIS = {
 const PRESAGE = {
     duree: 7000,
     legende: t('Un soir, le Silence revient, immense. Il avale les notes, puis les couleurs.'),
+    sons: [
+        [0.2, SOUND.WAVE],
+        [0.5, SOUND.ROAR],
+    ],
     creer(o) {
         stopMusic(2.5);
         o.decor('xylofaon');
@@ -336,6 +346,7 @@ const ENLEVEMENT = {
 const TEMPETE = {
     duree: 6000,
     legende: t('Une tempête disperse ses élèves aux quatre coins du pays. Riffbec s’accroche.'),
+    sons: [0.05, 0.25, 0.45, 0.65].map((part) => [part, SOUND.WAVE]),
     creer(o) {
         o.decor('couchant', true);
         for (const pilier of o.colonne(60, 330, 150)) pilier.setTint(0xa0a878);
@@ -374,6 +385,7 @@ const TEMPETE = {
 const ETINCELLE = {
     duree: 7400,
     legende: t('Riffbec reste seul. Il ramasse la baguette… et un peu de couleur revient.'),
+    sons: [0, 2, 4, 5].map((n, i) => [0.56 + i * 0.05, ['riffbec', n]]),
     creer(o, scene) {
         o.decor('couchant', true);
         const couleurs = o.decor('couchant');

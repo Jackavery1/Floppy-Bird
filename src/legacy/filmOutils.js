@@ -15,7 +15,9 @@ export const entre = (p, debut, fin) => {
 };
 export const melange = (a, b, x) => a + (b - a) * x;
 
-/** @typedef {{ duree: number, legende: string, sansBande?: boolean, creer: (o: ReturnType<typeof outils>, scene: any) => (p: number, ms: number) => void }} Plan */
+/** Un son de `config.js`, une note `[personnage, rang]` ou une action, à cet instant du plan. */
+/** @typedef {[number, string | [string, number] | (() => void)]} Son */
+/** @typedef {{ duree: number, legende: string, sansBande?: boolean, sons?: Son[], creer: (o: ReturnType<typeof outils>, scene: any) => (p: number, ms: number) => void }} Plan */
 
 /** Objets d'un plan, retirés ensemble à la fin. */
 export function outils(scene) {

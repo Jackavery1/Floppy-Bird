@@ -6,6 +6,7 @@ import { element, ouvrirFenetre } from './commandes.js';
 import { ANNONCES, bravo, encouragement } from './paroles.js';
 import {
     lireProgression,
+    marquerAide,
     marquerGagne,
     marquerPassee,
     marquerTournee,
@@ -16,6 +17,8 @@ import { VOLS } from './vols.js';
 
 /** Personne ne reste bloqué par une façon de voler qui ne lui convient pas. */
 const ECHECS_AVANT_PASSE = 4;
+/** Avant de passer, on propose de continuer sans risque. */
+const ECHECS_AVANT_AIDE = 2;
 
 const clin = (phrase) => element('p', { className: 'legacy-clin', textContent: phrase });
 const texte = (contenu) => element('p', { textContent: contenu });
@@ -51,6 +54,13 @@ export function poursuivre(scene, id, trophees = []) {
 
 function montrerEchec(scene, { id }, actions) {
     scene.echecs[id] = (scene.echecs[id] ?? 0) + 1;
+    if (scene.echecs[id] >= ECHECS_AVANT_AIDE && !lireProgression().aide) {
+        const aider = () => {
+            marquerAide(true);
+            actions[0].action();
+        };
+        actions.push({ texte: t('Rejouer avec les cœurs infinis'), action: aider });
+    }
     if (scene.echecs[id] >= ECHECS_AVANT_PASSE && scene.mondeSuivant) {
         const passer = () => {
             marquerPassee(id);

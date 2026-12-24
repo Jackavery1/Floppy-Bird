@@ -32,7 +32,7 @@
 
 ### Introduction
 
-**Maestro Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie d’amplis. Chaque ampli franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
+**Maestro Legacy** est un jeu d’arcade web. Le Silence a emporté Maestro, le grand chef d’orchestre : ses douze élèves, chacun avec sa façon de voler, traversent 24 niveaux et affrontent 13 boss pour le délivrer. S’ajoutent un mode sans fin, un défi quotidien, des skins et des trophées, le tout au clavier, à la souris ou au doigt.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
@@ -221,7 +221,7 @@ Pour toute question ou suggestion, ouvrez une [issue](https://github.com/Jackave
 
 ## English
 
-**Maestro Legacy** is a Phaser 3 / Vite arcade PWA (pipes, difficulties, skins, daily challenge, trophies). Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
+**Maestro Legacy** is a Phaser 3 / Vite arcade PWA: 12 heroes, 12 ways to fly, 13 bosses, plus an endless mode, a daily challenge, skins and trophies. Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
 
 Full documentation (controls, modes, setup, CI): see the French sections above and [CONTRIBUTING.md](CONTRIBUTING.md) · [ARCHITECTURE.md](ARCHITECTURE.md).
 

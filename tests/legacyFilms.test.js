@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { CINEMATIQUES } from '../src/legacy/cinematiques.js';
 import { filmsAvant, filmsVus } from '../src/legacy/entrees.js';
-import { NIVEAUX } from '../src/legacy/niveaux.js';
+import { MONDES, NIVEAUX } from '../src/legacy/niveaux.js';
+import { SOUND } from '../src/config.js';
 
 const niveau = (cherche) => NIVEAUX.find(({ id }) => id === cherche);
 
@@ -28,4 +30,22 @@ describe('films avant une épreuve', () => {
         const tout = NIVEAUX.map(({ id }) => id);
         expect(vus([], tout)).toHaveLength(12 * 3 + 2);
     });
+});
+
+it('chaque film a ses plans, et des sons qui existent', () => {
+    const attendus = NIVEAUX.flatMap((n) => filmsAvant(n, { films: [] }));
+    for (const film of attendus) expect(CINEMATIQUES[film], film).toBeDefined();
+    for (const [film, plans] of Object.entries(CINEMATIQUES)) {
+        for (const { duree, legende, creer, sons = [] } of plans) {
+            expect(duree, film).toBeGreaterThan(2000);
+            expect(legende, film).toBeTruthy();
+            expect(creer, film).toBeTypeOf('function');
+            for (const [part, son] of sons) {
+                expect(part, film).toBeGreaterThanOrEqual(0);
+                expect(part, film).toBeLessThan(1);
+                if (Array.isArray(son)) expect(MONDES[son[0]], film).toBeDefined();
+                else if (typeof son !== 'function') expect(Object.values(SOUND)).toContain(son);
+            }
+        }
+    }
 });

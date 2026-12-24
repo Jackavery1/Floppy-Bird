@@ -3,9 +3,11 @@ import Phaser from 'phaser';
 import { initGame, showBootFailure } from './phaserBootstrap.js';
 import { ensureTitleFontLoaded, onGameReady } from './appBootstrap.js';
 import { initPwaInstall } from './pwaInstall.js';
+import { initUpdateReload } from './updateReload.js';
 
 translateShell();
 initPwaInstall();
+initUpdateReload();
 
 (async () => {
     try {

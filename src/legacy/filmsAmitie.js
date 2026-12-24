@@ -1,5 +1,6 @@
 /** La bande se soude en chemin, et Maestro réfléchit. Ces plans suivent certains boss. */
-import { playMusic } from '../audio.js';
+import { playMusic, stopMusic } from '../audio.js';
+import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { creerPartition, creerSilence, fontaine } from './filmActeurs.js';
 import { borner, entre, H, L, melange } from './filmOutils.js';
@@ -16,6 +17,7 @@ const PROMESSE = {
     legende: t(
         'Quatre amis autour d’un feu. Ils se font une promesse : personne ne rentre sans Maestro.'
     ),
+    sons: NOMS.slice(0, 4).map((nom, i) => [0.58 + i * 0.05, [nom, i * 2]]),
     creer(o, scene) {
         playMusic('menu');
         o.decor('hurlotte');
@@ -83,6 +85,10 @@ const REPETITION = {
     legende: t(
         'À sept, ils refont la leçon de Maestro. Cette fois, plus personne ne se cogne. Ou presque.'
     ),
+    sons: [
+        [0.46, SOUND.BUMP],
+        [0.62, SOUND.LAUGH],
+    ],
     creer(o) {
         o.decor('couchant');
         const centres = [250, 190, 280, 210, 260, 220];
@@ -126,6 +132,7 @@ const REMORDS = {
     legende: t(
         'Dans sa cage, Maestro relit sa partition. Tous ces silences rayés… Il comprend enfin.'
     ),
+    sons: [[0.6, SOUND.SCRATCH]],
     creer(o) {
         o.decor('silence');
         const silence = creerSilence(o);
@@ -155,6 +162,10 @@ const REMORDS = {
 const VICTOIRES = {
     duree: 8200,
     legende: t('Douze boss battus, douze lieux réveillés. Et chaque boss dort enfin tranquille.'),
+    sons: NOMS.flatMap((nom, i) => [
+        [0.07 + i * 0.055, SOUND.BUMP],
+        [0.09 + i * 0.055, [nom, i % 8]],
+    ]),
     creer(o) {
         o.forme().fillStyle(0x1a1230).fillRect(0, 0, L, H);
         const cadres = o.forme();
@@ -200,6 +211,11 @@ export const UNISSON = {
     legende: t(
         'Les douze jouent ensemble. Puis ils s’arrêtent : une mesure, rien que pour le Silence.'
     ),
+    sons: [
+        ...NOMS.map((nom, i) => [0.04 + i * 0.03, [nom, i % 8]]),
+        [0.42, () => stopMusic(0.2)],
+        [0.86, () => playMusic('menu')],
+    ],
     creer(o) {
         playMusic('menu', { restart: true });
         o.decor('silence');

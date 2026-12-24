@@ -3,6 +3,7 @@
  * écoulé : aucune position ne dépend du nombre d'images par seconde. Une phrase, en bas, dit ce
  * qui se passe ; c'est la même que lisent les lecteurs d'écran.
  */
+import { playNote, playSound } from '../audio.js';
 import { DESIGN_TOKENS } from '../designTokens.js';
 import { H, L, outils } from './filmOutils.js';
 import { OUVERTURE } from './filmOuverture.js';
@@ -12,9 +13,16 @@ import { PASSAGES } from './filmsPassage.js';
 import { ARRIVEES } from './filmsPersonnages.js';
 
 const FONDU_MS = 260;
+const INVITE_MS = 2500;
 const BANDE_H = 46;
 
 /** @typedef {import('./filmOutils.js').Plan} Plan */
+
+function jouerSon(son) {
+    if (typeof son === 'function') son();
+    else if (Array.isArray(son)) playNote(...son);
+    else playSound(son);
+}
 
 /** @type {Record<string, Plan[]>} */
 export const CINEMATIQUES = {
@@ -48,13 +56,18 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
         })
         .setOrigin(0.5)
         .setDepth(92);
+    const invite = scene.add
+        .text(L - 8, H - 7, '▸', { fontFamily: DESIGN_TOKENS.policeInterface, fontSize: '11px' })
+        .setOrigin(1, 0.5)
+        .setDepth(92);
+    let sons = [];
     let index = -1;
     let ms = 0;
     let animer = null;
 
     const finir = () => {
         o.vider();
-        for (const objet of [voile, bande, legende]) objet.destroy();
+        for (const objet of [voile, bande, legende, invite]) objet.destroy();
         animer = null;
         onFin();
     };
@@ -65,6 +78,7 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
         if (index >= plans.length) return finir();
         animer = plans[index].creer(o, scene);
         animer(0, 0);
+        sons = [...(plans[index].sons ?? [])].sort(([a], [b]) => a - b);
         const { sansBande = false, legende: phrase } = plans[index];
         legende.setText(phrase).setVisible(!sansBande);
         // Une phrase longue, en anglais surtout, prend une troisième ligne : la bande s'agrandit.
@@ -91,7 +105,12 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
             const { duree } = plans[index];
             ms += delta;
             if (ms >= duree) return suivant();
-            animer(ms / duree, ms);
+            const part = ms / duree;
+            animer(part, ms);
+            while (sons.length && sons[0][0] <= part) jouerSon(sons.shift()[1]);
+            // Rappelle, une fois la phrase lue, qu'un appui fait avancer l'histoire.
+            const lu = bande.visible && ms > INVITE_MS;
+            invite.setAlpha(lu ? 0.55 + 0.45 * Math.sin(ms / 220) : 0);
             voile.setAlpha(Math.max(1 - ms / FONDU_MS, 1 - (duree - ms) / FONDU_MS, 0));
         },
     };

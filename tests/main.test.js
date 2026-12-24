@@ -8,6 +8,7 @@ const ensureTitleFontLoaded = vi.fn(async () => {});
 vi.mock('phaser', () => ({ default: Phaser }));
 vi.mock('../src/phaserBootstrap.js', () => ({ initGame, showBootFailure: vi.fn() }));
 vi.mock('../src/appBootstrap.js', () => ({ onGameReady, ensureTitleFontLoaded }));
+vi.mock('../src/updateReload.js', () => ({ initUpdateReload: vi.fn() }));
 
 describe('main', () => {
     it('bootstrap Phaser et enregistre onGameReady', async () => {

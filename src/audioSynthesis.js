@@ -196,3 +196,49 @@ export function playAlert(ctx) {
 export function playWave(ctx) {
     playTone(ctx, { type: 'sawtooth', freqAt: 90, freqRamp: 320, duration: 0.3, peakGain: 0.1 });
 }
+
+/** Cri de boss : deux dents de scie désaccordées qui descendent, dans un souffle. */
+export function playRoar(ctx) {
+    for (const freqAt of [150, 158, 226])
+        playTone(ctx, {
+            type: 'sawtooth',
+            freqAt,
+            freqRamp: freqAt * 0.42,
+            duration: 0.85,
+            peakGain: 0.12,
+        });
+    playNoise(ctx, { duration: 0.8, peakGain: 0.34, filterFreq: 700 });
+}
+
+/** Affiche d'un duel : un coup sourd, puis un accord qui claque. */
+export function playClash(ctx) {
+    playNoise(ctx, { duration: 0.5, peakGain: 0.5, filterFreq: 2600 });
+    playTone(ctx, { type: 'sine', freqAt: 130, freqRamp: 38, duration: 0.5, peakGain: 0.5 });
+    for (const freqAt of [82.4, 123.5, 164.8, 247])
+        playTone(ctx, { type: 'sawtooth', freqAt, duration: 1.1, peakGain: 0.1, delay: 0.03 });
+}
+
+/** Un trait de crayon rageur. */
+export function playScratch(ctx) {
+    playNoise(ctx, { duration: 0.16, peakGain: 0.26, filterFreq: 3800 });
+}
+
+/** On se cogne, sans se faire mal. */
+export function playBump(ctx) {
+    playTone(ctx, { type: 'triangle', freqAt: 300, freqRamp: 90, duration: 0.16, peakGain: 0.3 });
+    playNoise(ctx, { duration: 0.07, peakGain: 0.2, filterFreq: 900 });
+}
+
+/** Un rire aigu, en petites notes qui descendent. */
+export function playLaugh(ctx) {
+    [880, 784, 880, 740, 659].forEach((freqAt, i) =>
+        playTone(ctx, {
+            type: 'triangle',
+            freqAt,
+            freqRamp: freqAt * 0.86,
+            duration: 0.09,
+            peakGain: 0.16,
+            delay: i * 0.12,
+        })
+    );
+}

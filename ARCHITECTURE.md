@@ -389,6 +389,8 @@ Ajouter un monde demande un dessin, un décor, un obstacle, un vol, un boss, un 
 
 Chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer. Dix notes attrapées rendent un cœur perdu.
 
+Dans un film, `sons` liste des sons et leur instant : un nom de `SOUND`, une note `[personnage, rang]` ou une action. `src/updateReload.js` recharge la page au menu quand une nouvelle version est en ligne.
+
 La case « Cœurs infinis » (`aide` dans la progression) laisse suivre l'histoire sans échouer. `src/fenetreIsolee.js` empêche les clics et les touches d'une fenêtre HTML d'atteindre le jeu derrière elle : à appeler pour toute nouvelle fenêtre.
 
 ### Mode développeur

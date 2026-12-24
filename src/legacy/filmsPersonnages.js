@@ -3,6 +3,7 @@
  * En entrant dans un monde pour la première fois : qui est ce personnage, puis pourquoi il est là.
  */
 import { playMusic } from '../audio.js';
+import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { fontaine, jouerNumero } from './filmActeurs.js';
 import { borner, entre, H, L, melange } from './filmOutils.js';
@@ -93,6 +94,7 @@ export function rayons(g, x, y, ms, couleur, alpha = 0.35) {
 const portrait = (nom) => ({
     duree: 5600,
     legende: HISTOIRES[nom][0],
+    sons: [0, 2, 4, 5, 4, 7].map((n, i) => [0.16 + i * 0.045, [nom, n]]),
     creer(o) {
         playMusic('menu');
         const [claire, sombre] = TEINTES[nom];
@@ -122,6 +124,7 @@ const portrait = (nom) => ({
 const retourAuPays = (nom) => ({
     duree: 6600,
     legende: HISTOIRES[nom][1],
+    sons: [[0.42, SOUND.WAVE], ...[0, 4, 7].map((n, i) => [0.66 + i * 0.04, [nom, n]])],
     creer(o, scene) {
         o.decor(nom, true);
         const couleurs = o.decor(nom);

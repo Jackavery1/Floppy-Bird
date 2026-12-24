@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const targetDir = join(root, 'public', 'vendor');
-const source = join(root, 'node_modules', 'phaser', 'dist', 'phaser.min.js');
+// Édition sans le moteur physique Matter, que le jeu n'utilise pas : 110 Ko de moins à lire.
+const source = join(root, 'node_modules', 'phaser', 'dist', 'phaser-arcade-physics.min.js');
 const target = join(targetDir, 'phaser.min.js');
 const sriPath = join(targetDir, 'phaser.min.js.sri');
 

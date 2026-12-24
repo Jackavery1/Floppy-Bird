@@ -1,6 +1,6 @@
 /* eslint max-lines: off -- des textes et des plans, pas de la logique */
 /** Avant un combat : le boss débarque et on apprend ce qu'il veut ; puis l'affiche du duel. */
-import { playSound, stopMusic } from '../audio.js';
+import { stopMusic } from '../audio.js';
 import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { BOSS } from './boss.js';
@@ -105,6 +105,11 @@ const BOSS_FILMS = {
 const debarquement = (monde, boss) => ({
     duree: 7400,
     legende: BOSS_FILMS[boss].legende,
+    sons: [
+        [0.36, SOUND.GROUND],
+        [0.52, SOUND.ROAR],
+        ...[4, 7].map((n, i) => [0.8 + i * 0.04, [monde, n]]),
+    ],
     creer(o, scene) {
         stopMusic(0.6);
         const decor = o.decor(monde);
@@ -120,13 +125,8 @@ const debarquement = (monde, boss) => ({
         const chocs = [140, 196, 250].map((x) => o.eclat(x, 300, 0xfff0b8));
         const { entree } = BOSS_FILMS[boss];
         const envers = monde === 'contrebasset' ? -1 : 1;
-        let arrive = false;
         return (p, ms) => {
             const q = borner((p - 0.2) / 0.16);
-            if (q === 1 && !arrive) {
-                arrive = true;
-                playSound(SOUND.GROUND, 1);
-            }
             // Le sol tremble quand il se pose, puis quand il crie.
             const choc = q === 1 ? Math.max(0, 1 - (p - 0.36) / 0.08) : 0;
             const hurle = p > 0.52 && p < 0.7 ? 1 : 0;
@@ -169,6 +169,10 @@ const SOMMET = {
     legende: t(
         'Les douze arrivent au sommet. Maestro est là, dans sa cage. Et quelqu’un ne dort pas.'
     ),
+    sons: [
+        [0.52, SOUND.WAVE],
+        [0.78, SOUND.ALERT],
+    ],
     creer(o) {
         stopMusic(1.5);
         o.decor('silence');
@@ -204,6 +208,7 @@ const RANCUNE = {
     legende: t(
         'Le Silence ne déteste pas la musique : elle l’a chassé. Plus on l’ignore, plus il grandit.'
     ),
+    sons: [...[0, 1, 2, 3, 4, 5].map((i) => [0.14 + i * 0.045, SOUND.SCRATCH]), [0.82, SOUND.ROAR]],
     creer(o) {
         o.forme().fillStyle(0x07050d).fillRect(0, 0, L, H);
         const fond = o.forme();
@@ -231,6 +236,7 @@ function affiche(monde, boss, final = false) {
         duree: 2900,
         legende: t('{heros} contre {boss} !', { heros: herosNom, boss: bossNom }),
         sansBande: true,
+        sons: [[0.24, SOUND.CLASH]],
         creer(o, scene) {
             stopMusic(0.3);
             const [claire, sombre] = TEINTES[monde];
@@ -268,13 +274,8 @@ function affiche(monde, boss, final = false) {
             const vs = o.texte(L / 2, 254, 'VS', 46, '#ffffff');
             const eclat = o.eclat(L / 2, 254, 0xffd45a);
             const flash = o.objet(scene.add.rectangle(L / 2, H / 2, L + 40, H + 40, 0xffffff));
-            let frappe = false;
             return (p, ms) => {
                 const entree = entre(p, 0, 0.16);
-                if (p > 0.24 && !frappe) {
-                    frappe = true;
-                    playSound(SOUND.GROUND, 1);
-                }
                 const choc = Math.max(0, 1 - Math.abs(p - 0.28) / 0.08) * (p > 0.24 ? 1 : 0);
                 const tremble = 6 * choc * Math.sin(ms / 14);
                 eclairsHaut.clear();
