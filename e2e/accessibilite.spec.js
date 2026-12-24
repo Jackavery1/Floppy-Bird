@@ -23,6 +23,9 @@ async function verifier(page, exceptions = []) {
 }
 
 test.describe('accessibilité (axe)', () => {
+    // Un service worker actif fait passer les requêtes à côté du faux serveur (page.route).
+    test.use({ serviceWorkers: 'block' });
+
     test.beforeEach(async ({ page }, testInfo) => {
         test.skip(/mobile-landscape/.test(testInfo.project.name), 'le jeu demande le portrait');
         await page.addInitScript(

@@ -32,7 +32,7 @@
 
 ### Introduction
 
-**Décibec: Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie de amplis. Chaque ampli franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
+**Décibec: Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie d’amplis. Chaque ampli franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
@@ -48,9 +48,9 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | ------- | ------ |
 | **Gameplay** | 60 FPS, coyote time, buffer de saut (6 frames), gaps scriptés puis aléatoires, escalade de difficulté |
 | **Modes** | Classique (3 difficultés), entraînement, hardcore, défi du jour |
-| **Meta** | un oiseau caché et ses 16 apparences, 8 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
+| **Meta** | un oiseau caché et ses 16 apparences, 12 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
 | **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
-| **Aventure** | Douze personnages, douze façons de voler, 24 niveaux et 13 boss ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
+| **Aventure** | Douze personnages, douze façons de voler, 24 niveaux et 13 boss, puis une tournée des boss ; option « Cœurs infinis » ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
 | **Classement mondial** | Top 10 par mode et difficulté, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
 | **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
 | **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |

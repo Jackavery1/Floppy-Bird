@@ -374,6 +374,7 @@ Last updated: 2026-07-17
 | `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
 | `bilans.js` | Fenêtres d'après l'épreuve, trophées de l'aventure |
 | `tournee.js` | La tournée des boss, ouverte après le Silence |
+| `decompte.js` | Compte à rebours avant l'épreuve |
 | `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |
 | `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
 | `choix.js`, `commandes.js` | Choix du monde et de l'épreuve, boutons et fenêtres HTML |
@@ -382,6 +383,8 @@ Last updated: 2026-07-17
 Ajouter un monde demande un dessin, un décor, un obstacle, un vol, un boss, un film et une entrée dans `niveaux.js`. `tests/legacyLogique.test.js` cherche alors un trajet sans choc dans les trois difficultés : une épreuve infranchissable fait échouer les tests.
 
 Chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer. Dix notes attrapées rendent un cœur perdu.
+
+La case « Cœurs infinis » (`aide` dans la progression) laisse suivre l'histoire sans échouer. `src/fenetreIsolee.js` empêche les clics et les touches d'une fenêtre HTML d'atteindre le jeu derrière elle : à appeler pour toute nouvelle fenêtre.
 
 ### Mode développeur
 
