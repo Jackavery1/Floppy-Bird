@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content"
+        />
+        <!-- En partie tactile, syncShellViewport() réécrit ce meta (user-scalable=no). -->
+        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content="#1a1a2e" />
+        <meta
+            name="description"
+            content="Maestro Legacy, jeu d’arcade gratuit : 12 héros, 12 façons de voler, 13 boss, musique métal. Sans pub, jouable hors ligne."
+        />
+        <meta property="og:title" content="Maestro Legacy" />
+        <meta
+            property="og:description"
+            content="Le Silence a volé la musique. Douze héros, douze façons de voler, treize boss. Gratuit, sans pub, jouable hors ligne."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://jackavery1.github.io/Floppy-Bird/" />
+        <meta property="og:image" content="https://jackavery1.github.io/Floppy-Bird/captures/partage.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="Maestro Legacy — Riffbec et les douze musiciens"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Maestro Legacy" />
+        <meta
+            name="twitter:description"
+            content="Le Silence a volé la musique. Douze héros, douze façons de voler, treize boss. Gratuit, sans pub, jouable hors ligne."
+        />
+        <meta name="twitter:image" content="https://jackavery1.github.io/Floppy-Bird/captures/partage.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="Maestro Legacy" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta
+            name="keywords"
+            content="Maestro Legacy, jeu arcade, Phaser, PWA, jeu gratuit, jeu casual"
+        />
+        <meta name="author" content="Joris Martinez" />
+        <meta name="robots" content="index, follow" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; script-src 'self'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; base-uri 'self'; form-action 'self'"
+        />
+        <link rel="canonical" href="https://jackavery1.github.io/Floppy-Bird/" />
+        <title>Maestro Legacy</title>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                "name": "Maestro Legacy",
+                "description": "Le Silence a volé la musique. Douze héros, douze façons de voler, treize boss. Gratuit, sans pub, jouable hors ligne.",
+                "url": "https://jackavery1.github.io/Floppy-Bird/",
+                "applicationCategory": "Game",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "EUR"
+                },
+                "author": {
+                    "@type": "Person",
+                    "name": "Joris Martinez"
+                },
+                "softwareVersion": "2.0.0"
+            }
+        </script>
+        <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+        <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
+        <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
+        <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png" />
+        <link rel="manifest" href="manifest.webmanifest" />
+    <script defer src="/Floppy-Bird/vendor/phaser.min.js" integrity="sha384-SBvpmXf3Y4VmWU0kgmIoDFDK2f/+SZlyZLCUhpJcU/scQsyjriXTiCnZlywjgQQU" crossorigin="anonymous"></script>
+      <script type="module" crossorigin src="/Floppy-Bird/assets/main-CBJNrIEJ.js"></script>
+      <link rel="modulepreload" crossorigin href="/Floppy-Bird/assets/ui-BDP7J5Mv.js">
+      <link rel="modulepreload" crossorigin href="/Floppy-Bird/assets/shellTheme-B5DEnLMW.js">
+      <link rel="stylesheet" crossorigin href="/Floppy-Bird/assets/shellTheme-DjiPBYWL.css">
+      <link rel="stylesheet" crossorigin href="/Floppy-Bird/assets/main-gWGZ5MWm.css">
+    <link rel="manifest" href="/Floppy-Bird/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/Floppy-Bird/registerSW.js"></script></head>
+    <body>
+        <a href="#game-container" class="skip-link" data-i18n>Aller au jeu</a>
+        <main id="app" aria-label="Maestro Legacy">
+            <div id="loading" role="status" aria-live="polite">
+                <span class="loading-inner">
+                    <span class="loading-label" data-i18n>Chargement…</span>
+                    <span class="loading-dots" aria-hidden="true"
+                        ><span></span><span></span><span></span
+                    ></span>
+                </span>
+            </div>
+            <div id="landscape-hint" role="status" aria-live="polite" data-i18n>
+                Tourne ton téléphone en portrait pour jouer
+            </div>
+            <h1 class="visually-hidden">Maestro Legacy</h1>
+            <p id="game-description" class="visually-hidden" data-i18n>
+                Jeu arcade Maestro Legacy. Tab pour les contrôles clavier ; tap ou espace pour jouer.
+            </p>
+            <div id="game-container"></div>
+            <button
+                type="button"
+                id="pwa-install"
+                class="pwa-install"
+                hidden
+                aria-hidden="true"
+                data-i18n
+            >
+                Installer l’appli
+            </button>
+        </main>
+        <nav id="liens-legaux" class="liens-legaux" aria-label="Informations">
+            <a href="./credits.html" data-i18n>Crédits</a>
+            <a href="./confidentialite.html" data-i18n>Confidentialité</a>
+        </nav>
+        <script src="./boot-offline.js"></script>
+        <script src="./boot-loading-timeout.js"></script>
+    </body>
+</html>
