@@ -381,10 +381,11 @@ html.game-ready #loading {
     justify-content: center;
     padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
         max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
-    background: color-mix(in srgb, var(--couleur-fond) 96%, transparent);
-    color: var(--couleur-texte-hint);
+    /* Fond fixe : le ciel du jour rendait ce message illisible. */
+    background: rgb(26 16 38 / 0.97);
+    color: #ffffff;
     font-family: var(--police-interface);
-    font-size: clamp(14px, 3.8vw, 15px);
+    font-size: 18px;
     line-height: 1.45;
     text-align: center;
     pointer-events: auto;
