@@ -3,6 +3,7 @@ import { initAdaptiveResolution } from './adaptiveResolution.js';
 import { preloadGameOverUI } from './ui/gameOver/uiGameOverLoader.js';
 import { shouldShowDevButton } from './devMode.js';
 import { initAutoPause } from './autoPause.js';
+import { initRetour } from './retour.js';
 import { GAME_CONFIG } from './config.js';
 import { syncShellSky, syncShellTheme } from './shellTheme.js';
 import { initAccessibilityLayer, syncAccessibilityLayer } from './ui/a11y/uiDomAccessibility.js';
@@ -112,6 +113,7 @@ export function onGameReady(game, { resizeFn = resizeGameCanvas, doc = document 
     }
     initAccessibilityLayer(doc);
     initAutoPause(game, doc);
+    initRetour(game);
     syncShellTheme(doc);
     resizeFn(game);
     attachViewportResize(game, resizeFn);

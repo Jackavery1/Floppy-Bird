@@ -1,0 +1,65 @@
+name: Android
+
+# Fabrique l'application et l'essaie sur un téléphone virtuel. Ne publie rien.
+on:
+    push:
+        branches: [main, legacy]
+        paths-ignore: ['**.md', 'store/**']
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: android-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    application:
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: '20'
+                  cache: npm
+            - uses: actions/setup-java@v4
+              with:
+                  distribution: temurin
+                  java-version: '17'
+                  cache: gradle
+            - run: npm ci
+            - run: npm run icons
+            - run: npm run icons:optimize
+            - run: npm run android:web
+            - run: ./gradlew --no-daemon lintDebug assembleDebug bundleRelease
+              working-directory: android
+            - run: |
+                  mkdir -p sortie
+                  cp android/app/build/outputs/apk/debug/app-debug.apk sortie/maestro-legacy-essai.apk
+                  cp android/app/build/outputs/bundle/release/app-release.aab sortie/maestro-legacy-non-signe.aab
+                  ls -l sortie
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: application-android
+                  path: sortie/
+                  retention-days: 30
+            - run: |
+                  echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+                  sudo udevadm control --reload-rules
+                  sudo udevadm trigger --name-match=kvm
+            - uses: reactivecircus/android-emulator-runner@v2
+              with:
+                  api-level: 35
+                  target: google_apis
+                  arch: x86_64
+                  profile: pixel_7
+                  disable-animations: true
+                  script: node scripts/essai-android.mjs sortie/maestro-legacy-essai.apk
+            - uses: actions/upload-artifact@v4
+              if: always()
+              with:
+                  name: essai-android
+                  path: essai-android/
+                  retention-days: 14

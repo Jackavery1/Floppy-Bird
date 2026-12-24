@@ -9,8 +9,8 @@ import { localApi } from './scripts/api-locale.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const base = process.env.BASE_PATH || './';
 const pwaScope = base === './' ? './' : base.endsWith('/') ? base : `${base}/`;
-/** `BOUTIQUE=itch` : version à déposer sur itch.io (`npm run store:itch`). */
-const boutique = process.env.BOUTIQUE === 'itch';
+/** Jeu livré en paquet : `itch` (`npm run store:itch`) ou `android` (`npm run android:web`). */
+const boutique = ['itch', 'android'].includes(process.env.BOUTIQUE);
 const enableTestSeam = process.env.VITE_ENABLE_TEST_SEAM === 'true';
 const pwaManifest = {
     ...JSON.parse(readFileSync(path.join(root, 'public/manifest.webmanifest'), 'utf8')),
@@ -128,7 +128,7 @@ export default defineConfig(({ mode }) => {
                 },
             },
             VitePWA({
-                // Dans le cadre d'itch.io, un service worker garderait d'anciennes versions.
+                // Dans un paquet, un service worker garderait d'anciennes versions.
                 disable: boutique,
                 registerType: 'autoUpdate',
                 // Pas d’includeAssets : globPatterns couvre déjà public/ + build ;

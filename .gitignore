@@ -27,3 +27,11 @@ Desktop.ini
 
 # Morceaux Suno d'origine (lourds) ; les boucles finales sont dans src/musiques/
 musiques-brutes/
+
+# Application Android : le jeu y est copié par `npm run android:web`
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/app/src/main/res/drawable-nodpi/icone.png
+android/local.properties

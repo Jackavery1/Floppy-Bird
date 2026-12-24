@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom" translatable="false">Maestro Legacy</string>
+    <color name="nuit">#1A1A2E</color>
+    <style name="Jeu" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nuit</item>
+        <item name="android:colorPrimary">@color/nuit</item>
+        <item name="android:navigationBarColor">@color/nuit</item>
+        <item name="android:statusBarColor">@color/nuit</item>
+    </style>
+</resources>

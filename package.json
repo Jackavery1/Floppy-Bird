@@ -30,6 +30,7 @@
         "store:itch": "node scripts/paquet-itch.mjs",
         "store:visuels": "node scripts/visuels-store.mjs",
         "store:film": "node scripts/bande-annonce.mjs",
+        "android:web": "node scripts/paquet-android.mjs",
         "clean": "node scripts/clean-artifacts.mjs",
         "cycles": "madge --circular --extensions js src/",
         "verify": "npm run lint && npm run format:check && npm run sync:tokens:check && npm test",

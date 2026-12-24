@@ -44,6 +44,12 @@ export async function shareRound(round, nav = navigator) {
     const text = buildShareText(round);
     const url = buildChallengeUrl(gameUrl(), round);
     try {
+        // L'application Android a sa propre feuille de partage.
+        const application = globalThis.MaestroAndroid;
+        if (application) {
+            application.partager(`${text} ${url}`);
+            return 'shared';
+        }
         if (nav.share) {
             await nav.share({ title: 'Maestro Legacy', text, url });
             return 'shared';
