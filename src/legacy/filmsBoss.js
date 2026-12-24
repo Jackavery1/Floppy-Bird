@@ -5,7 +5,7 @@ import { SOUND } from '../config.js';
 import { t } from '../i18n.js';
 import { BOSS } from './boss.js';
 import { creerPartition, creerSilence } from './filmActeurs.js';
-import { borner, entre, H, L, melange, ondes } from './filmOutils.js';
+import { borner, entre, H, intensite, L, melange, ondes } from './filmOutils.js';
 import { rayons, TEINTES } from './filmsPersonnages.js';
 import { MONDES, NIVEAUX } from './niveaux.js';
 import { SOL_Y } from './vols.js';
@@ -125,12 +125,13 @@ const debarquement = (monde, boss) => ({
         const chocs = [140, 196, 250].map((x) => o.eclat(x, 300, 0xfff0b8));
         const { entree } = BOSS_FILMS[boss];
         const envers = monde === 'contrebasset' ? -1 : 1;
+        const force = intensite();
         return (p, ms) => {
             const q = borner((p - 0.2) / 0.16);
             // Le sol tremble quand il se pose, puis quand il crie.
             const choc = q === 1 ? Math.max(0, 1 - (p - 0.36) / 0.08) : 0;
             const hurle = p > 0.52 && p < 0.7 ? 1 : 0;
-            const secousse = 7 * choc + 2.5 * hurle;
+            const secousse = (7 * choc + 2.5 * hurle) * force;
             const dx = secousse * Math.sin(ms / 17);
             for (const fond of [decor, gris]) fond.setPosition(L / 2 + dx, H / 2);
             gris.setAlpha(entre(p, 0.04, 0.3));
@@ -274,14 +275,15 @@ function affiche(monde, boss, final = false) {
             const vs = o.texte(L / 2, 254, 'VS', 46, '#ffffff');
             const eclat = o.eclat(L / 2, 254, 0xffd45a);
             const flash = o.objet(scene.add.rectangle(L / 2, H / 2, L + 40, H + 40, 0xffffff));
+            const force = intensite();
             return (p, ms) => {
                 const entree = entre(p, 0, 0.16);
                 const choc = Math.max(0, 1 - Math.abs(p - 0.28) / 0.08) * (p > 0.24 ? 1 : 0);
-                const tremble = 6 * choc * Math.sin(ms / 14);
+                const tremble = 6 * choc * force * Math.sin(ms / 14);
                 eclairsHaut.clear();
-                rayons(eclairsHaut, 196, 130, -ms * 2, 0x4a3c9a, 0.4);
+                rayons(eclairsHaut, 196, 130, -ms * 2 * force, 0x4a3c9a, 0.4);
                 eclairsBas.clear();
-                rayons(eclairsBas, 96, 388, ms * 2, claire, 0.5);
+                rayons(eclairsBas, 96, 388, ms * 2 * force, claire, 0.5);
                 // Une dérive lente garde l'affiche vivante.
                 const derive = 14 * p;
                 mechant.setPosition(melange(L + 160, 206, entree) - derive + tremble, 150);
@@ -301,7 +303,9 @@ function affiche(monde, boss, final = false) {
                 vs.setAlpha(pose).setScale(melange(5, 1, pose) + 0.05 * Math.sin(ms / 90));
                 vs.setRotation(-0.1);
                 eclat((p - 0.25) / 0.2);
-                flash.setAlpha(0.8 * Math.max(0, 1 - (p - 0.25) / 0.08) * (p > 0.25 ? 1 : 0));
+                flash.setAlpha(
+                    0.8 * force * Math.max(0, 1 - (p - 0.25) / 0.08) * (p > 0.25 ? 1 : 0)
+                );
             };
         },
     };

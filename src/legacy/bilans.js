@@ -52,7 +52,7 @@ export function poursuivre(scene, id, trophees = []) {
     });
 }
 
-function montrerEchec(scene, { id }, actions) {
+function montrerEchec(scene, { id, type }, actions) {
     scene.echecs[id] = (scene.echecs[id] ?? 0) + 1;
     if (scene.echecs[id] >= ECHECS_AVANT_AIDE && !lireProgression().aide) {
         const aider = () => {
@@ -64,7 +64,9 @@ function montrerEchec(scene, { id }, actions) {
     if (scene.echecs[id] >= ECHECS_AVANT_PASSE && scene.mondeSuivant) {
         const passer = () => {
             marquerPassee(id);
-            poursuivre(scene, id);
+            // On passe le combat, pas l'histoire.
+            if (type === 'boss') scene.lancerFilm(id, () => poursuivre(scene, id));
+            else poursuivre(scene, id);
         };
         actions.push({ texte: t('Passer cette épreuve'), action: passer });
     }

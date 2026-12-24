@@ -26,7 +26,7 @@ export const EN = Object.freeze({
     SCORES: 'SCORES',
     OPTIONS: 'OPTIONS',
     SKINS: 'SKINS',
-    '◂ RETOUR': '◂ BACK',
+    '< RETOUR': '< BACK',
 
     // Options
     COMMANDES: 'CONTROLS',
@@ -515,8 +515,8 @@ export const EN = Object.freeze({
         'Métrognome has stopped. Contrebasset sets him going again and hands him the baton.',
     'Les douze sont réunis et battent la mesure. Au-dessus d’eux, le Silence ouvre les yeux.':
         'The twelve are together, beating time. Above them, the Silence opens its eyes.',
-    'Le mode sans fin est ouvert : choisis ta difficulté, bats ton record et compare-le en ligne. Il t’attend au menu.':
-        'Endless mode is open: pick your difficulty, beat your best score and compare it online. It is waiting in the menu.',
+    'Le mode sans fin est ouvert : choisis ta difficulté et bats ton record. Il t’attend au menu.':
+        'Endless mode is open: pick your difficulty and beat your best score. It is waiting in the menu.',
     'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.':
         'The daily challenge is open: a new course every day, in endless mode.',
     Lavande: 'Lavender',

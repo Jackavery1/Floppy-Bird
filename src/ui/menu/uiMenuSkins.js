@@ -189,7 +189,7 @@ export function buildSkinsTab(ui, elements, panelElements) {
         color: SKINS_BTN_COLOR,
         stroke: SKINS_BTN_STROKE,
         hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonSkinsHover),
-        labelText: t('◂ RETOUR'),
+        labelText: t('< RETOUR'),
         labelStroke: DESIGN_TOKENS.contourSkins,
         rounded: true,
         focusKey: 'menuSkinsClose',

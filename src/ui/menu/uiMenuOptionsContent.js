@@ -47,7 +47,7 @@ export function buildOptionsContent(ui, elements) {
         color: MENU_BTN_COLOR,
         stroke: OPTIONS_BTN_STROKE,
         hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonMenuHover),
-        labelText: t('◂ RETOUR'),
+        labelText: t('< RETOUR'),
         labelStroke: DESIGN_TOKENS.contourOptions,
         rounded: true,
         focusKey: 'menuOptionsClose',

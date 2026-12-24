@@ -160,7 +160,7 @@ export function buildScoresTab(ui, elements, panelElements) {
         color: SCORES_BTN_COLOR,
         stroke: SCORES_BTN_STROKE,
         hoverColor: SCORES_BTN_HOVER,
-        labelText: t('◂ RETOUR'),
+        labelText: t('< RETOUR'),
         labelStroke: DESIGN_TOKENS.contourScores,
         rounded: true,
         focusKey: 'menuScoresClose',

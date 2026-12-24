@@ -44,10 +44,11 @@ export function creerCommandes({ onPause, onPasser }) {
 }
 
 /**
- * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, action: () => void, bloque?: boolean, faite?: boolean }[], onEchap: () => void }} options
- * La première action encore à faire reçoit le focus : Espace ou Entrée la lance.
+ * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, action: () => void, bloque?: boolean, faite?: boolean }[], onEchap: () => void, depart?: HTMLElement | null }} options
+ * La première action encore à faire est mise en avant et reçoit le focus : Espace ou Entrée la
+ * lance. `depart` désigne un autre élément.
  */
-export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
+export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart }) {
     document.getElementById('legacy-fenetre')?.remove();
     const fenetre = /** @type {HTMLDialogElement} */ (
         element('dialog', { id: 'legacy-fenetre', className: 'legacy-fenetre' })
@@ -79,6 +80,10 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
     // Une fenêtre se lit : on peut zoomer dessus. En vol, non.
     syncShellViewport(GAME_STATE.MENU);
     const prochain = actions.findIndex(({ bloque, faite }) => !bloque && !faite);
-    boutons[Math.max(0, prochain)]?.focus();
+    const conseille = depart ?? boutons[Math.max(0, prochain)];
+    conseille?.classList.add('principal');
+    // La fenêtre s'ouvre sur son titre, sauf si l'élément conseillé est plus bas que l'écran.
+    conseille?.focus({ preventScroll: true });
+    conseille?.scrollIntoView({ block: 'nearest' });
     return { fermer: () => fermerPuis(() => {})(), fermerPuis };
 }

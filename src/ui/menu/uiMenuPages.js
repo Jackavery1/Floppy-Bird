@@ -124,7 +124,7 @@ export function buildMenuPages(ui, elements, layout) {
         cy: layout.backBtn,
         width: 150,
         colors: COLORS.adventure,
-        labelText: t('◂ RETOUR'),
+        labelText: t('< RETOUR'),
         focusKey: 'menuBack',
         onToggle: () => openMenuPage(scene, 'home'),
     });

@@ -105,7 +105,9 @@ test.describe('mode aventure', () => {
         await expect(annonce).toContainText('Les douze arrivent au sommet');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(annonce).toContainText('Les douze contre Le Silence');
-        await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(page.getByRole('button', { name: 'Passer' })).toBeHidden();
+        await page.waitForTimeout(600);
+        await page.keyboard.press('Space');
         await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
         expect(erreurs).toEqual([]);
     });

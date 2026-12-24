@@ -129,8 +129,8 @@ export function choisirMonde(scene, progression, suites) {
             { texte: t('Refaire le tutoriel'), action: suites.apprendre },
         ],
         onEchap: suites.quitter,
+        depart: suivant ?? grille.querySelector('button'),
     });
-    (suivant ?? grille.querySelector('button')).focus();
 }
 
 /** @param {any} scene @param {string} monde @param {any} progression @param {Suites} suites */

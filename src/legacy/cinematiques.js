@@ -14,6 +14,8 @@ import { ARRIVEES } from './filmsPersonnages.js';
 
 const FONDU_MS = 260;
 const INVITE_MS = 2500;
+/** Le dernier appui d'un combat ne doit pas sauter le début du film. */
+const GARDE_MS = 450;
 const BANDE_H = 46;
 
 /** @typedef {import('./filmOutils.js').Plan} Plan */
@@ -93,7 +95,7 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
     suivant();
     return {
         /** Un appui passe au plan suivant. */
-        suivant: () => animer && suivant(),
+        suivant: () => animer && ms > GARDE_MS && suivant(),
         passer: () => animer && finir(),
         /** Ferme le film sans passer à la suite. */
         arreter() {

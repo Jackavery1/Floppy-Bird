@@ -1,5 +1,6 @@
 /** Outils communs aux films : objets d'un plan, courbes et petits effets. */
 import { GAME_CONFIG } from '../config.js';
+import { prefersReducedMotion } from '../motion.js';
 import { creerDecor } from './decors.js';
 import { SOL_Y } from './vols.js';
 
@@ -14,6 +15,9 @@ export const entre = (p, debut, fin) => {
     return x * x * (3 - 2 * x);
 };
 export const melange = (a, b, x) => a + (b - a) * x;
+
+/** Force des secousses et des flashs : nulle si le joueur préfère moins d'animations. */
+export const intensite = () => (prefersReducedMotion() ? 0 : 1);
 
 /** Un son de `config.js`, une note `[personnage, rang]` ou une action, à cet instant du plan. */
 /** @typedef {[number, string | [string, number] | (() => void)]} Son */

@@ -156,14 +156,14 @@ export const NIVEAUX = Object.freeze([
     combat('grondin', t('L’Abyssal'), 'abysse'),
 
     parcours('orguepe-1', t('La fugue'), 'defi', {
-        vitesse: 2.6,
-        ecart: 110,
+        vitesse: 2.7,
+        ecart: 94,
         espacement: 176,
         passages: [240, 180, 260, 330, 270, 180, 120, 200, 290, 350, 280, 200, 260, 330, 250, 180],
     }),
     parcours('orguepe-2', t('Les grandes orgues'), 'defi', {
-        vitesse: 2.7,
-        ecart: 158,
+        vitesse: 2.8,
+        ecart: 134,
         espacement: 44,
         notesTous: 3,
         notesPar: 1,
@@ -173,9 +173,9 @@ export const NIVEAUX = Object.freeze([
 
     parcours('theremite-1', t('L’orage en bocal'), 'defi', {
         vitesse: 3,
-        ecart: 92,
+        ecart: 112,
         espacement: 150,
-        balancement: 34,
+        balancement: 24,
         rythme: 0.04,
         passages: [
             240, 160, 260, 360, 300, 180, 110, 220, 330, 390, 280, 170, 260, 350, 220, 130, 240,
@@ -213,8 +213,8 @@ export const NIVEAUX = Object.freeze([
         passages: [248, 198, 248, 298, 348, 298, 248, 198, 148, 198, 248, 298, 248],
     }),
     parcours('xylofaon-2', t('Les lames folles'), 'jeu', {
-        vitesse: 2.1,
-        ecart: 164,
+        vitesse: 2.2,
+        ecart: 146,
         espacement: 184,
         pulsation: 0.34,
         rythme: 0.04,

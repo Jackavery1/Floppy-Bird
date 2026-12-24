@@ -233,7 +233,7 @@ const SOUVENIR = {
         const etoiles = [0, 1, 2].map(() => o.image('pixel', 0, 0, 1.6).setTint(0xffe9a8));
         // Un voile sépia : c'était il y a longtemps.
         o.objet(scene.add.rectangle(L / 2, H / 2, L, H, 0xc08a4a, 0.3));
-        const date = o.texte(L / 2, 40, t('Il y a longtemps…'), 11, '#ffffff');
+        const date = o.texte(L / 2, 84, t('Il y a longtemps…'), 11, '#ffffff');
         return (p, ms) => {
             tuyaux.forEach((g, i) => g.setX(xs[i] - ms * 0.085));
             // Lui passe toujours au milieu.

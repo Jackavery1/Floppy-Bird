@@ -104,7 +104,11 @@ export class LegacyScene extends Phaser.Scene {
         this.boutons.montrer('passer');
         if (nom === 'ouverture') playMusic('menu');
         this.film = jouerCinematique(this, CINEMATIQUES[nom].slice(depart), {
-            onPlan: ({ legende }) => announceAccessibility(legende),
+            onPlan: ({ legende, sansBande }) => {
+                announceAccessibility(legende);
+                // L'affiche d'un duel prend tout l'écran, et passe d'un simple appui.
+                this.boutons.montrer(sansBande ? null : 'passer');
+            },
             onFin: () => {
                 this.film = null;
                 this.boutons.montrer(null);

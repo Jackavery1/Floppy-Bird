@@ -28,6 +28,8 @@ const CONSIGNE_PAS = 60 * 4;
 /** Force du gris au départ : le monde reste reconnaissable. */
 const ETEINT = 0.8;
 const RELAIS_PAS = 60 * 2.5;
+/** Au-dessus de cette hauteur, le héros est sous les compteurs. */
+const HAUT_CACHE = 58;
 const POLICE = '"Press Start 2P"';
 /** Ce qui flotte dans l'air de chaque monde, en pixels par pas. */
 const AMBIANCES = {
@@ -114,7 +116,7 @@ export function creerVue(scene, etat) {
     let doigt = null;
 
     // Un voile sous les compteurs : ils restent lisibles devant les orgues dorées.
-    garder(scene.add.rectangle(L / 2, 21, L, 50, 0x0b0710, 0.55), COUCHE.hud - 1);
+    const voile = garder(scene.add.rectangle(L / 2, 21, L, 50, 0x0b0710, 0.55), COUCHE.hud - 1);
     const coeurs = Array.from({ length: etat.coeursMax }, (_, i) =>
         // Cinq cœurs se serrent pour ne pas toucher la jauge.
         image('coeur', 16 + i * (etat.coeursMax > 4 ? 14 : 17), 20, COUCHE.hud)
@@ -122,13 +124,14 @@ export function creerVue(scene, etat) {
     const jauge = garder(scene.add.graphics(), COUCHE.hud);
     if (!etat.boss) image('note', L / 2 - 34, 34, COUCHE.hud).setScale(0.7);
     const compteur = etat.boss ? null : texte(L / 2, 34, '', 8, COUCHE.hud);
-    if (etat.boss) texte(L / 2, 38, niveau.titre, 10, COUCHE.hud);
+    const etiquette = etat.boss ? texte(L / 2, 38, niveau.titre, 10, COUCHE.hud) : compteur;
     if (etat.lecon) {
         // Un doigt qui appuie : le geste se comprend sans lire.
         doigt = image('doigt', L / 2, 360, COUCHE.texte).setScale(3);
     }
     const premiere = NIVEAUX.find((autre) => autre.monde === niveau.monde) === niveau;
     let messageJusqua = CONSIGNE_PAS;
+    let instant = 0;
     const titre = texte(L / 2, 104, niveau.titre, 13);
     const consigne = texte(L / 2, 142, premiere ? VOLS[etat.vol].consigne : '', 9);
 
@@ -176,7 +179,10 @@ export function creerVue(scene, etat) {
         jauge.fillStyle(0x14091f, 1).fillRect(x - 2, y - 2, l + 4, 11);
         jauge.fillStyle(0x4a3f55, 1).fillRect(x, y, l, 7);
         jauge.fillStyle(etat.boss ? 0xff3d5e : 0xffd45a, 1).fillRect(x, y, Math.round(l * part), 7);
-        coeurs.forEach((coeur, i) => coeur.setAlpha(i < etat.coeurs ? 1 : 0.2));
+        // Tout en haut, le héros passe derrière les compteurs : ils s'effacent pour le laisser voir.
+        const vu = etat.oiseau.y < HAUT_CACHE ? 0.35 : 1;
+        for (const objet of [voile, jauge, etiquette]) objet?.setAlpha(vu);
+        coeurs.forEach((coeur, i) => coeur.setAlpha((i < etat.coeurs ? 1 : 0.2) * vu));
         compteur?.setText(`${etat.notesPrises}/${etat.notes.length}`);
     }
 
@@ -195,10 +201,13 @@ export function creerVue(scene, etat) {
             objet.setVisible(!note.prise && x > -20 && x < L + 20);
             objet.setPosition(x, note.y + 3 * Math.sin(etat.temps * 0.08 + note.x));
         }
+        // Au temps du jeu, et non à chaque image : même neige à 60 et à 120 Hz.
+        const pas = Math.max(0, etat.temps + reste - instant);
+        instant = etat.temps + reste;
         for (const flocon of flocons) {
             const vent = etat.vol === 'blizzard' ? ventA(etat.temps) * 22 : 0;
-            flocon.x = modulo(flocon.x + ambiance.vx, L);
-            flocon.y = modulo(flocon.y + ambiance.vy + vent, SOL_Y);
+            flocon.x = modulo(flocon.x + ambiance.vx * pas, L);
+            flocon.y = modulo(flocon.y + (ambiance.vy + vent) * pas, SOL_Y);
         }
         if (boss) {
             const tremble = etat.boss.sonne > 0 ? 3 * Math.sin(etat.temps * 1.7) : 0;

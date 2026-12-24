@@ -5,7 +5,7 @@ import { OPENED_BY } from '../unlocks.js';
 /** Ce que l'histoire ouvre dans le menu. */
 export const ANNONCES = {
     [OPENED_BY.endless]: t(
-        'Le mode sans fin est ouvert : choisis ta difficulté, bats ton record et compare-le en ligne. Il t’attend au menu.'
+        'Le mode sans fin est ouvert : choisis ta difficulté et bats ton record. Il t’attend au menu.'
     ),
     [OPENED_BY.daily]: t(
         'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.'

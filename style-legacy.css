@@ -91,7 +91,7 @@ html.legacy.game-ready body {
     gap: 10px;
 }
 
-.legacy-actions button:first-child:not(:disabled) {
+.legacy-fenetre .legacy-actions button.principal {
     border-color: #ffd45a;
     background: #8c1f3a;
 }
@@ -129,13 +129,33 @@ html.legacy.game-ready body {
 }
 
 .legacy-grille button:disabled canvas {
-    filter: brightness(0);
+    filter: brightness(0) invert(0.42);
 }
 
 .legacy-grille small {
     min-height: 1.2em;
     color: #ffd45a;
     font-size: 12px;
+}
+
+.legacy-grille button.principal {
+    border-color: #ffd45a;
+    background: #8c1f3a;
+}
+
+/* Sur un écran large mais bas, les mondes tiennent sans défiler. */
+@media (min-width: 700px) {
+    .legacy-fenetre:has(.legacy-grille) {
+        width: min(92vw, 680px);
+    }
+
+    .legacy-grille {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .legacy-fenetre:has(.legacy-grille) .legacy-actions {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
 }
 
 .legacy-portrait {
