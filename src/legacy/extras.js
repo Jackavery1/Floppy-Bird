@@ -4,17 +4,23 @@ import { t } from '../i18n.js';
 import { loadUnlockedAchievements } from '../metaStorage.js';
 import { appliquerCode, creerCode } from '../sauvegarde.js';
 import { element, ouvrirFenetre } from './commandes.js';
+import { lireProgression } from './progression.js';
 
 /** Tous les trophées, gagnés ou non, avec ce qu'ils demandent. @param {() => void} retour */
 export function montrerTrophees(retour) {
     const gagnes = loadUnlockedAchievements();
+    // Le rappel dévoilerait la fin de l'histoire.
+    const fini = lireProgression().gagnes.includes('final');
     const lignes = ACHIEVEMENTS.map(({ id, title, desc }) => {
         const gagne = gagnes.includes(id);
+        const secret = id === 'legacy_encore' && !fini;
         return element('li', { className: gagne ? 'gagnee' : '' }, [
             element('span', { textContent: gagne ? '★' : '☆', ariaHidden: 'true' }),
             element('div', {}, [
-                element('strong', { textContent: title }),
-                element('small', { textContent: desc }),
+                element('strong', { textContent: secret ? '???' : title }),
+                element('small', {
+                    textContent: secret ? t('Un secret, après la fin de l’histoire') : desc,
+                }),
                 ...(gagne
                     ? [element('span', { className: 'visually-hidden', textContent: t('(gagné)') })]
                     : []),

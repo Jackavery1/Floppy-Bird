@@ -12,6 +12,7 @@ import { ACHIEVEMENTS } from '../../achievements.js';
 import {
     addCenteredText,
     DEPTH,
+    MIN_TOUCH,
     FONT_SIZE_BODY,
     FONT_SIZE_HINT,
     UI_LAYOUT,
@@ -121,6 +122,18 @@ export function buildScoresTab(ui, elements, panelElements) {
         }),
         DEPTH.PANEL_FRAME
     );
+    const trophiesHit = scene.add
+        .rectangle(GAME_CONFIG.centerX, panel.scoresAchievements, 220, MIN_TOUCH, 0x000000, 0)
+        .setDepth(DEPTH.PANEL_HIT);
+    trophiesHit.setInteractive({ useHandCursor: true });
+    // La liste vit avec l'aventure, chargée à la demande.
+    trophiesHit.on('pointerup', async () => {
+        const { montrerTrophees } = await import('../../legacy/extras.js');
+        montrerTrophees(() => {});
+    });
+    panelElements.push(trophiesHit);
+    elements.push(trophiesHit);
+    ui._scoresTabElements.push(trophiesHit);
     panelElements.push(ui._achievementsScoreLine);
     elements.push(ui._achievementsScoreLine);
     ui._scoresTabElements.push(ui._achievementsScoreLine);
@@ -188,7 +201,7 @@ function formatHardcoreScoreLine(diff) {
 
 function formatAchievementsLine() {
     const n = loadUnlockedAchievements().length;
-    return t('★ TROPHÉES · {n}/{total}', { n, total: ACHIEVEMENTS.length });
+    return t('★ TROPHÉES · {n}/{total} ›', { n, total: ACHIEVEMENTS.length });
 }
 
 /** @param {import('../core/ui.js').UI} ui */

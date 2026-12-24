@@ -125,7 +125,7 @@ export const EN = Object.freeze({
     '{kind} · {title}': '{kind} · {title}',
     '{kind} : {title}': '{kind}: {title}',
     Skin: 'Skin',
-    Succès: 'Trophy',
+    Trophée: 'Trophy',
 
     // Pause
     PAUSE: 'PAUSE',
@@ -167,7 +167,7 @@ export const EN = Object.freeze({
     // Scores
     'MEILLEURS SCORES': 'BEST SCORES',
     'HARDCORE {difficulty} · {score}': 'HARDCORE {difficulty} · {score}',
-    '★ TROPHÉES · {n}/{total}': '★ TROPHIES · {n}/{total}',
+    '★ TROPHÉES · {n}/{total} ›': '★ TROPHIES · {n}/{total} ›',
 
     // Apparence
     APPARENCE: 'APPEARANCE',
@@ -715,5 +715,6 @@ export const EN = Object.freeze({
         'Maestro hit almost nothing. Floppy is very proud of his pupil.',
     'Il a retrouvé sa place : entre deux notes. Il rejoue pour s’amuser.':
         'He has his place back: between two notes. He plays again for fun.',
+    'Un secret, après la fin de l’histoire': 'A secret, after the end of the story',
     'Suite : {lieu}': 'Next: {lieu}',
 });

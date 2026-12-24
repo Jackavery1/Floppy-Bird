@@ -15,7 +15,7 @@ function showAchievementToast(scene, achievement) {
     // Fin de manche : au-dessus du panneau, jamais sur ses textes.
     const y = scene.state === GAME_STATE.PLAYING ? slot.y : 20 + (slot.row % 2) * 18;
     const prefixes = { skin: t('Skin'), secret: t('Secret') };
-    const prefix = prefixes[achievement.kind] ?? t('Succès');
+    const prefix = prefixes[achievement.kind] ?? t('Trophée');
     const toast = addCenteredText(
         scene,
         GAME_CONFIG.centerX,

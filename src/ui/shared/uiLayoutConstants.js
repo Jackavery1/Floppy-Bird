@@ -112,7 +112,7 @@ export const UI_LAYOUT = {
         start: 278,
         dailyBtn: 318,
         dailySubtitle: 348,
-        menuRow: 378,
+        menuRow: 384,
         scoresBtn: 52,
         optionsBtn: 144,
         skinsBtn: 236,

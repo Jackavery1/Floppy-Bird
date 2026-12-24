@@ -79,7 +79,8 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart, l
     const fermerPuis = (action) => () => {
         fenetre.close();
         fenetre.remove();
-        syncShellViewport(GAME_STATE.PLAYING);
+        // Dans l'aventure, on repart en vol ; au menu, le zoom reste permis.
+        syncShellViewport(document.documentElement.dataset.gameState ?? GAME_STATE.PLAYING);
         action();
     };
     const boutons = actions.map(({ texte, detail = [], action, bloque = false }) => {

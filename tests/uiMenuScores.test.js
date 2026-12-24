@@ -38,6 +38,11 @@ describe('uiMenuScores hardcore par difficulté', () => {
 
         const scene = {
             add: {
+                rectangle: () => ({
+                    setDepth: vi.fn().mockReturnThis(),
+                    setInteractive: vi.fn(),
+                    on: vi.fn(),
+                }),
                 graphics: () => ({
                     setDepth: vi.fn().mockReturnThis(),
                     lineStyle: vi.fn(),
