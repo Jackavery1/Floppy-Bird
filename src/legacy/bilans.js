@@ -119,7 +119,7 @@ export function montrerBilan(scene) {
     }
     const suite =
         scene.mondeSuivant === monde
-            ? [{ texte: t('Épreuve suivante'), action: () => scene.jouer(scene.index + 1) }]
+            ? [{ texte: t('Épreuve suivante'), action: () => scene.entrer(scene.index + 1) }]
             : [];
     const bilan = t('Notes attrapées : {prises} sur {total}', {
         prises: notesPrises,

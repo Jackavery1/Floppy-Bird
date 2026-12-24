@@ -124,7 +124,7 @@ await writePngFromSvg(faviconSvg(16), 'favicon-16.png', 16);
 
 const faviconSvgFile = faviconSvg(32).replace(
     'width="32" height="32"',
-    'width="32" height="32" role="img" aria-label="Décibec: Legacy"'
+    'width="32" height="32" role="img" aria-label="Maestro Legacy"'
 );
 fs.writeFileSync(path.join(outDir, 'favicon.svg'), faviconSvgFile, 'utf8');
 

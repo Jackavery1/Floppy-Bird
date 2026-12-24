@@ -3,7 +3,15 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const targets = ['dist', 'coverage', 'dev-dist', 'test-results', 'playwright-report'];
+const targets = [
+    'dist',
+    'dist-itch',
+    'store/paquets',
+    'coverage',
+    'dev-dist',
+    'test-results',
+    'playwright-report',
+];
 
 for (const name of targets) {
     const dir = path.join(root, '..', name);

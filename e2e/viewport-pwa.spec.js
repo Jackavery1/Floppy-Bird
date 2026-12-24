@@ -20,7 +20,7 @@ test.describe('viewport PWA et métadonnées', () => {
             'game-description'
         );
         await expect(page.locator('#game-description')).toHaveClass(/visually-hidden/);
-        await expect(page.locator('main#app')).toHaveAttribute('aria-label', 'Décibec: Legacy');
+        await expect(page.locator('main#app')).toHaveAttribute('aria-label', 'Maestro Legacy');
     });
 
     test('expose viewport-fit=cover pour les encoches', async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe('viewport PWA et métadonnées', () => {
             const res = await fetch(url);
             return res.json();
         }, href);
-        expect(manifest.name).toBe('Décibec: Legacy');
+        expect(manifest.name).toBe('Maestro Legacy');
         expect(manifest.display).toBe('standalone');
         expect(manifest.orientation).toBe('any');
         expect(manifest.icons?.length).toBeGreaterThanOrEqual(4);

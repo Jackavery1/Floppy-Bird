@@ -8,7 +8,13 @@ import { OUVERTURE } from '../legacy/filmOuverture.js';
 import { MONDES, NIVEAUX } from '../legacy/niveaux.js';
 import { startGame } from '../sceneFlow.js';
 import { applyPausedState } from '../sceneFlowOverlays.js';
-import { appliquerProfil, aUneCopie, PROFILS, reprendreMaSauvegarde } from './profils.js';
+import {
+    appliquerProfil,
+    aUneCopie,
+    PROFILS,
+    recommencerLeJeu,
+    reprendreMaSauvegarde,
+} from './profils.js';
 
 const attendre = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -87,9 +93,19 @@ export function ouvrirPanneau(game) {
     const scenes = liste('Scène du film d’ouverture', [
         ...OUVERTURE.map(({ legende }, i) => [`${i + 1}. ${legende.slice(0, 44)}…`, i]),
     ]);
-    const passages = liste('Scène de fin de boss', [
-        ...Object.entries(MONDES).map(([cle, { nom }]) => [`Après ${nom}`, `${cle}-boss`]),
-        ['Après le Silence', 'final'],
+    const autres = liste('Autres films', [
+        ...NIVEAUX.flatMap((niveau) => {
+            const { id, type, monde, titre, relais } = niveau;
+            if (type !== 'boss')
+                return id === `${monde}-1`
+                    ? [[`${MONDES[monde].nom} se présente`, `arrivee-${monde}`]]
+                    : [];
+            return [
+                [`${titre} débarque`, `defi-${id}`],
+                [`Duel contre ${titre}`, `duel-${id}`],
+                [relais ? 'La fin de l’histoire' : `Après ${titre}`, id],
+            ];
+        }),
     ]);
     const difficulte = liste('Difficulté', [
         ['Facile', 'easy'],
@@ -119,6 +135,7 @@ export function ouvrirPanneau(game) {
 
     fenetre.append(
         element('h2', { textContent: 'Mode développeur' }),
+        groupe('', bouton('↺ Recommencer le jeu', recharger(recommencerLeJeu))),
         groupe(
             'Aller à une épreuve',
             epreuves,
@@ -127,7 +144,7 @@ export function ouvrirPanneau(game) {
                 puis(() =>
                     dansLAventure(game, (a) => {
                         a.difficulte = difficulte.value;
-                        a.jouer(Number(epreuves.value));
+                        a.entrer(Number(epreuves.value));
                     })
                 )()
             ),
@@ -157,8 +174,8 @@ export function ouvrirPanneau(game) {
             'Films',
             scenes,
             bouton('Lire d’ici', () => film('ouverture', Number(scenes.value))()),
-            passages,
-            bouton('Lire', () => film(passages.value)())
+            autres,
+            bouton('Lire', () => film(autres.value)())
         ),
         groupe(
             'Mode sans fin, score de départ',

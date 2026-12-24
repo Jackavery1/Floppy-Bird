@@ -56,7 +56,7 @@ function renderTypography(root) {
         {
             label: 'Titre arcade — policeTitre',
             className: 'tokens-type-title',
-            text: 'Décibec: Legacy',
+            text: 'Maestro Legacy',
         },
         {
             label: 'HUD nuit — accentTitre + contour',

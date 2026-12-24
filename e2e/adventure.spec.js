@@ -21,7 +21,7 @@ test.describe('mode aventure', () => {
 
     test('coucher le téléphone met l’épreuve en pause', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium-mobile-portrait', 'téléphone uniquement');
-        await ouvrirAventure(page, { vue: true, tuto: true, gagnes: [], passees: [], notes: {} });
+        await ouvrirAventure(page, { vue: true, tuto: true, films: ['arrivee-riffbec'] });
         await page.getByRole('button', { name: /Riffbec/ }).click();
         await page.getByRole('button', { name: 'La répétition' }).click();
         await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
@@ -40,6 +40,8 @@ test.describe('mode aventure', () => {
         await expect(page.locator('#ui-announcer')).toContainText('battre des ailes');
         await page.getByRole('button', { name: 'Pause' }).click();
         await page.getByRole('button', { name: 'Passer le tutoriel' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('Riffbec fonce d’abord');
+        await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('La répétition');
 
         await page.getByRole('button', { name: 'Pause' }).click();
@@ -82,7 +84,9 @@ test.describe('mode aventure', () => {
         const cles =
             'riffbec boulonbat escarbille hurlotte grondin orguepe theremite accordillo xylofaon cornemouette contrebasset metrognome';
         const gagnes = cles.split(' ').flatMap((m) => [`${m}-1`, `${m}-2`, `${m}-boss`]);
-        await ouvrirAventure(page, { vue: true, gagnes, passees: [], notes: {} });
+        // Les présentations sont déjà vues, celle du Silence non.
+        const films = cles.split(' ').map((m) => `arrivee-${m}`);
+        await ouvrirAventure(page, { vue: true, gagnes, films });
         const choisir = async (monde, titre) => {
             await page.getByRole('button', { name: monde }).click();
             await page.locator(fenetre).getByRole('button', { name: titre }).click();
@@ -97,15 +101,21 @@ test.describe('mode aventure', () => {
             await revenir();
         }
         await choisir('Le Silence', 'Le Silence');
-        await expect(page.locator('#ui-announcer')).toContainText('Le Silence');
+        const annonce = page.locator('#ui-announcer');
+        await expect(annonce).toContainText('Les douze arrivent au sommet');
+        await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(annonce).toContainText('Les douze contre Le Silence');
+        await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
         expect(erreurs).toEqual([]);
     });
 
-    test('la scène d’un boss vaincu se revoit et revient au choix', async ({ page }) => {
+    test('les films vus se revoient et reviennent au choix', async ({ page }) => {
         const gagnes = ['riffbec-1', 'riffbec-2', 'riffbec-boss'];
         await ouvrirAventure(page, { vue: true, gagnes, passees: [], notes: {} });
-        await page.getByRole('button', { name: /Riffbec/ }).click();
-        await page.getByRole('button', { name: 'Revoir la scène' }).click();
+        await page.getByRole('button', { name: 'Revoir les films' }).click();
+        await expect(page.locator(`${fenetre} button`)).toHaveCount(5);
+        await page.getByRole('button', { name: 'Après Larsen' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('Boulonbat est en panne');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator(fenetre)).toBeVisible();

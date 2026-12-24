@@ -9,6 +9,8 @@ import { localApi } from './scripts/api-locale.mjs';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const base = process.env.BASE_PATH || './';
 const pwaScope = base === './' ? './' : base.endsWith('/') ? base : `${base}/`;
+/** `BOUTIQUE=itch` : version à déposer sur itch.io (`npm run store:itch`). */
+const boutique = process.env.BOUTIQUE === 'itch';
 const enableTestSeam = process.env.VITE_ENABLE_TEST_SEAM === 'true';
 const pwaManifest = {
     ...JSON.parse(readFileSync(path.join(root, 'public/manifest.webmanifest'), 'utf8')),
@@ -40,6 +42,9 @@ export default defineConfig(({ mode }) => {
     return {
         base,
         define: {
+            'import.meta.env.VITE_SITE_PUBLIC': JSON.stringify(
+                boutique ? `${socialMetaUrls(base).siteUrl}/` : ''
+            ),
             // Le classement mondial a besoin des fonctions de `api/` : Vercel, ou serveur local.
             'import.meta.env.VITE_CLASSEMENT': JSON.stringify(
                 process.env.VERCEL || process.env.CLASSEMENT_MEMOIRE ? '1' : ''
@@ -52,7 +57,7 @@ export default defineConfig(({ mode }) => {
             rollupOptions: {
                 input: {
                     main: path.join(root, 'index.html'),
-                    tokens: path.join(root, 'tokens.html'),
+                    ...(boutique ? {} : { tokens: path.join(root, 'tokens.html') }),
                 },
                 output: {
                     manualChunks(id) {
@@ -123,6 +128,8 @@ export default defineConfig(({ mode }) => {
                 },
             },
             VitePWA({
+                // Dans le cadre d'itch.io, un service worker garderait d'anciennes versions.
+                disable: boutique,
                 registerType: 'autoUpdate',
                 // Pas d’includeAssets : globPatterns couvre déjà public/ + build ;
                 // doubler (ex. manifest.webmanifest) → add-to-cache-list-conflicting-entries
@@ -155,6 +162,8 @@ export default defineConfig(({ mode }) => {
                         /\/offline\.html$/,
                         /\/tokens\.html$/,
                         /\/confidentialite\.html$/,
+                        /\/credits\.html$/,
+                        /\/licences\.txt$/,
                         /\/api\//,
                     ],
                 },
@@ -183,7 +192,7 @@ export default defineConfig(({ mode }) => {
                     'src/testSeam/**',
                     // Affichage de l'aventure : vérifié dans le navigateur (`e2e/adventure.spec.js`).
                     'src/dev/{bouton,panneau}.js',
-                    'src/legacy/{LegacyScene,bilans,choix,cinematiques,commandes,decompte,decors,dessins,dessinsBoss,filmOutils,filmOuverture,filmsPassage,obstacles,pinceaux,textures,vue,vueAttaques}.js',
+                    'src/legacy/{LegacyScene,bilans,choix,cinematiques,commandes,decompte,decors,dessins,dessinsBoss,ecoute,cinematheque,film*,obstacles,pinceaux,textures,vue,vueAttaques}.js',
                 ],
                 reporter: ['text', 'html', 'lcov'],
                 thresholds: { lines: 94, functions: 91, branches: 82, statements: 94 },

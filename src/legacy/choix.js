@@ -1,5 +1,6 @@
 /** Choix du monde, puis de l'épreuve. */
 import { t } from '../i18n.js';
+import { choisirFilm } from './cinematheque.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { estOuvert, MONDES, NIVEAUX } from './niveaux.js';
 import { creerPartie } from './logique.js';
@@ -13,7 +14,7 @@ const REGLAGES = { easy: t('Facile'), normal: t('Normal'), hard: t('Difficile') 
 /** Ce que chaque bouton du choix déclenche. @param {any} scene @returns {Suites} */
 export function creerSuites(scene) {
     return {
-        jouer: (index) => scene.jouer(index),
+        jouer: (index) => scene.entrer(index),
         revoir: (film) => scene.lancerFilm(film, () => scene.choisir()),
         apprendre: () => scene.apprendre(),
         regler: (difficulte) => {
@@ -104,7 +105,7 @@ export function choisirMonde(scene, progression, suites) {
         carte('final', t('Le Silence'), 'lg-regard'),
     ]);
     fenetre = ouvrirFenetre({
-        titre: 'LEGACY',
+        titre: 'MAESTRO LEGACY',
         contenu: [reglage(suites), caseAide(suites), grille],
         actions: [
             ...(gagnes.includes('final')
@@ -121,7 +122,10 @@ export function choisirMonde(scene, progression, suites) {
                   ]
                 : []),
             { texte: t('Menu'), action: suites.quitter },
-            { texte: t('Revoir le film'), action: () => suites.revoir('ouverture') },
+            {
+                texte: t('Revoir les films'),
+                action: () => choisirFilm(progression, suites, () => scene.choisir()),
+            },
             { texte: t('Refaire le tutoriel'), action: suites.apprendre },
         ],
         onEchap: suites.quitter,
@@ -150,9 +154,6 @@ export function choisirEpreuve(scene, monde, progression, suites) {
         bloque: !estOuvert(index, reussies),
         faite: reussies.includes(niveau.id),
     }));
-    const film = final ? 'final' : `${monde}-boss`;
-    if (gagnes.includes(film))
-        actions.push({ texte: t('Revoir la scène'), action: () => suites.revoir(film) });
     actions.push({ texte: t('Retour'), action: retour });
     ouvrirFenetre({
         titre: final ? t('Le Silence') : nom,

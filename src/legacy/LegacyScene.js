@@ -16,9 +16,11 @@ import { choisirEpreuve, choisirMonde, creerSuites } from './choix.js';
 import { creerCommandes, element, ouvrirFenetre } from './commandes.js';
 import { creerDecompte } from './decompte.js';
 import { creerDecor } from './decors.js';
+import { ecouter } from './ecoute.js';
+import { filmsAvant } from './entrees.js';
 import { avancement, avancer, creerPartie } from './logique.js';
 import { NIVEAUX } from './niveaux.js';
-import { lireProgression, marquerIntroVue, marquerTuto } from './progression.js';
+import { lireProgression, marquerFilm, marquerIntroVue, marquerTuto } from './progression.js';
 import { commencer, DATES, preparer } from './tournee.js';
 import { SONS } from './sons.js';
 import { creerTutoriel, ETAPES, suivreLecon } from './tutoriel.js';
@@ -66,38 +68,13 @@ export class LegacyScene extends Phaser.Scene {
             onPause: () => this.mettreEnPause(),
             onPasser: () => this.film?.passer(),
         });
-        this.ecouter();
+        this.fleches = ecouter(this);
         // La scène est retirée du jeu en sortant : Phaser annonce alors « destroy », pas « shutdown ».
         this.events.once('destroy', () => this.nettoyer());
         const { vue, tuto } = lireProgression();
         if (!vue) this.lancerFilm('ouverture', () => this.apprendre());
         else if (!tuto) this.apprendre();
         else this.choisir();
-    }
-
-    ecouter() {
-        const { input } = this;
-        const viser = (pointeur) => {
-            this.commandes.cible = pointeur.worldY;
-        };
-        input.on('pointerdown', (pointeur) => {
-            viser(pointeur);
-            this.appuyer();
-        });
-        input.on('pointermove', viser);
-        for (const nom of ['pointerup', 'pointerupoutside', 'gameout'])
-            input.on(nom, () => this.relacher());
-        input.keyboard.on('keydown-SPACE', (event) => {
-            if (!event.repeat) this.appuyer();
-        });
-        input.keyboard.on('keyup-SPACE', () => this.relacher());
-        input.keyboard.on('keydown-ESC', (event) => {
-            // Sinon le même appui refermerait aussitôt la fenêtre de pause.
-            event.preventDefault();
-            if (this.mode === 'film') this.film.passer();
-            else this.mettreEnPause();
-        });
-        this.fleches = input.keyboard.addKeys('UP,DOWN');
     }
 
     nettoyer() {
@@ -183,6 +160,22 @@ export class LegacyScene extends Phaser.Scene {
         this.demarrer(creerTutoriel(this.difficulte));
         this.vue.dire(undefined, ETAPES[0]);
         announceAccessibility(`${this.partie.niveau.titre}. ${ETAPES[0]}`);
+    }
+
+    /** Les films d'une épreuve, puis l'épreuve. Rejouer passe directement par `jouer`. */
+    entrer(index) {
+        this.enchainer(filmsAvant(NIVEAUX[index], lireProgression()), () => this.jouer(index));
+    }
+
+    enchainer([film, ...suivants], suite) {
+        if (!film) {
+            suite();
+            return;
+        }
+        this.lancerFilm(film, () => {
+            marquerFilm(film);
+            this.enchainer(suivants, suite);
+        });
     }
 
     jouer(index) {
@@ -311,7 +304,7 @@ export class LegacyScene extends Phaser.Scene {
         markTutorialSeen();
         // Refait par curiosité : retour au choix des mondes.
         if (lireProgression().gagnes.length) this.choisir();
-        else this.jouer(0);
+        else this.entrer(0);
     }
 
     montrerBilan() {
@@ -335,7 +328,9 @@ export class LegacyScene extends Phaser.Scene {
         const niveau = NIVEAUX[this.index];
         const partie = creerPartie(niveau, this.difficulte);
         preparer(this.tournee, partie);
-        this.demarrer(partie);
-        announceAccessibility(`${niveau.titre}. ${VOLS[partie.vol].consigne}`);
+        this.enchainer([`duel-${niveau.id}`], () => {
+            this.demarrer(partie);
+            announceAccessibility(`${niveau.titre}. ${VOLS[partie.vol].consigne}`);
+        });
     }
 }

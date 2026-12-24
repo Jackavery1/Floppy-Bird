@@ -6,7 +6,10 @@
 import { DESIGN_TOKENS } from '../designTokens.js';
 import { H, L, outils } from './filmOutils.js';
 import { OUVERTURE } from './filmOuverture.js';
-import { FINALE, PASSAGES } from './filmsPassage.js';
+import { FINALE } from './filmFin.js';
+import { AFFICHES, DEBARQUEMENTS } from './filmsBoss.js';
+import { PASSAGES } from './filmsPassage.js';
+import { ARRIVEES } from './filmsPersonnages.js';
 
 const FONDU_MS = 260;
 const BANDE_H = 46;
@@ -16,6 +19,9 @@ const BANDE_H = 46;
 /** @type {Record<string, Plan[]>} */
 export const CINEMATIQUES = {
     ouverture: OUVERTURE,
+    ...ARRIVEES,
+    ...DEBARQUEMENTS,
+    ...AFFICHES,
     ...PASSAGES,
     final: FINALE,
 };
@@ -59,7 +65,15 @@ export function jouerCinematique(scene, plans, { onPlan, onFin }) {
         if (index >= plans.length) return finir();
         animer = plans[index].creer(o, scene);
         animer(0, 0);
-        legende.setText(plans[index].legende);
+        const { sansBande = false, legende: phrase } = plans[index];
+        legende.setText(phrase).setVisible(!sansBande);
+        // Une phrase longue, en anglais surtout, prend une troisième ligne : la bande s'agrandit.
+        const haut = legende.getWrappedText(phrase).length > 2 ? BANDE_H + 14 : BANDE_H;
+        legende.setY(H - haut / 2);
+        bande
+            .setSize(L + 40, haut)
+            .setPosition(L / 2, H - haut / 2)
+            .setVisible(!sansBande);
         onPlan?.(plans[index]);
     };
     suivant();

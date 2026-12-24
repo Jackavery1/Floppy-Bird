@@ -43,6 +43,9 @@ function remplacer(contenu) {
 
 export const aUneCopie = () => localStorage.getItem(COPIE) !== null;
 
+/** Comme un tout nouveau joueur, sur cet appareil. Les réglages restent. */
+export const recommencerLeJeu = () => appliquerProfil('Tout premier lancement');
+
 /** La vraie sauvegarde est mise de côté une seule fois, avant le premier profil. */
 export function appliquerProfil(nom) {
     if (!aUneCopie()) localStorage.setItem(COPIE, JSON.stringify(lire()));

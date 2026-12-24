@@ -1,4 +1,4 @@
-# Décibec: Legacy
+# Maestro Legacy
 
 [![CI](https://github.com/Jackavery1/Floppy-Bird/actions/workflows/ci.yml/badge.svg)](https://github.com/Jackavery1/Floppy-Bird/actions/workflows/ci.yml)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-A11y%2090%2B%20%7C%20BP%2090%2B-green)](.)
@@ -32,13 +32,13 @@
 
 ### Introduction
 
-**Décibec: Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie d’amplis. Chaque ampli franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
+**Maestro Legacy** est un jeu arcade web où vous guidez un oiseau à travers une série infinie d’amplis. Chaque ampli franchi rapporte un point ; une collision met fin à la partie. Le jeu propose plusieurs difficultés, des skins déblocables, un défi quotidien et une progression meta (trophées), le tout accessible au clavier, à la souris et au tactile.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
 ### Aperçu du jeu
 
-![Décibec: Legacy — aperçu](https://jackavery1.github.io/Floppy-Bird/icons/icon-512.png)
+![Maestro Legacy — aperçu](https://jackavery1.github.io/Floppy-Bird/icons/icon-512.png)
 
 > Jouez directement sans installation : [ouvrir la démo](https://jackavery1.github.io/Floppy-Bird/)
 
@@ -170,6 +170,7 @@ Une visite en ligne est requise avant le mode hors-ligne. Sans cache Service Wor
 | `e2e/` | Playwright (desktop, mobile, tablette) |
 | `public/` | Manifest PWA, `offline.html`, polices |
 | `scripts/` | Build (icônes, copie Phaser vendor) |
+| `store/` | [Fiches Google Play et itch.io](store/README.md) (simulation) |
 | `docs/` | [Design tokens](docs/design-tokens.md) · page visuelle `npm run dev:tokens` |
 
 Documentation complémentaire : [ARCHITECTURE.md](ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [AUDIT-EXCLUSIONS.md](AUDIT-EXCLUSIONS.md)
@@ -198,6 +199,7 @@ npm run lint          # ESLint
 npm run format        # Prettier
 npm run icons         # Génère public/icons/
 npm run musiques      # Découpe les morceaux Suno en boucles (ffmpeg)
+npm run store:itch    # ZIP pour itch.io (voir store/README.md)
 npm run measure       # Tailles dist/ (après build)
 npm run clean         # Supprime dist/, coverage/, rapports e2e
 ```
@@ -219,7 +221,7 @@ Pour toute question ou suggestion, ouvrez une [issue](https://github.com/Jackave
 
 ## English
 
-**Décibec: Legacy** is a Phaser 3 / Vite arcade PWA (pipes, difficulties, skins, daily challenge, trophies). Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
+**Maestro Legacy** is a Phaser 3 / Vite arcade PWA (pipes, difficulties, skins, daily challenge, trophies). Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
 
 Full documentation (controls, modes, setup, CI): see the French sections above and [CONTRIBUTING.md](CONTRIBUTING.md) · [ARCHITECTURE.md](ARCHITECTURE.md).
 

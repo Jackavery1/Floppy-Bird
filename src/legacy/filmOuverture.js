@@ -1,12 +1,15 @@
 /* eslint max-lines: off -- des plans, pas de la logique */
 /**
- * Le film d'ouverture, sans dialogue. On rencontre le pays, le maître et ses élèves, dont certains
- * font les pitres. Puis le Silence arrive, et le ton change : chacun est perdu, Riffbec a une mission.
+ * Le film d'ouverture, sans dialogue. On rencontre le pays, le Silence qui l'aide à dormir, le maître
+ * et ses élèves, dont certains font les pitres. Maestro raye les silences de sa partition : le
+ * Silence se fâche, et le ton change. Chacun est perdu, Riffbec a une mission.
  */
 import { playMusic, stopMusic } from '../audio.js';
 import { t } from '../i18n.js';
 import { borner, entre, H, L, melange, respirer } from './filmOutils.js';
 import { MONDES } from './niveaux.js';
+import { fontaine, NUMEROS, titreDuJeu } from './filmActeurs.js';
+import { FONCTIONS, PAUSE, RALLIEMENT, RATURE } from './filmContexte.js';
 import { SOL_Y } from './vols.js';
 
 /** @typedef {import('./filmOutils.js').Plan} Plan */
@@ -14,17 +17,6 @@ import { SOL_Y } from './vols.js';
 const GRIS = 0x77778a;
 const OR = 0xffd45a;
 const COULEURS = [0xffd45a, 0xff4d6d, 0x5ff2ff, 0xc9f26b];
-
-/** Des notes qui montent d'un point et s'effacent, tant que `force` n'est pas nulle. */
-function fontaine(o, nombre = 6) {
-    const notes = Array.from({ length: nombre }, () => o.image('note', 0, 0));
-    return (x, y, ms, force = 1, echelle = 1.1) =>
-        notes.forEach((note, i) => {
-            const vie = (ms / 1700 + i / nombre) % 1;
-            note.setPosition(x + ((i * 37) % 64) - 32 + 10 * Math.sin(vie * 6 + i), y - vie * 130);
-            note.setScale(echelle).setAlpha(force * Math.min(1, vie * 6) * (1 - vie));
-        });
-}
 
 /** Trois lieux, un musicien dans chacun : on comprend que la musique fait vivre le pays. @type {Plan} */
 const PAYS = {
@@ -83,52 +75,6 @@ const MAESTRO = {
             jouer(186, 350, ms, entre(p, 0.42, 0.54), 1.3);
         };
     },
-};
-
-/**
- * Le numéro de chacun, en boucle : décalage, angle et taille selon le temps. `v` va de 0 à 1.
- * @type {Record<string, (v: number, ms: number) => { x?: number, y?: number, angle?: number, sx?: number, sy?: number }>}
- */
-const NUMEROS = {
-    // Il salue, glisse et s'étale.
-    riffbec: (v) => {
-        const chute = entre(v, 0.45, 0.6) - entre(v, 0.85, 0.95);
-        return { x: chute * 12, y: chute * 6, angle: chute * 1.7 };
-    },
-    boulonbat: (_v, ms) => ({
-        y: -Math.abs(Math.sin(ms / 70)) * 7,
-        angle: 0.25 * Math.sin(ms / 70),
-    }),
-    escarbille: (v) => {
-        const souffle = Math.sin(Math.PI * borner(v * 2.4));
-        return { sx: 1 + souffle * 0.35, sy: 1 + souffle * 0.35, y: -souffle * 8 };
-    },
-    // Elle prend son élan, puis hurle.
-    hurlotte: (v, ms) => {
-        const cri = v > 0.5 && v < 0.85 ? 1 : 0;
-        const elan = entre(v, 0.2, 0.5) * (1 - cri);
-        return {
-            x: cri * 3 * Math.sin(ms / 16),
-            sx: 1 - elan * 0.2 + cri * 0.3,
-            sy: 1 + elan * 0.2,
-        };
-    },
-    grondin: (_v, ms) => ({ y: 8, angle: 1.4, sy: 1 + 0.1 * Math.sin(ms / 420) }),
-    orguepe: (_v, ms) => ({ x: 15 * Math.sin(ms / 210), y: -9 + 8 * Math.sin(ms / 105) }),
-    theremite: (_v, ms) => ({ y: -16 + 9 * Math.sin(ms / 300), angle: 0.35 * Math.sin(ms / 390) }),
-    accordillo: (v) => ({ x: -46 + 92 * v, angle: v * 14, sx: 0.85, sy: 0.85 }),
-    // Un saut réussi, un saut raté.
-    xylofaon: (v) => {
-        const saut = v < 0.4 ? Math.sin((v / 0.4) * Math.PI) * 26 : 0;
-        const rate = entre(v, 0.45, 0.55) - entre(v, 0.85, 0.95);
-        return { y: rate * 8 - saut, sy: 1 - rate * 0.5, sx: 1 + rate * 0.3 };
-    },
-    cornemouette: (v) => {
-        const gonfle = entre(v, 0, 0.6) - entre(v, 0.6, 0.68);
-        return { sx: 1 + gonfle * 0.55, sy: 1 + gonfle * 0.55, y: -gonfle * 12 };
-    },
-    contrebasset: (_v, ms) => ({ y: -26, angle: Math.PI + 0.12 * Math.sin(ms / 260) }),
-    metrognome: (_v, ms) => ({ angle: Math.sin(ms / 318) > 0 ? 0.28 : -0.28 }),
 };
 
 /** Six élèves entrent un par un, avec leur nom et leur numéro. @returns {Plan} */
@@ -274,7 +220,7 @@ const ESSAIS = {
 /** Le même lieu qu'au début s'éteint : on voit ce que le Silence fait. @type {Plan} */
 const PRESAGE = {
     duree: 7000,
-    legende: t('Mais un soir, le Silence arrive. Il avale les notes, puis les couleurs.'),
+    legende: t('Un soir, le Silence revient, immense. Il avale les notes, puis les couleurs.'),
     creer(o) {
         stopMusic(2.5);
         o.decor('xylofaon');
@@ -493,8 +439,7 @@ const CARTE = {
         const allume = o.forme();
         const voile = o.forme();
         voile.fillStyle(0x150b22, 0.78).fillRect(0, 176, L, 130);
-        const petit = o.texte(L / 2, 212, 'Décibec', 13, '#ffffff');
-        const titre = o.texte(L / 2, 254, 'LEGACY', 36);
+        const titre = titreDuJeu(o, 238);
         return (p, ms) => {
             // Le tracé se dessine de lieu en lieu, jusqu'à la cage.
             const points = [...etapes, but];
@@ -518,8 +463,7 @@ const CARTE = {
             allume.clear().lineStyle(4, OR).strokeCircle(etapes[0][0], etapes[0][1], pouls);
             const vole = entre(p, 0.56, 0.7);
             voile.setAlpha(vole);
-            titre.setAlpha(vole).setScale(melange(1.8, 1, vole));
-            petit.setAlpha(entre(p, 0.66, 0.74));
+            titre(vole, entre(p, 0.66, 0.74));
         };
     },
 };
@@ -527,10 +471,14 @@ const CARTE = {
 /** @type {Plan[]} */
 export const OUVERTURE = [
     PAYS,
+    FONCTIONS,
+    PAUSE,
     MAESTRO,
     ...PRESENTATIONS,
     LECON,
     ESSAIS,
+    RATURE,
+    RALLIEMENT,
     PRESAGE,
     DUEL,
     ENLEVEMENT,

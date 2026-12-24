@@ -76,6 +76,9 @@ export function initAccessibilityLayer(doc = getDocument()) {
         doc.body.appendChild(announcer);
     }
 
+    // Les liens légaux suivent les boutons du jeu, dans le même parcours clavier.
+    const legal = doc.getElementById('liens-legaux');
+    if (legal) layer.appendChild(legal);
     doc.body.appendChild(layer);
     blockGhostClicks();
     bindAccessibilityFocusTrap(doc);

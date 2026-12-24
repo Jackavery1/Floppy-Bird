@@ -3,7 +3,7 @@ import { noteStorageWriteFailure } from '../storageFail.js';
 import { STORAGE_KEYS } from '../storageKeys.js';
 import { estMeilleure } from './tournee.js';
 
-/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number>, aide: boolean, tournee: null | { boss: number, pas: number } }} */
+/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number>, aide: boolean, tournee: null | { boss: number, pas: number }, films: string[] }} */
 export function lireProgression() {
     try {
         const lu = JSON.parse(localStorage.getItem(STORAGE_KEYS.legacy) ?? '{}') ?? {};
@@ -16,6 +16,7 @@ export function lireProgression() {
             notes: lu.notes && typeof lu.notes === 'object' ? lu.notes : {},
             aide: lu.aide === true,
             tournee: Number.isInteger(lu.tournee?.boss) ? lu.tournee : null,
+            films: Array.isArray(lu.films) ? lu.films : [],
         };
     } catch {
         return {
@@ -26,6 +27,7 @@ export function lireProgression() {
             notes: {},
             aide: false,
             tournee: null,
+            films: [],
         };
     }
 }
@@ -40,6 +42,14 @@ function enregistrer(progression) {
 
 export function marquerIntroVue() {
     enregistrer({ ...lireProgression(), vue: true });
+}
+
+/** Un film ne se lance tout seul qu'une fois ; il se revoit ensuite quand on veut. @param {string} film */
+export function marquerFilm(film) {
+    // L'affiche d'un duel revient à chaque combat : rien à retenir.
+    if (film.startsWith('duel-')) return;
+    const progression = lireProgression();
+    enregistrer({ ...progression, films: [...new Set([...progression.films, film])] });
 }
 
 /** @param {boolean} aide cœurs infinis */

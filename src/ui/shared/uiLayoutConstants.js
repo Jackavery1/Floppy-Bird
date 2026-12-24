@@ -100,7 +100,8 @@ export const GAME_OVER_TEXT_MAX_WIDTH = GAME_OVER_PANEL.w - 28;
 export const UI_LAYOUT = {
     scoreHud: 68,
     menu: {
-        title: 100,
+        title: 108,
+        titleTop: 80,
         /** Accueil. */
         adventureBtn: 206,
         endlessBtn: 266,
@@ -232,7 +233,9 @@ export const DIFF_BTN_HOVER = { color: 0xffffff, alpha: 0.38 };
 export const TITLE_MAX_WIDTH = 260;
 export const PANEL_TEXT_MAX_WIDTH = 236;
 export const DAILY_BTN_TEXT_MAX_WIDTH = 216;
-export const GAME_TITLE = 'Décibec: Legacy';
+/** Le titre tient en deux lignes : la petite au-dessus de la grande. */
+export const GAME_TITLE_TOP = 'MAESTRO';
+export const GAME_TITLE = 'LEGACY';
 export const FONT = DESIGN_TOKENS.policeInterface;
 export const FONT_TITLE = DESIGN_TOKENS.policeTitre;
 

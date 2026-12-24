@@ -2,7 +2,7 @@
     position: fixed;
     z-index: 40;
     left: 50%;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: calc(44px + env(safe-area-inset-bottom));
     transform: translateX(-50%);
     min-height: 48px;
     min-width: 48px;
@@ -25,4 +25,38 @@
 html.partie-active .pwa-install,
 .pwa-install[hidden] {
     display: none !important;
+}
+
+/* Visible au menu seulement : rien ne doit distraire en partie. */
+.liens-legaux {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    right: 0;
+    bottom: env(safe-area-inset-bottom);
+    display: none;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+html[data-game-state='menu'] .liens-legaux {
+    display: flex;
+}
+
+.liens-legaux a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: rgb(20 9 31 / 80%);
+    color: #f4eefc;
+    font-family: var(--police-interface);
+    font-size: 12px;
+    pointer-events: auto;
+}
+
+.liens-legaux a:focus-visible {
+    outline: 2px solid var(--couleur-accent);
 }

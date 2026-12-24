@@ -1,8 +1,8 @@
-# Architecture - Décibec: Legacy v2.0.0
+# Architecture - Maestro Legacy v2.0.0
 
 ## Vue d'ensemble
 
-Décibec: Legacy est un clone arcade 2D construit avec **Phaser 3** et **Vite**, déployé comme **PWA**.
+Maestro Legacy est un clone arcade 2D construit avec **Phaser 3** et **Vite**, déployé comme **PWA**.
 
 ```
 ┌─────────────────────────────────────────┐
@@ -369,7 +369,12 @@ Last updated: 2026-07-17
 | `boss.js`, `attaques.js` | Les 13 boss et leurs attaques |
 | `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
 | `vue.js`, `vueAttaques.js` | Affichent l'état, ne le modifient jamais |
-| `cinematiques.js`, `filmOuverture.js`, `filmsPassage.js`, `filmOutils.js` | Films sans dialogue, avec une phrase en bas ; positions calculées selon le temps |
+| `cinematiques.js`, `filmOutils.js`, `filmActeurs.js` | Lecteur de films, outils et acteurs communs ; positions calculées selon le temps |
+| `filmOuverture.js`, `filmContexte.js` | Le début : le pays, le Silence, la faute de Maestro |
+| `filmsPersonnages.js`, `filmsBoss.js` | Présentation des héros, arrivée des boss, affiches « contre » |
+| `filmsPassage.js`, `filmsAmitie.js`, `filmFin.js` | Après les boss, la vie de la bande, la fin |
+| `entrees.js`, `cinematheque.js` | Quel film précède une épreuve ; revoir les films |
+| `ecoute.js` | Doigt, souris et clavier |
 | `paroles.js` | Les clins d'œil : présentations, encouragements, annonces |
 | `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
 | `bilans.js` | Fenêtres d'après l'épreuve, trophées de l'aventure |

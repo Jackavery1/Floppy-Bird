@@ -62,10 +62,12 @@ describe('cssShellClasses', () => {
         expect(likelyOrphans).toEqual([]);
     });
 
-    it('style-pwa.css ne contient que le CTA install', () => {
+    it('style-pwa.css ne contient que le CTA install et les liens légaux', () => {
         const defined = extractCssClasses(readFileSync(resolve(ROOT, 'style-pwa.css'), 'utf8'));
         expect(defined.has('pwa-install')).toBe(true);
-        expect([...defined].every((n) => n === 'pwa-install' || n === 'partie-active')).toBe(true);
+        expect(
+            [...defined].every((n) => ['pwa-install', 'partie-active', 'liens-legaux'].includes(n))
+        ).toBe(true);
     });
 
     it('style.css déclare safe-area via env()', () => {

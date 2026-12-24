@@ -23,7 +23,7 @@ function extractHtmlClasses(html) {
 }
 
 describe('cssStaticPages', () => {
-    it.each(['offline.html', 'confidentialite.html'])(
+    it.each(['offline.html', 'confidentialite.html', 'credits.html'])(
         '%s : classes définies dans offline-page.css',
         (page) => {
             const html = readFileSync(resolve(ROOT, 'public', page), 'utf8');

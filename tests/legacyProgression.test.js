@@ -37,6 +37,7 @@ describe('progression du mode aventure', () => {
             notes: { 'riffbec-1': 12 },
             aide: false,
             tournee: null,
+            films: [],
         });
     });
 
@@ -60,6 +61,7 @@ describe('progression du mode aventure', () => {
                 notes: {},
                 aide: false,
                 tournee: null,
+                films: [],
             });
         }
     });

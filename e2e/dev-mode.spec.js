@@ -25,6 +25,8 @@ test.describe('mode développeur', () => {
         await ouvrir();
         await panneau.getByLabel('Épreuve').selectOption({ label: 'Xylofaon · La gamme' });
         await panneau.getByRole('button', { name: 'Jouer' }).first().click();
+        await expect(annonce).toContainText('Xylofaon grimpe');
+        await page.getByRole('button', { name: 'Passer' }).click();
         await expect(annonce).toContainText('La gamme');
 
         await ouvrir();
@@ -32,7 +34,7 @@ test.describe('mode développeur', () => {
         await expect(page.locator('#legacy-fenetre')).toContainText('Réussi');
 
         await ouvrir();
-        await panneau.getByLabel('Scène du film d’ouverture').selectOption({ index: 10 });
+        await panneau.getByLabel('Scène du film d’ouverture').selectOption({ index: 14 });
         await panneau.getByRole('button', { name: 'Lire d’ici' }).click();
         await expect(annonce).toContainText('Riffbec reste seul');
 
@@ -46,6 +48,13 @@ test.describe('mode développeur', () => {
         await panneau.getByRole('button', { name: 'Tout gagné, Floppy trouvé' }).click();
         await expect(page.locator('#a11y-bird')).toBeAttached({ timeout: 20_000 });
         await expect(page.locator('#a11y-bird')).toBeVisible();
+
+        await ouvrir();
+        await panneau.getByRole('button', { name: 'Recommencer le jeu' }).click();
+        await expect(page.locator('#a11y-bird')).toBeHidden({ timeout: 20_000 });
+        await expect(page.locator('#a11y-adventure')).toBeVisible();
+        const progression = () => localStorage.getItem('legacy-progression');
+        expect(await page.evaluate(progression)).toBeNull();
         expect(erreurs).toEqual([]);
     });
 });

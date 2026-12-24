@@ -5,8 +5,8 @@
  */
 import { playMusic } from '../audio.js';
 import { t } from '../i18n.js';
-import { createBirdSpriteSheet } from '../textures/birdTextures.js';
-import { borner, entre, H, L, melange, ondes } from './filmOutils.js';
+import { APRES, AVANT } from './filmsAmitie.js';
+import { borner, entre, L, melange, ondes } from './filmOutils.js';
 import { MONDES, NIVEAUX } from './niveaux.js';
 import { SOL_Y } from './vols.js';
 
@@ -291,132 +291,6 @@ const REUNION = {
     },
 };
 
-/** @type {Plan} */
-const LIBERATION = {
-    duree: 7800,
-    legende: t(
-        'Le Silence éclate. Maestro sort de sa cage. Riffbec lui tend la baguette ; il la lui rend.'
-    ),
-    creer(o) {
-        playMusic('menu');
-        o.decor('silence');
-        const aube = o.decor('aube');
-        const boss = o.image('boss-silence', L / 2, 200, 2);
-        const eclats = [
-            [100, 160],
-            [190, 210],
-            [144, 250],
-            [120, 220],
-        ].map(([x, y], i) => ({ jouer: o.eclat(x, y, COULEURS_FETE[i]), a: 0.08 + i * 0.035 }));
-        const cage = o.image('cage', 0, 0, 1.4);
-        const maestro = o.image('maestro', 0, 0, 2.4).setOrigin(0.5, 1);
-        const barreaux = o.image('barreaux', 0, 0, 1.4);
-        const riffbec = o.image('riffbec', 0, 0, 2);
-        const baguette = o.image('baguette', 0, 0, 1.8).setOrigin(0.1, 0.5);
-        const amis = Object.keys(MONDES)
-            .filter((nom) => nom !== 'riffbec')
-            .map((nom, i) => ({
-                objet: o.image(nom, 0, 0, 1.2),
-                x: 24 + ((i * 47) % 250),
-                y: 120 + ((i * 53) % 150),
-                i,
-            }));
-        const coeur = o.image('coeur', 0, 0, 2);
-        return (p, ms) => {
-            aube.setAlpha(entre(p, 0.12, 0.3));
-            const fin = entre(p, 0.14, 0.24);
-            boss.setPosition(L / 2 + 6 * Math.sin(ms / 20), 200).setAlpha(1 - fin);
-            boss.setScale(2 + fin);
-            for (const { jouer, a } of eclats) jouer((p - a) / 0.12);
-            const chute = borner((p - 0.2) / 0.14);
-            const y = melange(-160, SOL_Y - 66, chute * chute);
-            const ouvre = entre(p, 0.38, 0.46);
-            for (const morceau of [cage, barreaux])
-                morceau.setPosition(212, y).setAlpha(p > 0.2 ? 1 - ouvre : 0);
-            maestro.setPosition(212, p < 0.36 ? y + 58 : SOL_Y).setAlpha(p > 0.2 ? 1 : 0);
-            maestro.setFlipX(true);
-            const vient = entre(p, 0.4, 0.52);
-            riffbec.setPosition(melange(-40, 96, vient), PIED - Math.abs(Math.sin(ms / 200)) * 6);
-            // Tendue, puis rendue : la baguette change de main pour de bon.
-            const offre = entre(p, 0.56, 0.64) * (1 - entre(p, 0.76, 0.84));
-            baguette.setPosition(
-                melange(riffbec.x + 24, 176, offre),
-                melange(riffbec.y, SOL_Y - 46, offre)
-            );
-            baguette.setRotation(melange(-0.7, -1.4, offre)).setAlpha(vient);
-            const vie = borner((p - 0.82) / 0.16);
-            coeur.setPosition(154, 380 - vie * 60).setAlpha(vie > 0 ? 1 - vie : 0);
-            for (const { objet, x, y: haut, i } of amis) {
-                const arrive = entre(p, 0.3 + i * 0.012, 0.5 + i * 0.012);
-                objet.setPosition(x, melange(H + 40, haut, arrive) + 6 * Math.sin(ms / 240 + i));
-            }
-        };
-    },
-};
-
-/** Le miroir de l'ouverture : les élèves volent, le maître regarde. @type {Plan} */
-const HERITAGE = {
-    duree: 9000,
-    legende: t(
-        'Riffbec et les autres volent entre les piliers. Maestro les regarde, admiratif. Au loin passe une silhouette.'
-    ),
-    creer(o, scene) {
-        playMusic('jeu', { restart: true });
-        o.decor('couchant');
-        createBirdSpriteSheet(scene, 'classic');
-        // Une ombre devant le soleil : quelqu'un d'autre vole encore.
-        const ombre = o.objet(scene.add.sprite(0, 0, 'bird-sheet-classic', 1)).setTint(0x1a1230);
-        const centres = [250, 190, 280, 200, 260, 210, 270, 220];
-        const pas = 150;
-        const defile = (ms) => ms * 0.115 - 110;
-        const hauteur = (ms) => {
-            const place = borner((defile(ms) + 10) / (pas * 7)) * 7;
-            const i = Math.min(6, Math.floor(place));
-            const part = (1 - Math.cos((place - i) * Math.PI)) / 2;
-            return melange(centres[i], centres[i + 1], part);
-        };
-        const colonnes = centres.map((y) => o.colonne(0, y, 124));
-        const file = ['riffbec', ...Object.keys(MONDES).slice(1, 6)].map((nom, i) => ({
-            objet: o.image(nom, 0, 0, i ? 1.1 : 1.5),
-            i,
-        }));
-        const baguette = o.image('baguette', 0, 0, 1.4).setOrigin(0.1, 0.5);
-        const reste = Object.keys(MONDES)
-            .slice(6)
-            .map((nom, i) => o.image(nom, 104 + i * 34, SOL_Y - 14, 1.1));
-        const maestro = o.image('maestro', 48, SOL_Y, 2.2).setOrigin(0.5, 1);
-        const coeurs = [0, 1, 2].map(() => o.image('coeur', 0, 0, 1.2));
-        const petit = o.texte(L / 2, 56, 'Décibec', 12, '#ffffff');
-        const titre = o.texte(L / 2, 92, 'LEGACY', 34);
-        return (p, ms) => {
-            colonnes.forEach((paire, i) =>
-                paire.forEach((c) => c.setX(150 + i * pas - defile(ms)))
-            );
-            for (const { objet, i } of file) {
-                const retard = i * 260;
-                const x = melange(-80, 160, entre(p, 0, 0.14)) - retard * 0.115;
-                objet.setPosition(x, hauteur(ms - retard) + 3 * Math.sin(ms / 100 + i));
-            }
-            const [{ objet: tete }] = file;
-            baguette.setPosition(tete.x + 18, tete.y).setRotation(-0.6);
-            reste.forEach((ami, i) => ami.setY(SOL_Y - 14 - Math.abs(Math.sin(ms / 180 + i)) * 7));
-            maestro.setScale(2.2, 2.2 + 0.07 * Math.sin(ms / 170));
-            coeurs.forEach((coeur, i) => {
-                const vie = (ms / 1500 + i * 0.33) % 1;
-                coeur.setPosition(58 + 6 * Math.sin(vie * 7 + i), SOL_Y - 70 - vie * 50);
-                coeur.setAlpha(1 - vie);
-            });
-            const montre = entre(p, 0.4, 0.5);
-            titre.setAlpha(montre).setScale(melange(1.8, 1, montre));
-            petit.setAlpha(entre(p, 0.48, 0.56));
-            const passe = borner((p - 0.66) / 0.3);
-            ombre
-                .setPosition(melange(-30, L + 30, passe), 296 - 16 * Math.sin(passe * 14))
-                .setScale(0.6);
-        };
-    },
-};
-
 const mondes = Object.keys(MONDES);
 
 /** Un film par boss, rangé sous l'identifiant de l'épreuve. @type {Record<string, Plan[]>} */
@@ -424,8 +298,7 @@ export const PASSAGES = Object.fromEntries(
     mondes.map((monde, i) => {
         const id = `${monde}-boss`;
         const { boss } = NIVEAUX.find((niveau) => niveau.id === id);
-        return [id, [mondes[i + 1] ? passage(monde, mondes[i + 1], boss) : REUNION]];
+        const film = mondes[i + 1] ? passage(monde, mondes[i + 1], boss) : REUNION;
+        return [id, [...(AVANT[id] ?? []), film, ...(APRES[id] ?? [])]];
     })
 );
-
-export const FINALE = [LIBERATION, HERITAGE];

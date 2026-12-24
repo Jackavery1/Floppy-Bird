@@ -7,6 +7,7 @@ const progression = {
     vue: true,
     tuto: true,
     gagnes: ['riffbec-1', 'riffbec-2', 'riffbec-boss', 'final'],
+    films: ['arrivee-riffbec'],
     passees: [],
     notes: { 'riffbec-1': 20 },
 };
@@ -89,6 +90,7 @@ test.describe('accessibilité (axe)', () => {
         await page.locator('#a11y-adventure').evaluate((bouton) => bouton.click());
         await page.getByRole('checkbox', { name: 'Cœurs infinis' }).check();
         await page.getByRole('button', { name: 'La tournée des boss' }).click();
+        await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('Larsen');
         await page.getByRole('button', { name: 'Pause' }).click();
         await page.getByRole('button', { name: 'Choisir une épreuve' }).click();

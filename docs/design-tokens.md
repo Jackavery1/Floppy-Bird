@@ -1,4 +1,4 @@
-# Design tokens — Décibec: Legacy
+# Design tokens — Maestro Legacy
 
 Référence visuelle pour reprendre l’UI sans parcourir tout le code Phaser.
 

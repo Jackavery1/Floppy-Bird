@@ -38,6 +38,7 @@ export {
     PANEL_TEXT_MAX_WIDTH,
     DAILY_BTN_TEXT_MAX_WIDTH,
     GAME_TITLE,
+    GAME_TITLE_TOP,
     FONT,
     FONT_TITLE,
     computeMenuLayout,

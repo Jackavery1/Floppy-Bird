@@ -1,6 +1,6 @@
 {
-  "name": "Décibec: Legacy",
-  "short_name": "Décibec",
+  "name": "Maestro Legacy",
+  "short_name": "Maestro",
   "description": "Jeu d’arcade gratuit : 12 héros, 12 façons de voler, 13 boss, musique métal. Sans pub, jouable hors ligne.",
   "start_url": "./",
   "scope": "./",

@@ -7,6 +7,7 @@ import {
     diffLabelColor,
     fitTitleFontSize,
     GAME_TITLE,
+    GAME_TITLE_TOP,
     FONT_TITLE,
     FONT_SIZE_BODY,
     MIN_TOUCH,
@@ -16,8 +17,11 @@ import {
 import { addReliefText, syncDifficultyButtonLabel } from '../shared/uiText.js';
 import { drawDiffButtons } from './uiMenuLayout.js';
 
+const TOP_SIZE = 16;
+const TITLE_SIZE_MAX = 28;
+
 export function buildMenuHeader(ui, elements, layout) {
-    const titleSize = fitTitleFontSize(ui.scene, GAME_TITLE);
+    const titleSize = Math.min(TITLE_SIZE_MAX, fitTitleFontSize(ui.scene, GAME_TITLE));
     const titleStyle = {
         fontFamily: FONT_TITLE,
         fontSize: `${titleSize}px`,
@@ -35,8 +39,20 @@ export function buildMenuHeader(ui, elements, layout) {
         DEPTH.MENU_PANEL,
         { dx: 3, dy: 4, fill: DESIGN_TOKENS.accentTitreOmbre, alpha: 0.65 }
     );
+    const top = addCenteredText(
+        ui.scene,
+        GAME_CONFIG.centerX,
+        UI_LAYOUT.menu.titleTop,
+        GAME_TITLE_TOP,
+        {
+            ...titleStyle,
+            fontSize: `${TOP_SIZE}px`,
+            fill: DESIGN_TOKENS.texteMenu,
+        },
+        DEPTH.MENU_PANEL
+    );
     ui._menuTitleShadow = shadow;
-    elements.push(shadow, title);
+    elements.push(shadow, top, title);
 
     return title;
 }

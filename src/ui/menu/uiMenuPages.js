@@ -30,7 +30,7 @@ export function openEndless(scene, withHiddenBird = false) {
 }
 
 const HOME_BTN_WIDTH = 228;
-const HERO_Y = 56;
+const HERO_Y = 40;
 const COLORS = {
     adventure: ['boutonAventure', 'boutonAventureStroke', 'boutonAventureHover', 'contourAventure'],
     endless: ['boutonScores', 'boutonScoresStroke', 'boutonScoresHover', 'contourScores'],
