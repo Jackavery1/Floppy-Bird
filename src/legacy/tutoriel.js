@@ -96,7 +96,7 @@ export function suivreLecon(etat, evenements) {
         if (etat.obstacles.every((pilier) => passe(pilier, etat))) return reussi();
     } else if (!etat.fini) {
         etat.fini = 'gagne';
-        return { message: t('Tu sais voler !'), consigne: t('La leçon te sera facturée') };
+        return { message: t('Tu sais voler !') };
     }
     return {};
 }

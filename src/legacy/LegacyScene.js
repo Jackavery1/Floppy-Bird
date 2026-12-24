@@ -16,7 +16,7 @@ import { creerCommandes, element, ouvrirFenetre } from './commandes.js';
 import { creerDecor } from './decors.js';
 import { avancement, avancer, creerPartie } from './logique.js';
 import { NIVEAUX } from './niveaux.js';
-import { ANNONCES, critique, eloge } from './paroles.js';
+import { ANNONCES, bravo, encouragement } from './paroles.js';
 import {
     lireProgression,
     marquerGagne,
@@ -370,7 +370,7 @@ export class LegacyScene extends Phaser.Scene {
         ouvrirFenetre({
             titre: t('Réussi !'),
             contenu: [
-                element('p', { className: 'legacy-critique', textContent: eloge() }),
+                element('p', { className: 'legacy-clin', textContent: bravo() }),
                 ...(notes.length ? [element('p', { textContent: bilan })] : []),
             ],
             actions: [...suite, choisir, rejouer],
@@ -410,7 +410,7 @@ export class LegacyScene extends Phaser.Scene {
         ouvrirFenetre({
             titre: t('Raté !'),
             contenu: [
-                element('p', { className: 'legacy-critique', textContent: critique() }),
+                element('p', { className: 'legacy-clin', textContent: encouragement() }),
                 element('p', { textContent: VOLS[this.partie.vol].consigne }),
             ],
             actions,

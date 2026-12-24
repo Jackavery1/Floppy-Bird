@@ -32,9 +32,9 @@ test.describe('mode développeur', () => {
         await expect(page.locator('#legacy-fenetre')).toContainText('Réussi');
 
         await ouvrir();
-        await panneau.getByLabel('Scène du film d’ouverture').selectOption({ index: 8 });
+        await panneau.getByLabel('Scène du film d’ouverture').selectOption({ index: 10 });
         await panneau.getByRole('button', { name: 'Lire d’ici' }).click();
-        await expect(annonce).toContainText('stagiaire');
+        await expect(annonce).toContainText('Riffbec reste seul');
 
         await ouvrir();
         await panneau.getByRole('button', { name: 'Jouer' }).last().click();

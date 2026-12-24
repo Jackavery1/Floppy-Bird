@@ -1,50 +1,47 @@
-/** Le ton du jeu : une satire pince-sans-rire de l'industrie musicale. Les consignes, elles, restent claires. */
+/** Les petites phrases du jeu : un clin d'œil, jamais méchant. Les consignes, elles, restent claires. */
 import { t } from '../i18n.js';
 import { OPENED_BY } from '../unlocks.js';
 
 /** Ce que l'histoire ouvre dans le menu. */
 export const ANNONCES = {
     [OPENED_BY.endless]: t(
-        'Le mode sans fin est ouvert : difficulté au choix, scores et classement en ligne. Comme une carrière, mais avec des règles.'
+        'Le mode sans fin est ouvert : choisis ta difficulté, bats ton record et compare-le en ligne. Il t’attend au menu.'
     ),
     [OPENED_BY.daily]: t(
-        'Le défi du jour est ouvert, dans le mode sans fin : un nouveau parcours chaque jour. La gloire expire à minuit.'
+        'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.'
     ),
 };
 
-/** Une ligne de biographie, telle que le service de presse la voudrait. @type {Record<string, string>} */
+/** Présentation de chaque personnage. @type {Record<string, string>} */
 export const BIOS = {
-    riffbec: t('Stagiaire. Trois ans d’expérience demandés, zéro payé.'),
-    boulonbat: t('Refuse tout morceau où la batterie ne passe pas en premier.'),
-    escarbille: t('Assure l’ambiance. N’est plus assurée elle-même.'),
-    hurlotte: t('Chante un peu fort. Les voisins ont déménagé, puis le village.'),
-    grondin: t('Bassiste. Il est là depuis le début, personne n’a remarqué.'),
-    orguepe: t('Formation classique. Le rappelle toutes les quatre minutes.'),
-    theremite: t('Joue sans toucher l’instrument. Facture quand même la main-d’œuvre.'),
-    accordillo: t('Attend le retour en grâce de l’accordéon depuis 1974.'),
-    xylofaon: t('A percé très jeune. Cherche encore la suite.'),
-    cornemouette: t('Un talent immense, surtout de loin.'),
-    contrebasset: t('Voyage avec son instrument. Paie deux billets.'),
-    metrognome: t('Toujours à l’heure. C’est toute sa personnalité.'),
-    final: t('Ne fait rien de mal. Applique le règlement.'),
+    riffbec: t('Toujours partant. Souvent le premier à se cogner.'),
+    boulonbat: t('Tape sur tout. Parfois en rythme.'),
+    escarbille: t('Met le feu à chaque concert. Désolée pour les rideaux.'),
+    hurlotte: t('Murmure rarement. Même en secret.'),
+    grondin: t('Très calme. Peut-être qu’il dort.'),
+    orguepe: t('Joue de grandes choses. Le fait savoir.'),
+    theremite: t('Joue sans toucher son instrument. Personne ne sait comment.'),
+    accordillo: t('Se met en boule pour un rien. Et rebondit.'),
+    xylofaon: t('Saute d’une note à l’autre. En rate quelques-unes.'),
+    cornemouette: t('Beaucoup de souffle. Beaucoup trop.'),
+    contrebasset: t('Vit la tête en bas. Trouve que ce sont les autres.'),
+    metrognome: t('Toujours à l’heure. Et il te le rappelle.'),
+    final: t('Il n’aime pas la musique. Ni le bruit. Ni toi.'),
 };
 
-const CRITIQUES = [
-    t('« Une prestation courte. C’est sa principale qualité. »'),
-    t('« L’artiste a rencontré le décor. Le décor a gagné. »'),
-    t('« Audacieux : jouer sans arriver au refrain. »'),
-    t('« Le public en redemande. Du silence, surtout. »'),
-    t('« On sent le travail. On aurait préféré l’entendre. »'),
-    t('« Une chute remarquable, au sens propre. »'),
-    t('« Prometteur, écrivions-nous déjà la dernière fois. »'),
+const ENCOURAGEMENTS = [
+    t('Le décor n’a rien senti, lui.'),
+    t('Presque ! De loin, c’était très beau.'),
+    t('Riffbec dit qu’il l’a fait exprès.'),
+    t('Maestro n’a rien vu. Recommence vite.'),
+    t('Même les légendes ont un peu mal au bec.'),
 ];
 
-const ELOGES = [
-    t('Le public est debout. Il n’y avait pas de sièges.'),
-    t('Maestro y voit le résultat de son enseignement.'),
-    t('Une carrière est lancée. Elle rapporte déjà 0,003 €.'),
-    t('Rappel demandé par trois personnes, dont ta mère.'),
-    t('Un critique a souri. On vérifie.'),
+const BRAVOS = [
+    t('Même Maestro aurait applaudi.'),
+    t('Les couleurs reviennent, la musique aussi.'),
+    t('Et presque sans se cogner !'),
+    t('Le public en redemande.'),
 ];
 
 /** Elles tournent au lieu d'être tirées au sort : pas deux fois la même de suite. */
@@ -52,5 +49,5 @@ const tourner = (phrases) => {
     let n = -1;
     return () => phrases[++n % phrases.length];
 };
-export const critique = tourner(CRITIQUES);
-export const eloge = tourner(ELOGES);
+export const encouragement = tourner(ENCOURAGEMENTS);
+export const bravo = tourner(BRAVOS);

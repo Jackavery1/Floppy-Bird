@@ -56,36 +56,6 @@ export function outils(scene) {
                     wordWrap: { width: L - 24 },
                 })
             ).setOrigin(0.5),
-        /**
-         * Une pancarte, un tampon, un avis : une feuille et ses lignes, dessinées d'un bloc.
-         * @param {number} x @param {number} y @param {[string, number][]} lignes texte et taille
-         * @param {{ fond?: string, encre?: string, bord?: string }} [couleurs]
-         */
-        pancarte(x, y, lignes, { fond = '#f4ead2', encre = '#2a1a12', bord = encre } = {}) {
-            const textes = lignes.map(([contenu, taille]) =>
-                scene.add
-                    .text(0, 0, contenu, {
-                        fontFamily: '"Press Start 2P"',
-                        fontSize: `${taille}px`,
-                        color: encre,
-                        align: 'center',
-                    })
-                    .setOrigin(0.5)
-            );
-            const largeur = Math.max(...textes.map((texte) => texte.width)) + 18;
-            const hauteur = lignes.reduce((total, [, taille]) => total + taille + 8, 10);
-            let ligne = 9 - hauteur / 2;
-            textes.forEach((texte, i) => {
-                texte.setY(ligne + lignes[i][1] / 2);
-                ligne += lignes[i][1] + 8;
-            });
-            const feuille = scene.add.graphics();
-            const couleur = (hex) => Number.parseInt(hex.slice(1), 16);
-            feuille.fillStyle(couleur(bord)).fillRect(-largeur / 2, -hauteur / 2, largeur, hauteur);
-            feuille.fillStyle(couleur(fond));
-            feuille.fillRect(2 - largeur / 2, 2 - hauteur / 2, largeur - 4, hauteur - 4);
-            return garder(scene.add.container(x, y, [feuille, ...textes]));
-        },
         eclat(x, y, couleur = 0xfff0b8) {
             const points = Array.from({ length: 10 }, () => image('pixel', x, y).setTint(couleur));
             return (part) =>

@@ -370,7 +370,7 @@ Last updated: 2026-07-17
 | `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
 | `vue.js`, `vueAttaques.js` | Affichent l'état, ne le modifient jamais |
 | `cinematiques.js`, `filmOuverture.js`, `filmsPassage.js`, `filmOutils.js` | Films sans dialogue, avec une phrase en bas ; positions calculées selon le temps |
-| `paroles.js` | Le ton satirique : biographies, critiques, annonces |
+| `paroles.js` | Les clins d'œil : présentations, encouragements, annonces |
 | `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
 | `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |
 | `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |

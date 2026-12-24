@@ -116,7 +116,7 @@ export function choisirEpreuve(scene, monde, progression, suites) {
             element('div', { className: 'legacy-portrait' }, [
                 portrait(scene, final ? 'lg-regard' : `lg-${monde}`),
             ]),
-            element('p', { className: 'legacy-critique', textContent: BIOS[monde] }),
+            element('p', { className: 'legacy-clin', textContent: BIOS[monde] }),
             element('p', {
                 textContent: final
                     ? t('Les douze se relaient : chaque note passe la main au suivant.')
