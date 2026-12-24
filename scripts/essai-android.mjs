@@ -95,7 +95,8 @@ try {
     await attendre(1500);
     photo('4-credits');
     await retour();
-    await attendre(3000);
+    await page.waitForSelector('html.game-ready', { state: 'attached', timeout: 60_000 });
+    await attendre(1500);
     assert(auPremierPlan(), 'Retour depuis les crédits ne doit pas quitter');
     photo('5-retour-credits');
 

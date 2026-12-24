@@ -90,9 +90,11 @@ public final class JeuActivity extends Activity {
         page.evaluateJavascript(
                 "window.maestroRetour ? window.maestroRetour() : null",
                 recule -> {
-                    // Pas de réponse : on est sur les crédits ou la confidentialité.
-                    if ("null".equals(recule)) page.loadUrl(ACCUEIL);
-                    else if ("false".equals(recule)) moveTaskToBack(true);
+                    if ("true".equals(recule)) return;
+                    // Pas de réponse : les crédits, la confidentialité, ou le jeu qui charge.
+                    boolean ailleurs = "null".equals(recule) && !ACCUEIL.equals(page.getUrl());
+                    if (ailleurs) page.loadUrl(ACCUEIL);
+                    else moveTaskToBack(true);
                 });
     }
 
