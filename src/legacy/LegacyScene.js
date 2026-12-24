@@ -27,11 +27,11 @@ import { creerTutoriel, ETAPES, suivreLecon } from './tutoriel.js';
 import { creerTexturesLegacy } from './textures.js';
 import { VOLS } from './vols.js';
 import { creerVue } from './vue.js';
+import { DUREE_FIN, GEL_MS } from './vueFin.js';
 
 const PAS_MS = 1000 / 60;
 /** Après un gel de l'onglet, on ne rattrape pas plus que ce temps. */
 const RATTRAPAGE_MS = 120;
-const AVANT_BILAN_MS = 1100;
 const VITESSE_FLECHES = 6;
 
 export class LegacyScene extends Phaser.Scene {
@@ -57,6 +57,7 @@ export class LegacyScene extends Phaser.Scene {
         this.commandes = { appui: false, tenu: false, cible: 230 };
         this.reste = 0;
         this.minuteur = 0;
+        this.gel = 0;
         /** @type {Record<string, number>} */
         this.echecs = {};
     }
@@ -203,6 +204,7 @@ export class LegacyScene extends Phaser.Scene {
         this.vue.dessiner();
         this.commandes = { appui: false, tenu: false, cible: this.partie.oiseau.y };
         this.reste = 0;
+        this.gel = 0;
         this.mode = 'jeu';
         this.boutons.montrer('pause');
         const { piste, hauteur } = pisteDe(partie.niveau);
@@ -254,13 +256,18 @@ export class LegacyScene extends Phaser.Scene {
             this.retirerDecompte();
             this.mode = 'jeu';
         } else if (this.mode === 'bilan') {
-            this.minuteur -= delta;
-            if (this.minuteur <= 0) this.montrerBilan();
+            this.minuteur += delta;
+            this.vue.conclure(this.minuteur);
+            if (this.minuteur >= this.dureeFin) this.montrerBilan();
         }
     }
 
     avancerJeu(delta) {
         const { commandes, partie, vue } = this;
+        if (this.gel > 0) {
+            this.gel -= delta;
+            return;
+        }
         this.reste += (Math.min(delta, RATTRAPAGE_MS) / PAS_MS) * cheats.speed;
         while (this.reste >= 1 && !partie.fini) {
             this.reste--;
@@ -277,13 +284,15 @@ export class LegacyScene extends Phaser.Scene {
         if (partie.temps % 15 === 0) eclaircir(partie.monde, avancement(partie), this.hauteur);
         if (!partie.fini) return;
         this.mode = 'bilan';
-        this.minuteur = AVANT_BILAN_MS;
+        this.minuteur = 0;
+        this.dureeFin = DUREE_FIN[partie.fini === 'perdu' ? 'perdu' : partie.niveau.type];
         this.boutons.montrer(null);
         endMusic();
     }
 
     reagir(nom) {
         this.vue.reagir(nom);
+        this.gel = GEL_MS[nom] ?? this.gel;
         if (nom === 'note' || nom === 'riff')
             playNote(this.partie.monde, this.partie.notesPrises - 1, this.hauteur);
         if (SONS[nom]) playSound(SONS[nom], 1);

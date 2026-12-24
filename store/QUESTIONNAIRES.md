@@ -1,6 +1,6 @@
 # Réponses aux formulaires
 
-Valables pour la version sans classement (celle d'itch.io). Relire si une fonction change.
+Valables pour la version sans classement (itch.io et l'application Android). Relire si une fonction change.
 
 ## Classification du contenu (IARC)
 

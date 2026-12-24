@@ -32,7 +32,7 @@
 
 ### Introduction
 
-**Maestro Legacy** est un jeu d’arcade web. Le Silence a emporté Maestro, le grand chef d’orchestre : ses douze élèves, chacun avec sa façon de voler, traversent 24 niveaux et affrontent 13 boss pour le délivrer. S’ajoutent un mode sans fin, un défi quotidien, des skins et des trophées, le tout au clavier, à la souris ou au doigt.
+**Maestro Legacy** est un jeu d’arcade web. Le Silence a emporté Maestro, le grand chef d’orchestre : ses douze élèves, chacun avec sa façon de voler, traversent 24 niveaux et affrontent 13 boss pour le délivrer. S’ajoutent un mode sans fin, un défi quotidien, des skins et des trophées, le tout au clavier, à la souris, au doigt ou à la manette.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
@@ -48,9 +48,9 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | ------- | ------ |
 | **Gameplay** | 60 FPS, coyote time, buffer de saut (6 frames), gaps scriptés puis aléatoires, escalade de difficulté |
 | **Modes** | Classique (3 difficultés), entraînement, hardcore, défi du jour |
-| **Meta** | un oiseau caché et ses 16 apparences, 12 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
+| **Meta** | un oiseau caché et ses 16 apparences, 14 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
 | **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
-| **Aventure** | Douze personnages, douze façons de voler, 24 niveaux et 13 boss, puis une tournée des boss ; option « Cœurs infinis » ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
+| **Aventure** | Douze personnages, douze façons de voler, 24 niveaux et 13 boss, trois étoiles à gagner par épreuve, puis une tournée des boss et un rappel secret ; option « Cœurs infinis » ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
 | **Classement mondial** | Top 10 par mode et difficulté, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
 | **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
 | **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |

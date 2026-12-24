@@ -358,6 +358,12 @@ Versions et rôles des packages : [package.json](package.json). Lint, format, te
 
 Last updated: 2026-07-17
 
+## Retour, manette et application Android
+
+- `src/retour.js` : le bouton Retour du téléphone recule d'une étape. Dans le navigateur, il garde une étape d'avance dans l'historique ; dans l'application, Android l'appelle par `window.maestroRetour()`.
+- `src/manette.js` : la manette passe par les mêmes touches et boutons que le clavier.
+- `android/` : une seule activité, `JeuActivity.java`, lit le jeu copié par `npm run android:web`. `scripts/essai-android.mjs` l'essaie sur un téléphone branché ou un émulateur.
+
 ## Mode aventure
 
 `src/adventure.js` endort `GameScene` et lance `LegacyScene`, chargée à la demande. Tout le reste vit dans `src/legacy/` :
@@ -368,7 +374,7 @@ Last updated: 2026-07-17
 | `niveaux.js` | Les 12 mondes et 37 épreuves, sous forme de données |
 | `boss.js`, `attaques.js` | Les 13 boss et leurs attaques |
 | `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
-| `vue.js`, `vueAttaques.js` | Affichent l'état, ne le modifient jamais |
+| `vue.js`, `vueAttaques.js`, `vueFin.js` | Affichent l'état, ne le modifient jamais ; `vueFin.js` montre la victoire ou la chute |
 | `cinematiques.js`, `filmOutils.js`, `filmActeurs.js` | Lecteur de films, outils et acteurs communs ; positions calculées selon le temps |
 | `filmOuverture.js`, `filmContexte.js` | Le début : le pays, le Silence, la faute de Maestro |
 | `filmsPersonnages.js`, `filmsBoss.js` | Présentation des héros, arrivée des boss, affiches « contre » |
@@ -378,6 +384,8 @@ Last updated: 2026-07-17
 | `paroles.js` | Les clins d'œil : présentations, encouragements, annonces |
 | `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
 | `bilans.js` | Fenêtres d'après l'épreuve, trophées de l'aventure |
+| `etoiles.js` | Trois étoiles par épreuve, et le seuil qui ouvre le rappel de Maestro (`filmsRappel.js`) |
+| `extras.js` | Fenêtres des trophées et du code de sauvegarde (`src/sauvegarde.js`) |
 | `tournee.js` | La tournée des boss, ouverte après le Silence |
 | `decompte.js` | Compte à rebours avant l'épreuve |
 | `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |

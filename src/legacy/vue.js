@@ -1,5 +1,6 @@
 /** Affiche une partie du mode aventure : lit l'état de `logique.js`, ne le modifie jamais. */
 import { GAME_CONFIG } from '../config.js';
+import { t } from '../i18n.js';
 import { sceneCameraShake } from '../motion.js';
 import { creerDecor } from './decors.js';
 import { BOSS } from './boss.js';
@@ -7,6 +8,7 @@ import { avancement, LARGEUR_OBSTACLE, vitesseDe } from './logique.js';
 import { ficheDe, NIVEAUX } from './niveaux.js';
 import { SOL_Y, ventA, VOLS } from './vols.js';
 import { creerVueAttaques } from './vueAttaques.js';
+import { creerFin } from './vueFin.js';
 
 const L = GAME_CONFIG.width;
 const H = GAME_CONFIG.height;
@@ -240,8 +242,23 @@ export function creerVue(scene, etat) {
         });
     }
 
+    let finir = null;
+
     return {
         dessiner,
+        /** @param {number} ms temps passé depuis la fin de l'épreuve */
+        conclure(ms) {
+            if (!finir) {
+                titre.setText(t(etat.fini === 'gagne' ? 'Réussi !' : 'Raté !')).setAlpha(1);
+                consigne.setAlpha(0);
+            }
+            finir ??= creerFin(etat, {
+                oiseau,
+                boss,
+                image: (cle) => image(cle, 0, 0, COUCHE.oiseau + 1),
+            });
+            finir(ms);
+        },
         /** Remplace le titre et la consigne ; elle reste affichée. */
         dire(grand, petit) {
             if (grand !== undefined) titre.setText(grand);

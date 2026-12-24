@@ -16,7 +16,17 @@ L'icône 512 × 512 est `public/icons/icon-512.png`.
 npm run store:itch                       # le ZIP pour itch.io
 npm run build && npm run store:visuels   # captures, bannière, couverture
 npm run build && npm run store:film      # bandes-annonces (ffmpeg)
+npm run android:web && cd android && ./gradlew assembleDebug   # l'application Android
 ```
+
+## Application Android
+
+`android/` contient une petite application qui embarque tout le jeu : pas d'accès à Internet, aucune bibliothèque ajoutée. GitHub la fabrique à chaque envoi et l'essaie sur un téléphone virtuel (page « Actions », « Android », puis « application-android » en bas de la page) :
+
+- `maestro-legacy-essai.apk` s'installe sur un téléphone pour essayer le jeu ;
+- `maestro-legacy-non-signe.aab` est le format demandé par Google Play, à signer avec une clé à toi. `android/app/build.gradle` la lit dans `CLE_FICHIER`, `CLE_ALIAS` et `CLE_MOT_DE_PASSE`. **Cette clé ne va jamais dans le dépôt**, et la perdre empêche de mettre l'application à jour.
+
+Le numéro de version vient de `package.json` : l'augmenter avant chaque dépôt.
 
 `tests/store.test.js` vérifie la longueur des textes et la taille des images.
 
@@ -27,6 +37,5 @@ npm run build && npm run store:film      # bandes-annonces (ffmpeg)
 - **Licence :** le dépôt est sous licence MIT, qui autorise tout le monde à réutiliser le jeu. À revoir avant de le vendre.
 - **Adresse :** le site s'appelle encore `Floppy-Bird`.
 - **Google Play :**
-  - une application Android qui ouvre le site (Bubblewrap ou PWABuilder), non faite puisque le jeu reste web ;
-  - Android 16 (API 36) au minimum : <https://support.google.com/googleplay/android-developer/answer/11926878> ;
+  - l'application vise déjà Android 16 (API 36), comme demandé : <https://support.google.com/googleplay/android-developer/answer/11926878> ;
   - pour un compte personnel récent, douze testeurs pendant quatorze jours : <https://support.google.com/googleplay/android-developer/answer/14151465>.
