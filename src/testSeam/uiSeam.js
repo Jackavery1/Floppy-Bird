@@ -38,6 +38,13 @@ export function createUiSeam(getScene) {
             localStorage.setItem(STORAGE_KEYS.veteran, '1');
             openMenuPage(getScene(), 'endless');
         },
+        /** Le classement n'est actif que sur Vercel : le test ouvre sa fenêtre lui-même. */
+        openLeaderboard: async (score) => {
+            const { ouvrirClassement } = await import('../classement/dialogue.js');
+            const tableau = { mode: 'classique', difficulte: 'normal' };
+            const partie = { tableau, publiee: false, jeton: Promise.resolve('jeton') };
+            ouvrirClassement({ ...tableau, partie, score });
+        },
         getMenuPanels: () => {
             const scene = getScene();
             const ui = scene?.ui;

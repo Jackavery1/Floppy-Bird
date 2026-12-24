@@ -54,4 +54,32 @@ export const ACHIEVEMENTS = Object.freeze([
         check: (ctx) => ctx.unlockedSkinCount >= SKIN_IDS.length,
         timing: 'roundEnd',
     },
+    {
+        id: 'legacy_larsen',
+        title: t('Première scène'),
+        desc: t('Battre Larsen'),
+        check: ({ adventure }) => Boolean(adventure?.gagnes.includes('riffbec-boss')),
+        timing: 'adventure',
+    },
+    {
+        id: 'legacy_silence',
+        title: t('Plus jamais le Silence'),
+        desc: t('Délivrer Maestro'),
+        check: ({ adventure }) => Boolean(adventure?.gagnes.includes('final')),
+        timing: 'adventure',
+    },
+    {
+        id: 'legacy_notes',
+        title: t('Oreille absolue'),
+        desc: t('Attraper 500 notes dans l’aventure'),
+        check: ({ adventure }) => (adventure?.notes ?? 0) >= 500,
+        timing: 'adventure',
+    },
+    {
+        id: 'legacy_tour',
+        title: t('En tournée'),
+        desc: t('Battre les treize boss d’affilée'),
+        check: ({ adventure }) => (adventure?.tournee ?? 0) >= 13,
+        timing: 'adventure',
+    },
 ]);

@@ -372,6 +372,8 @@ Last updated: 2026-07-17
 | `cinematiques.js`, `filmOuverture.js`, `filmsPassage.js`, `filmOutils.js` | Films sans dialogue, avec une phrase en bas ; positions calculées selon le temps |
 | `paroles.js` | Les clins d'œil : présentations, encouragements, annonces |
 | `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
+| `bilans.js` | Fenêtres d'après l'épreuve, trophées de l'aventure |
+| `tournee.js` | La tournée des boss, ouverte après le Silence |
 | `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |
 | `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
 | `choix.js`, `commandes.js` | Choix du monde et de l'épreuve, boutons et fenêtres HTML |

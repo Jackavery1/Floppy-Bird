@@ -116,7 +116,8 @@ export function creerVue(scene, etat) {
     // Un voile sous les compteurs : ils restent lisibles devant les orgues dorées.
     garder(scene.add.rectangle(L / 2, 21, L, 50, 0x0b0710, 0.55), COUCHE.hud - 1);
     const coeurs = Array.from({ length: etat.coeursMax }, (_, i) =>
-        image('coeur', 18 + i * 17, 20, COUCHE.hud)
+        // Cinq cœurs se serrent pour ne pas toucher la jauge.
+        image('coeur', 16 + i * (etat.coeursMax > 4 ? 14 : 17), 20, COUCHE.hud)
     );
     const jauge = garder(scene.add.graphics(), COUCHE.hud);
     if (!etat.boss) image('note', L / 2 - 34, 34, COUCHE.hud).setScale(0.7);

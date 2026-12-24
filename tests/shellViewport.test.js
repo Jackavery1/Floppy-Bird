@@ -20,7 +20,7 @@ describe('shellViewport', () => {
         const doc = mockDoc('');
         syncShellViewport(GAME_STATE.MENU, doc);
         expect(doc.meta.content).toContain('user-scalable=yes');
-        expect(doc.meta.content).toContain('maximum-scale=3.0');
+        expect(doc.meta.content).toContain('maximum-scale=5.0');
     });
 
     it('bloque le pinch en partie sur tactile', () => {
@@ -37,7 +37,7 @@ describe('shellViewport', () => {
         const doc = mockDoc('');
         syncShellViewport(GAME_STATE.PLAYING, doc);
         expect(doc.meta.content).toContain('user-scalable=yes');
-        expect(doc.meta.content).toContain('maximum-scale=3.0');
+        expect(doc.meta.content).toContain('maximum-scale=5.0');
         vi.unstubAllGlobals();
     });
 

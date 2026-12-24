@@ -1,4 +1,5 @@
 /** Panneau du mode développeur : aller n'importe où dans le jeu. Chargé à la demande. */
+import { isolerFenetre } from '../fenetreIsolee.js';
 import { isAdventureRunning, launchAdventure, leaveAdventure } from '../adventure.js';
 import { cheats, markDevUsed } from '../devMode.js';
 import { GAME_STATE } from '../gameState.js';
@@ -131,6 +132,10 @@ export function ouvrirPanneau(game) {
                 )()
             ),
             bouton(
+                'Tournée des boss',
+                puis(() => dansLAventure(game, (a) => a.partirEnTournee()))
+            ),
+            bouton(
                 'Tutoriel',
                 puis(() => dansLAventure(game, (a) => a.apprendre()))
             )
@@ -181,9 +186,7 @@ export function ouvrirPanneau(game) {
         ),
         groupe('', bouton('Fermer', fermer))
     );
-    // Phaser écoute le clavier sur `window` : ces touches sont pour le panneau.
-    for (const type of ['keydown', 'keyup'])
-        fenetre.addEventListener(type, (event) => event.stopPropagation());
+    isolerFenetre(fenetre);
     fenetre.addEventListener('cancel', (event) => {
         event.preventDefault();
         fermer();

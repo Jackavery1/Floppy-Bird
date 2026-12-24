@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { launchAdventure, leaveAdventure } from '../src/adventure.js';
 import {
+    marquerAide,
+    marquerTournee,
+    resumeAventure,
     lireProgression,
     marquerGagne,
     marquerIntroVue,
@@ -32,7 +35,18 @@ describe('progression du mode aventure', () => {
             gagnes: ['riffbec-1'],
             passees: ['riffbec-2'],
             notes: { 'riffbec-1': 12 },
+            aide: false,
+            tournee: null,
         });
+    });
+
+    it('garde la meilleure tournée et les cœurs infinis', () => {
+        marquerAide(true);
+        expect(marquerTournee({ boss: 4, pas: 9000 })).toBe(true);
+        expect(marquerTournee({ boss: 3, pas: 100 })).toBe(false);
+        expect(marquerTournee({ boss: 4, pas: 8000 })).toBe(true);
+        expect(lireProgression()).toMatchObject({ aide: true, tournee: { boss: 4, pas: 8000 } });
+        expect(resumeAventure()).toMatchObject({ tournee: 4, notes: 0 });
     });
 
     it('repart de zéro si la sauvegarde est illisible', () => {
@@ -44,6 +58,8 @@ describe('progression du mode aventure', () => {
                 gagnes: [],
                 passees: [],
                 notes: {},
+                aide: false,
+                tournee: null,
             });
         }
     });

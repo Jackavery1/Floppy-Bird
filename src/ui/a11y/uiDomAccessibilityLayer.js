@@ -31,6 +31,7 @@ export function initAccessibilityLayer(doc = getDocument()) {
 
     const layer = doc.createElement('div');
     layer.id = 'a11y-controls';
+    layer.setAttribute('role', 'region');
     layer.setAttribute('aria-label', t('Contrôles du jeu'));
 
     for (const def of Object.values(CONTROL_DEFS)) {

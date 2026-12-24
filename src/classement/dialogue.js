@@ -1,4 +1,5 @@
 /** Fenêtre du classement mondial : consultation et publication, en HTML par-dessus le jeu. */
+import { isolerFenetre } from '../fenetreIsolee.js';
 import { DIFFICULTY_ORDER, GAME_CONFIG } from '../config.js';
 import { t } from '../i18n.js';
 import { STORAGE_KEYS } from '../storageKeys.js';
@@ -149,9 +150,7 @@ export function ouvrirClassement({
         liste,
         fermer
     );
-    // Phaser écoute le clavier sur `window` : une lettre du pseudo ne doit pas lancer le jeu.
-    for (const type of ['keydown', 'keyup'])
-        dialogue.addEventListener(type, (event) => event.stopPropagation());
+    isolerFenetre(dialogue);
     dialogue.addEventListener('close', () => dialogue.remove());
     document.body.append(dialogue);
     dialogue.showModal();

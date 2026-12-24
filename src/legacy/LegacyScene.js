@@ -10,20 +10,16 @@ import { applyRenderScale } from '../renderScale.js';
 import { markTutorialSeen } from '../tutorialStorage.js';
 import { announceAccessibility } from '../ui/a11y/uiDomAccessibilityControls.js';
 import { eclaircir, pisteDe, sonNormal } from './ambianceSonore.js';
+import { bilanTournee, montrerBilan } from './bilans.js';
 import { CINEMATIQUES, jouerCinematique } from './cinematiques.js';
-import { choisirEpreuve, choisirMonde } from './choix.js';
+import { choisirEpreuve, choisirMonde, creerSuites } from './choix.js';
 import { creerCommandes, element, ouvrirFenetre } from './commandes.js';
+import { creerDecompte } from './decompte.js';
 import { creerDecor } from './decors.js';
 import { avancement, avancer, creerPartie } from './logique.js';
 import { NIVEAUX } from './niveaux.js';
-import { ANNONCES, bravo, encouragement } from './paroles.js';
-import {
-    lireProgression,
-    marquerGagne,
-    marquerIntroVue,
-    marquerPassee,
-    marquerTuto,
-} from './progression.js';
+import { lireProgression, marquerIntroVue, marquerTuto } from './progression.js';
+import { commencer, DATES, preparer } from './tournee.js';
 import { SONS } from './sons.js';
 import { creerTutoriel, ETAPES, suivreLecon } from './tutoriel.js';
 import { creerTexturesLegacy } from './textures.js';
@@ -33,11 +29,8 @@ import { creerVue } from './vue.js';
 const PAS_MS = 1000 / 60;
 /** Après un gel de l'onglet, on ne rattrape pas plus que ce temps. */
 const RATTRAPAGE_MS = 120;
-const DECOMPTE_MS = 2400;
 const AVANT_BILAN_MS = 1100;
 const VITESSE_FLECHES = 6;
-/** Personne ne reste bloqué par une façon de voler qui ne lui convient pas. */
-const ECHECS_AVANT_PASSE = 4;
 
 export class LegacyScene extends Phaser.Scene {
     constructor() {
@@ -54,6 +47,10 @@ export class LegacyScene extends Phaser.Scene {
         this.film = null;
         this.partie = null;
         this.vue = null;
+        /** @type {ReturnType<typeof commencer> | null} */
+        this.tournee = null;
+        /** Cœurs infinis, au choix du joueur. */
+        this.aide = lireProgression().aide;
         this.index = 0;
         this.commandes = { appui: false, tenu: false, cible: 230 };
         this.reste = 0;
@@ -167,24 +164,14 @@ export class LegacyScene extends Phaser.Scene {
 
     /** @param {string} [monde] ouvre directement ce monde */
     choisir(monde) {
+        this.tournee = null;
         this.viderEpreuve();
         this.mode = 'attente';
         this.boutons.montrer(null);
         creerDecor(this, 'couchant');
         this.fond = this.add.image(GAME_CONFIG.centerX, GAME_CONFIG.centerY, 'lg-decor-couchant');
         playMusic('menu');
-        const suites = {
-            jouer: (index) => this.jouer(index),
-            revoir: (film) => this.lancerFilm(film, () => this.choisir()),
-            apprendre: () => this.apprendre(),
-            regler: (difficulte) => {
-                this.difficulte = difficulte;
-                this.onDifficulte(difficulte);
-                this.choisir();
-            },
-            difficulte: this.difficulte,
-            quitter: () => this.onQuitter(),
-        };
+        const suites = creerSuites(this);
         const progression = lireProgression();
         if (monde) choisirEpreuve(this, monde, progression, suites);
         else choisirMonde(this, progression, suites);
@@ -199,6 +186,7 @@ export class LegacyScene extends Phaser.Scene {
     }
 
     jouer(index) {
+        this.tournee = null;
         this.index = index;
         const niveau = NIVEAUX[index];
         this.demarrer(creerPartie(niveau, this.difficulte));
@@ -207,6 +195,7 @@ export class LegacyScene extends Phaser.Scene {
 
     recommencer() {
         if (this.partie?.lecon) this.apprendre();
+        else if (this.tournee) this.partirEnTournee();
         else this.jouer(this.index);
     }
 
@@ -250,22 +239,12 @@ export class LegacyScene extends Phaser.Scene {
     reprendre() {
         duckMusic(false);
         this.mode = 'decompte';
-        this.minuteur = DECOMPTE_MS;
-        this.chiffre = this.add
-            .text(GAME_CONFIG.centerX, GAME_CONFIG.centerY, '3', {
-                fontFamily: '"Press Start 2P"',
-                fontSize: '48px',
-                color: '#fdd835',
-                stroke: '#14091f',
-                strokeThickness: 10,
-            })
-            .setOrigin(0.5)
-            .setDepth(60);
+        this.decompte = creerDecompte(this);
     }
 
     retirerDecompte() {
-        this.chiffre?.destroy();
-        this.chiffre = null;
+        this.decompte?.retirer();
+        this.decompte = null;
     }
 
     update(_temps, delta) {
@@ -274,11 +253,7 @@ export class LegacyScene extends Phaser.Scene {
             if (!isPhoneSideways()) this.film?.avancer(Math.min(delta, RATTRAPAGE_MS));
         } else if (this.mode === 'jeu') this.avancerJeu(delta);
         else if (this.mode === 'decompte') {
-            this.minuteur -= delta;
-            if (this.minuteur > 0) {
-                this.chiffre.setText(String(Math.ceil((this.minuteur / DECOMPTE_MS) * 3)));
-                return;
-            }
+            if (!this.decompte.avancer(delta)) return;
             this.retirerDecompte();
             this.mode = 'jeu';
         } else if (this.mode === 'bilan') {
@@ -295,7 +270,7 @@ export class LegacyScene extends Phaser.Scene {
             if (this.fleches.UP.isDown) commandes.cible -= VITESSE_FLECHES;
             if (this.fleches.DOWN.isDown) commandes.cible += VITESSE_FLECHES;
             commandes.cible = Math.min(GAME_CONFIG.height, Math.max(0, commandes.cible));
-            if (cheats.hearts) partie.coeurs = partie.coeursMax + 1;
+            if (cheats.hearts || this.aide) partie.coeurs = partie.coeursMax + 1;
             const evenements = avancer(partie, commandes);
             for (const nom of evenements) this.reagir(nom);
             if (partie.lecon) this.enseigner(suivreLecon(partie, evenements));
@@ -345,76 +320,22 @@ export class LegacyScene extends Phaser.Scene {
             this.finirTutoriel();
             return;
         }
-        const { fini, notesPrises, notes, niveau } = this.partie;
-        const monde = niveau.relais ? 'final' : niveau.monde;
-        const choisir = { texte: t('Choisir une épreuve'), action: () => this.choisir(monde) };
-        const rejouer = { texte: t('Rejouer'), action: () => this.jouer(this.index) };
-        if (fini === 'perdu') {
-            this.montrerEchec(niveau, [rejouer, choisir]);
-            return;
-        }
-        const premiereFois = !lireProgression().gagnes.includes(niveau.id);
-        marquerGagne(niveau.id, notes.length ? notesPrises : 0);
-        if (niveau.type === 'boss' && premiereFois) {
-            this.lancerFilm(niveau.relais ? 'final' : niveau.id, () => this.poursuivre(niveau.id));
-            return;
-        }
-        const suite =
-            this.mondeSuivant === monde
-                ? [{ texte: t('Épreuve suivante'), action: () => this.jouer(this.index + 1) }]
-                : [];
-        const bilan = t('Notes attrapées : {prises} sur {total}', {
-            prises: notesPrises,
-            total: notes.length,
-        });
-        ouvrirFenetre({
-            titre: t('Réussi !'),
-            contenu: [
-                element('p', { className: 'legacy-clin', textContent: bravo() }),
-                ...(notes.length ? [element('p', { textContent: bilan })] : []),
-            ],
-            actions: [...suite, choisir, rejouer],
-            onEchap: choisir.action,
-        });
+        if (this.tournee) bilanTournee(this);
+        else montrerBilan(this);
     }
 
-    /** Vers le monde suivant, après avoir annoncé le mode que cette épreuve vient d'ouvrir. */
-    poursuivre(id) {
-        const suite = () => this.choisir(this.mondeSuivant);
-        const texte = ANNONCES[id];
-        if (!texte) {
-            suite();
-            return;
-        }
-        this.choisir();
-        ouvrirFenetre({
-            titre: t('Nouveau !'),
-            contenu: [element('p', { textContent: texte })],
-            actions: [
-                { texte: t('Continuer l’histoire'), action: suite },
-                { texte: t('Y aller maintenant'), action: () => this.onQuitter('endless') },
-            ],
-            onEchap: suite,
-        });
+    partirEnTournee() {
+        this.tournee = commencer();
+        this.jouerDate();
     }
 
-    montrerEchec({ id }, actions) {
-        this.echecs[id] = (this.echecs[id] ?? 0) + 1;
-        if (this.echecs[id] >= ECHECS_AVANT_PASSE && this.mondeSuivant) {
-            const passer = () => {
-                marquerPassee(id);
-                this.poursuivre(id);
-            };
-            actions.push({ texte: t('Passer cette épreuve'), action: passer });
-        }
-        ouvrirFenetre({
-            titre: t('Raté !'),
-            contenu: [
-                element('p', { className: 'legacy-clin', textContent: encouragement() }),
-                element('p', { textContent: VOLS[this.partie.vol].consigne }),
-            ],
-            actions,
-            onEchap: actions[1].action,
-        });
+    /** Boss suivant de la tournée, avec les cœurs qui restent. */
+    jouerDate() {
+        this.index = DATES[this.tournee.date];
+        const niveau = NIVEAUX[this.index];
+        const partie = creerPartie(niveau, this.difficulte);
+        preparer(this.tournee, partie);
+        this.demarrer(partie);
+        announceAccessibility(`${niveau.titre}. ${VOLS[partie.vol].consigne}`);
     }
 }

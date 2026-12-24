@@ -3,7 +3,7 @@ import { isCoarsePointer } from './device.js';
 
 /** Viewport meta (menu vs partie tactile) + letterbox canvas : changement meta → `resize` → `resizeGameCanvas` → `syncAccessibilityLayer`. */
 const VIEWPORT_MENU =
-    'width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content';
+    'width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, interactive-widget=resizes-content';
 const VIEWPORT_GAME_TOUCH =
     'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content';
 

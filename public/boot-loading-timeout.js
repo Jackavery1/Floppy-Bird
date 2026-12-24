@@ -1,10 +1,21 @@
-setTimeout(function () {
-    var el = document.getElementById('loading');
-    if (el && !el.classList.contains('hidden')) {
-        el.innerHTML =
-            'Impossible de charger le jeu.<br><br>' +
-            'Recharge la page. Si le problème continue : WebGL/Canvas indisponible, ' +
-            'ou en local utilise <strong>npm run dev</strong> (pas Live Server).<br>' +
-            'Après build : <strong>npm run preview</strong>.';
+/* Affiche une explication si le jeu ne démarre pas : tout de suite quand un script manque, sinon après 20 s. */
+(function () {
+    var enAnglais = !/^fr/i.test(navigator.language || 'fr');
+    function expliquer() {
+        var el = document.getElementById('loading');
+        if (!el || el.classList.contains('hidden')) return;
+        el.textContent = enAnglais
+            ? 'The game could not load. Check your connection, then reload the page.'
+            : 'Impossible de charger le jeu. Vérifie ta connexion, puis recharge la page.';
+        if (/^(localhost|127\.)/.test(location.hostname))
+            el.textContent += ' En local : npm run dev, pas Live Server.';
     }
-}, 6000);
+    window.addEventListener(
+        'error',
+        function (event) {
+            if (event.target && event.target.tagName === 'SCRIPT') expliquer();
+        },
+        true
+    );
+    setTimeout(expliquer, 20000);
+})();

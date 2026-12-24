@@ -103,7 +103,7 @@ test.describe('viewport état partie', () => {
         );
         await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
             'content',
-            /maximum-scale=3\.0/
+            /maximum-scale=5\.0/
         );
     });
 });

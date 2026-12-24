@@ -1,5 +1,8 @@
 /** Boutons et fenêtres du mode aventure, en HTML par-dessus le canvas. */
+import { isolerFenetre } from '../fenetreIsolee.js';
+import { GAME_STATE } from '../gameState.js';
 import { t } from '../i18n.js';
+import { syncShellViewport } from '../shellViewport.js';
 
 const ECHAP_IGNORE_MS = 150;
 
@@ -21,7 +24,7 @@ function bouton(texte, action, className = '') {
 
 /** Bouton posé dans le coin du jeu : pause pendant une épreuve, passer pendant un film. */
 export function creerCommandes({ onPause, onPasser }) {
-    const pause = bouton('II', onPause, 'legacy-coin');
+    const pause = bouton('', onPause, 'legacy-coin legacy-pause');
     pause.setAttribute('aria-label', t('Pause'));
     const passer = bouton(t('Passer'), onPasser, 'legacy-coin');
     const conteneur = document.getElementById('game-container') ?? document.body;
@@ -53,6 +56,7 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
     const fermerPuis = (action) => () => {
         fenetre.close();
         fenetre.remove();
+        syncShellViewport(GAME_STATE.PLAYING);
         action();
     };
     const boutons = actions.map(({ texte, action, bloque = false }) =>
@@ -63,9 +67,7 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
         ...contenu,
         element('div', { className: 'legacy-actions' }, boutons)
     );
-    // Phaser écoute le clavier sur `window` : ces touches sont pour la fenêtre.
-    for (const type of ['keydown', 'keyup'])
-        fenetre.addEventListener(type, (event) => event.stopPropagation());
+    isolerFenetre(fenetre);
     fenetre.addEventListener('cancel', (event) => {
         event.preventDefault();
         // L'appui sur Échap qui ouvre la fenêtre ne doit pas la refermer.
@@ -74,6 +76,8 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap }) {
     document.body.append(fenetre);
     const ouverte = performance.now();
     fenetre.showModal();
+    // Une fenêtre se lit : on peut zoomer dessus. En vol, non.
+    syncShellViewport(GAME_STATE.MENU);
     const prochain = actions.findIndex(({ bloque, faite }) => !bloque && !faite);
     boutons[Math.max(0, prochain)]?.focus();
     return { fermer: () => fermerPuis(() => {})(), fermerPuis };

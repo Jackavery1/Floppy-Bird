@@ -19,6 +19,10 @@ html.legacy.game-ready body {
     cursor: pointer;
 }
 
+.legacy-pause::before {
+    content: 'II';
+}
+
 .legacy-coin[hidden] {
     display: none;
 }
@@ -168,6 +172,22 @@ html.legacy.game-ready body {
     margin-bottom: 8px;
     color: #cfc3e6;
     font-style: italic;
+}
+
+.legacy-aide {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.legacy-aide input {
+    width: 22px;
+    height: 22px;
+    accent-color: #ffd45a;
 }
 
 /* Mode développeur (`?dev`). */

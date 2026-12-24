@@ -3,10 +3,34 @@ import { t } from '../i18n.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { estOuvert, MONDES, NIVEAUX } from './niveaux.js';
 import { creerPartie } from './logique.js';
+import { marquerAide } from './progression.js';
+import { DATES } from './tournee.js';
 import { BIOS } from './paroles.js';
 import { VOLS } from './vols.js';
 
 const REGLAGES = { easy: t('Facile'), normal: t('Normal'), hard: t('Difficile') };
+
+/** Ce que chaque bouton du choix déclenche. @param {any} scene @returns {Suites} */
+export function creerSuites(scene) {
+    return {
+        jouer: (index) => scene.jouer(index),
+        revoir: (film) => scene.lancerFilm(film, () => scene.choisir()),
+        apprendre: () => scene.apprendre(),
+        regler: (difficulte) => {
+            scene.difficulte = difficulte;
+            scene.onDifficulte(difficulte);
+            scene.choisir();
+        },
+        aide: () => scene.aide,
+        aider: (aide) => {
+            scene.aide = aide;
+            marquerAide(aide);
+        },
+        partirEnTournee: () => scene.partirEnTournee(),
+        difficulte: scene.difficulte,
+        quitter: () => scene.onQuitter(),
+    };
+}
 
 /** Difficulté de l'aventure : plus ou moins de cœurs, de place et de vitesse. */
 function reglage({ difficulte, regler }) {
@@ -20,6 +44,13 @@ function reglage({ difficulte, regler }) {
     groupe.setAttribute('role', 'group');
     groupe.setAttribute('aria-label', t('Difficulté'));
     return groupe;
+}
+
+/** Pour profiter de l'histoire sans craindre les chocs. */
+function caseAide({ aide, aider }) {
+    const coche = element('input', { type: 'checkbox', checked: aide() });
+    coche.addEventListener('change', () => aider(coche.checked));
+    return element('label', { className: 'legacy-aide' }, [coche, t('Cœurs infinis')]);
 }
 
 /** Nombre de notes à attraper dans une épreuve. */
@@ -42,7 +73,7 @@ function portrait(scene, cle) {
 }
 
 /**
- * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void }} Suites
+ * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, aide: () => boolean, aider: (aide: boolean) => void, partirEnTournee: () => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void }} Suites
  * @param {any} scene @param {ReturnType<typeof import('./progression.js').lireProgression>} progression
  * @param {Suites} suites
  */
@@ -74,8 +105,21 @@ export function choisirMonde(scene, progression, suites) {
     ]);
     fenetre = ouvrirFenetre({
         titre: 'LEGACY',
-        contenu: [reglage(suites), grille],
+        contenu: [reglage(suites), caseAide(suites), grille],
         actions: [
+            ...(gagnes.includes('final')
+                ? [
+                      {
+                          texte: progression.tournee
+                              ? t('La tournée des boss · record {n}/{total}', {
+                                    n: progression.tournee.boss,
+                                    total: DATES.length,
+                                })
+                              : t('La tournée des boss'),
+                          action: suites.partirEnTournee,
+                      },
+                  ]
+                : []),
             { texte: t('Menu'), action: suites.quitter },
             { texte: t('Revoir le film'), action: () => suites.revoir('ouverture') },
             { texte: t('Refaire le tutoriel'), action: suites.apprendre },
