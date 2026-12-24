@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { _android } from '@playwright/test';
+import sharp from 'sharp';
 
 const PAQUET = 'io.github.jackavery1.maestrolegacy.essai';
 const ECRAN = `${PAQUET}/io.github.jackavery1.maestrolegacy.JeuActivity`;
@@ -34,8 +35,12 @@ const retour = async () => {
 
 adb('install', '-r', process.argv[2]);
 adb('logcat', '-c');
-const [telephone] = await _android.devices();
-assert(telephone, 'aucun téléphone');
+const brancher = async () => {
+    const [branche] = await _android.devices();
+    assert(branche, 'aucun téléphone');
+    return branche;
+};
+let telephone = await brancher();
 try {
     let page = await ouvrir(telephone);
     await attendre(2000);
@@ -75,6 +80,10 @@ try {
     });
     await attendre(1500);
     adb('shell', 'am', 'force-stop', PAQUET);
+    // La page fermée resterait dans la liste : on repart d'une connexion neuve.
+    await telephone.close();
+    await attendre(1500);
+    telephone = await brancher();
     page = await ouvrir(telephone);
     assert.equal(await page.evaluate(() => localStorage.getItem('essai-android')), 'oui');
     console.log(`Progression conservée (${cles} réglages)`);
@@ -106,6 +115,15 @@ try {
 } finally {
     fs.writeFileSync(`${SORTIE}/journal.txt`, adb('logcat', '-d'));
     await telephone.close();
+    // Les captures en petit dans le journal du test : on les voit sans rien télécharger.
+    console.log('::group::Captures (JPEG en base64)');
+    for (const nom of fs.readdirSync(SORTIE).filter((fichier) => fichier.endsWith('.png'))) {
+        const petite = await sharp(`${SORTIE}/${nom}`)
+            .resize({ height: 800 })
+            .jpeg({ quality: 60 });
+        console.log(`CAPTURE ${nom} ${(await petite.toBuffer()).toString('base64')}`);
+    }
+    console.log('::endgroup::');
 }
 const journal = fs.readFileSync(`${SORTIE}/journal.txt`, 'utf8');
 const erreurs = journal
