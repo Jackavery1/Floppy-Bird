@@ -82,7 +82,9 @@ export async function waitForGameReady(
 }
 
 export async function expectGameState(page, state, timeout = 8_000) {
-    await expect.poll(async () => getTestState(page), { timeout }).toBe(state);
+    // Sans appui, l'oiseau tombe en une seconde : regarder souvent, pour ne rien manquer.
+    const intervals = [50, 100, 200];
+    await expect.poll(async () => getTestState(page), { timeout, intervals }).toBe(state);
 }
 
 /** @param {boolean} usesTouch */

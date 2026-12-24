@@ -41,6 +41,8 @@ jobs:
                   retention-days: 14
 
     e2e-smoke:
+        # Une installation bloquée ne doit pas retenir le job pendant des heures.
+        timeout-minutes: 20
         needs: check
         runs-on: ubuntu-latest
         timeout-minutes: 15
@@ -80,6 +82,8 @@ jobs:
                   retention-days: 7
 
     e2e:
+        # Une installation bloquée ne doit pas retenir le job pendant des heures.
+        timeout-minutes: 20
         needs: check
         runs-on: ubuntu-latest
         timeout-minutes: 35
