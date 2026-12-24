@@ -74,6 +74,15 @@ const INSTRUMENTS = {
             ['sawtooth', 1, 0.04],
         ],
     },
+    // Le chef : tout l'orchestre à la fois.
+    maestro: {
+        duree: 0.26,
+        voix: [
+            ['triangle', 1, 0.16],
+            ['sawtooth', 2, 0.04],
+            ['sine', 0.5, 0.14],
+        ],
+    },
     metrognome: { octave: 1, duree: 0.05, voix: [['square', 1, 0.12]] },
 };
 

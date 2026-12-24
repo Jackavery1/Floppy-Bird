@@ -2,7 +2,10 @@
 import { ACHIEVEMENTS } from '../achievements.js';
 import { t } from '../i18n.js';
 import { unlockAchievement } from '../metaStorage.js';
+import { garderLaPartie } from '../sauvegarde.js';
+import { CINEMATIQUES } from './cinematiques.js';
 import { element, ouvrirFenetre } from './commandes.js';
+import { dessinEtoiles, gagner, objectifs, totalEtoiles } from './etoiles.js';
 import { ANNONCES, bravo, encouragement } from './paroles.js';
 import {
     lireProgression,
@@ -25,7 +28,8 @@ const texte = (contenu) => element('p', { textContent: contenu });
 
 /** Trophées d'aventure gagnés à l'instant, une ligne chacun. */
 function nouveauxTrophees() {
-    const ctx = { adventure: resumeAventure() };
+    const etoiles = totalEtoiles(lireProgression());
+    const ctx = { adventure: { ...resumeAventure(), etoiles } };
     return ACHIEVEMENTS.filter(
         ({ id, timing, check }) => timing === 'adventure' && check(ctx) && unlockAchievement(id)
     ).map(({ title }) => texte(t('★ Trophée : {titre}', { titre: title })));
@@ -110,6 +114,30 @@ export function bilanTournee(scene) {
     });
 }
 
+/** Les trois étoiles, une ligne chacune : on voit ce qu'il reste à tenter. */
+function lignesEtoiles(niveau, masque) {
+    const etoiles = [...dessinEtoiles(masque)];
+    return element(
+        'ul',
+        { className: 'legacy-etoiles' },
+        objectifs(niveau).map((objectif, i) => {
+            const gagnee = etoiles[i] === '★';
+            const ligne = element('li', { className: gagnee ? 'gagnee' : '' }, [
+                element('span', { textContent: etoiles[i], ariaHidden: 'true' }),
+                objectif,
+            ]);
+            if (!gagnee)
+                ligne.append(
+                    element('span', {
+                        className: 'visually-hidden',
+                        textContent: t('(pas encore)'),
+                    })
+                );
+            return ligne;
+        })
+    );
+}
+
 /** @param {any} scene */
 export function montrerBilan(scene) {
     const { fini, notesPrises, notes, niveau } = scene.partie;
@@ -120,13 +148,27 @@ export function montrerBilan(scene) {
         montrerEchec(scene, niveau, [rejouer, choisir]);
         return;
     }
-    const premiereFois = !lireProgression().gagnes.includes(niveau.id);
-    marquerGagne(niveau.id, notes.length ? notesPrises : 0);
+    const { gagnes, aide } = lireProgression();
+    const premiereFois = !gagnes.includes(niveau.id);
+    const masque = gagner(scene.partie, aide);
+    marquerGagne(niveau.id, notes.length ? notesPrises : 0, masque);
+    garderLaPartie();
     const trophees = nouveauxTrophees();
-    if (niveau.type === 'boss' && premiereFois) {
-        scene.lancerFilm(niveau.relais ? 'final' : niveau.id, () =>
-            poursuivre(scene, niveau.id, trophees)
-        );
+    const etoiles = lignesEtoiles(niveau, masque);
+    // Une victoire qui raconte quelque chose : son film vient juste après.
+    const film = niveau.relais ? 'final' : niveau.id;
+    if (premiereFois && CINEMATIQUES[film]) {
+        const raconter = () => {
+            if (niveau.type === 'boss')
+                scene.lancerFilm(film, () => poursuivre(scene, niveau.id, trophees));
+            else scene.lancerFilm(film, () => scene.choisir());
+        };
+        ouvrirFenetre({
+            titre: niveau.type === 'boss' ? t('Vaincu !') : t('Réussi !'),
+            contenu: [clin(bravo()), etoiles],
+            actions: [{ texte: t('Voir la suite'), action: raconter }],
+            onEchap: raconter,
+        });
         return;
     }
     const suite =
@@ -139,7 +181,7 @@ export function montrerBilan(scene) {
     });
     ouvrirFenetre({
         titre: t('Réussi !'),
-        contenu: [clin(bravo()), ...(notes.length ? [texte(bilan)] : []), ...trophees],
+        contenu: [clin(bravo()), etoiles, ...(notes.length ? [texte(bilan)] : []), ...trophees],
         actions: [...suite, choisir, rejouer],
         onEchap: choisir.action,
     });

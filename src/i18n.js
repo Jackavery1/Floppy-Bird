@@ -63,3 +63,7 @@ export function translateShell(doc = document) {
         el.textContent = t(el.textContent.trim().replace(/\s+/g, ' '));
     });
 }
+
+/** Espaces insécables du français : « : », « ? » ou « ! » ne commencent jamais une ligne. @param {string} text */
+export const insecables = (text) =>
+    text.replace(/ (?=[:;?!»·])/g, '\u00a0').replace(/« /g, '«\u00a0');

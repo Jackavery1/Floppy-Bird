@@ -26,7 +26,9 @@ export const BIOS = {
     cornemouette: t('Beaucoup de souffle. Beaucoup trop.'),
     contrebasset: t('Vit la tête en bas. Trouve que ce sont les autres.'),
     metrognome: t('Toujours à l’heure. Et il te le rappelle.'),
+    maestro: t('A tout appris d’un petit oiseau jaune. Préfère ne pas en parler.'),
     final: t('Il n’aime pas la musique. Ni le bruit. Ni toi.'),
+    apaise: t('Il a retrouvé sa place : entre deux notes. Il rejoue pour s’amuser.'),
 };
 
 const ENCOURAGEMENTS = [

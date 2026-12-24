@@ -4,10 +4,10 @@ import { buildMetaContext } from '../src/metaContext.js';
 import { createRoundState } from '../src/roundState.js';
 
 describe('achievements', () => {
-    it('expose 5 définitions uniques', () => {
+    it('expose des définitions uniques', () => {
         const ids = ACHIEVEMENTS.map((a) => a.id);
         expect(new Set(ids).size).toBe(ACHIEVEMENTS.length);
-        expect(ACHIEVEMENTS.length).toBe(12);
+        expect(ACHIEVEMENTS.length).toBe(14);
     });
 
     it('chaque définition a id, title, desc et check', () => {

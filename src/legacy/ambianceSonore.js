@@ -32,7 +32,7 @@ export function pisteDe({ monde, relais, type, musique }) {
     // Les boss gardent la piste la plus dure ; le Silence peut avoir la sienne.
     const lieu = relais ? 'final' : type === 'boss' ? 'boss' : monde;
     const piste = musiqueDuMonde(lieu, musique);
-    return { piste, hauteur: piste === musique && !relais ? HAUTEURS[monde] : 1 };
+    return { piste, hauteur: piste === musique && !relais ? (HAUTEURS[monde] ?? 1) : 1 };
 }
 
 /** @param {string} monde @param {number} part épreuve accomplie, de 0 à 1 */

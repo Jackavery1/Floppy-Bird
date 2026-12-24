@@ -42,7 +42,7 @@ describe('mode développeur', () => {
         expect([isModeOpen('endless'), isModeOpen('daily')]).toEqual([true, false]);
         appliquerProfil('Tout gagné, Floppy trouvé');
         expect([isModeOpen('daily'), isBirdFound()]).toEqual([true, true]);
-        expect(Object.keys(PROFILS)).toHaveLength(6);
+        expect(Object.keys(PROFILS)).toHaveLength(7);
 
         reprendreMaSauvegarde();
         expect(localStorage.getItem(STORAGE_KEYS.meta)).toBe('à moi');

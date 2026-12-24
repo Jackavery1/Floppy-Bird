@@ -96,7 +96,7 @@ test.describe('mode aventure', () => {
             await page.getByRole('button', { name: 'Choisir une épreuve' }).click();
         };
         for (const [monde, titre, consigne] of mondes) {
-            await choisir(monde, new RegExp(`^★ ${titre}`));
+            await choisir(monde, new RegExp(`^${titre}\\s· étoiles`));
             await expect(page.locator('#ui-announcer')).toContainText(consigne);
             await revenir();
         }
@@ -121,6 +121,58 @@ test.describe('mode aventure', () => {
         await expect(page.locator('#ui-announcer')).toContainText('Boulonbat est en panne');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator(fenetre)).toBeVisible();
+    });
+
+    test('étoiles, trophées, sauvegarde et rappel de Maestro après la fin', async ({ page }) => {
+        const erreurs = [];
+        page.on('pageerror', (erreur) => erreurs.push(erreur.message));
+        const mondes =
+            'riffbec boulonbat escarbille hurlotte grondin orguepe theremite accordillo xylofaon cornemouette contrebasset metrognome';
+        const gagnes = [
+            ...mondes.split(' ').flatMap((m) => [`${m}-1`, `${m}-2`, `${m}-boss`]),
+            'final',
+        ];
+        const etoiles = Object.fromEntries(gagnes.map((id) => [id, 3]));
+        await ouvrirAventure(page, { vue: true, gagnes, etoiles });
+        await expect(page.locator(fenetre)).toContainText('★ 74 étoiles sur 111');
+
+        await page.getByRole('button', { name: 'Trophées' }).click();
+        await expect(page.locator(`${fenetre} li`)).toHaveCount(14);
+        await page.getByRole('button', { name: 'Retour' }).click();
+
+        await page.getByRole('button', { name: 'Sauvegarde' }).click();
+        await page.getByLabel('Code de sauvegarde').fill('nimporte quoi');
+        await page.getByRole('button', { name: 'Charger ce code' }).click();
+        await expect(page.getByRole('status').filter({ hasText: 'pas valable' })).toBeVisible();
+        await page.locator(fenetre).getByRole('button', { name: 'Retour' }).click();
+
+        await page.getByRole('button', { name: /^Maestro/ }).click();
+        await page.locator(fenetre).getByRole('button', { name: 'Le rappel' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('Un rappel');
+        await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('battre des ailes');
+        await page.getByRole('button', { name: 'Pause' }).click();
+        await page
+            .locator(fenetre)
+            .getByRole('button', { name: /^MUSIQUE/ })
+            .click();
+        await expect(page.locator(fenetre)).toContainText('MUSIQUE · OFF');
+        expect(erreurs).toEqual([]);
+    });
+
+    test('« Retour » recule d’une étape au lieu de quitter le jeu', async ({ page }) => {
+        await ouvrirAventure(page, { vue: true, tuto: true, films: ['arrivee-riffbec'] });
+        await page.getByRole('button', { name: /Riffbec/ }).click();
+        await page.getByRole('button', { name: 'La répétition' }).click();
+        await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+        const reculer = () => page.evaluate(() => history.back());
+        await reculer();
+        await expect(page.locator(fenetre)).toContainText('Pause');
+        // Un double appui ne referme pas la pause qu'il vient d'ouvrir.
+        await page.waitForTimeout(250);
+        await reculer();
+        await expect(page.locator(fenetre)).toHaveCount(0);
+        await expect(page.locator('#game-container canvas')).toBeVisible();
     });
 
     test('le menu s’ouvre avec l’histoire', async ({ page }) => {

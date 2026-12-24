@@ -2,8 +2,21 @@
 import { t } from '../i18n.js';
 import { choisirFilm } from './cinematheque.js';
 import { element, ouvrirFenetre } from './commandes.js';
-import { estOuvert, MONDES, NIVEAUX } from './niveaux.js';
-import { creerPartie } from './logique.js';
+import { montrerSauvegarde, montrerTrophees } from './extras.js';
+import {
+    compter,
+    dessinEtoiles,
+    ETOILES,
+    etoilesDe,
+    etoilesDuMonde,
+    notesDe,
+    objectifs,
+    POUR_LE_RAPPEL,
+    rappelOuvert,
+    TOTAL,
+    totalEtoiles,
+} from './etoiles.js';
+import { EPREUVES, estOuvert, ficheDe, MONDES } from './niveaux.js';
 import { marquerAide } from './progression.js';
 import { DATES } from './tournee.js';
 import { BIOS } from './paroles.js';
@@ -54,11 +67,8 @@ function caseAide({ aide, aider }) {
     return element('label', { className: 'legacy-aide' }, [coche, t('Cœurs infinis')]);
 }
 
-/** Nombre de notes à attraper dans une épreuve. */
-const notesDe = (niveau) => creerPartie(niveau).notes.length;
-
 const epreuvesDe = (monde) =>
-    NIVEAUX.map((niveau, index) => ({ niveau, index })).filter(({ niveau }) =>
+    EPREUVES.map((niveau, index) => ({ niveau, index })).filter(({ niveau }) =>
         monde === 'final' ? niveau.relais : niveau.monde === monde && !niveau.relais
     );
 
@@ -73,6 +83,23 @@ function portrait(scene, cle) {
     return toile;
 }
 
+/** Étoiles et notes déjà gagnées, sous le nom de l'épreuve. */
+function detailDe(progression, niveau) {
+    const masque = etoilesDe(progression, niveau);
+    const prises = progression.notes[niveau.id];
+    const notes = prises ? t('{n}/{total} notes', { n: prises, total: notesDe(niveau) }) : '';
+    const manque = objectifs(niveau).find((_, i) => dessinEtoiles(masque)[i] === '☆');
+    return [
+        element('small', { textContent: dessinEtoiles(masque), ariaHidden: 'true' }),
+        element('span', {
+            className: 'visually-hidden',
+            textContent: t(' · étoiles : {n}/{total}', { n: compter(masque), total: ETOILES }),
+        }),
+        // Ce qu'il reste à tenter, sinon le record de notes.
+        element('small', { className: 'legacy-manque', textContent: manque ?? notes }),
+    ];
+}
+
 /**
  * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, aide: () => boolean, aider: (aide: boolean) => void, partirEnTournee: () => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void }} Suites
  * @param {any} scene @param {ReturnType<typeof import('./progression.js').lireProgression>} progression
@@ -85,16 +112,25 @@ export function choisirMonde(scene, progression, suites) {
     let suivant = null;
     const carte = (monde, nom, cle) => {
         const epreuves = epreuvesDe(monde);
-        const ouvert = estOuvert(epreuves[0].index, reussies);
-        const etoiles = epreuves.filter(({ niveau }) => gagnes.includes(niveau.id)).length;
+        const rappel = monde === 'maestro';
+        const ouvert = rappel ? rappelOuvert(progression) : estOuvert(epreuves[0].index, reussies);
+        const compte = ouvert
+            ? `★ ${etoilesDuMonde(progression, epreuves)}/${epreuves.length * ETOILES}`
+            : rappel
+              ? t('Le rappel · ★ {n}/{total}', {
+                    n: totalEtoiles(progression),
+                    total: POUR_LE_RAPPEL,
+                })
+              : '';
         const bouton = element('button', { type: 'button', disabled: !ouvert }, [
             portrait(scene, cle),
             element('span', { textContent: ouvert ? nom : '???' }),
-            element('small', { textContent: ouvert ? `★ ${etoiles}/${epreuves.length}` : '' }),
+            element('small', { textContent: compte }),
         ]);
-        if (!ouvert) bouton.setAttribute('aria-label', t('Monde verrouillé'));
+        if (!ouvert && !rappel) bouton.setAttribute('aria-label', t('Monde verrouillé'));
         else if (!suivant && epreuves.some(({ niveau }) => !reussies.includes(niveau.id)))
             suivant = bouton;
+        if (monde === 'final' || rappel) bouton.className = 'large';
         bouton.addEventListener('click', () =>
             fenetre.fermerPuis(() => choisirEpreuve(scene, monde, progression, suites))()
         );
@@ -103,10 +139,18 @@ export function choisirMonde(scene, progression, suites) {
     const grille = element('div', { className: 'legacy-grille' }, [
         ...Object.entries(MONDES).map(([monde, { nom }]) => carte(monde, nom, `lg-${monde}`)),
         carte('final', t('Le Silence'), 'lg-regard'),
+        ...(gagnes.includes('final') ? [carte('maestro', 'Maestro', 'lg-maestro-vol')] : []),
     ]);
+    const total = element('p', {
+        className: 'legacy-total',
+        textContent: t('★ {n} étoiles sur {total}', {
+            n: totalEtoiles(progression),
+            total: TOTAL,
+        }),
+    });
     fenetre = ouvrirFenetre({
         titre: 'MAESTRO LEGACY',
-        contenu: [reglage(suites), caseAide(suites), grille],
+        contenu: [reglage(suites), caseAide(suites), total, grille],
         actions: [
             ...(gagnes.includes('final')
                 ? [
@@ -126,7 +170,9 @@ export function choisirMonde(scene, progression, suites) {
                 texte: t('Revoir les films'),
                 action: () => choisirFilm(progression, suites, () => scene.choisir()),
             },
+            { texte: t('Trophées'), action: () => montrerTrophees(() => scene.choisir()) },
             { texte: t('Refaire le tutoriel'), action: suites.apprendre },
+            { texte: t('Sauvegarde'), action: () => montrerSauvegarde(() => scene.choisir()) },
         ],
         onEchap: suites.quitter,
         depart: suivant ?? grille.querySelector('button'),
@@ -135,33 +181,29 @@ export function choisirMonde(scene, progression, suites) {
 
 /** @param {any} scene @param {string} monde @param {any} progression @param {Suites} suites */
 export function choisirEpreuve(scene, monde, progression, suites) {
-    const { gagnes, passees, notes } = progression;
+    const { gagnes, passees } = progression;
     const reussies = [...gagnes, ...passees];
     const final = monde === 'final';
-    const { nom, role, lieu, vol } = MONDES[final ? 'riffbec' : monde];
+    const { nom, role, lieu, vol, dessin } = ficheDe(final ? 'riffbec' : monde);
     const retour = () => choisirMonde(scene, progression, suites);
     const actions = epreuvesDe(monde).map(({ niveau, index }) => ({
-        texte: [
-            gagnes.includes(niveau.id) ? '★' : '',
-            niveau.titre,
-            notes[niveau.id]
-                ? `· ${t('{n}/{total} notes', { n: notes[niveau.id], total: notesDe(niveau) })}`
-                : '',
-        ]
-            .filter(Boolean)
-            .join(' '),
+        texte: niveau.titre,
+        detail: reussies.includes(niveau.id) ? detailDe(progression, niveau) : [],
         action: () => suites.jouer(index),
-        bloque: !estOuvert(index, reussies),
+        bloque: niveau.monde !== 'maestro' && !estOuvert(index, reussies),
         faite: reussies.includes(niveau.id),
     }));
-    actions.push({ texte: t('Retour'), action: retour });
+    actions.push({ texte: t('Retour'), action: retour, bloque: false, faite: true, detail: [] });
     ouvrirFenetre({
         titre: final ? t('Le Silence') : nom,
         contenu: [
             element('div', { className: 'legacy-portrait' }, [
-                portrait(scene, final ? 'lg-regard' : `lg-${monde}`),
+                portrait(scene, final ? 'lg-regard' : `lg-${dessin ?? monde}`),
             ]),
-            element('p', { className: 'legacy-clin', textContent: BIOS[monde] }),
+            element('p', {
+                className: 'legacy-clin',
+                textContent: BIOS[final && gagnes.includes('final') ? 'apaise' : monde],
+            }),
             element('p', {
                 textContent: final
                     ? t('Les douze se relaient : chaque note passe la main au suivant.')

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { avancer, avancement, creerPartie } from '../src/legacy/logique.js';
-import { estOuvert, MONDES, NIVEAUX } from '../src/legacy/niveaux.js';
+import { EPREUVES, estOuvert, MONDES, NIVEAUX } from '../src/legacy/niveaux.js';
+import { gagner } from '../src/legacy/etoiles.js';
 import { SOL_Y, VOLS } from '../src/legacy/vols.js';
 
 /** Une décision tous les huit pas (0,13 s) : pas plus vite qu'un humain. */
@@ -68,15 +69,76 @@ function gagnerSansChoc(niveau, difficulte) {
     return null;
 }
 
+/** Le plus grand nombre de notes trouvé, sans choc, pour un parcours. */
+function meilleuresNotes(niveau, difficulte) {
+    const depart = creerPartie(niveau, difficulte);
+    let parties = [depart];
+    let record = 0;
+    while (parties.length) {
+        const suivantes = new Map();
+        for (const partie of parties) {
+            const choix =
+                partie.vol === 'theremine'
+                    ? [70, 150, 230, 310, 390].map((cible) => ({ cible }))
+                    : [{}, { appui: true, tenu: true }];
+            for (const commandes of choix) {
+                const essai = copier(partie);
+                essai.notes = partie.notes.map((note) => ({ ...note }));
+                essai.obstacles = partie.obstacles.map((obstacle) => ({ ...obstacle }));
+                let blesse = false;
+                for (let i = 0; i < DECISION && !blesse && !essai.fini; i++) {
+                    essai.invincible = 0;
+                    blesse = avancer(essai, {
+                        ...commandes,
+                        appui: commandes.appui && i === 0,
+                    }).includes('blessure');
+                }
+                if (blesse) continue;
+                if (essai.fini) {
+                    record = Math.max(record, essai.notesPrises);
+                    continue;
+                }
+                const { oiseau: o } = essai;
+                const cle = [
+                    Math.round(o.y / 6),
+                    Math.round(o.vy),
+                    o.sens,
+                    o.replonge,
+                    o.rang,
+                    o.glisse >> 3,
+                    o.air >> 3,
+                    Math.round((o.battement ?? 0) * 4),
+                ].join();
+                if (!((suivantes.get(cle)?.notesPrises ?? -1) >= essai.notesPrises))
+                    suivantes.set(cle, essai);
+            }
+        }
+        parties = [...suivantes.values()]
+            .sort((a, b) => b.notesPrises - a.notesPrises)
+            .slice(0, FAISCEAU);
+    }
+    return record;
+}
+
 const PREMIER_BOSS = NIVEAUX.find(({ type }) => type === 'boss');
 
 describe('règles du mode aventure', () => {
-    for (const niveau of NIVEAUX) {
+    for (const niveau of EPREUVES) {
         for (const difficulte of ['easy', 'normal', 'hard']) {
             it(`${niveau.id} se gagne sans choc en ${difficulte}`, { timeout: 60_000 }, () => {
                 expect(gagnerSansChoc(niveau, difficulte)).toBeGreaterThan(0);
             });
         }
+    }
+
+    // Ces épreuves contournent des blocs ou ont le vol le plus contraint : les plus risquées.
+    for (const id of ['grondin-2', 'accordillo-2', 'contrebasset-1', 'metrognome-2', 'maestro-1']) {
+        it(`${id} laisse gagner l'étoile des notes`, { timeout: 60_000 }, () => {
+            const niveau = EPREUVES.find((epreuve) => epreuve.id === id);
+            const partie = creerPartie(niveau, 'hard');
+            partie.notesPrises = meilleuresNotes(niveau, 'hard');
+            expect(gagner(partie) & 4).toBe(4);
+        });
     }
 
     it('donne à chaque monde sa façon de voler, deux niveaux et son boss', () => {

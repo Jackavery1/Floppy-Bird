@@ -38,6 +38,7 @@ describe('progression du mode aventure', () => {
             aide: false,
             tournee: null,
             films: [],
+            etoiles: { 'riffbec-1': 1 },
         });
     });
 
@@ -62,6 +63,7 @@ describe('progression du mode aventure', () => {
                 aide: false,
                 tournee: null,
                 films: [],
+                etoiles: {},
             });
         }
     });

@@ -171,6 +171,14 @@ const OBSTACLES = {
         contour(c, '#1a1020', '#d9a441', 0, 0, 44, 20);
         bloc(c, '#ffe59a', 4, 4, 36, 3);
     },
+    /** Ceux où Maestro a appris à voler. */
+    tuyau(c) {
+        contour(c, '#3a2a22', '#b8794a', 4, 0, 36, HAUT_OBSTACLE);
+        bloc(c, '#e0ab78', 9, 0, 6, HAUT_OBSTACLE);
+        bloc(c, '#8f5a34', 33, 0, 4, HAUT_OBSTACLE);
+        contour(c, '#3a2a22', '#c98a58', 0, 0, 44, 20);
+        bloc(c, '#e8bb8c', 4, 4, 36, 3);
+    },
     pilier(c) {
         contour(c, '#362a57', '#5b4a86', 5, 0, 34, HAUT_OBSTACLE);
         bloc(c, '#8a75bd', 10, 0, 4, HAUT_OBSTACLE);

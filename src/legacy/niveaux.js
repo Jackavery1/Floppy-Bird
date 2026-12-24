@@ -6,7 +6,7 @@ import { t } from '../i18n.js';
  * `balancement` les obstacles montent et descendent, `pulsation` les ouvertures se resserrent,
  * `blocs` l'obstacle est au centre et on passe autour, `elan` le défilement accélère et ralentit,
  * `piege` des projectiles traversent l'écran.
- * @typedef {{ id: string, type: 'parcours' | 'boss', titre: string, monde: string, musique: 'jeu' | 'hardcore' | 'defi', decor?: string, boss?: string, relais?: boolean, vitesse?: number, ecart?: number, espacement?: number, balancement?: number, rythme?: number, pulsation?: number, blocs?: boolean, elan?: number, piege?: { type: string, tous: number, vitesse: number, dessin: string }, notesTous?: number, notesPar?: number, passages?: number[] }} Niveau
+ * @typedef {{ id: string, type: 'parcours' | 'boss', titre: string, monde: string, musique: 'jeu' | 'hardcore' | 'defi', decor?: string, obstacle?: string, boss?: string, relais?: boolean, vitesse?: number, ecart?: number, espacement?: number, balancement?: number, rythme?: number, pulsation?: number, blocs?: boolean, elan?: number, piege?: { type: string, tous: number, vitesse: number, dessin: string }, notesTous?: number, notesPar?: number, passages?: number[] }} Niveau
  */
 
 export const MONDES = Object.freeze({
@@ -43,6 +43,18 @@ export const MONDES = Object.freeze({
     },
     metrognome: { nom: 'Métrognome', role: t('tempo'), lieu: t('L’horloge'), vol: 'metronome' },
 });
+
+/** Le maître, une fois l'histoire finie. Il ne fait partie ni du relais ni de la tournée. */
+const MAESTRO = {
+    nom: 'Maestro',
+    role: t('chef d’orchestre'),
+    lieu: t('Sur les tuyaux de sa jeunesse'),
+    vol: 'battement',
+    dessin: 'maestro-vol',
+};
+
+/** @param {string} monde @returns {{ nom: string, role: string, lieu: string, vol: string, dessin?: string }} */
+export const ficheDe = (monde) => (monde === 'maestro' ? MAESTRO : MONDES[monde]);
 
 /** Un couloir continu, qui serpente. */
 const tunnel = (nombre, amplitude, periode) =>
@@ -281,6 +293,23 @@ export const NIVEAUX = Object.freeze([
         musique: 'hardcore',
     },
 ]);
+
+/** Hors de l'histoire : le numéro de Maestro, entre des tuyaux, comme à ses débuts. */
+export const RAPPEL = parcours('maestro-1', t('Le rappel'), 'hardcore', {
+    decor: 'couchant',
+    obstacle: 'tuyau',
+    vitesse: 2.7,
+    ecart: 126,
+    espacement: 186,
+    balancement: 16,
+    passages: [
+        240, 200, 260, 310, 250, 180, 150, 220, 300, 340, 270, 200, 250, 320, 260, 190, 140, 210,
+        290, 230, 170, 240, 310, 350, 280, 210, 160, 240,
+    ],
+});
+
+/** Tout ce qui se joue, dans l'ordre : l'histoire, puis le rappel. */
+export const EPREUVES = Object.freeze([...NIVEAUX, RAPPEL]);
 
 /**
  * Chaque épreuve ouvre la suivante, d'un monde à l'autre : la baguette passe de main en main.

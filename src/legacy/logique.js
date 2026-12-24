@@ -13,7 +13,7 @@ import {
     touchePoint,
 } from './attaques.js';
 import { ACCELERATION, BOSS } from './boss.js';
-import { MONDES } from './niveaux.js';
+import { ficheDe, MONDES } from './niveaux.js';
 import { DEMI_H, deplacer, SOL_Y, VOLS } from './vols.js';
 
 export const OISEAU_X = 72;
@@ -22,6 +22,8 @@ const INVINCIBLE = 90;
 /** Attraper dix notes rend un cœur perdu. */
 export const NOTES_PAR_COEUR = 10;
 const DEPART_OBSTACLES = 430;
+/** Écart entre un bloc et les notes qui le contournent. */
+const NOTE_PRES_BLOC = 40;
 /** Pas de piège avant ce temps : on découvre d'abord le vol. */
 const DEPART_PIEGES = 200;
 
@@ -41,10 +43,11 @@ export function creerPartie(niveau, difficulte = 'normal') {
     const reglage = REGLAGES[difficulte] ?? REGLAGES.normal;
     const etat = {
         niveau,
+        difficulte,
         reglage,
         /** Personnage en vol. Il change en cours de combat contre le Silence. */
         monde: niveau.monde,
-        vol: MONDES[niveau.monde].vol,
+        vol: ficheDe(niveau.monde).vol,
         temps: 0,
         distance: 0,
         /** @type {null | 'gagne' | 'perdu'} */
@@ -52,6 +55,8 @@ export function creerPartie(niveau, difficulte = 'normal') {
         oiseau: { x: OISEAU_X, y: 230, vy: 0, dernierAppui: -99 },
         coeurs: reglage.coeurs + (niveau.relais ? 2 : 0),
         coeursMax: reglage.coeurs + (niveau.relais ? 2 : 0),
+        /** Un seul suffit à perdre l'étoile « sans un choc ». */
+        chocs: 0,
         invincible: 60,
         notesPrises: 0,
         obstacles: [],
@@ -91,10 +96,17 @@ function poserParcours(etat) {
         taille,
         phase: i * 1.7,
     }));
+    // Les notes suivent le chemin libre : les ouvertures, ou le côté le plus large d'un bloc.
+    const chemin = passages.map((y) => {
+        if (!blocs) return y;
+        const dessus = y - ecart / 2;
+        const dessous = y + ecart / 2;
+        return dessus > SOL_Y - dessous ? dessus - NOTE_PRES_BLOC : dessous + NOTE_PRES_BLOC;
+    });
     for (let i = 0; i < passages.length - 1; i += notesTous) {
         for (let n = 1; n <= notesPar; n++) {
             const part = n / (notesPar + 1);
-            const y = passages[i] + (passages[i + 1] - passages[i]) * part;
+            const y = chemin[i] + (chemin[i + 1] - chemin[i]) * part;
             etat.notes.push({
                 x: DEPART_OBSTACLES + LARGEUR_OBSTACLE / 2 + (i + part) * espacement,
                 y,
@@ -151,6 +163,7 @@ export function avancer(etat, commandes = {}) {
 function blesser(etat, evenements) {
     if (etat.invincible > 0 || etat.fini) return;
     etat.coeurs--;
+    etat.chocs++;
     etat.invincible = INVINCIBLE;
     evenements.push('blessure');
     if (etat.coeurs <= 0) {

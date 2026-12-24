@@ -20,11 +20,13 @@ export function filmsAvant({ id, type, monde }, { films }) {
 /** Films déjà vus, dans l'ordre de l'histoire. `[film, monde, moment]` */
 export function filmsVus(niveaux, { films, gagnes }) {
     return niveaux.flatMap(({ id, type, monde, relais }) => {
-        if (type !== 'boss')
-            return id === `${monde}-1` &&
-                (films.includes(`arrivee-${monde}`) || gagnes.includes(id))
-                ? [[`arrivee-${monde}`, monde, 'arrivee']]
-                : [];
+        if (type !== 'boss') {
+            const vu = films.includes(`arrivee-${monde}`) || gagnes.includes(id);
+            return [
+                ...(id === `${monde}-1` && vu ? [[`arrivee-${monde}`, monde, 'arrivee']] : []),
+                ...(monde === 'maestro' && gagnes.includes(id) ? [[id, monde, 'victoire']] : []),
+            ];
+        }
         const qui = relais ? 'final' : monde;
         return [
             ...(films.includes(`defi-${id}`) || gagnes.includes(id)

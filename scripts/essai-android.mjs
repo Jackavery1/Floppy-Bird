@@ -34,6 +34,8 @@ const retour = async () => {
 };
 
 adb('install', '-r', process.argv[2]);
+// Sinon Android couvre le jeu d'une explication du plein écran.
+adb('shell', 'settings', 'put', 'secure', 'immersive_mode_confirmations', 'confirmed');
 adb('logcat', '-c');
 const brancher = async () => {
     const [branche] = await _android.devices();

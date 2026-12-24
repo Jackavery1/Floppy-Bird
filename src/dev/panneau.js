@@ -5,7 +5,7 @@ import { cheats, markDevUsed } from '../devMode.js';
 import { GAME_STATE } from '../gameState.js';
 import { element } from '../legacy/commandes.js';
 import { OUVERTURE } from '../legacy/filmOuverture.js';
-import { MONDES, NIVEAUX } from '../legacy/niveaux.js';
+import { EPREUVES, ficheDe, MONDES, NIVEAUX } from '../legacy/niveaux.js';
 import { startGame } from '../sceneFlow.js';
 import { applyPausedState } from '../sceneFlowOverlays.js';
 import {
@@ -63,7 +63,7 @@ const groupe = (titre, ...enfants) =>
     ]);
 
 const nomEpreuve = ({ monde, titre, relais }) =>
-    relais ? `Final · ${titre}` : `${MONDES[monde].nom} · ${titre}`;
+    relais ? `Final · ${titre}` : `${ficheDe(monde).nom} · ${titre}`;
 
 /** @param {any} game */
 export function ouvrirPanneau(game) {
@@ -88,7 +88,7 @@ export function ouvrirPanneau(game) {
 
     const epreuves = liste(
         'Épreuve',
-        NIVEAUX.map((niveau, i) => [nomEpreuve(niveau), i])
+        EPREUVES.map((niveau, i) => [nomEpreuve(niveau), i])
     );
     const scenes = liste('Scène du film d’ouverture', [
         ...OUVERTURE.map(({ legende }, i) => [`${i + 1}. ${legende.slice(0, 44)}…`, i]),
@@ -106,6 +106,8 @@ export function ouvrirPanneau(game) {
                 [relais ? 'La fin de l’histoire' : `Après ${titre}`, id],
             ];
         }),
+        ['Le rappel', 'arrivee-maestro'],
+        ['Le salut de Maestro', 'maestro-1'],
     ]);
     const difficulte = liste('Difficulté', [
         ['Facile', 'easy'],

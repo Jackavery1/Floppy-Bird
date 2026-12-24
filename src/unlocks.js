@@ -3,6 +3,7 @@
  * Un joueur qui avait déjà des parties avant l'aventure garde tout.
  */
 import { getRival } from './friendChallenge.js';
+import { MONDES, NIVEAUX } from './legacy/niveaux.js';
 import { lireProgression } from './legacy/progression.js';
 import { noteStorageWriteFailure } from './storageFail.js';
 import { STORAGE_KEYS } from './storageKeys.js';
@@ -35,4 +36,12 @@ export function isModeOpen(mode) {
 
 export function isStoryStarted() {
     return lireProgression().vue;
+}
+
+/** Lieu de la prochaine épreuve de l'histoire, ou rien avant le début et après la fin. */
+export function storyStep() {
+    const { vue, gagnes, passees } = lireProgression();
+    const next = NIVEAUX.find(({ id }) => ![...gagnes, ...passees].includes(id));
+    if (!vue || !next) return '';
+    return next.relais ? next.titre : MONDES[next.monde].lieu;
 }

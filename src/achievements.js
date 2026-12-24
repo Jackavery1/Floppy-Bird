@@ -82,4 +82,18 @@ export const ACHIEVEMENTS = Object.freeze([
         check: ({ adventure }) => (adventure?.tournee ?? 0) >= 13,
         timing: 'adventure',
     },
+    {
+        id: 'legacy_encore',
+        title: t('Le rappel'),
+        desc: t('Voler avec Maestro entre les tuyaux'),
+        check: ({ adventure }) => Boolean(adventure?.gagnes.includes('maestro-1')),
+        timing: 'adventure',
+    },
+    {
+        id: 'legacy_stars',
+        title: t('Cent étoiles'),
+        desc: t('Réunir 100 étoiles dans l’aventure'),
+        check: ({ adventure }) => (adventure?.etoiles ?? 0) >= 100,
+        timing: 'adventure',
+    },
 ]);

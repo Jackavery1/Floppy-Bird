@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CINEMATIQUES } from '../src/legacy/cinematiques.js';
 import { filmsAvant, filmsVus } from '../src/legacy/entrees.js';
-import { MONDES, NIVEAUX } from '../src/legacy/niveaux.js';
+import { EPREUVES, MONDES, NIVEAUX } from '../src/legacy/niveaux.js';
 import { SOUND } from '../src/config.js';
 
 const niveau = (cherche) => NIVEAUX.find(({ id }) => id === cherche);
@@ -29,11 +29,13 @@ describe('films avant une épreuve', () => {
         ]);
         const tout = NIVEAUX.map(({ id }) => id);
         expect(vus([], tout)).toHaveLength(12 * 3 + 2);
+        const films = filmsVus(EPREUVES, { films: [], gagnes: [...tout, 'maestro-1'] });
+        expect(films.slice(-2).map(([film]) => film)).toEqual(['arrivee-maestro', 'maestro-1']);
     });
 });
 
 it('chaque film a ses plans, et des sons qui existent', () => {
-    const attendus = NIVEAUX.flatMap((n) => filmsAvant(n, { films: [] }));
+    const attendus = EPREUVES.flatMap((n) => filmsAvant(n, { films: [] }));
     for (const film of attendus) expect(CINEMATIQUES[film], film).toBeDefined();
     for (const [film, plans] of Object.entries(CINEMATIQUES)) {
         for (const { duree, legende, creer, sons = [] } of plans) {

@@ -12,7 +12,7 @@ import { prefersReducedMotion } from '../../motion.js';
 import { birdAnimKey, birdTextureKey } from '../../skins/index.js';
 import { ensureBirdTexture } from '../../textures/index.js';
 import { applySelectedSkin } from '../../skins/skinSelection.js';
-import { isModeOpen, isStoryStarted } from '../../unlocks.js';
+import { isModeOpen, isStoryStarted, storyStep } from '../../unlocks.js';
 import { addCenteredText, DEPTH, FONT_SIZE_BODY } from '../shared/uiLayout.js';
 import { buildMenuToggleButton } from './uiMenuPanel.js';
 
@@ -39,7 +39,7 @@ const COLORS = {
 
 function buildPageButton(ui, elements, { cy, width = HOME_BTN_WIDTH, colors, ...cfg }) {
     const [color, stroke, hoverColor, labelStroke] = colors.map((name) => DESIGN_TOKENS[name]);
-    const { bg, label, hit } = buildMenuToggleButton(ui.scene, elements, {
+    const { bg, label, subtitle, hit } = buildMenuToggleButton(ui.scene, elements, {
         cx: GAME_CONFIG.centerX,
         cy,
         width,
@@ -52,7 +52,7 @@ function buildPageButton(ui, elements, { cy, width = HOME_BTN_WIDTH, colors, ...
         activateOn: 'pointerup',
         ...cfg,
     });
-    return [bg, label, hit];
+    return [bg, label, ...(subtitle ? [subtitle] : []), hit];
 }
 
 function buildHomeHint(ui, elements, layout) {
@@ -90,10 +90,12 @@ function buildHero(scene, elements) {
 /** Boutons propres à chaque page. @returns {{ home: any[], endless: any[] }} */
 export function buildMenuPages(ui, elements, layout) {
     const { scene } = ui;
+    const step = storyStep();
     const home = buildPageButton(ui, elements, {
         cy: layout.adventureBtn,
         colors: COLORS.adventure,
         labelText: isStoryStarted() ? t('AVENTURE') : t('COMMENCER'),
+        subtitle: step && t('Suite : {lieu}', { lieu: step }),
         focusKey: 'menuAdventure',
         onToggle: () => scene.launchAdventure(),
     });

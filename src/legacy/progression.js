@@ -3,7 +3,7 @@ import { noteStorageWriteFailure } from '../storageFail.js';
 import { STORAGE_KEYS } from '../storageKeys.js';
 import { estMeilleure } from './tournee.js';
 
-/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number>, aide: boolean, tournee: null | { boss: number, pas: number }, films: string[] }} */
+/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number>, aide: boolean, tournee: null | { boss: number, pas: number }, films: string[], etoiles: Record<string, number> }} */
 export function lireProgression() {
     try {
         const lu = JSON.parse(localStorage.getItem(STORAGE_KEYS.legacy) ?? '{}') ?? {};
@@ -17,6 +17,7 @@ export function lireProgression() {
             aide: lu.aide === true,
             tournee: Number.isInteger(lu.tournee?.boss) ? lu.tournee : null,
             films: Array.isArray(lu.films) ? lu.films : [],
+            etoiles: lu.etoiles && typeof lu.etoiles === 'object' ? lu.etoiles : {},
         };
     } catch {
         return {
@@ -28,6 +29,7 @@ export function lireProgression() {
             aide: false,
             tournee: null,
             films: [],
+            etoiles: {},
         };
     }
 }
@@ -79,13 +81,15 @@ export function marquerTuto() {
     enregistrer({ ...lireProgression(), tuto: true });
 }
 
-/** @param {string} id @param {number} notes notes attrapées pendant l'épreuve */
-export function marquerGagne(id, notes) {
+/** @param {string} id @param {number} notes notes attrapées @param {number} [etoiles] masque, voir `etoiles.js` */
+export function marquerGagne(id, notes, etoiles = 1) {
     const progression = lireProgression();
     enregistrer({
         ...progression,
         gagnes: [...new Set([...progression.gagnes, id])],
         notes: { ...progression.notes, [id]: Math.max(notes, progression.notes[id] ?? 0) },
+        // Une étoile gagnée le reste, même si la partie suivante est moins belle.
+        etoiles: { ...progression.etoiles, [id]: (progression.etoiles[id] ?? 0) | etoiles },
     });
 }
 

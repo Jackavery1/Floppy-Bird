@@ -1,7 +1,8 @@
 /** Boutons et fenêtres du mode aventure, en HTML par-dessus le canvas. */
 import { isolerFenetre } from '../fenetreIsolee.js';
+import { cycleSoundLevel, formatSoundLabel, isMusicEnabled, toggleMusic } from '../audio.js';
 import { GAME_STATE } from '../gameState.js';
-import { t } from '../i18n.js';
+import { insecables, t } from '../i18n.js';
 import { syncShellViewport } from '../shellViewport.js';
 
 const ECHAP_IGNORE_MS = 150;
@@ -9,6 +10,7 @@ const ECHAP_IGNORE_MS = 150;
 /** @param {string} balise @param {Record<string, any>} [proprietes] @param {(Node | string)[]} [enfants] */
 export function element(balise, proprietes = {}, enfants = []) {
     const noeud = Object.assign(document.createElement(balise), proprietes);
+    if (proprietes.textContent) noeud.textContent = insecables(proprietes.textContent);
     noeud.append(...enfants);
     return noeud;
 }
@@ -20,6 +22,24 @@ function bouton(texte, action, className = '') {
         action();
     });
     return noeud;
+}
+
+/** Le son se règle sans quitter l'épreuve. */
+export function reglagesDuSon() {
+    const regler = (texte, action) => {
+        const noeud = bouton(texte(), () => {
+            action();
+            noeud.textContent = texte();
+        });
+        return noeud;
+    };
+    return element('div', { className: 'legacy-son' }, [
+        regler(() => t('SON · {level}', { level: formatSoundLabel() }), cycleSoundLevel),
+        regler(
+            () => t('MUSIQUE · {state}', { state: isMusicEnabled() ? 'ON' : 'OFF' }),
+            toggleMusic
+        ),
+    ]);
 }
 
 /** Bouton posé dans le coin du jeu : pause pendant une épreuve, passer pendant un film. */
@@ -44,11 +64,11 @@ export function creerCommandes({ onPause, onPasser }) {
 }
 
 /**
- * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, action: () => void, bloque?: boolean, faite?: boolean }[], onEchap: () => void, depart?: HTMLElement | null }} options
+ * @param {{ titre: string, contenu?: (Node | string)[], actions: { texte: string, detail?: Node[], action: () => void, bloque?: boolean, faite?: boolean }[], onEchap: () => void, depart?: HTMLElement | null, lire?: boolean }} options
  * La première action encore à faire est mise en avant et reçoit le focus : Espace ou Entrée la
- * lance. `depart` désigne un autre élément.
+ * lance. `depart` désigne un autre élément ; `lire` laisse la fenêtre en haut de son contenu.
  */
-export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart }) {
+export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart, lire = false }) {
     document.getElementById('legacy-fenetre')?.remove();
     const fenetre = /** @type {HTMLDialogElement} */ (
         element('dialog', { id: 'legacy-fenetre', className: 'legacy-fenetre' })
@@ -60,9 +80,11 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart })
         syncShellViewport(GAME_STATE.PLAYING);
         action();
     };
-    const boutons = actions.map(({ texte, action, bloque = false }) =>
-        Object.assign(bouton(texte, fermerPuis(action)), { disabled: bloque })
-    );
+    const boutons = actions.map(({ texte, detail = [], action, bloque = false }) => {
+        const noeud = Object.assign(bouton(texte, fermerPuis(action)), { disabled: bloque });
+        noeud.append(...detail);
+        return noeud;
+    });
     fenetre.append(
         element('h2', { id: 'legacy-titre', textContent: titre }),
         ...contenu,
@@ -84,6 +106,7 @@ export function ouvrirFenetre({ titre, contenu = [], actions, onEchap, depart })
     conseille?.classList.add('principal');
     // La fenêtre s'ouvre sur son titre, sauf si l'élément conseillé est plus bas que l'écran.
     conseille?.focus({ preventScroll: true });
-    conseille?.scrollIntoView({ block: 'nearest' });
+    if (lire) fenetre.scrollTop = 0;
+    else conseille?.scrollIntoView({ block: 'nearest' });
     return { fermer: () => fermerPuis(() => {})(), fermerPuis };
 }

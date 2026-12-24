@@ -53,7 +53,7 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
     const layout = computeMenuLayout();
     ui._menuLayout = layout;
 
-    elements.push(ui.createOverlay(0.22, DEPTH.OVERLAY_DIM));
+    elements.push(ui.createOverlay(getMenuPage() === 'home' ? 0.06 : 0.22, DEPTH.OVERLAY_DIM));
 
     const title = buildMenuHeader(ui, elements, layout);
     const pages = buildMenuPages(ui, elements, layout);

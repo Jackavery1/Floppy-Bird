@@ -1,11 +1,17 @@
 import { GAME_CONFIG } from '../../config.js';
-import { DESIGN_TOKENS, hexVersPhaser, panelChromeTextStyle } from '../../designTokens.js';
+import {
+    DESIGN_TOKENS,
+    hexVersPhaser,
+    menuTextStyle,
+    panelChromeTextStyle,
+} from '../../designTokens.js';
 import { bindUnifiedInteractiveFocus } from '../a11y/uiDomAccessibilityControls.js';
 import { drawPanelPillButton } from '../shared/uiPhaserComponents.js';
 import {
     addCenteredText,
     applyFittedLabel,
     DEPTH,
+    FONT_SIZE_HINT,
     MIN_TOUCH,
     stopUiEvent,
 } from '../shared/uiLayout.js';
@@ -96,9 +102,21 @@ export function buildPanelPillButton(scene, elements, cfg) {
             fontStyle: 'bold',
             stroke: cfg.labelStroke,
         });
-    const label = addCenteredText(scene, cfg.cx, cfg.cy, cfg.labelText, labelStyle, cfg.depth + 1);
+    const labelY = cfg.subtitle ? cfg.cy - 7 : cfg.cy;
+    const label = addCenteredText(scene, cfg.cx, labelY, cfg.labelText, labelStyle, cfg.depth + 1);
     applyFittedLabel(scene, label, cfg.labelText, labelStyle, cfg.width - 12);
     elements.push(bg, label);
+    const subtitle = cfg.subtitle
+        ? addCenteredText(
+              scene,
+              cfg.cx,
+              cfg.cy + 12,
+              cfg.subtitle,
+              menuTextStyle({ fontSize: FONT_SIZE_HINT, fill: DESIGN_TOKENS.texteClair }),
+              cfg.depth + 1
+          )
+        : null;
+    if (subtitle) elements.push(subtitle);
 
     const hit = scene.add.rectangle(cfg.cx, cfg.cy, touchW, h, 0x000000, 0);
     hit.setDepth(cfg.depth + 2);
@@ -119,5 +137,5 @@ export function buildPanelPillButton(scene, elements, cfg) {
     if (activateOn !== 'pointerdown') hit.on(activateOn, () => cfg.onToggle());
     elements.push(hit);
 
-    return { bg, label, hit, paint };
+    return { bg, label, subtitle, hit, paint };
 }

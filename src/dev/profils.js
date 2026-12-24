@@ -28,6 +28,15 @@ export const PROFILS = Object.freeze({
     'Après Marteau-Pilon (défi ouvert)': histoire('boulonbat-boss'),
     'Juste avant le Silence': histoire('metrognome-boss'),
     'Tout gagné': histoire(NIVEAUX.at(-1).id),
+    'Tout gagné, trois étoiles partout': {
+        ...histoire(NIVEAUX.at(-1).id),
+        [STORAGE_KEYS.legacy]: JSON.stringify({
+            vue: true,
+            tuto: true,
+            gagnes: NIVEAUX.map(({ id }) => id),
+            etoiles: Object.fromEntries(NIVEAUX.map(({ id }) => [id, 7])),
+        }),
+    },
     'Tout gagné, Floppy trouvé': { ...histoire(NIVEAUX.at(-1).id), ...floppy },
 });
 

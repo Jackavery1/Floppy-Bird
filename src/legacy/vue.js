@@ -4,7 +4,7 @@ import { sceneCameraShake } from '../motion.js';
 import { creerDecor } from './decors.js';
 import { BOSS } from './boss.js';
 import { avancement, LARGEUR_OBSTACLE, vitesseDe } from './logique.js';
-import { MONDES, NIVEAUX } from './niveaux.js';
+import { ficheDe, NIVEAUX } from './niveaux.js';
 import { SOL_Y, ventA, VOLS } from './vols.js';
 import { creerVueAttaques } from './vueAttaques.js';
 
@@ -96,7 +96,7 @@ export function creerVue(scene, etat) {
     );
 
     const obstacles = etat.obstacles.map((obstacle) => {
-        const cle = `obstacle-${monde}`;
+        const cle = `obstacle-${niveau.obstacle ?? monde}`;
         const haut = image(cle, 0, 0, COUCHE.obstacle).setOrigin(0, 1).setFlipY(true);
         const bas = image(cle, 0, 0, COUCHE.obstacle).setOrigin(0, 0);
         return { obstacle, haut, bas };
@@ -109,7 +109,8 @@ export function creerVue(scene, etat) {
         image: (cle) => image(cle, 0, 0, COUCHE.tir),
     });
 
-    const oiseau = image(etat.monde, 0, 0, COUCHE.oiseau);
+    const dessinDe = (nom) => ficheDe(nom).dessin ?? nom;
+    const oiseau = image(dessinDe(etat.monde), 0, 0, COUCHE.oiseau);
     oiseau.setScale(TAILLE);
     const eclats = Array.from({ length: 14 }, () => image('pixel', 0, 0, COUCHE.oiseau + 1));
     let eclat = null;
@@ -153,7 +154,7 @@ export function creerVue(scene, etat) {
             // Les autres s'étirent quand on appuie ; la cornemuse, elle, gonfle.
             const ressort = depuis < 14 ? Math.sin((depuis / 14) * Math.PI) * 0.22 : 0;
             const gonfle = (etat.oiseau.air ?? 0) * 0.011;
-            oiseau.setTexture(`lg-${etat.monde}`);
+            oiseau.setTexture(`lg-${dessinDe(etat.monde)}`);
             oiseau.setScale(TAILLE - ressort * 0.6 + gonfle, TAILLE + ressort + gonfle);
         }
         oiseau.setFlipY(etat.vol === 'inverse' && etat.oiseau.sens < 0);
@@ -254,7 +255,7 @@ export function creerVue(scene, etat) {
                 eclater(x, y, 0xff3d5e);
                 sceneCameraShake(scene.cameras.main, 160, 0.012);
             } else if (nom === 'relais') {
-                titre.setText(MONDES[etat.monde].nom);
+                titre.setText(ficheDe(etat.monde).nom);
                 consigne.setText(VOLS[etat.vol].consigne);
                 messageJusqua = etat.temps + RELAIS_PAS;
             } else if (nom === 'soin') eclater(x, y, 0xff7d97);

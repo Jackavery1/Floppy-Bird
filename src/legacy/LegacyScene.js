@@ -13,13 +13,13 @@ import { eclaircir, pisteDe, sonNormal } from './ambianceSonore.js';
 import { bilanTournee, montrerBilan } from './bilans.js';
 import { CINEMATIQUES, jouerCinematique } from './cinematiques.js';
 import { choisirEpreuve, choisirMonde, creerSuites } from './choix.js';
-import { creerCommandes, element, ouvrirFenetre } from './commandes.js';
+import { creerCommandes, element, ouvrirFenetre, reglagesDuSon } from './commandes.js';
 import { creerDecompte } from './decompte.js';
 import { creerDecor } from './decors.js';
 import { ecouter } from './ecoute.js';
 import { filmsAvant } from './entrees.js';
 import { avancement, avancer, creerPartie } from './logique.js';
-import { NIVEAUX } from './niveaux.js';
+import { EPREUVES, NIVEAUX } from './niveaux.js';
 import { lireProgression, marquerFilm, marquerIntroVue, marquerTuto } from './progression.js';
 import { commencer, DATES, preparer } from './tournee.js';
 import { SONS } from './sons.js';
@@ -168,7 +168,7 @@ export class LegacyScene extends Phaser.Scene {
 
     /** Les films d'une épreuve, puis l'épreuve. Rejouer passe directement par `jouer`. */
     entrer(index) {
-        this.enchainer(filmsAvant(NIVEAUX[index], lireProgression()), () => this.jouer(index));
+        this.enchainer(filmsAvant(EPREUVES[index], lireProgression()), () => this.jouer(index));
     }
 
     enchainer([film, ...suivants], suite) {
@@ -185,7 +185,7 @@ export class LegacyScene extends Phaser.Scene {
     jouer(index) {
         this.tournee = null;
         this.index = index;
-        const niveau = NIVEAUX[index];
+        const niveau = EPREUVES[index];
         this.demarrer(creerPartie(niveau, this.difficulte));
         announceAccessibility(`${niveau.titre}. ${VOLS[this.partie.vol].consigne}`);
     }
@@ -221,7 +221,7 @@ export class LegacyScene extends Phaser.Scene {
         const consigne = lecon ? ETAPES[Math.min(lecon.etape, 2)] : VOLS[vol].consigne;
         ouvrirFenetre({
             titre: t('Pause'),
-            contenu: [element('p', { textContent: consigne })],
+            contenu: [element('p', { textContent: consigne }), reglagesDuSon()],
             actions: [
                 { texte: t('Reprendre'), action: () => this.reprendre() },
                 { texte: t('Recommencer'), action: () => this.recommencer() },

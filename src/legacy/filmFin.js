@@ -21,7 +21,7 @@ const PIED = SOL_Y - 22;
 const COULEURS_FETE = [0xff4d6d, 0xffd45a, 0x5ff2ff, 0xc9f26b];
 
 /** Floppy, qui bat des ailes. */
-function creerFloppy(o, scene) {
+export function creerFloppy(o, scene) {
     createBirdSpriteSheet(scene, 'classic');
     const oiseau = o.objet(scene.add.sprite(0, 0, 'bird-sheet-classic', 1));
     return (x, y, echelle, ms, angle = 0) => {
