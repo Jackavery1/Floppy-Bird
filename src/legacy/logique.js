@@ -46,6 +46,8 @@ const REGLAGES = {
 const AVEC_ALERTE = new Set(['rayon', 'etau', 'charge', 'presse', 'projecteur']);
 /** Poussée du vent d'un boss, en pixels par pas. */
 const SOUFFLE_FORCE = 1.1;
+/** Le dernier combat est deux fois plus long : autant de cœurs en plus. */
+const COEURS_RELAIS = 3;
 const COEURS_LIBRES = 3;
 const RELAIS = Object.keys(MONDES);
 
@@ -64,8 +66,8 @@ export function creerPartie(niveau, difficulte = 'normal') {
         /** @type {null | 'gagne' | 'perdu'} */
         fini: null,
         oiseau: { x: OISEAU_X, y: 230, vy: 0, dernierAppui: -99 },
-        coeurs: reglage.coeurs + (niveau.relais ? 2 : 0),
-        coeursMax: reglage.coeurs + (niveau.relais ? 2 : 0),
+        coeurs: reglage.coeurs + (niveau.relais ? COEURS_RELAIS : 0),
+        coeursMax: reglage.coeurs + (niveau.relais ? COEURS_RELAIS : 0),
         /** Un seul suffit à perdre l'étoile « sans un choc ». */
         chocs: 0,
         invincible: 60,

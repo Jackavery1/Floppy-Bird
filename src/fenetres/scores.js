@@ -196,7 +196,7 @@ export function ouvrirFenetreScores({
                                 : t('Pas encore joué aujourd’hui'),
                         }),
                         element('li', {
-                            textContent: t('{n} défis réussis, {jours} jours de suite', {
+                            textContent: t('Défis réussis : {n} · Jours de suite : {jours}', {
                                 n: totalCompletions,
                                 jours: consecutiveDays,
                             }),

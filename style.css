@@ -163,10 +163,24 @@ html[data-theme='night'][data-sky='aurora'] {
     --foule: #090b18;
 }
 
+/* La place du jeu avant que le script ne la calcule au pixel : rien ne saute à l'arrivée. */
 #game-container {
+    --largeur-jeu: min(100vw, 100vh * 9 / 16);
+    --hauteur-jeu: calc(var(--largeur-jeu) * 16 / 9);
+
     position: fixed;
     z-index: 1;
+    top: calc((100vh - var(--hauteur-jeu)) / 2);
+    left: calc((100vw - var(--largeur-jeu)) / 2);
+    width: var(--largeur-jeu);
+    height: var(--hauteur-jeu);
     touch-action: none;
+}
+
+#game-container canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
 }
 
 /* Écran large : le décor se fond dans les marges au lieu de s'arrêter net. */

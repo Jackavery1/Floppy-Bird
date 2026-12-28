@@ -137,7 +137,7 @@ export const NIVEAUX = Object.freeze([
     }),
     parcours('escarbille-2', t('La cheminée'), 'defi', {
         vitesse: 2.5,
-        ecart: 176,
+        ecart: 197,
         espacement: 44,
         notesTous: 3,
         notesPar: 1,
@@ -188,7 +188,7 @@ export const NIVEAUX = Object.freeze([
     }),
     parcours('orguepe-2', t('Les grandes orgues'), 'defi', {
         vitesse: 2.8,
-        ecart: 134,
+        ecart: 110,
         espacement: 44,
         notesTous: 3,
         notesPar: 1,

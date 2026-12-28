@@ -20,8 +20,10 @@ export function shouldInstallTestSeam() {
 }
 
 function loadTestSeam(game) {
-    if (typeof window === 'undefined' || !shouldInstallTestSeam()) return;
-    import('./testSeam.js').then(({ installTestSeam }) => installTestSeam(game));
+    if (typeof window === 'undefined') return;
+    // Condition écrite ici, et pas par un appel : la construction retire alors le module du jeu publié.
+    if (import.meta.env.DEV || import.meta.env.VITE_ENABLE_TEST_SEAM === 'true')
+        import('./testSeam.js').then(({ installTestSeam }) => installTestSeam(game));
 }
 
 function loadDevButton(game) {

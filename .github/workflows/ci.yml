@@ -15,10 +15,10 @@ jobs:
     check:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
               with:
-                  node-version: '20'
+                  node-version: '22'
                   cache: npm
             - run: npm ci
             - run: npm run icons
@@ -33,7 +33,7 @@ jobs:
             - run: npm run test:coverage
             - run: npm run build
             - run: npm run measure
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               if: always()
               with:
                   name: coverage-report
@@ -53,10 +53,10 @@ jobs:
                     - chromium-tablet-portrait
                     - chromium-tablet-landscape
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
               with:
-                  node-version: '20'
+                  node-version: '22'
                   cache: npm
             - run: npm ci
             - run: npm run icons
@@ -70,7 +70,7 @@ jobs:
               env:
                   BASE_PATH: /Floppy-Bird/
                   PLAYWRIGHT_SKIP_BUILD: '1'
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               if: failure()
               with:
                   name: playwright-smoke-${{ matrix.project }}
@@ -96,10 +96,10 @@ jobs:
                     - chromium-tablet-portrait
                     - chromium-tablet-landscape
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
               with:
-                  node-version: '20'
+                  node-version: '22'
                   cache: npm
             - run: npm ci
             - run: npm run icons
@@ -113,7 +113,7 @@ jobs:
               env:
                   BASE_PATH: /Floppy-Bird/
                   PLAYWRIGHT_SKIP_BUILD: '1'
-            - uses: actions/upload-artifact@v4
+            - uses: actions/upload-artifact@v6
               if: failure()
               with:
                   name: playwright-e2e-${{ matrix.project }}
@@ -126,10 +126,10 @@ jobs:
         needs: check
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
               with:
-                  node-version: '20'
+                  node-version: '22'
                   cache: npm
             - run: npm ci
             - run: npm run icons
@@ -149,10 +149,10 @@ jobs:
             group: pages
             cancel-in-progress: false
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
               with:
-                  node-version: '20'
+                  node-version: '22'
                   cache: npm
             - run: npm ci
             - run: npm run icons

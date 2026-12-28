@@ -125,7 +125,7 @@ export const SUITE = Object.freeze({
             piege: { type: 'bombes', tous: 150, vitesse: 3, dessin: 'fusion' },
             sections: [
                 {
-                    ecart: 146,
+                    ecart: 164,
                     espacement: 214,
                     passages: [
                         279, 163, 122, 240, 264, 162, 232, 270, 172, 178, 332, 348, 145, 250,
@@ -138,7 +138,7 @@ export const SUITE = Object.freeze({
             courants: { tous: 340, large: 170, force: 1.2 },
             sections: [
                 {
-                    ecart: 138,
+                    ecart: 155,
                     espacement: 180,
                     passages: [
                         264, 139, 128, 306, 238, 155, 243, 255, 127, 173, 356, 347, 106, 229, 209,
@@ -154,14 +154,14 @@ export const SUITE = Object.freeze({
                     espacement: 44,
                     notesTous: 3,
                     notesPar: 1,
-                    ecart: 160,
+                    ecart: 179,
                     passages: [
                         274, 278, 276, 277, 281, 256, 204, 164, 162, 169, 143, 112, 115, 119, 115,
                         113, 132, 175, 221, 267, 304, 297, 261, 255, 263, 239, 193, 169, 159, 168,
                     ],
                 },
                 {
-                    ecart: 120,
+                    ecart: 134,
                     espacement: 172,
                     balancement: 14,
                     passages: [232, 259, 163, 175, 311, 336, 204],
@@ -170,7 +170,7 @@ export const SUITE = Object.freeze({
                     espacement: 44,
                     notesTous: 3,
                     notesPar: 1,
-                    ecart: 148,
+                    ecart: 166,
                     passages: [
                         256, 294, 283, 290, 296, 279, 233, 181, 157, 146, 162, 197, 217, 216, 212,
                         240, 285, 326, 348, 350, 332, 310, 318, 326, 317, 323,
@@ -301,7 +301,7 @@ export const SUITE = Object.freeze({
             vitesse: 2.6,
             sections: [
                 {
-                    ecart: 140,
+                    ecart: 128,
                     espacement: 184,
                     pulsation: 0.34,
                     rythme: 0.05,
@@ -316,19 +316,19 @@ export const SUITE = Object.freeze({
             vitesse: 2.4,
             course: 0.35,
             sections: [
-                { ecart: 104, espacement: 176, passages: [338, 266, 362, 218, 170, 218, 170] },
+                { ecart: 85, espacement: 176, passages: [338, 266, 362, 218, 170, 218, 170] },
                 {
                     espacement: 44,
                     notesTous: 3,
                     notesPar: 1,
-                    ecart: 138,
+                    ecart: 113,
                     passages: [
                         194, 194, 194, 194, 194, 229, 275, 290, 290, 290, 313, 314, 314, 314, 314,
                         290, 244, 200, 194, 194, 209, 254, 266, 266, 266, 260, 223, 218, 218, 218,
                     ],
                 },
                 {
-                    ecart: 106,
+                    ecart: 87,
                     espacement: 176,
                     balancement: 12,
                     passages: [362, 266, 242, 194, 314, 362, 266],
@@ -398,7 +398,7 @@ export const SUITE = Object.freeze({
             vitesse: 2.4,
             sections: [
                 {
-                    ecart: 214,
+                    ecart: 228,
                     espacement: 230,
                     deux: 232,
                     passages: [274, 306, 363, 393, 324, 366, 258, 375, 350, 375, 349, 356, 240],
@@ -410,7 +410,7 @@ export const SUITE = Object.freeze({
             elan: 0.32,
             sections: [
                 {
-                    ecart: 192,
+                    ecart: 215,
                     espacement: 236,
                     passages: [271, 390, 248, 386, 390, 273, 390, 372, 390, 260, 383, 270, 293],
                 },

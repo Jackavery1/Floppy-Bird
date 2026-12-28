@@ -60,7 +60,9 @@ describe('audio', () => {
     beforeEach(async () => {
         vi.resetModules();
         mockCtx = createMockContext();
-        const Ctx = vi.fn(() => mockCtx);
+        const Ctx = vi.fn(function () {
+            return mockCtx;
+        });
         vi.stubGlobal('AudioContext', Ctx);
         vi.stubGlobal('webkitAudioContext', undefined);
         const mod = await import('../src/audio.js');
@@ -149,7 +151,9 @@ describe('audio', () => {
             },
         });
         vi.resetModules();
-        const Ctx = vi.fn(() => mockCtx);
+        const Ctx = vi.fn(function () {
+            return mockCtx;
+        });
         vi.stubGlobal('AudioContext', Ctx);
         const { playSound: play } = await import('../src/audio.js');
         mockCtx.createOscillator.mockClear();
@@ -166,7 +170,9 @@ describe('audio', () => {
             },
         });
         vi.resetModules();
-        const Ctx = vi.fn(() => mockCtx);
+        const Ctx = vi.fn(function () {
+            return mockCtx;
+        });
         vi.stubGlobal('AudioContext', Ctx);
         const { playSound: play, getVolume } = await import('../src/audio.js');
         expect(getVolume()).toBe(0.5);
@@ -208,7 +214,9 @@ describe('audio', () => {
             },
         });
         vi.resetModules();
-        const Ctx = vi.fn(() => mockCtx);
+        const Ctx = vi.fn(function () {
+            return mockCtx;
+        });
         vi.stubGlobal('AudioContext', Ctx);
         const { formatSoundLabel } = await import('../src/audio.js');
         expect(formatSoundLabel()).toContain('75');

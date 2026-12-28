@@ -20,6 +20,10 @@ export function createPhaserGameConfig(Phaser) {
         // Tout le son passe par `audioEngine.js`.
         audio: { noAudio: true },
         scene: GameScene,
+        // Aucun effet Phaser n'est utilisé : sans ça, il réserve plus de 80 images de travail,
+        // environ 90 Mo de mémoire graphique, à chaque lancement.
+        disablePreFX: true,
+        disablePostFX: true,
         render: {
             pixelArt: true,
             antialias: false,

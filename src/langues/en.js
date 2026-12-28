@@ -638,7 +638,8 @@ export const EN = Object.freeze({
     'Réussi aujourd’hui, avec {n} points': 'Completed today, with {n} points',
     'Dernier essai du jour : {n} points': 'Last try today: {n} points',
     'Pas encore joué aujourd’hui': 'Not played yet today',
-    '{n} défis réussis, {jours} jours de suite': '{n} challenges completed, {jours} days in a row',
+    'Défis réussis : {n} · Jours de suite : {jours}':
+        'Challenges completed: {n} · Days in a row: {jours}',
     'Partie libre': 'Free play',
     'Changer de personnage': 'Change character',
     'Partie terminée': 'Game over',

@@ -170,7 +170,7 @@ export const BOSS = {
         vague: [40, 0.015],
         pause: 98,
         vitesse: 2.6,
-        ecart: 186,
+        ecart: 200,
         phases: [
             ['moitie', 'note', 'sirene', 'note'],
             ['encre', 'serpent', 'note', 'projecteur', 'note'],

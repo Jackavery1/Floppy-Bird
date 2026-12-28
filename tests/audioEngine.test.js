@@ -41,7 +41,9 @@ describe('audioEngine', () => {
         const mockCtx = createMockContext();
         vi.stubGlobal(
             'AudioContext',
-            vi.fn(() => mockCtx)
+            vi.fn(function () {
+                return mockCtx;
+            })
         );
         const { getAudioContext, getMasterNode } = await import('../src/audioEngine.js');
 
@@ -86,7 +88,9 @@ describe('audioEngine', () => {
         mockCtx.state = 'suspended';
         vi.stubGlobal(
             'AudioContext',
-            vi.fn(() => mockCtx)
+            vi.fn(function () {
+                return mockCtx;
+            })
         );
         const { getAudioContext, resumeAudio } = await import('../src/audioEngine.js');
 
@@ -100,7 +104,9 @@ describe('audioEngine', () => {
         const mockCtx = createMockContext();
         vi.stubGlobal(
             'AudioContext',
-            vi.fn(() => mockCtx)
+            vi.fn(function () {
+                return mockCtx;
+            })
         );
         const { getAudioContext, resumeAudio } = await import('../src/audioEngine.js');
 
@@ -118,7 +124,9 @@ describe('audioEngine', () => {
         });
         vi.stubGlobal(
             'AudioContext',
-            vi.fn(() => mockCtx)
+            vi.fn(function () {
+                return mockCtx;
+            })
         );
         const { getAudioContext, resumeAudio, isAudioAvailable } =
             await import('../src/audioEngine.js');
@@ -131,7 +139,9 @@ describe('audioEngine', () => {
 
     it('markAudioUnavailable bloque les appels suivants', async () => {
         const mockCtx = createMockContext();
-        const Ctx = vi.fn(() => mockCtx);
+        const Ctx = vi.fn(function () {
+            return mockCtx;
+        });
         vi.stubGlobal('AudioContext', Ctx);
         const { getAudioContext, markAudioUnavailable } = await import('../src/audioEngine.js');
 
@@ -156,7 +166,9 @@ describe('audioEngine', () => {
         const mockCtx = createMockContext();
         vi.stubGlobal(
             'AudioContext',
-            vi.fn(() => mockCtx)
+            vi.fn(function () {
+                return mockCtx;
+            })
         );
         const { getAudioContext, connectGain } = await import('../src/audioEngine.js');
         const gain = { connect: vi.fn() };

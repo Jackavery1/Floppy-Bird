@@ -85,7 +85,7 @@ export const CREER = {
     ],
     /** Un long corps qui ondule : on passe au-dessus ou au-dessous. */
     serpent: (_etat, { x, tour, vitesse }) =>
-        Array.from({ length: 9 }, (_, i) => ({
+        Array.from({ length: 6 }, (_, i) => ({
             type: 'anneau',
             x: x + i * 19,
             y: 0,
