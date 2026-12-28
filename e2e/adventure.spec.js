@@ -35,12 +35,12 @@ test.describe('mode aventure', () => {
         const erreurs = [];
         page.on('pageerror', (erreur) => erreurs.push(erreur.message));
         await ouvrirAventure(page);
-        await expect(page.locator('#ui-announcer')).toContainText('la musique fait vivre');
+        await expect(page.locator('#ui-announcer')).toContainText('le pays de la musique');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('battre des ailes');
         await page.getByRole('button', { name: 'Pause' }).click();
         await page.getByRole('button', { name: 'Passer le tutoriel' }).click();
-        await expect(page.locator('#ui-announcer')).toContainText('Riffbec fonce d’abord');
+        await expect(page.locator('#ui-announcer')).toContainText('le guitariste de la bande');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('La répétition');
 
@@ -83,7 +83,9 @@ test.describe('mode aventure', () => {
         ];
         const cles =
             'riffbec boulonbat escarbille hurlotte grondin orguepe theremite accordillo xylofaon cornemouette contrebasset metrognome';
-        const gagnes = cles.split(' ').flatMap((m) => [`${m}-1`, `${m}-2`, `${m}-boss`]);
+        const gagnes = cles
+            .split(' ')
+            .flatMap((m) => [1, 2, 3, 4, 5, 'boss'].map((k) => `${m}-${k}`));
         // Les présentations sont déjà vues, celle du Silence non.
         const films = cles.split(' ').map((m) => `arrivee-${m}`);
         await ouvrirAventure(page, { vue: true, gagnes, films });
@@ -102,7 +104,7 @@ test.describe('mode aventure', () => {
         }
         await choisir('Le Silence', 'Le Silence');
         const annonce = page.locator('#ui-announcer');
-        await expect(annonce).toContainText('Les douze arrivent au sommet');
+        await expect(annonce).toContainText('Maestro est enfermé');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(annonce).toContainText('Les douze contre Le Silence');
         await expect(page.getByRole('button', { name: 'Passer' })).toBeHidden();
@@ -129,12 +131,12 @@ test.describe('mode aventure', () => {
         const mondes =
             'riffbec boulonbat escarbille hurlotte grondin orguepe theremite accordillo xylofaon cornemouette contrebasset metrognome';
         const gagnes = [
-            ...mondes.split(' ').flatMap((m) => [`${m}-1`, `${m}-2`, `${m}-boss`]),
+            ...mondes.split(' ').flatMap((m) => [1, 2, 3, 4, 5, 'boss'].map((k) => `${m}-${k}`)),
             'final',
         ];
         const etoiles = Object.fromEntries(gagnes.map((id) => [id, 3]));
         await ouvrirAventure(page, { vue: true, gagnes, etoiles });
-        await expect(page.locator(fenetre)).toContainText('★ 74 étoiles sur 111');
+        await expect(page.locator(fenetre)).toContainText('★ 146 étoiles sur 219');
 
         await page.getByRole('button', { name: 'Trophées' }).click();
         await expect(page.locator(`${fenetre} li`)).toHaveCount(14);
@@ -148,7 +150,7 @@ test.describe('mode aventure', () => {
 
         await page.getByRole('button', { name: /^Maestro/ }).click();
         await page.locator(fenetre).getByRole('button', { name: 'Le rappel' }).click();
-        await expect(page.locator('#ui-announcer')).toContainText('Un rappel');
+        await expect(page.locator('#ui-announcer')).toContainText('réclame un rappel');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(page.locator('#ui-announcer')).toContainText('battre des ailes');
         await page.getByRole('button', { name: 'Pause' }).click();
@@ -179,9 +181,9 @@ test.describe('mode aventure', () => {
         const noms = () =>
             page.locator('button[id^="a11y-"]:visible').evaluateAll((b) => b.map(({ id }) => id));
         await waitForGameReady(page, { accueil: true });
-        expect(await noms()).toEqual(['a11y-adventure', 'a11y-options']);
-        for (const touche of ['d', 's', 'k']) await page.keyboard.press(touche);
-        expect(await noms()).toEqual(['a11y-adventure', 'a11y-options']);
+        expect(await noms()).toEqual(['a11y-adventure', 'a11y-scores', 'a11y-options']);
+        for (const touche of ['d', 'k', 'ArrowRight']) await page.keyboard.press(touche);
+        expect(await noms()).toEqual(['a11y-adventure', 'a11y-scores', 'a11y-options']);
 
         await page.evaluate(() =>
             localStorage.setItem(
@@ -197,5 +199,43 @@ test.describe('mode aventure', () => {
         expect(sansFin).not.toContain('a11y-daily');
         await page.keyboard.press('Escape');
         expect(await noms()).toContain('a11y-endless');
+    });
+
+    test('partie libre : choisir un personnage, jouer, retrouver son score', async ({ page }) => {
+        const erreurs = [];
+        page.on('pageerror', (erreur) => erreurs.push(erreur.message));
+        await page.addInitScript(() => {
+            localStorage.setItem(
+                'legacy-progression',
+                JSON.stringify({ vue: true, tuto: true, gagnes: ['riffbec-boss', 'boulonbat-1'] })
+            );
+            localStorage.setItem('flappy-bird-high-score-normal-skin-perso-boulonbat', '7');
+            localStorage.setItem(
+                'flappy-bird-leaderboard-normal-skin-perso-boulonbat',
+                JSON.stringify([{ score: 7, id: 'a' }])
+            );
+        });
+        await waitForGameReady(page, { accueil: true });
+        await page.locator('#a11y-endless').evaluate((bouton) => bouton.click());
+        await page.locator('#a11y-persos').evaluate((bouton) => bouton.click());
+        await expect(page.locator(`${fenetre} .persos-grille button:enabled`)).toHaveCount(2);
+        await page
+            .locator(fenetre)
+            .getByRole('button', { name: /Boulonbat/ })
+            .click();
+        await page.locator(fenetre).getByRole('button', { name: 'Valider' }).click();
+        await page.locator('#a11y-start').evaluate((bouton) => bouton.click());
+        await expect(page.locator('#ui-announcer')).toContainText('Boulonbat');
+        await page.keyboard.press('Space');
+        await expect(page.locator(fenetre)).toContainText('Partie terminée', { timeout: 20_000 });
+        await expect(page.locator(fenetre)).toContainText('record 7');
+        await page.locator(fenetre).getByRole('button', { name: 'Scores' }).click();
+        await expect(page.locator(`${fenetre} .scores-liste li`)).toHaveText(['7']);
+        await page.locator(fenetre).getByRole('button', { name: 'Trophées' }).click();
+        await expect(page.locator(`${fenetre} li`)).toHaveCount(14);
+        await page.locator(fenetre).getByRole('button', { name: 'Fermer' }).click();
+        await page.getByRole('button', { name: 'Changer de personnage' }).click();
+        await expect(page.locator('#a11y-persos')).toBeVisible();
+        expect(erreurs).toEqual([]);
     });
 });

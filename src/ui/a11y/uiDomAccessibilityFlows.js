@@ -14,32 +14,29 @@ import {
     restartHintForMode,
 } from '../../device.js';
 import { menuPageControls } from '../../menuPage.js';
-import { openEndless, openMenuPage } from '../menu/uiMenuPages.js';
+import { openMenuPage } from '../menu/uiMenuPages.js';
 import { GAME_OVER_CONTROL_KEYS, MENU_CONTROL_KEYS } from './uiDomAccessibilityDefs.js';
 import { syncAndFocusAccessibilityLayer } from './uiDomAccessibilityLayer.js';
 import { bindMenuAccessibilityFocusVisuals } from './uiDomAccessibilityFocusVisuals.js';
 import { syncMenuToggleAccessibility } from './uiDomAccessibilityMenuToggles.js';
 
 export {
-    setScoresPanelAccessibility,
-    setSkinsPanelAccessibility,
-    bindSkinsAccessibility,
     setOptionsPanelAccessibility,
     bindOptionsAccessibility,
-    bindScoresAccessibility,
 } from './uiDomAccessibilityPanelFlows.js';
 
 /** @param {import('../../sceneTypes.js').SceneContext} scene */
 export function setupMenuAccessibility(scene) {
     bindAccessibilityAction('menuStart', () => scene.handlePrimaryAction());
     bindAccessibilityAction('menuAdventure', () => scene.launchAdventure());
-    bindAccessibilityAction('menuEndless', () => openEndless(scene));
-    bindAccessibilityAction('menuBird', () => openEndless(scene, true));
+    bindAccessibilityAction('menuEndless', () => openMenuPage(scene, 'endless'));
+    bindAccessibilityAction('menuPersoPrev', () => scene.ui.changerPerso(-1));
+    bindAccessibilityAction('menuPersoNext', () => scene.ui.changerPerso(1));
+    bindAccessibilityAction('menuPersos', () => scene.ui.ouvrirPersos());
     bindAccessibilityAction('menuBack', () => openMenuPage(scene, 'home'));
     bindAccessibilityAction('menuDaily', () => scene.launchDailyChallenge());
-    bindAccessibilityAction('menuScores', () => scene.ui.toggleMenuScoresPanel());
+    bindAccessibilityAction('menuScores', () => scene.ui.ouvrirScores());
     bindAccessibilityAction('menuOptions', () => scene.ui.toggleMenuOptionsPanel());
-    bindAccessibilityAction('menuSkins', () => scene.ui.toggleMenuSkinsPanel());
     bindAccessibilityAction('menuDiffEasy', () => scene.changeDifficulty(DIFFICULTY.EASY));
     bindAccessibilityAction('menuDiffNormal', () => scene.changeDifficulty(DIFFICULTY.NORMAL));
     bindAccessibilityAction('menuDiffHard', () => scene.changeDifficulty(DIFFICULTY.HARD));

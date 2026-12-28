@@ -18,12 +18,18 @@ img { position: absolute; image-rendering: pixelated; }`;
 /** Les douze volent vers le Silence. `places` : [x, y, taille d'un pixel]. */
 function troupe(personnages, places) {
     return personnages
-        .filter(({ nom }) => nom !== 'regard' && nom !== 'silence')
+        .filter(({ nom }) => !['regard', 'silence', 'maestro'].includes(nom))
         .map(({ image, largeur }, i) => {
             const [x, y, z] = places[i];
             return `<img src="${image}" style="left:${x}px;top:${y}px;width:${largeur * z}px">`;
         })
         .join('');
+}
+
+/** Maestro au premier plan : c'est lui qui donne son nom au jeu. */
+function chef(personnages, x, y, z) {
+    const { image, largeur } = personnages.find(({ nom }) => nom === 'maestro');
+    return `<img src="${image}" style="left:${x}px;top:${y}px;width:${largeur * z}px">`;
 }
 
 /** La masse noire, cernée de violet pour se détacher du ciel, et son regard. */
@@ -46,37 +52,39 @@ const banniere = (p) =>
     titre('left:56px;top:56px;font-size:58px') +
     silence(p, 655, 40, 2.1) +
     troupe(p, [
-        [500, 268, 6],
-        [330, 262, 4],
-        [350, 370, 4],
-        [205, 316, 4],
-        [220, 420, 4],
-        [70, 280, 4],
-        [90, 384, 4],
-        [480, 416, 3],
-        [600, 424, 3],
-        [610, 236, 2],
-        [20, 446, 3],
-        [345, 452, 2],
-    ]);
+        [300, 262, 4],
+        [170, 280, 4],
+        [290, 366, 4],
+        [150, 380, 4],
+        [30, 300, 4],
+        [30, 404, 4],
+        [250, 444, 3],
+        [630, 424, 3],
+        [740, 440, 3],
+        [370, 448, 2],
+        [850, 430, 3],
+        [945, 440, 3],
+    ]) +
+    chef(p, 425, 150, 11);
 
 const couverture = (p) =>
     titre('left:0;right:0;top:44px;text-align:center;font-size:52px') +
     silence(p, 370, 210, 1.4) +
     troupe(p, [
-        [230, 268, 5],
-        [120, 240, 3],
-        [140, 316, 3],
-        [40, 280, 3],
-        [50, 356, 3],
-        [240, 400, 3],
-        [150, 400, 3],
-        [60, 432, 3],
-        [330, 440, 2],
-        [20, 230, 2],
-        [160, 456, 2],
-        [250, 460, 2],
-    ]);
+        [130, 226, 3],
+        [30, 240, 3],
+        [120, 300, 3],
+        [20, 316, 3],
+        [110, 372, 3],
+        [20, 396, 3],
+        [100, 440, 3],
+        [400, 446, 2],
+        [470, 446, 2],
+        [540, 446, 2],
+        [30, 460, 2],
+        [580, 400, 2],
+    ]) +
+    chef(p, 205, 206, 9);
 
 async function photographier(navigateur, { largeur, hauteur, corps, classe = 'ciel' }) {
     const page = await navigateur.newPage({ viewport: { width: largeur, height: hauteur } });

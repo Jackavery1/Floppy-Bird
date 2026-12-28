@@ -31,52 +31,52 @@ export const TEINTES = {
 /** [qui il est, pourquoi il est là] */
 const HISTOIRES = {
     riffbec: [
-        t('Riffbec fonce d’abord. Il réfléchit après, quand il a le temps.'),
-        t('Il a donné son premier concert ici. Plus un son : il commence par rallumer la scène.'),
+        t('Riffbec, le guitariste de la bande.'),
+        t('C’est ici qu’il a donné son premier concert. La salle est éteinte depuis la tempête.'),
     ],
     boulonbat: [
-        t('Boulonbat tape sur tout. Si ça ne bouge pas, il tape une deuxième fois.'),
-        t('L’usine l’a vu naître. La tempête l’y a ramené, et les machines ne répondent plus.'),
+        t('Boulonbat, le batteur.'),
+        t('Il a grandi dans cette usine. Les machines se sont arrêtées avec la musique.'),
     ],
     escarbille: [
-        t('Escarbille est timide. Elle parle peu : ses flammes s’en chargent.'),
-        t('Son volcan chauffait tout le pays. Il refroidit, et elle seule ose y entrer.'),
+        t('Escarbille, aux effets de scène.'),
+        t('Son volcan chauffait tout le pays. Depuis la tempête, il refroidit.'),
     ],
     hurlotte: [
-        t('Hurlotte ne sait pas murmurer. Elle a essayé une fois. Il y a eu des dégâts.'),
-        t('Elle répétait en forêt pour ne gêner personne. Le gel a figé sa voix dans les arbres.'),
+        t('Hurlotte, la chanteuse.'),
+        t('Elle venait répéter dans cette forêt. Le gel a tout recouvert.'),
     ],
     grondin: [
-        t('Grondin est très calme. Souvent, il dort, et personne n’ose vérifier.'),
-        t('Il aimait l’épave pour sa paix. Mais ce silence-là ne berce plus : il étouffe.'),
+        t('Grondin, le bassiste.'),
+        t('Il vit près de cette épave. On n’y entend plus rien, pas même la mer.'),
     ],
     orguepe: [
-        t('Orguêpe salue avant de jouer, pendant, et longtemps après.'),
-        t('La cathédrale portait sa musique jusqu’aux nuages. On lui a volé son écho.'),
+        t('Orguêpe, aux claviers.'),
+        t('Il jouait chaque soir dans cette cathédrale. Le grand orgue s’est tu.'),
     ],
     theremite: [
-        t('Thérémite joue sans rien toucher. Il a bien trop peur de casser.'),
-        t('Son labo inventait des sons neufs. Tout s’est éteint. Il va falloir toucher un bouton.'),
+        t('Thérémite, au thérémine.'),
+        t('C’est son laboratoire. La tempête a grillé toutes ses machines.'),
     ],
     accordillo: [
-        t('Accordillo se met en boule au moindre bruit. Puis il rebondit. Toujours.'),
-        t('Au désert, personne ne le voyait rater. Aujourd’hui, ses amis le regardent. Il y va.'),
+        t('Accordillo, l’accordéoniste.'),
+        t('Il s’entraînait seul dans ce désert. Le vent ne s’est pas arrêté depuis.'),
     ],
     xylofaon: [
-        t('Xylofaon grimpe de lame en lame. Il a le vertige, mais garde-le pour toi.'),
-        t('Sa clairière chantait à chaque pas. C’est la première que le Silence a avalée.'),
+        t('Xylofaon, au xylophone.'),
+        t('Sa clairière résonnait à chaque pas. Elle est devenue muette.'),
     ],
     cornemouette: [
-        t('Cornemouette a du souffle pour douze, et de la voix pour trente.'),
-        t('Du haut de la falaise, elle guidait les bateaux. Sans elle, ils tournent en rond.'),
+        t('Cornemouette, à la cornemuse.'),
+        t('Sa musique guidait les bateaux jusqu’au port. Ils se perdent en mer.'),
     ],
     contrebasset: [
-        t('Contrebasset vit au plafond. D’après lui, c’est toi qui es à l’envers.'),
-        t('L’opéra a fermé un soir de première. Il en connaît les coulisses, surtout par le haut.'),
+        t('Contrebasset, à la contrebasse.'),
+        t('L’opéra a fermé le soir de la tempête, en pleine représentation.'),
     ],
     metrognome: [
-        t('Métrognome n’est jamais en retard. Il a déjà fini de lire cette phrase.'),
-        t('Son horloge donnait l’heure au pays. Sans elle, impossible de jouer ensemble.'),
+        t('Métrognome, qui donne le tempo.'),
+        t('Son horloge donnait l’heure à tout le pays. Elle s’est arrêtée à minuit.'),
     ],
 };
 
@@ -90,9 +90,9 @@ export function rayons(g, x, y, ms, couleur, alpha = 0.35) {
     }
 }
 
-/** Son affiche : son nom, son instrument, et ce qu'il sait faire de mieux. @returns {Plan} */
+/** Son affiche : son nom et son instrument. @returns {Plan} */
 const portrait = (nom) => ({
-    duree: 5600,
+    duree: 3800,
     legende: HISTOIRES[nom][0],
     sons: [0, 2, 4, 5, 4, 7].map((n, i) => [0.16 + i * 0.045, [nom, n]]),
     creer(o) {
@@ -122,7 +122,7 @@ const portrait = (nom) => ({
 
 /** Son lieu, éteint. Quelque chose le regarde ; il avance quand même. @returns {Plan} */
 const retourAuPays = (nom) => ({
-    duree: 6600,
+    duree: 5600,
     legende: HISTOIRES[nom][1],
     sons: [[0.42, SOUND.WAVE], ...[0, 4, 7].map((n, i) => [0.66 + i * 0.04, [nom, n]])],
     creer(o, scene) {

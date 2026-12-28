@@ -88,7 +88,7 @@ export function optionsControlRows() {
             { key: t('PASSER'), action: t('passer le tutoriel') },
             { key: t('DÉFI'), action: t('défi du jour') },
             { key: t('SCORES'), action: t('records et trophées') },
-            { key: t('SKINS'), action: t('apparence') },
+            { key: t('PERSONNAGES'), action: t('choisir qui joue') },
             { key: t('OPTIONS'), action: t('modes et réglages') },
         ];
     }
@@ -101,8 +101,8 @@ export function optionsControlRows() {
         { key: 'P', action: t('passer le tutoriel') },
         { key: 'ESC', action: t('pause · reprendre') },
         { key: 'M', action: 'menu' },
-        { key: 'S·O·K', action: t('scores · options · skins') },
-        { key: '←·→', action: t('apparence') },
+        { key: 'S·O·K', action: t('scores · options · persos') },
+        { key: '←·→', action: t('personnage') },
     ];
 }
 
@@ -118,18 +118,8 @@ export function scoresButtonLabel(_open) {
     return t('SCORES');
 }
 
-export function skinsButtonLabel(_open) {
-    return t('SKINS');
-}
-
 export function gameOverRestartLabel(_isDaily) {
     return t('REJOUER');
-}
-
-export function skinsCycleHint() {
-    return isCoarsePointer()
-        ? t('Tap une case pour choisir')
-        : t('← → : apparence précédente / suivante');
 }
 
 export function jumpTutorialText() {

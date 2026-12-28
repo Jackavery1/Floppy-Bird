@@ -14,7 +14,8 @@ import { avancer, creerPartie } from '../src/legacy/logique.js';
 import { EPREUVES, NIVEAUX } from '../src/legacy/niveaux.js';
 
 const progression = (plus = {}) => ({ gagnes: [], notes: {}, etoiles: {}, ...plus });
-const [parcours, , boss] = NIVEAUX;
+const [parcours] = NIVEAUX;
+const boss = NIVEAUX.find(({ type }) => type === 'boss');
 
 describe('trois étoiles par épreuve', () => {
     it('un parcours : le finir, sans un choc, avec presque toutes les notes', () => {
@@ -55,11 +56,11 @@ describe('trois étoiles par épreuve', () => {
                 gagnes: plus,
                 etoiles: Object.fromEntries(gagnes.slice(0, n).map((id) => [id, 7])),
             });
-        expect(TOTAL).toBe(111);
+        expect(TOTAL).toBe(219);
         const juste = Math.ceil((POUR_LE_RAPPEL - NIVEAUX.length) / 2);
         expect(rappelOuvert(avec(juste - 1))).toBe(false);
         expect(rappelOuvert(avec(juste))).toBe(true);
-        expect(rappelOuvert(avec(36, gagnes.slice(0, -1)))).toBe(false);
+        expect(rappelOuvert(avec(72, gagnes.slice(0, -1)))).toBe(false);
         expect(rappelOuvert(avec(0, [...gagnes, EPREUVES.at(-1).id]))).toBe(true);
     });
 });

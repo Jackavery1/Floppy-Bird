@@ -34,7 +34,7 @@ Le numéro de version vient de `package.json` : l'augmenter avant chaque dépôt
 
 - **Musiques :** Suno ne permet l'usage commercial que des morceaux créés pendant un abonnement payant, même si l'on s'abonne ensuite. À vérifier pour chaque morceau : <https://help.suno.com/en/articles/2425729>
 - **Nom :** des jeux VR s'appellent déjà « Maestro » et « Maestro VR ». Aucun « Maestro Legacy » trouvé, mais ce n'est pas une recherche de marque.
-- **Licence :** le dépôt est sous licence MIT, qui autorise tout le monde à réutiliser le jeu. À revoir avant de le vendre.
+- **Licence :** le jeu est « tous droits réservés » depuis décembre 2026. Les copies prises avant restent sous licence MIT, et le code d'un dépôt public reste lisible par tous. Passer le dépôt en privé le cache, mais arrête GitHub Pages sur un compte gratuit.
 - **Adresse :** le site s'appelle encore `Floppy-Bird`.
 - **Google Play :**
   - l'application vise déjà Android 16 (API 36), comme demandé : <https://support.google.com/googleplay/android-developer/answer/11926878> ;

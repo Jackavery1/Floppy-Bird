@@ -24,24 +24,22 @@ describe('uiLayout menu', () => {
         expect(layout.hint1).toBeLessThanOrEqual(GAME_CONFIG.height - 4);
     });
 
-    it('les panneaux scores, options et skins tiennent dans le canvas', () => {
-        const { optionsPanel, scoresPanel, skinsPanel } = UI_LAYOUT;
+    it('le panneau options tient dans le canvas', () => {
+        const { optionsPanel } = UI_LAYOUT;
         expect(optionsPanel.panelTop + optionsPanel.panelH).toBeLessThanOrEqual(
             GAME_CONFIG.height - 8
         );
         expect(optionsPanel.closeBtn + MIN_TOUCH / 2).toBeLessThanOrEqual(GAME_CONFIG.height - 4);
         const lastControlY = optionsPanel.controlsFirst + 9 * optionsPanel.controlsGap;
         expect(lastControlY).toBeLessThanOrEqual(optionsPanel.closeBtn - MIN_TOUCH / 2);
-        expect(scoresPanel.scoresAchievements).toBeLessThanOrEqual(GAME_CONFIG.height - 8);
-        expect(skinsPanel.closeBtn).toBeLessThanOrEqual(GAME_CONFIG.height - 8);
         expect(optionsPanel.hardcore - optionsPanel.training).toBeGreaterThanOrEqual(44);
-        expect(skinsPanel.panelTop + skinsPanel.panelH).toBeLessThanOrEqual(GAME_CONFIG.height - 8);
-        expect(skinsPanel.skinsPattern).toBeGreaterThan(skinsPanel.skinsSubtitle);
-        expect(skinsPanel.skinsRow1 - skinsPanel.skinsPattern).toBeGreaterThanOrEqual(36);
     });
 
     it('les zones tactiles du menu ne se chevauchent pas', () => {
         const { menu } = UI_LAYOUT;
+        expect(menu.persosBtn - menu.picker.y).toBeGreaterThanOrEqual(MIN_TOUCH);
+        expect(menu.difficulty - menu.persosBtn).toBeGreaterThanOrEqual(MIN_TOUCH);
+        expect(menu.endlessBtn - menu.adventureBtn).toBeGreaterThanOrEqual(MIN_CTA_TOUCH);
         const diffBottom = menu.difficulty + MIN_TOUCH / 2;
         const startTop = menu.start - MIN_CTA_TOUCH / 2;
         expect(startTop).toBeGreaterThanOrEqual(diffBottom);
@@ -53,37 +51,15 @@ describe('uiLayout menu', () => {
         expect(hintTop).toBeGreaterThanOrEqual(menuRowBottom);
     });
 
-    it('la rangée SCORES · OPT. · SKINS est centrée', () => {
-        const { scoresBtn, optionsBtn, skinsBtn, menuBtnW } = UI_LAYOUT.menu;
-        expect(optionsBtn).toBe(GAME_CONFIG.centerX);
-        expect(scoresBtn).toBeLessThan(optionsBtn);
-        expect(skinsBtn).toBeGreaterThan(optionsBtn);
-        expect(menuBtnW).toBeGreaterThanOrEqual(MIN_TOUCH);
-        const half = menuBtnW / 2;
-        expect(scoresBtn - half).toBeGreaterThanOrEqual(0);
-        expect(skinsBtn + half).toBeLessThanOrEqual(GAME_CONFIG.width);
+    it('la rangée SCORES · OPTIONS est centrée', () => {
+        const { scoresBtn, optionsBtn, menuBtnW } = UI_LAYOUT.menu;
+        expect((scoresBtn + optionsBtn) / 2).toBe(GAME_CONFIG.centerX);
         expect(optionsBtn - scoresBtn).toBeGreaterThan(menuBtnW);
-        expect(skinsBtn - optionsBtn).toBeGreaterThan(menuBtnW);
-    });
-
-    it('les boutons RETOUR des panneaux sont centrés en bas', () => {
-        const { optionsPanel, scoresPanel, skinsPanel } = UI_LAYOUT;
-        expect(TOUCH_TARGETS.menuOptionsClose).toEqual({
-            x: GAME_CONFIG.centerX,
-            y: optionsPanel.closeBtn,
-        });
-        expect(TOUCH_TARGETS.menuScoresClose).toEqual({
-            x: GAME_CONFIG.centerX,
-            y: scoresPanel.closeBtn,
-        });
-        expect(TOUCH_TARGETS.menuSkinsClose).toEqual({
-            x: GAME_CONFIG.centerX,
-            y: skinsPanel.closeBtn,
-        });
+        expect(scoresBtn - menuBtnW / 2).toBeGreaterThanOrEqual(0);
     });
 
     it('les boutons RETOUR tiennent dans le fond du panneau', () => {
-        for (const panel of [UI_LAYOUT.optionsPanel, UI_LAYOUT.scoresPanel, UI_LAYOUT.skinsPanel]) {
+        for (const panel of [UI_LAYOUT.optionsPanel]) {
             const bottom = panel.panelTop + panel.panelH;
             expect(panel.closeBtn).toBe(panelCloseBtnY(panel.panelTop, panel.panelH));
             expect(panel.closeBtn + MIN_TOUCH / 2).toBeLessThanOrEqual(bottom - PANEL_CLOSE_INSET);
@@ -110,11 +86,7 @@ describe('uiLayout menu', () => {
             UI_LAYOUT.menu.menuRow - MENU_SECONDARY_HIT / 2,
             UI_LAYOUT.menu.menuRow + MENU_SECONDARY_HIT / 2,
         ];
-        const closeButtons = [
-            UI_LAYOUT.optionsPanel.closeBtn,
-            UI_LAYOUT.scoresPanel.closeBtn,
-            UI_LAYOUT.skinsPanel.closeBtn,
-        ];
+        const closeButtons = [UI_LAYOUT.optionsPanel.closeBtn];
         closeButtons.forEach((y) => {
             const outside = y + MIN_TOUCH / 2 < band[0] || y - MIN_TOUCH / 2 > band[1];
             expect(outside).toBe(true);

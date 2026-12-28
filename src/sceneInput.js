@@ -20,8 +20,7 @@ function isMenuSecondaryRowPointer(pointer) {
 /** @param {SceneContext} scene */
 function handleEscapeKey(scene) {
     if (scene.state === GAME_STATE.MENU) {
-        const panelOpen = scene.ui?._optionsOpen || scene.ui?._scoresOpen || scene.ui?._skinsOpen;
-        if (panelOpen) {
+        if (isMenuPanelOpen(scene.ui)) {
             scene.ui.closeAllMenuPanels();
             return;
         }
@@ -73,10 +72,10 @@ export function setupSceneInput(scene) {
         if (scene.state === GAME_STATE.MENU) scene.ui.toggleMenuOptionsPanel();
     });
     scene.input.keyboard.on('keydown-S', () => {
-        if (onEndlessPage()) scene.ui.toggleMenuScoresPanel();
+        if (scene.state === GAME_STATE.MENU) scene.ui.ouvrirScores();
     });
     scene.input.keyboard.on('keydown-K', () => {
-        if (onEndlessPage()) scene.ui.toggleMenuSkinsPanel();
+        if (onEndlessPage()) scene.ui.ouvrirPersos();
     });
 
     scene.input.keyboard.on('keydown-P', () => {
@@ -85,15 +84,9 @@ export function setupSceneInput(scene) {
         }
     });
 
-    scene.input.keyboard.on('keydown-LEFT', () => {
-        if (scene.state === GAME_STATE.MENU && scene.ui?._skinsOpen) {
-            scene.ui.cycleMenuSkin(-1);
-        }
-    });
-
-    scene.input.keyboard.on('keydown-RIGHT', () => {
-        if (scene.state === GAME_STATE.MENU && scene.ui?._skinsOpen) {
-            scene.ui.cycleMenuSkin(1);
-        }
-    });
+    const changer = (pas) => () => {
+        if (onEndlessPage() && !isMenuPanelOpen(scene.ui)) scene.ui.changerPerso(pas);
+    };
+    scene.input.keyboard.on('keydown-LEFT', changer(-1));
+    scene.input.keyboard.on('keydown-RIGHT', changer(1));
 }

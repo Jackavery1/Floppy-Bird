@@ -26,6 +26,8 @@ export const STORAGE_KEYS = Object.freeze({
     legacy: 'legacy-progression',
     /** « 1 » : le joueur avait déjà des parties avant l'aventure, tout reste ouvert. */
     veteran: 'legacy-ancien-joueur',
+    /** Personnage choisi en partie libre. */
+    perso: 'legacy-perso',
     lastBirdSkin: 'legacy-derniere-apparence',
     renderScale: 'floppy-bird-render-scale',
 });

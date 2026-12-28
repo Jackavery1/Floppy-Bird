@@ -8,23 +8,13 @@ import {
     setAccessibilityControlVisible,
     syncOptionsTabAccessibility,
 } from './uiDomAccessibilityControls.js';
-import { hardcoreHint, skinsCycleHint, trainingHint, trainingSpeedLabel } from '../../device.js';
-import {
-    CONTROL_DEFS,
-    MENU_CONTROL_KEYS,
-    OPTIONS_CONTROL_KEYS,
-    SCORES_PANEL_CONTROL_KEYS,
-    SKINS_PANEL_CONTROL_KEYS,
-} from './uiDomAccessibilityDefs.js';
+import { hardcoreHint, trainingHint, trainingSpeedLabel } from '../../device.js';
+import { CONTROL_DEFS, MENU_CONTROL_KEYS, OPTIONS_CONTROL_KEYS } from './uiDomAccessibilityDefs.js';
 import {
     syncAccessibilityLayer,
     syncAndFocusAccessibilityLayer,
 } from './uiDomAccessibilityLayer.js';
-import {
-    bindOptionsAccessibilityFocusVisuals,
-    bindScoresAccessibilityFocusVisuals,
-    bindSkinsAccessibilityFocusVisuals,
-} from './uiDomAccessibilityFocusVisuals.js';
+import { bindOptionsAccessibilityFocusVisuals } from './uiDomAccessibilityFocusVisuals.js';
 import { setOptionsTab } from '../menu/uiMenuOptionsTabs.js';
 import { syncMenuToggleAccessibility } from './uiDomAccessibilityMenuToggles.js';
 import { visibleControls } from './uiDomAccessibilityState.js';
@@ -49,76 +39,9 @@ function hideAllSubPanelControls() {
             false
         );
     }
-    for (const key of SCORES_PANEL_CONTROL_KEYS) {
-        setAccessibilityControlVisible(
-            /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            false
-        );
-    }
-    for (const key of SKINS_PANEL_CONTROL_KEYS) {
-        setAccessibilityControlVisible(
-            /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            false
-        );
-    }
 }
 
 const ENDLESS_OPTIONS = new Set(['menuTraining', 'menuTrainingSpeed', 'menuHardcore']);
-
-/** @param {import('../../sceneTypes.js').SceneContext} scene @param {boolean} open */
-export function setScoresPanelAccessibility(scene, open) {
-    const wasOpen = isAnyControlVisible(SCORES_PANEL_CONTROL_KEYS);
-    const showMenu = shouldShowMenuControls(scene, open);
-    for (const key of MENU_CONTROL_KEYS) {
-        setAccessibilityControlVisible(
-            /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            showMenu && menuPageControls().includes(key)
-        );
-    }
-    hideAllSubPanelControls();
-    for (const key of SCORES_PANEL_CONTROL_KEYS) {
-        setAccessibilityControlVisible(
-            /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            open
-        );
-    }
-    syncAndFocusAccessibilityLayer(scene.game);
-    if (open) announceAccessibility(t('Panneau scores ouvert'));
-    else if (wasOpen) announceAccessibility(t('Panneau scores fermé'));
-}
-
-/** @param {import('../../sceneTypes.js').SceneContext} scene @param {boolean} open */
-export function setSkinsPanelAccessibility(scene, open) {
-    const wasOpen = isAnyControlVisible(SKINS_PANEL_CONTROL_KEYS);
-    const showMenu = shouldShowMenuControls(scene, open);
-    for (const key of MENU_CONTROL_KEYS) {
-        setAccessibilityControlVisible(
-            /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            showMenu && menuPageControls().includes(key)
-        );
-    }
-    hideAllSubPanelControls();
-    for (const key of SKINS_PANEL_CONTROL_KEYS) {
-        setAccessibilityControlVisible(
-            /** @type {keyof import('./uiDomAccessibilityDefs.js').CONTROL_DEFS} */ (key),
-            open
-        );
-    }
-    syncAndFocusAccessibilityLayer(scene.game);
-    if (open) {
-        announceAccessibility(t('Panneau apparence ouvert. {hint}', { hint: skinsCycleHint() }));
-    } else if (wasOpen) {
-        announceAccessibility(t('Panneau apparence fermé'));
-    }
-}
-
-/** @param {import('../../sceneTypes.js').SceneContext} scene */
-export function bindSkinsAccessibility(scene) {
-    bindAccessibilityAction('menuSkinsPrev', () => scene.ui.cycleMenuSkin(-1));
-    bindAccessibilityAction('menuSkinsNext', () => scene.ui.cycleMenuSkin(1));
-    bindAccessibilityAction('menuSkinsClose', () => scene.ui.toggleMenuSkinsPanel());
-    bindSkinsAccessibilityFocusVisuals(scene.ui);
-}
 
 /** @param {import('../../sceneTypes.js').SceneContext} scene @param {boolean} open */
 export function setOptionsPanelAccessibility(scene, open) {
@@ -165,10 +88,4 @@ export function bindOptionsAccessibility(scene) {
     bindAccessibilityAction('menuHardcore', () => scene.toggleHardcore());
     bindAccessibilityAction('menuOptionsClose', () => scene.ui.toggleMenuOptionsPanel());
     bindOptionsAccessibilityFocusVisuals(scene.ui);
-}
-
-/** @param {import('../../sceneTypes.js').SceneContext} scene */
-export function bindScoresAccessibility(scene) {
-    bindAccessibilityAction('menuScoresClose', () => scene.ui.toggleMenuScoresPanel());
-    bindScoresAccessibilityFocusVisuals(scene.ui);
 }

@@ -29,7 +29,7 @@ function creerPublic(o, hauts) {
 /** Il se cache derrière sa baguette, puis s'élance. @type {Plan} */
 const ENCORE = {
     duree: 8600,
-    legende: t('« Un rappel ! » Le public veut voir Maestro voler. Entre les tuyaux, bien sûr.'),
+    legende: t('Le public réclame un rappel. Maestro monte sur scène.'),
     sons: [
         [0.06, SOUND.LAUGH],
         [0.6, SOUND.JUMP],
@@ -70,7 +70,7 @@ const ENCORE = {
 /** Il salue, fier comme un débutant. @type {Plan} */
 const SALUT = {
     duree: 9400,
-    legende: t('Maestro n’a presque rien touché. Floppy est très fier de son élève.'),
+    legende: t('Maestro salue. Floppy est fier de son élève.'),
     sons: [
         [0.1, SOUND.RIFF],
         [0.5, SOUND.RIFF],

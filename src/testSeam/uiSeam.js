@@ -40,10 +40,18 @@ export function createUiSeam(getScene) {
         },
         /** Le classement n'est actif que sur Vercel : le test ouvre sa fenêtre lui-même. */
         openLeaderboard: async (score) => {
-            const { ouvrirClassement } = await import('../classement/dialogue.js');
+            const { ouvrirFenetreScores } = await import('../fenetres/scores.js');
             const tableau = { mode: 'classique', difficulte: 'normal' };
             const partie = { tableau, publiee: false, jeton: Promise.resolve('jeton') };
-            ouvrirClassement({ ...tableau, partie, score });
+            ouvrirFenetreScores({
+                scene: getScene(),
+                perso: 'riffbec',
+                difficulte: 'normal',
+                hardcore: false,
+                partie,
+                score,
+                enLigne: true,
+            });
         },
         getMenuPanels: () => {
             const scene = getScene();
@@ -51,8 +59,6 @@ export function createUiSeam(getScene) {
             if (!ui) return null;
             return {
                 options: Boolean(ui._optionsOpen),
-                scores: Boolean(ui._scoresOpen),
-                skins: Boolean(ui._skinsOpen),
                 difficulty: scene.difficulty ?? null,
                 trainingMode: Boolean(scene.trainingMode),
                 hardcoreMode: Boolean(scene.hardcoreMode),

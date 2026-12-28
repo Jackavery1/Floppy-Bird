@@ -38,6 +38,17 @@ test.describe('accessibilité (axe)', () => {
     test('accueil et fenêtres de l’aventure', async ({ page }) => {
         await waitForGameReady(page, { accueil: true });
         await verifier(page);
+        await page.locator('#a11y-endless').evaluate((bouton) => bouton.click());
+        await verifier(page);
+        await page.locator('#a11y-persos').evaluate((bouton) => bouton.click());
+        await expect(page.locator(fenetre)).toContainText('Personnages');
+        await verifier(page);
+        await page.getByRole('button', { name: 'Valider' }).click();
+        await page.keyboard.press('s');
+        await expect(page.locator(fenetre)).toContainText('meilleures parties');
+        await verifier(page);
+        await page.getByRole('button', { name: 'Fermer' }).click();
+        await page.keyboard.press('Escape');
         await page.locator('#a11y-adventure').evaluate((bouton) => bouton.click());
         await expect(page.locator(fenetre)).toContainText('La tournée des boss');
         await verifier(page);
@@ -70,8 +81,8 @@ test.describe('accessibilité (axe)', () => {
         });
         await waitForGameReady(page, { accueil: true });
         await page.evaluate(() => window.__FLOPPY_TEST__.openLeaderboard(52));
-        const classement = page.locator('#classement');
-        await expect(classement.locator('li')).toHaveText(['Ada41']);
+        const classement = page.locator(fenetre);
+        await expect(classement.locator('.scores-monde li')).toHaveText(['Ada41']);
         await verifier(page);
 
         await classement.getByRole('textbox').fill('Joris');
@@ -79,7 +90,7 @@ test.describe('accessibilité (axe)', () => {
         await expect(classement.getByRole('status')).toContainText('Pseudo refusé');
         await classement.getByRole('button', { name: 'Publier' }).click();
         await expect(classement.getByRole('status')).toContainText('place 1');
-        await expect(classement.locator('li')).toHaveText(['Joris52', 'Ada41']);
+        await expect(classement.locator('.scores-monde li')).toHaveText(['Joris52', 'Ada41']);
         expect(envois[1]).toMatchObject({ score: 52, nom: 'Joris', mode: 'classique' });
         await classement.getByRole('button', { name: 'Fermer' }).click();
         await expect(classement).toHaveCount(0);

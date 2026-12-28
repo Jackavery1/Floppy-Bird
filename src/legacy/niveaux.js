@@ -1,12 +1,20 @@
-/** Les mondes du mode aventure : un personnage, une façon de voler, deux niveaux et un boss. */
+/** Les mondes du mode aventure : un personnage, une façon de voler, cinq niveaux et un boss. */
 import { t } from '../i18n.js';
+import { SUITE } from './niveauxSuite.js';
 
 /**
- * `passages` : hauteur du centre de chaque ouverture. Le reste est facultatif :
+ * Les règles d'une suite d'obstacles. `passages` : hauteur du centre de chaque ouverture.
  * `balancement` les obstacles montent et descendent, `pulsation` les ouvertures se resserrent,
- * `blocs` l'obstacle est au centre et on passe autour, `elan` le défilement accélère et ralentit,
- * `piege` des projectiles traversent l'écran.
- * @typedef {{ id: string, type: 'parcours' | 'boss', titre: string, monde: string, musique: 'jeu' | 'hardcore' | 'defi', decor?: string, obstacle?: string, boss?: string, relais?: boolean, vitesse?: number, ecart?: number, espacement?: number, balancement?: number, rythme?: number, pulsation?: number, blocs?: boolean, elan?: number, piege?: { type: string, tous: number, vitesse: number, dessin: string }, notesTous?: number, notesPar?: number, passages?: number[] }} Niveau
+ * `blocs` l'obstacle est au centre et on passe autour, `deux` une seconde ouverture à cette
+ * distance, `melodie` rien que des notes, `points` un point tous les tant d'obstacles.
+ * @typedef {{ passages?: number[], ecart?: number, espacement?: number, balancement?: number, rythme?: number, pulsation?: number, blocs?: boolean, deux?: number, melodie?: boolean, notesTous?: number, notesPar?: number, points?: number }} Section
+ */
+/**
+ * Un niveau est une section, ou plusieurs à la suite dans `sections`. Le reste est facultatif :
+ * `elan` le défilement accélère et ralentit, `course` il accélère jusqu'au bout, `piege` des
+ * projectiles traversent l'écran, `courants` des colonnes d'air poussent, `noir` on ne voit que
+ * près de soi.
+ * @typedef {Section & { id: string, type: 'parcours' | 'boss' | 'libre', titre: string, monde: string, musique: 'jeu' | 'hardcore' | 'defi', decor?: string, obstacle?: string, boss?: string, relais?: boolean, vitesse?: number, elan?: number, course?: number, noir?: boolean, courants?: { tous: number, large: number, force: number }, piege?: { type: string, tous: number, vitesse: number, dessin: string }, sections?: Section[] }} Niveau
  */
 
 export const MONDES = Object.freeze({
@@ -99,6 +107,7 @@ export const NIVEAUX = Object.freeze([
         balancement: 18,
         passages: [240, 200, 260, 310, 270, 200, 160, 220, 290, 330, 280, 220, 180, 250, 310, 240],
     }),
+    ...SUITE.riffbec,
     combat('riffbec', t('Larsen'), 'larsen'),
 
     parcours('boulonbat-1', t('La chaîne de montage'), 'hardcore', {
@@ -117,6 +126,7 @@ export const NIVEAUX = Object.freeze([
         rythme: 0.05,
         passages: [320, 280, 340, 260, 300, 350, 270, 230, 300, 350, 280, 240, 320, 300],
     }),
+    ...SUITE.boulonbat,
     combat('boulonbat', t('Marteau-Pilon'), 'pilon'),
 
     parcours('escarbille-1', t('La coulée'), 'defi', {
@@ -133,6 +143,7 @@ export const NIVEAUX = Object.freeze([
         notesPar: 1,
         passages: tunnel(78, 120, 6.5),
     }),
+    ...SUITE.escarbille,
     combat('escarbille', t('Fusion'), 'fusion'),
 
     parcours('hurlotte-1', t('Le blizzard'), 'jeu', {
@@ -148,6 +159,7 @@ export const NIVEAUX = Object.freeze([
         piege: { type: 'tete', tous: 190, vitesse: 3.4, dessin: 'congere' },
         passages: [240, 280, 220, 300, 250, 200, 270, 310, 240, 210, 280],
     }),
+    ...SUITE.hurlotte,
     combat('hurlotte', t('Congère'), 'congere'),
 
     parcours('grondin-1', t('La cale inondée'), 'defi', {
@@ -165,6 +177,7 @@ export const NIVEAUX = Object.freeze([
         balancement: 40,
         passages: [240, 330, 160, 270, 380, 210, 120, 300, 230, 350, 170, 260, 390, 200, 290],
     }),
+    ...SUITE.grondin,
     combat('grondin', t('L’Abyssal'), 'abysse'),
 
     parcours('orguepe-1', t('La fugue'), 'defi', {
@@ -181,6 +194,7 @@ export const NIVEAUX = Object.freeze([
         notesPar: 1,
         passages: tunnel(84, 130, 5.4),
     }),
+    ...SUITE.orguepe,
     combat('orguepe', t('Cantor'), 'cantor'),
 
     parcours('theremite-1', t('L’orage en bocal'), 'defi', {
@@ -201,6 +215,7 @@ export const NIVEAUX = Object.freeze([
         piege: { type: 'disques', tous: 130, vitesse: 3.8, dessin: 'courtjus' },
         passages: [240, 180, 300, 370, 250, 140, 230, 340, 290, 160, 250, 360, 240, 170, 290],
     }),
+    ...SUITE.theremite,
     combat('theremite', t('Court-Jus'), 'courtjus'),
 
     parcours('accordillo-1', t('Le grand bond'), 'jeu', {
@@ -216,6 +231,7 @@ export const NIVEAUX = Object.freeze([
         espacement: 220,
         passages: [422, 250, 422, 422, 230, 422, 280, 250, 422, 422, 270, 422, 240],
     }),
+    ...SUITE.accordillo,
     combat('accordillo', t('Castagnettes'), 'crotale'),
 
     parcours('xylofaon-1', t('La gamme'), 'jeu', {
@@ -232,6 +248,7 @@ export const NIVEAUX = Object.freeze([
         rythme: 0.04,
         passages: [248, 298, 198, 148, 248, 348, 298, 198, 148, 98, 198, 298, 348, 248],
     }),
+    ...SUITE.xylofaon,
     combat('xylofaon', t('Grand Pic'), 'grandpic'),
 
     parcours('cornemouette-1', t('Le grand large'), 'jeu', {
@@ -247,6 +264,7 @@ export const NIVEAUX = Object.freeze([
         elan: 0.4,
         passages: [260, 320, 250, 190, 260, 330, 290, 210, 260, 340, 270, 200, 250],
     }),
+    ...SUITE.cornemouette,
     combat('cornemouette', t('Corne de Brume'), 'brume'),
 
     parcours('contrebasset-1', t('L’envers du décor'), 'defi', {
@@ -263,6 +281,7 @@ export const NIVEAUX = Object.freeze([
         balancement: 20,
         passages: [300, 180, 290, 340, 200, 140, 260, 330, 210, 150, 280, 320, 190, 250],
     }),
+    ...SUITE.contrebasset,
     combat('contrebasset', t('Le Rideau'), 'rideau'),
 
     // Hauteurs prises dans l'ordre du balancier : la prochaine ouverture arrive toujours à temps.
@@ -280,6 +299,7 @@ export const NIVEAUX = Object.freeze([
         rythme: 0.036,
         passages: [275, 185, 290, 235, 320, 220, 170, 345, 145, 195, 340, 185],
     }),
+    ...SUITE.metrognome,
     combat('metrognome', t('Coucou'), 'coucou'),
 
     {

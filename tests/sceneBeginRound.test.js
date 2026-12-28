@@ -38,6 +38,7 @@ vi.mock('../src/metaStorage.js', () => ({
 
 vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn(() => 42),
+    loadBestScore: vi.fn(() => 0),
     loadBestScoreAny: vi.fn(() => 42),
     loadBestHardcoreScore: vi.fn(() => 0),
 }));

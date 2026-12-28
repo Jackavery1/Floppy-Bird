@@ -5,11 +5,13 @@ import { sceneCameraShake } from '../motion.js';
 import { prolongerDecor, ranimerCoquille } from './coquille.js';
 import { creerDecor } from './decors.js';
 import { BOSS } from './boss.js';
-import { avancement, LARGEUR_OBSTACLE, vitesseDe } from './logique.js';
+import { avancement, NOTES_PAR_COEUR, vitesseDe } from './logique.js';
 import { ficheDe, NIVEAUX } from './niveaux.js';
 import { SOL_Y, ventA, VOLS } from './vols.js';
 import { creerVueAttaques } from './vueAttaques.js';
 import { creerFin } from './vueFin.js';
+import { creerNoir } from './vueNoir.js';
+import { creerVueParcours } from './vueParcours.js';
 
 const L = GAME_CONFIG.width;
 const H = GAME_CONFIG.height;
@@ -22,6 +24,7 @@ const COUCHE = {
     boss: 16,
     tir: 18,
     oiseau: 20,
+    noir: 24,
     hud: 30,
     texte: 40,
 };
@@ -99,13 +102,12 @@ export function creerVue(scene, etat) {
             .setAlpha(0.8)
     );
 
-    const obstacles = etat.obstacles.map((obstacle) => {
-        const cle = `obstacle-${niveau.obstacle ?? monde}`;
-        const haut = image(cle, 0, 0, COUCHE.obstacle).setOrigin(0, 1).setFlipY(true);
-        const bas = image(cle, 0, 0, COUCHE.obstacle).setOrigin(0, 0);
-        return { obstacle, haut, bas };
+    const dessinerParcours = creerVueParcours(etat, {
+        cle: `obstacle-${niveau.obstacle ?? monde}`,
+        obstacle: (cle) => image(cle, 0, 0, COUCHE.obstacle),
+        note: () => image('note', 0, 0, COUCHE.note),
+        graphique: garder(scene.add.graphics(), COUCHE.ambiance + 1),
     });
-    const notes = etat.notes.map((note) => ({ note, objet: image('note', 0, 0, COUCHE.note) }));
 
     const boss = etat.boss ? image(`boss-${etat.boss.id}`, 0, 0, COUCHE.boss) : null;
     const dessinerAttaques = creerVueAttaques(etat, {
@@ -117,6 +119,7 @@ export function creerVue(scene, etat) {
     const oiseau = image(dessinDe(etat.monde), 0, 0, COUCHE.oiseau);
     oiseau.setScale(TAILLE);
     const eclats = Array.from({ length: 14 }, () => image('pixel', 0, 0, COUCHE.oiseau + 1));
+    const assombrir = creerNoir(scene, etat, (cle) => image(cle, 0, 0, COUCHE.noir));
     let eclat = null;
     let doigt = null;
 
@@ -130,11 +133,12 @@ export function creerVue(scene, etat) {
     if (!etat.boss) image('note', L / 2 - 34, 34, COUCHE.hud).setScale(0.7);
     const compteur = etat.boss ? null : texte(L / 2, 34, '', 8, COUCHE.hud);
     const etiquette = etat.boss ? texte(L / 2, 38, niveau.titre, 10, COUCHE.hud) : compteur;
+    const score = etat.infini ? texte(L / 2, 70, '0', 22, COUCHE.hud) : null;
     if (etat.lecon) {
         // Un doigt qui appuie : le geste se comprend sans lire.
         doigt = image('doigt', L / 2, 360, COUCHE.texte).setScale(3);
     }
-    const premiere = NIVEAUX.find((autre) => autre.monde === niveau.monde) === niveau;
+    const premiere = etat.infini || NIVEAUX.find(({ monde: m }) => m === niveau.monde) === niveau;
     let messageJusqua = CONSIGNE_PAS;
     let instant = 0;
     const titre = texte(L / 2, 104, niveau.titre, 13);
@@ -169,20 +173,16 @@ export function creerVue(scene, etat) {
         else oiseau.setRotation(Math.max(-0.45, Math.min(0.8, vy * 0.055)));
     }
 
-    /** Une ouverture entre deux colonnes, ou un bloc qui tient au sol, au plafond ou en l'air. */
-    function placer({ obstacle: { y, ecart }, haut, bas }, x) {
-        const visible = x > -LARGEUR_OBSTACLE - 4 && x < L + 4;
-        const [dessus, dessous] = [y - ecart / 2, y + ecart / 2];
-        const auPlafond = niveau.blocs && dessus <= 0;
-        haut.setVisible(visible && (!niveau.blocs || auPlafond));
-        haut.setPosition(x, auPlafond ? dessous : dessus);
-        bas.setVisible(visible && !auPlafond).setPosition(x, niveau.blocs ? dessus : dessous);
-        if (niveau.blocs) bas.setCrop(0, 0, LARGEUR_OBSTACLE, ecart);
+    /** Vie du boss, chemin parcouru ou, sans fin, notes avant le prochain cœur. */
+    function partDeJauge() {
+        if (etat.boss) return etat.boss.pv / BOSS[etat.boss.id].pv;
+        if (etat.infini) return (etat.notesPrises % NOTES_PAR_COEUR) / NOTES_PAR_COEUR;
+        return avancement(etat);
     }
 
     function dessinerJauge() {
         jauge.clear();
-        const part = etat.boss ? etat.boss.pv / BOSS[etat.boss.id].pv : avancement(etat);
+        const part = partDeJauge();
         const [x, y, l] = etat.boss ? [84, 18, 144] : [94, 17, 124];
         jauge.fillStyle(0x14091f, 1).fillRect(x - 2, y - 2, l + 4, 11);
         jauge.fillStyle(0x4a3f55, 1).fillRect(x, y, l, 7);
@@ -191,7 +191,10 @@ export function creerVue(scene, etat) {
         const vu = etat.oiseau.y < HAUT_CACHE ? 0.35 : 1;
         for (const objet of [voile, jauge, etiquette]) objet?.setAlpha(vu);
         coeurs.forEach((coeur, i) => coeur.setAlpha((i < etat.coeurs ? 1 : 0.2) * vu));
-        compteur?.setText(`${etat.notesPrises}/${etat.notes.length}`);
+        if (etat.infini) {
+            compteur.setText(`${etat.notesPrises % NOTES_PAR_COEUR}/${NOTES_PAR_COEUR}`);
+            score.setText(String(etat.score));
+        } else compteur?.setText(`${etat.notesPrises}/${etat.notes.length}`);
     }
 
     /** @param {number} [reste] fraction de pas écoulée, pour un défilement régulier à 120 Hz */
@@ -204,12 +207,7 @@ export function creerVue(scene, etat) {
         const elan = etat.fini ? 0 : reste * vitesse;
         const distance = (etat.boss ? etat.temps * vitesse : etat.distance) + elan;
         reperes.forEach((repere, i) => repere.setX(modulo(i * 48 - distance, L + 48) - 24));
-        obstacles.forEach((colonne) => placer(colonne, colonne.obstacle.x - distance));
-        for (const { note, objet } of notes) {
-            const x = note.x - distance;
-            objet.setVisible(!note.prise && x > -20 && x < L + 20);
-            objet.setPosition(x, note.y + 3 * Math.sin(etat.temps * 0.08 + note.x));
-        }
+        dessinerParcours(distance);
         // Au temps du jeu, et non à chaque image : même neige à 60 et à 120 Hz.
         const pas = Math.max(0, etat.temps + reste - instant);
         instant = etat.temps + reste;
@@ -231,6 +229,7 @@ export function creerVue(scene, etat) {
             doigt.setScale(presse ? 2.8 : 3);
         }
         dessinerAttaques();
+        assombrir(pas);
         dessinerOiseau(reste);
         dessinerJauge();
         const reveil = Math.min(1, Math.max(0, (messageJusqua - etat.temps) / 30));

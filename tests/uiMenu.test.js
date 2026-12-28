@@ -33,6 +33,7 @@ vi.mock('../src/audio.js', () => ({
 
 vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn((difficulty, hardcore) => (hardcore ? 99 : 42)),
+    loadBestScore: vi.fn(() => 0),
     loadBestScoreAny: vi.fn(() => 42),
     loadBestHardcoreScore: vi.fn(() => 99),
 }));
@@ -94,8 +95,8 @@ describe('uiMenu', () => {
         expect(ui._optionsPanelBuilt).toBe(false);
         expect(ui._optionsPanelRoot).toBeFalsy();
         expect(ui._startText.visible).toBe(true);
-        expect(ui._skinsBtnBg.visible).toBe(true);
-        expect(ui._skinsBtnLabel.visible).toBe(true);
+        expect(ui._optionsBtnBg.visible).toBe(true);
+        expect(ui._scoresBtnLabel.visible).toBe(true);
     });
 
     it('showMenu n’instancie pas le panneau options tant qu’OPT. n’est pas ouvert', () => {
@@ -136,18 +137,18 @@ describe('uiMenu', () => {
         expect(ui.highScore).toBe(42);
     });
 
-    it("la rangée SCORES/OPT./SKINS se cache quand un panneau s'ouvre (anti-chevauchement)", () => {
+    it("la rangée SCORES/OPTIONS se cache quand un panneau s'ouvre (anti-chevauchement)", () => {
         showMenu(ui, DIFFICULTY.NORMAL, false, false);
 
         expect(ui._menuChromeElements).toContain(ui._scoresBtnBg);
         expect(ui._menuChromeElements).toContain(ui._optionsBtnBg);
-        expect(ui._menuChromeElements).toContain(ui._skinsBtnBg);
+        expect(ui._menuChromeElements).toContain(ui._persoSprite);
 
         ui._optionsPanelController.setOpen(true);
 
         expect(ui._scoresBtnBg.setVisible).toHaveBeenLastCalledWith(false);
         expect(ui._optionsBtnBg.setVisible).toHaveBeenLastCalledWith(false);
-        expect(ui._skinsBtnBg.setVisible).toHaveBeenLastCalledWith(false);
+        expect(ui._persoSprite.setVisible).toHaveBeenLastCalledWith(false);
     });
 
     it('un bouton RETOUR dans chaque panneau referme celui-ci', () => {

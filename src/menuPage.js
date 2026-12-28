@@ -1,6 +1,6 @@
 /** Page de menu ouverte, et ce qu'elle propose. */
 import { getRival } from './friendChallenge.js';
-import { isBirdFound } from './hiddenBird.js';
+import { persosDisponibles } from './persos.js';
 import { isModeOpen } from './unlocks.js';
 
 /** @typedef {'home' | 'endless'} MenuPage */
@@ -25,11 +25,14 @@ export function menuPageControls() {
         return [
             'menuAdventure',
             ...(isModeOpen('endless') ? ['menuEndless'] : []),
-            ...(isModeOpen('endless') && isBirdFound() ? ['menuBird'] : []),
+            'menuScores',
             'menuOptions',
         ];
     }
     return [
+        'menuBack',
+        ...(persosDisponibles().length > 1 ? ['menuPersoPrev', 'menuPersoNext'] : []),
+        'menuPersos',
         'menuDiffEasy',
         'menuDiffNormal',
         'menuDiffHard',
@@ -37,7 +40,5 @@ export function menuPageControls() {
         ...(isModeOpen('daily') ? ['menuDaily'] : []),
         'menuScores',
         'menuOptions',
-        'menuSkins',
-        'menuBack',
     ];
 }

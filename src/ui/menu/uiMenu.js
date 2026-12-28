@@ -17,9 +17,7 @@ import {
     applyHardcoreLabel,
 } from './uiMenuOptions.js';
 import { applyTrainingSpeedLabel } from './uiMenuOptionsLabels.js';
-import { buildMenuScoresPanel, refreshScoresButtonLabel } from './uiMenuScoresPanel.js';
-import { buildMenuSkinsPanel } from './uiMenuSkinsPanel.js';
-import { refreshScoresTab } from './uiMenuScores.js';
+import { buildMenuPicker, buildScoresButton, refreshPicker } from './uiMenuPicker.js';
 import { setOptionsContentVisible } from './uiMenuOptionsContent.js';
 import { buildMetaContext } from '../../metaContext.js';
 import { syncMenuToggleAccessibility } from '../a11y/uiDomAccessibilityMenuToggles.js';
@@ -46,8 +44,6 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
 
     ui._currentDifficulty = difficulty;
     ui._optionsOpen = false;
-    ui._scoresOpen = false;
-    ui._skinsOpen = false;
     ui.highScore = loadHighScore(difficulty, hardcoreMode);
     const elements = [];
     const layout = computeMenuLayout();
@@ -61,9 +57,9 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
     buildMenuDailyChallenge(ui, elements, layout, difficulty);
     buildMenuFooter(ui, elements, layout);
     buildMenuFirstRunHint(ui, elements, layout);
-    buildMenuScoresPanel(ui, elements, layout);
+    const scores = buildScoresButton(ui, elements, layout);
     buildMenuOptions(ui, elements, layout);
-    buildMenuSkinsPanel(ui, elements, layout);
+    const picker = buildMenuPicker(ui, elements, layout);
 
     const unlocked = isHardcoreUnlocked(buildMetaContext(ui.scene));
     applyTrainingLabel(ui, trainingMode);
@@ -79,23 +75,19 @@ export function showMenu(ui, difficulty, trainingMode, hardcoreMode) {
         ui._startText,
         ui._startHit,
         ui._firstRunHint,
-        ui._scoresBtnBg,
-        ui._scoresBtnLabel,
-        ui._scoresBtnHit,
-        ui._skinsBtnBg,
-        ui._skinsBtnLabel,
-        ui._skinsBtnHit,
+        ...picker,
         ...(isModeOpen('daily') ? daily : []),
     ];
     const home = getMenuPage() === 'home';
-    // L'accueil a son propre Riffbec, en grand.
-    ui.scene.bird?.sprite?.setVisible?.(!home);
+    // Le personnage choisi est montré en grand ; l'oiseau du jeu revient au début de la partie.
+    ui.scene.bird?.sprite?.setVisible?.(false);
     // Tout est construit une fois ; seule la page ouverte est visible, donc cliquable.
     for (const el of [...pages.home, ...endless, ...daily]) el?.setVisible?.(false);
     ui._menuChromeElements = [
         ui._menuTitleShadow,
         title,
         ...options,
+        ...scores,
         ...(home ? pages.home : endless),
     ].filter(Boolean);
     closeAllMenuPanels(ui, { force: true });
@@ -123,7 +115,7 @@ export function updateHardcoreLabel(ui, hardcoreMode) {
     const unlocked = isHardcoreUnlocked(ctx);
     applyHardcoreLabel(ui, hardcoreMode, unlocked);
     refreshBestScore(ui, ui._currentDifficulty, hardcoreMode);
-    refreshScoresTab(ui);
+    refreshPicker(ui);
     refreshHardcoreLockState(ui);
     refreshOptionsButtonLabel(ui);
 }
@@ -132,6 +124,7 @@ export function updateDifficultyButtons(ui, difficulty) {
     ui._currentDifficulty = difficulty;
     refreshBestScore(ui, difficulty, ui.scene?.hardcoreMode ?? false);
     refreshDailyChallengeButton(ui, difficulty);
+    refreshPicker(ui);
     ui._hoveredDifficulty = null;
     ui._focusedDifficulty = null;
     drawDiffButtons(ui, difficulty, ui._menuLayout ?? UI_LAYOUT.menu);
@@ -145,5 +138,5 @@ export function updateDifficultyButtons(ui, difficulty) {
 export function refreshHighScore(ui, difficulty, hardcoreMode = false, skinId = null) {
     refreshBestScore(ui, difficulty, hardcoreMode, skinId);
     refreshHardcoreLockState(ui);
-    refreshScoresButtonLabel(ui);
+    refreshPicker(ui);
 }

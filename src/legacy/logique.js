@@ -5,27 +5,37 @@
 import {
     ALERTE,
     AVANCER,
+    borner,
     BOSS_X,
-    CREER,
     RAYON_NOTE,
     toucheBloc,
     toucheColonne,
     touchePoint,
 } from './attaques.js';
+import { CREER } from './lancers.js';
 import { ACCELERATION, BOSS } from './boss.js';
 import { ficheDe, MONDES } from './niveaux.js';
+import { commencerInfini, nourrir } from './infini.js';
+import {
+    animerObstacle,
+    courantA,
+    LARGEUR_OBSTACLE,
+    OISEAU_X,
+    poserParcours,
+    vitesseDe,
+} from './parcours.js';
 import { DEMI_H, deplacer, SOL_Y, VOLS } from './vols.js';
 
-export const OISEAU_X = 72;
-export const LARGEUR_OBSTACLE = 44;
+export { LARGEUR_OBSTACLE, OISEAU_X, vitesseDe };
+
 const INVINCIBLE = 90;
 /** Attraper dix notes rend un cœur perdu. */
 export const NOTES_PAR_COEUR = 10;
-const DEPART_OBSTACLES = 430;
-/** Écart entre un bloc et les notes qui le contournent. */
-const NOTE_PRES_BLOC = 40;
 /** Pas de piège avant ce temps : on découvre d'abord le vol. */
 const DEPART_PIEGES = 200;
+
+/** Score auquel le monde a retrouvé toutes ses couleurs. */
+const COULEURS_A = 25;
 
 const REGLAGES = {
     easy: { vitesse: 0.88, ecart: 1.14, coeurs: 5 },
@@ -33,10 +43,11 @@ const REGLAGES = {
     hard: { vitesse: 1.12, ecart: 0.93, coeurs: 2 },
 };
 /** Annoncées par une bande rouge avant de frapper. */
-const AVEC_ALERTE = new Set(['rayon', 'etau', 'charge']);
+const AVEC_ALERTE = new Set(['rayon', 'etau', 'charge', 'presse', 'projecteur']);
+/** Poussée du vent d'un boss, en pixels par pas. */
+const SOUFFLE_FORCE = 1.1;
+const COEURS_LIBRES = 3;
 const RELAIS = Object.keys(MONDES);
-
-const borner = (valeur, min, max) => Math.min(max, Math.max(min, valeur));
 
 /** @param {import('./niveaux.js').Niveau} niveau @param {string} [difficulte] */
 export function creerPartie(niveau, difficulte = 'normal') {
@@ -63,6 +74,13 @@ export function creerPartie(niveau, difficulte = 'normal') {
         notes: [],
         boss: null,
         tirs: [],
+        /** Fin du parcours, en pixels. Sans fin, elle recule toujours. */
+        fin: 0,
+        /** Obstacles franchis : le score du mode sans fin. */
+        score: 0,
+        /** Pas de noir ou de vent qui restent, lancés par un boss. */
+        noir: 0,
+        souffle: 0,
         /** Étape du premier vol, voir `tutoriel.js`. @type {null | { etape: number, appuis: number, attente: number, part: number }} */
         lecon: null,
     };
@@ -78,61 +96,34 @@ export function creerPartie(niveau, difficulte = 'normal') {
             tour: 0,
             sonne: 0,
         };
-    } else {
-        poserParcours(etat);
-    }
+    } else if (niveau.type === 'parcours') poserParcours(etat);
     return etat;
 }
 
-function poserParcours(etat) {
-    const { passages, ecart, espacement, blocs = false, notesTous = 1, notesPar = 3 } = etat.niveau;
-    // Un bloc est plus petit quand le jeu est plus facile ; une ouverture, plus grande.
-    const taille = blocs ? ecart / etat.reglage.ecart : ecart * etat.reglage.ecart;
-    etat.obstacles = passages.map((y, i) => ({
-        x: DEPART_OBSTACLES + i * espacement,
-        y,
-        centre: y,
-        ecart: taille,
-        taille,
-        phase: i * 1.7,
-    }));
-    // Les notes suivent le chemin libre : les ouvertures, ou le côté le plus large d'un bloc.
-    const chemin = passages.map((y) => {
-        if (!blocs) return y;
-        const dessus = y - ecart / 2;
-        const dessous = y + ecart / 2;
-        return dessus > SOL_Y - dessous ? dessus - NOTE_PRES_BLOC : dessous + NOTE_PRES_BLOC;
-    });
-    for (let i = 0; i < passages.length - 1; i += notesTous) {
-        for (let n = 1; n <= notesPar; n++) {
-            const part = n / (notesPar + 1);
-            const y = chemin[i] + (chemin[i + 1] - chemin[i]) * part;
-            etat.notes.push({
-                x: DEPART_OBSTACLES + LARGEUR_OBSTACLE / 2 + (i + part) * espacement,
-                y,
-                prise: false,
-            });
-        }
-    }
+/**
+ * Partie libre : un choc et c'est fini, sauf si des notes ont rendu un cœur d'avance.
+ * @param {any} niveau voir `niveauLibre` @param {string} difficulte @param {number} graine
+ * @param {boolean} [hardcore] plus vite, plus serré, et sans cœur d'avance
+ */
+export function creerPartieLibre(niveau, difficulte, graine, hardcore = false) {
+    const etat = creerPartie(niveau, difficulte);
+    const { vitesse, ecart } = etat.reglage;
+    if (hardcore) etat.reglage = { ...etat.reglage, vitesse: vitesse * 1.1, ecart: ecart * 0.9 };
+    etat.coeurs = 1;
+    etat.coeursMax = hardcore ? 1 : COEURS_LIBRES;
+    commencerInfini(etat, graine);
+    return etat;
 }
 
-/** Longueur à parcourir : le dernier obstacle franchi, plus un temps pour souffler. */
-export function longueur(etat) {
-    const dernier = etat.obstacles.at(-1);
-    return dernier ? dernier.x + 120 : 0;
-}
+/** Longueur à parcourir, en pixels. */
+export const longueur = (etat) => etat.fin;
 
 /** Part du niveau accomplie, de 0 à 1 : la couleur revient avec elle. */
 export function avancement(etat) {
     if (etat.lecon) return etat.lecon.part;
     if (etat.boss) return 1 - etat.boss.pv / BOSS[etat.boss.id].pv;
+    if (etat.infini) return borner(etat.score / COULEURS_A, 0, 1);
     return borner(etat.distance / longueur(etat), 0, 1);
-}
-
-/** Vitesse de défilement à cet instant. */
-export function vitesseDe({ niveau, reglage, temps }) {
-    const { vitesse = 2.4, elan = 0 } = niveau;
-    return vitesse * reglage.vitesse * (1 + elan * Math.sin(temps * 0.017));
 }
 
 /**
@@ -172,24 +163,38 @@ function blesser(etat, evenements) {
     }
 }
 
+function toucheObstacle(etat, { y, ecart, autre, aise, bloc }, x) {
+    if (bloc) return toucheBloc(etat, x, y, ecart, LARGEUR_OBSTACLE);
+    if (!toucheColonne(etat, x, y, ecart, LARGEUR_OBSTACLE)) return false;
+    return !autre || toucheColonne(etat, x, y + autre, ecart * aise, LARGEUR_OBSTACLE);
+}
+
+/** Un courant déplace l'oiseau, quelle que soit sa façon de voler. */
+function pousser({ oiseau }, force) {
+    if (force) oiseau.y = borner(oiseau.y + force, DEMI_H, SOL_Y - DEMI_H - 1);
+}
+
 function avancerParcours(etat, evenements) {
     const { niveau, temps } = etat;
-    const { balancement = 0, rythme = 0.03, pulsation = 0, blocs, piege } = niveau;
     etat.distance += vitesseDe(etat);
-    const touche = blocs ? toucheBloc : toucheColonne;
+    if (etat.infini) nourrir(etat);
+    pousser(etat, courantA(niveau, etat.distance + OISEAU_X));
     for (const obstacle of etat.obstacles) {
-        const angle = temps * rythme + obstacle.phase;
-        obstacle.y = obstacle.centre + balancement * Math.sin(angle);
-        obstacle.ecart = obstacle.taille * (1 - pulsation * (0.5 + 0.5 * Math.sin(angle * 1.3)));
+        animerObstacle(obstacle, temps);
         const x = obstacle.x - etat.distance;
-        if (touche(etat, x, obstacle.y, obstacle.ecart, LARGEUR_OBSTACLE))
-            blesser(etat, evenements);
+        if (toucheObstacle(etat, obstacle, x)) blesser(etat, evenements);
+        if (obstacle.point && !obstacle.passe && x + LARGEUR_OBSTACLE < OISEAU_X) {
+            obstacle.passe = true;
+            etat.score++;
+            evenements.push('point');
+        }
     }
+    const { piege } = etat.infini ?? niveau;
     if (piege && temps > DEPART_PIEGES && temps % piege.tous === 0) {
         const tour = temps / piege.tous;
         const vitesse = piege.vitesse * etat.reglage.vitesse;
         etat.tirs.push(...CREER[piege.type](etat, { x: 310, tour, vitesse, ecart: 170 }));
-        evenements.push('disques');
+        evenements.push(piege.type);
     }
     for (const note of etat.notes) {
         if (note.prise || !touchePoint(etat, note.x - etat.distance, note.y, RAYON_NOTE)) continue;
@@ -202,7 +207,7 @@ function avancerParcours(etat, evenements) {
         }
     }
     if (etat.lecon) return;
-    if (!etat.fini && etat.distance >= longueur(etat)) {
+    if (!etat.fini && !etat.infini && etat.distance >= etat.fin) {
         etat.fini = 'gagne';
         evenements.push('gagne');
     }
@@ -210,6 +215,11 @@ function avancerParcours(etat, evenements) {
 
 function avancerBoss(etat, evenements) {
     const { boss } = etat;
+    if (etat.noir > 0) etat.noir--;
+    if (etat.souffle) {
+        pousser(etat, Math.sign(etat.souffle) * SOUFFLE_FORCE);
+        etat.souffle -= Math.sign(etat.souffle);
+    }
     const [amplitude, rythme] = BOSS[boss.id].vague;
     if (!etat.tirs.some(({ type }) => type === 'charge')) {
         const y = 230 + amplitude * Math.sin(etat.temps * rythme);
@@ -263,6 +273,8 @@ function riposter(etat, note, evenements) {
     boss.attente = 40;
     etat.notesPrises++;
     for (const tir of etat.tirs) tir.mort = true;
+    etat.noir = 0;
+    etat.souffle = 0;
     evenements.push('riff');
     if (boss.pv <= 0) {
         etat.fini = 'gagne';

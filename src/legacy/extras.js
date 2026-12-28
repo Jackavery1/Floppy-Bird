@@ -6,8 +6,8 @@ import { appliquerCode, creerCode } from '../sauvegarde.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { lireProgression } from './progression.js';
 
-/** Tous les trophées, gagnés ou non, avec ce qu'ils demandent. @param {() => void} retour */
-export function montrerTrophees(retour) {
+/** Tous les trophées, gagnés ou non, avec ce qu'ils demandent. */
+export function listeTrophees() {
     const gagnes = loadUnlockedAchievements();
     // Le rappel dévoilerait la fin de l'histoire.
     const fini = lireProgression().gagnes.includes('final');
@@ -27,9 +27,15 @@ export function montrerTrophees(retour) {
             ]),
         ]);
     });
+    return element('ul', { className: 'legacy-etoiles legacy-trophees' }, lignes);
+}
+
+/** @param {() => void} retour */
+export function montrerTrophees(retour) {
+    const gagnes = loadUnlockedAchievements();
     ouvrirFenetre({
         titre: t('Trophées · {n}/{total}', { n: gagnes.length, total: ACHIEVEMENTS.length }),
-        contenu: [element('ul', { className: 'legacy-etoiles legacy-trophees' }, lignes)],
+        contenu: [listeTrophees()],
         actions: [{ texte: t('Retour'), action: retour }],
         onEchap: retour,
         lire: true,

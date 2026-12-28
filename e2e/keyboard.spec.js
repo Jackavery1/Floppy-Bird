@@ -81,7 +81,7 @@ test.describe('clavier desktop', () => {
     test('Tab puis Entrée sur jouer démarre la partie', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium-desktop', 'desktop uniquement');
         await waitForGameReady(page);
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < 16; i++) {
             const id = await page.evaluate(() => document.activeElement?.id ?? '');
             if (id === 'a11y-start') break;
             await page.keyboard.press('Tab');
@@ -140,14 +140,16 @@ test.describe('clavier desktop', () => {
         expect(outline.outlineWidth).not.toBe('0px');
     });
 
-    test('Tab ouvre skins puis focus skin suivant', async ({ page }, testInfo) => {
+    test('Entrée ouvre les personnages, Échap les referme', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium-desktop', 'desktop uniquement');
         await waitForGameReady(page);
-        await page.locator('#a11y-skins').focus();
+        await page.locator('#a11y-persos').focus();
         await page.keyboard.press('Enter');
-        await expect(page.locator('#a11y-skin-next')).toBeVisible();
-        await page.locator('#a11y-skin-next').focus();
-        await expect(page.locator('#a11y-skin-next')).toBeFocused();
+        await expect(page.locator('#legacy-fenetre')).toContainText('Personnages');
+        await page.waitForTimeout(250);
+        await page.keyboard.press('Escape');
+        await expect(page.locator('#legacy-fenetre')).toHaveCount(0);
+        await expectGameState(page, 'menu');
     });
 
     test('Tab puis Entrée sur menu game over retourne au menu', async ({ page }, testInfo) => {
@@ -165,13 +167,19 @@ test.describe('clavier desktop', () => {
         await expectGameState(page, 'menu');
     });
 
-    test('K puis flèches cycle les skins au menu', async ({ page }, testInfo) => {
+    test('les flèches changent de personnage au menu', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'chromium-desktop', 'desktop uniquement');
+        await page.addInitScript(() =>
+            localStorage.setItem(
+                'legacy-progression',
+                JSON.stringify({ vue: true, gagnes: ['riffbec-boss', 'boulonbat-1'] })
+            )
+        );
         await waitForGameReady(page);
-        await page.keyboard.press('KeyK');
         await page.keyboard.press('ArrowRight');
+        await expect(page.locator('#ui-announcer')).toContainText('Boulonbat');
         await page.keyboard.press('ArrowRight');
-        await page.keyboard.press('ArrowLeft');
+        await expect(page.locator('#ui-announcer')).toContainText('Riffbec');
         await expectGameState(page, 'menu');
     });
 });
@@ -180,7 +188,7 @@ test.describe('clavier mobile portrait (couche a11y)', () => {
     test('Tab puis Entrée sur jouer démarre la partie', async ({ page }, testInfo) => {
         test.skip(!isMobilePortraitProject(testInfo.project.name), 'mobile portrait uniquement');
         await waitForGameReady(page);
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < 16; i++) {
             const id = await page.evaluate(() => document.activeElement?.id ?? '');
             if (id === 'a11y-start') break;
             await page.keyboard.press('Tab');

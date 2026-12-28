@@ -3,6 +3,7 @@ import { setRivalForTests } from '../src/friendChallenge.js';
 import { marquerGagne, marquerPassee } from '../src/legacy/progression.js';
 import { menuPageControls, setMenuPage } from '../src/menuPage.js';
 import { loadLastBirdSkin, saveSelectedSkin } from '../src/metaStorage.js';
+import { persosDisponibles } from '../src/persos.js';
 import { highScoreKey, STORAGE_KEYS } from '../src/storageKeys.js';
 import { incrementRoundsStarted } from '../src/tutorialStorage.js';
 import { isModeOpen } from '../src/unlocks.js';
@@ -22,8 +23,8 @@ describe('ce que l’histoire ouvre', () => {
         vi.unstubAllGlobals();
     });
 
-    it('au début, l’aventure et les options seulement', () => {
-        expect(menuPageControls()).toEqual(['menuAdventure', 'menuOptions']);
+    it('au début, l’aventure, les scores et les options seulement', () => {
+        expect(menuPageControls()).toEqual(['menuAdventure', 'menuScores', 'menuOptions']);
     });
 
     it('chaque boss ouvre son mode, même quand l’épreuve est passée', () => {
@@ -46,10 +47,10 @@ describe('ce que l’histoire ouvre', () => {
         expect(isModeOpen('endless')).toBe(true);
     });
 
-    it('l’oiseau caché a son bouton et garde sa dernière apparence', () => {
+    it('l’oiseau caché rejoint les personnages et garde sa dernière apparence', () => {
         marquerGagne('riffbec-boss', 0);
         store[highScoreKey('normal')] = '50';
-        expect(menuPageControls()).toContain('menuBird');
+        expect(persosDisponibles()).toEqual(['riffbec', 'floppy']);
         saveSelectedSkin('neon');
         saveSelectedSkin('riffbec');
         expect(loadLastBirdSkin()).toBe('neon');

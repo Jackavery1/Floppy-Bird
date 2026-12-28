@@ -32,7 +32,7 @@
 
 ### Introduction
 
-**Maestro Legacy** est un jeu d’arcade web. Le Silence a emporté Maestro, le grand chef d’orchestre : ses douze élèves, chacun avec sa façon de voler, traversent 24 niveaux et affrontent 13 boss pour le délivrer. S’ajoutent un mode sans fin, un défi quotidien, des skins et des trophées, le tout au clavier, à la souris, au doigt ou à la manette.
+**Maestro Legacy** est un jeu d’arcade web. Le Silence a emporté Maestro, le grand chef d’orchestre : ses douze élèves, chacun avec sa façon de voler, traversent 60 niveaux et affrontent 13 boss pour le délivrer. S’ajoutent une partie libre sans fin avec chaque personnage, un défi quotidien, des skins et des trophées, le tout au clavier, à la souris, au doigt ou à la manette.
 
 Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA** sur GitHub Pages, et prêt pour Vercel avec le classement mondial.
 
@@ -47,11 +47,12 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | Domaine | Détail |
 | ------- | ------ |
 | **Gameplay** | 60 FPS, coyote time, buffer de saut (6 frames), gaps scriptés puis aléatoires, escalade de difficulté |
+| **Partie libre** | Sans fin, avec chaque personnage dans son monde, ou avec Riffbec et Floppy entre les amplis ; un record par personnage |
 | **Modes** | Classique (3 difficultés), entraînement, hardcore, défi du jour |
 | **Meta** | un oiseau caché et ses 16 apparences, 14 trophées, records et TOP 5 par difficulté, défi entre amis (le lien partagé contient le score à battre, sans serveur) |
 | **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
-| **Aventure** | Douze personnages, douze façons de voler, 24 niveaux et 13 boss, trois étoiles à gagner par épreuve, puis une tournée des boss et un rappel secret ; option « Cœurs infinis » ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
-| **Classement mondial** | Top 10 par mode et difficulté, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
+| **Aventure** | Douze personnages, douze façons de voler, 60 niveaux et 13 boss, trois étoiles à gagner par épreuve, puis une tournée des boss et un rappel secret ; option « Cœurs infinis » ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
+| **Classement mondial** | Par personnage, mode et difficulté, dans la même fenêtre que les scores de l'appareil, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
 | **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
 | **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |
 | **Responsive** | Letterbox 288×512, mobile / tablette / desktop, safe-area, CTA primaires 48 px |
@@ -73,15 +74,15 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | Entrée | Action |
 | ------ | ------ |
 | **Espace** / **tap** | Sauter, démarrer, rejouer ou **reprendre** (si pause) |
-| **1** / **2** / **3** | Difficulté facile / normal / difficile (page « Sans fin ») |
-| **T** | Mode entraînement ACTIVÉ/DÉSACTIVÉ (page « Sans fin ») |
-| **H** | Mode hardcore ACTIVÉ/DÉSACTIVÉ (page « Sans fin ») |
-| **D** | Lancer le défi du jour (page « Sans fin » ou game over) |
-| **S** | Scores (page « Sans fin ») |
+| **1** / **2** / **3** | Difficulté facile / normal / difficile (page « Partie libre ») |
+| **T** | Mode entraînement ACTIVÉ/DÉSACTIVÉ (page « Partie libre ») |
+| **H** | Mode hardcore ACTIVÉ/DÉSACTIVÉ (page « Partie libre ») |
+| **D** | Lancer le défi du jour (page « Partie libre » ou game over) |
+| **S** | Scores (menu) |
 | **O** | Options (menu) |
-| **K** | Skins (page « Sans fin ») |
+| **K** | Personnages et apparences de Floppy (page « Partie libre ») |
 | **A** | Aventure (menu) |
-| **←** / **→** | Skin précédent / suivant (panneau skins) |
+| **←** / **→** | Personnage précédent / suivant (page « Partie libre ») |
 | **ESC** | Pause / reprendre (pause automatique si tu quittes la page) |
 | **M** | Menu (pause ou game over) |
 
@@ -212,6 +213,10 @@ Les scores `localStorage` conservent les clés `flappy-bird-*` (migration automa
 
 - [Joris Martinez](https://github.com/Jackavery1) — développement, design, tests
 
+### Licence
+
+Tous droits réservés : le code est visible, il n'est pas libre. Voir [LICENSE](LICENSE).
+
 ### Contact
 
 Pour toute question ou suggestion, ouvrez une [issue](https://github.com/Jackavery1/Floppy-Bird/issues) sur GitHub.
@@ -221,7 +226,7 @@ Pour toute question ou suggestion, ouvrez une [issue](https://github.com/Jackave
 
 ## English
 
-**Maestro Legacy** is a Phaser 3 / Vite arcade PWA: 12 heroes, 12 ways to fly, 13 bosses, plus an endless mode, a daily challenge, skins and trophies. Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
+**Maestro Legacy** is a Phaser 3 / Vite arcade PWA: 12 heroes, 12 ways to fly, 13 bosses, 60 levels, endless free play with every character, a daily challenge and trophies. All rights reserved: see [LICENSE](LICENSE). Demo: [jackavery1.github.io/Floppy-Bird](https://jackavery1.github.io/Floppy-Bird/).
 
 Full documentation (controls, modes, setup, CI): see the French sections above and [CONTRIBUTING.md](CONTRIBUTING.md) · [ARCHITECTURE.md](ARCHITECTURE.md).
 

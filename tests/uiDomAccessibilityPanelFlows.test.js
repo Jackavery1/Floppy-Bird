@@ -18,8 +18,6 @@ vi.mock('../src/ui/a11y/uiDomAccessibilityControls.js', async (importOriginal) =
 });
 
 vi.mock('../src/ui/a11y/uiDomAccessibilityFocusVisuals.js', () => ({
-    bindScoresAccessibilityFocusVisuals: vi.fn(),
-    bindSkinsAccessibilityFocusVisuals: vi.fn(),
     bindOptionsAccessibilityFocusVisuals: vi.fn(),
 }));
 
@@ -29,11 +27,7 @@ vi.mock('../src/ui/menu/uiMenuOptionsTabs.js', () => ({
 
 import {
     bindOptionsAccessibility,
-    bindScoresAccessibility,
-    bindSkinsAccessibility,
     setOptionsPanelAccessibility,
-    setScoresPanelAccessibility,
-    setSkinsPanelAccessibility,
 } from '../src/ui/a11y/uiDomAccessibilityPanelFlows.js';
 
 describe('uiDomAccessibilityPanelFlows', () => {
@@ -63,34 +57,13 @@ describe('uiDomAccessibilityPanelFlows', () => {
                 },
             },
             ui: {
-                toggleMenuScoresPanel: vi.fn(),
                 toggleMenuOptionsPanel: vi.fn(),
-                toggleMenuSkinsPanel: vi.fn(),
-                cycleMenuSkin: vi.fn(),
             },
             toggleTraining: vi.fn(),
             toggleHardcore: vi.fn(),
             cycleTrainingSpeed: vi.fn(),
         };
     }
-
-    it('bindScoresAccessibility branche le retour panneau scores', () => {
-        const scene = createScene();
-        bindScoresAccessibility(scene);
-        actionHandlers.get('menuScoresClose')?.();
-        expect(scene.ui.toggleMenuScoresPanel).toHaveBeenCalled();
-    });
-
-    it('bindSkinsAccessibility branche cycle et fermeture', () => {
-        const scene = createScene();
-        bindSkinsAccessibility(scene);
-        actionHandlers.get('menuSkinsPrev')?.();
-        actionHandlers.get('menuSkinsNext')?.();
-        actionHandlers.get('menuSkinsClose')?.();
-        expect(scene.ui.cycleMenuSkin).toHaveBeenCalledWith(-1);
-        expect(scene.ui.cycleMenuSkin).toHaveBeenCalledWith(1);
-        expect(scene.ui.toggleMenuSkinsPanel).toHaveBeenCalled();
-    });
 
     it('bindOptionsAccessibility branche modes et fermeture', () => {
         const scene = createScene();
@@ -103,21 +76,6 @@ describe('uiDomAccessibilityPanelFlows', () => {
         expect(scene.toggleHardcore).toHaveBeenCalled();
         expect(scene.cycleTrainingSpeed).toHaveBeenCalled();
         expect(scene.ui.toggleMenuOptionsPanel).toHaveBeenCalled();
-    });
-
-    it('setScoresPanelAccessibility masque le menu quand le panneau est ouvert', () => {
-        stubButtons(['a11y-start', 'a11y-scores-close']);
-        const scene = createScene();
-        setScoresPanelAccessibility(scene, true);
-        expect(document.getElementById('a11y-start')?.hidden).toBe(true);
-        expect(document.getElementById('a11y-scores-close')?.hidden).toBe(false);
-    });
-
-    it('setSkinsPanelAccessibility affiche les contrôles skins', () => {
-        stubButtons(['a11y-skin-prev', 'a11y-skin-next', 'a11y-skins-close']);
-        const scene = createScene();
-        setSkinsPanelAccessibility(scene, true);
-        expect(document.getElementById('a11y-skin-prev')?.hidden).toBe(false);
     });
 
     it('setOptionsPanelAccessibility affiche les contrôles options', () => {

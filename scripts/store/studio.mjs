@@ -79,9 +79,11 @@ function creerTournage(page) {
                 const scene = jeu.scene.getScene('LegacyScene');
                 jeu.loop.sleep();
                 let temps = performance.now();
-                window.__avancer = (pas, appuis = []) => {
+                window.__avancer = (pas) => {
                     for (let i = 0; i < pas; i++) {
-                        if (appuis[i]) Object.assign(scene.commandes, appuis[i]);
+                        // Au temps de la partie : le jeu se fige un instant quand un coup porte.
+                        const geste = window.__appuis?.[scene.partie?.temps];
+                        if (geste) Object.assign(scene.commandes, geste);
                         temps += 1000 / 60;
                         jeu.step(temps, 1000 / 60);
                     }
@@ -93,31 +95,35 @@ function creerTournage(page) {
         film: (plan, nom = 'ouverture') =>
             page.evaluate(
                 ([depart, film]) => {
+                    window.__appuis = null;
                     window.__scene.interrompre();
                     window.__scene.lancerFilm(film, () => {}, depart);
                 },
                 [plan, nom]
             ),
-        /** Prépare une épreuve et rend sa suite d'appuis. */
+        /** Prépare une épreuve, et la suite d'appuis qui la joue sans se cogner. */
         async epreuve(id, pas) {
             const index = NIVEAUX.findIndex((niveau) => niveau.id === id);
-            await page.evaluate((numero) => {
-                window.__scene.interrompre();
-                window.__scene.jouer(numero);
-            }, index);
-            return jouerSansChoc(id, pas);
+            await page.evaluate(
+                ([numero, appuis]) => {
+                    window.__appuis = appuis;
+                    window.__scene.interrompre();
+                    window.__scene.jouer(numero);
+                },
+                [index, jouerSansChoc(id, pas)]
+            );
         },
-        avancer: (pas, appuis) => page.evaluate(([n, a]) => window.__avancer(n, a), [pas, appuis]),
+        avancer: (pas) => page.evaluate((n) => window.__avancer(n), pas),
         /** Avance, puis rend l'image du jeu seul (sans les boutons HTML). */
-        image: (pas, appuis, type = 'image/png') =>
+        image: (pas, type = 'image/png') =>
             page.evaluate(
-                ([n, a, type]) => {
-                    window.__avancer(n, a);
+                ([n, type]) => {
+                    window.__avancer(n);
                     return window.__jeu.canvas.toDataURL(type, 0.92).split(',')[1];
                 },
-                [pas, appuis, type]
+                [pas, type]
             ),
-        /** Dessins des douze personnages, tels que le jeu les fabrique. */
+        /** Dessins des douze personnages, de Maestro et du Silence, tels que le jeu les fabrique. */
         personnages: () =>
             page.evaluate(
                 (noms) =>
@@ -129,7 +135,7 @@ function creerTournage(page) {
                         toile.getContext('2d').drawImage(source, 0, 0);
                         return { nom, largeur: source.width, image: toile.toDataURL() };
                     }),
-                [...Object.keys(MONDES), 'silence', 'regard']
+                [...Object.keys(MONDES), 'maestro', 'silence', 'regard']
             ),
     };
 }

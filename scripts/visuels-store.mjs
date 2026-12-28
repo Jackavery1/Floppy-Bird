@@ -15,9 +15,9 @@ const CAPTURE = { width: 1080, height: 1920 };
 const SCENES = [
     ['2-riffbec', 'riffbec-1', 350],
     ['3-xylofaon', 'xylofaon-1', 350],
-    ['4-fusion', 'escarbille-boss', 740, 760],
-    ['6-theremite', 'theremite-1', 350],
-    ['7-corne-de-brume', 'cornemouette-boss', 420, 560],
+    ['4-fusion', 'escarbille-boss', 172, 260],
+    ['6-abysses', 'grondin-boss', 176, 260],
+    ['7-corne-de-brume', 'cornemouette-boss', 196, 260],
     ['8-silence', 'final', 1060, 1160],
 ];
 const DUEL = { film: 'duel-hurlotte-boss', pas: 100 };
@@ -39,16 +39,18 @@ try {
     for (const langue of LANGUES) {
         const tournage = await studio.telephone(langue, 3);
         await tournage.aventure();
-        const garder = async (nom, pas, appuis) => {
-            const image = Buffer.from(await tournage.image(pas, appuis), 'base64');
+        const garder = async (nom, pas) => {
+            const image = Buffer.from(await tournage.image(pas), 'base64');
             await enregistrer(image, `google-play/${langue}/captures/${nom}.png`, CAPTURE);
         };
         await tournage.film(PRESENTATION.scene);
         await garder('1-eleves', PRESENTATION.pas);
         await tournage.film(0, DUEL.film);
         await garder('5-duel', DUEL.pas);
-        for (const [nom, id, pas, fin = pas] of SCENES)
-            await garder(nom, pas, await tournage.epreuve(id, fin));
+        for (const [nom, id, pas, fin = pas] of SCENES) {
+            await tournage.epreuve(id, fin);
+            await garder(nom, pas);
+        }
         if (langue === LANGUES[0]) {
             const personnages = await tournage.personnages();
             const { navigateur } = studio;

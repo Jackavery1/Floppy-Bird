@@ -5,8 +5,6 @@ import {
     OPTIONS_CONTROL_KEYS,
     PLAYING_CONTROL_KEYS,
     PAUSE_OVERLAY_CONTROL_KEYS,
-    SCORES_PANEL_CONTROL_KEYS,
-    SKINS_PANEL_CONTROL_KEYS,
     GAME_OVER_CONTROL_KEYS,
 } from '../src/ui/a11y/uiDomAccessibilityDefs.js';
 
@@ -16,13 +14,10 @@ describe('uiDomAccessibilityDefs', () => {
         const registries = [
             ...MENU_CONTROL_KEYS,
             ...OPTIONS_CONTROL_KEYS,
-            ...SCORES_PANEL_CONTROL_KEYS,
-            ...SKINS_PANEL_CONTROL_KEYS,
             ...GAME_OVER_CONTROL_KEYS,
             ...PLAYING_CONTROL_KEYS,
             ...PAUSE_OVERLAY_CONTROL_KEYS,
             // Présents seulement si le site héberge le classement mondial.
-            'menuScoresWorld',
             'gameOverWorld',
         ];
         expect(new Set(registries)).toEqual(new Set(keys));
@@ -35,17 +30,11 @@ describe('uiDomAccessibilityDefs', () => {
         }
     });
 
-    it('référence les clés menu, options, scores, skins et game over', () => {
+    it('référence les clés menu, options et game over', () => {
         for (const key of MENU_CONTROL_KEYS) {
             expect(CONTROL_DEFS[key]).toBeDefined();
         }
         for (const key of OPTIONS_CONTROL_KEYS) {
-            expect(CONTROL_DEFS[key]).toBeDefined();
-        }
-        for (const key of SCORES_PANEL_CONTROL_KEYS) {
-            expect(CONTROL_DEFS[key]).toBeDefined();
-        }
-        for (const key of SKINS_PANEL_CONTROL_KEYS) {
             expect(CONTROL_DEFS[key]).toBeDefined();
         }
         for (const key of GAME_OVER_CONTROL_KEYS) {

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
-import { BIRD_W, BIRD_H, getBirdPixelRects } from './birdIconPixels.mjs';
+import { BUSTE, pixelsDeMaestro, TETE } from './maestroIcone.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const outDir = path.join(__dirname, '..', 'public', 'icons');
@@ -16,32 +16,26 @@ const SKY_BANDS = [
     { y: 0.92, h: 0.08, c: '#87CEEB' },
 ];
 
-/** @param {number} size @param {{ widthFill?: number, heightFill?: number, yCenter?: number }} [opts] */
-function birdLayout(size, opts = {}) {
-    const widthFill = opts.widthFill ?? 0.82;
-    const heightFill = opts.heightFill ?? 0.66;
-    const yCenter = opts.yCenter ?? 0.52;
-    const scale = Math.min((size * widthFill) / BIRD_W, (size * heightFill) / BIRD_H);
-    const birdPxW = BIRD_W * scale;
-    const birdPxH = BIRD_H * scale;
-    const bx = (size - birdPxW) / 2;
-    const by = yCenter * size - birdPxH / 2;
-    return { scale, bx, by };
-}
-
-function birdGroupSvg(layout) {
-    const rects = getBirdPixelRects()
-        .map((r) => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${r.c}"/>`)
+/** Un dessin mis à l'échelle, centré, dont le bas touche `bas` (part de la hauteur). */
+function maestroSvg(size, cadre, { hauteur, bas }) {
+    const dessin = pixelsDeMaestro(cadre);
+    const echelle = Math.min((size * hauteur) / dessin.hauteur, (size * 0.94) / dessin.largeur);
+    const x = (size - dessin.largeur * echelle) / 2;
+    const y = size * bas - dessin.hauteur * echelle;
+    const rects = dessin.pixels
+        .map(
+            ({ x: px, y: py, c }) => `<rect x="${px}" y="${py}" width="1" height="1" fill="${c}"/>`
+        )
         .join('\n    ');
-    return `<g transform="translate(${layout.bx},${layout.by}) scale(${layout.scale})" shape-rendering="crispEdges">
+    return `<g transform="translate(${x},${y}) scale(${echelle})" shape-rendering="crispEdges">
     ${rects}
   </g>`;
 }
 
 function sunSvg(size) {
     const r = Math.max(4, Math.round(size * 0.11));
-    const cx = Math.round(size * 0.78);
-    const cy = Math.round(size * 0.16);
+    const cx = Math.round(size * 0.84);
+    const cy = Math.round(size * 0.13);
     return [
         `<circle cx="${cx}" cy="${cy}" r="${Math.round(r * 1.45)}" fill="#FFD700" opacity="0.18"/>`,
         `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFD700"/>`,
@@ -69,35 +63,26 @@ function starsSvg(size) {
 function skyRectsSvg(size) {
     return SKY_BANDS.map((b) => {
         const y = Math.round(b.y * size);
-        const h = Math.max(1, Math.round(b.h * size));
+        const h = Math.ceil(b.h * size) + 1;
         return `<rect x="0" y="${y}" width="${size}" height="${h}" fill="${b.c}"/>`;
     }).join('\n  ');
 }
 
-/** Icône d’app : ciel plein cadre, oiseau large (écran d’accueil / apple-touch). */
+/** Icône d’app : ciel plein cadre, Maestro en buste (écran d’accueil / apple-touch). */
 function appIconSvg(size, opts) {
-    const layout = birdLayout(size, opts);
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   ${skyRectsSvg(size)}
   ${starsSvg(size)}
   ${sunSvg(size)}
-  ${birdGroupSvg(layout)}
+  ${maestroSvg(size, BUSTE, opts)}
 </svg>`;
 }
 
-/** Favicon navigateur : fond uni, oiseau seul, remplit ~92 % du carré. */
+/** Favicon navigateur : fond uni, la tête seule. */
 function faviconSvg(size) {
-    const inset = size * 0.04;
-    const avail = size - inset * 2;
-    const scale = Math.min(avail / BIRD_W, avail / BIRD_H);
-    const birdPxW = BIRD_W * scale;
-    const birdPxH = BIRD_H * scale;
-    const bx = (size - birdPxW) / 2;
-    const by = (size - birdPxH) / 2;
-    const layout = { scale, bx, by };
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
   <rect width="${size}" height="${size}" fill="#1a1a4e"/>
-  ${birdGroupSvg(layout)}
+  ${maestroSvg(size, TETE, { hauteur: 0.8, bas: 0.88 })}
 </svg>`;
 }
 
@@ -111,11 +96,13 @@ async function writePngFromSvg(svg, name, size) {
 
 fs.mkdirSync(outDir, { recursive: true });
 
-await writePngFromSvg(appIconSvg(512), 'icon-512.png', 512);
-await writePngFromSvg(appIconSvg(192), 'icon-192.png', 192);
-await writePngFromSvg(appIconSvg(180), 'icon-180.png', 180);
-// Android rogne ces icônes : tout reste dans le cercle central (80 %).
-const MASKABLE = { widthFill: 0.58, heightFill: 0.5, yCenter: 0.5 };
+/** Le buste sort par le bas du cadre. */
+const PLEIN = { hauteur: 0.92, bas: 1.02 };
+await writePngFromSvg(appIconSvg(512, PLEIN), 'icon-512.png', 512);
+await writePngFromSvg(appIconSvg(192, PLEIN), 'icon-192.png', 192);
+await writePngFromSvg(appIconSvg(180, PLEIN), 'icon-180.png', 180);
+// Android rogne ces icônes : la tête et la baguette restent dans le cercle central (80 %).
+const MASKABLE = { hauteur: 0.76, bas: 1.02 };
 await writePngFromSvg(appIconSvg(512, MASKABLE), 'icon-maskable-512.png', 512);
 await writePngFromSvg(appIconSvg(192, MASKABLE), 'icon-maskable-192.png', 192);
 await writePngFromSvg(faviconSvg(48), 'favicon-48.png', 48);

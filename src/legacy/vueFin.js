@@ -4,7 +4,7 @@ import { SOL_Y } from './vols.js';
 
 /** Le jeu retient son souffle un instant quand un coup porte. */
 export const GEL_MS = { riff: 90, blessure: 70 };
-export const DUREE_FIN = { parcours: 1300, boss: 1700, perdu: 1000 };
+export const DUREE_FIN = { parcours: 1300, boss: 1700, libre: 1000, perdu: 1000 };
 const COULEURS = [0xff4d6d, 0xffd45a, 0x5ff2ff, 0xc9f26b, 0xffffff];
 const CONFETTIS = 44;
 const EXPLOSIONS = 5;

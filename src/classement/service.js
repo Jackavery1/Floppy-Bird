@@ -14,7 +14,7 @@ export function jourLocal(date = new Date()) {
     return `${date.getFullYear()}-${deux(date.getMonth() + 1)}-${deux(date.getDate())}`;
 }
 
-/** @typedef {{ mode: 'classique' | 'hardcore' | 'defi', difficulte: string, jour?: string }} Tableau */
+/** @typedef {{ mode: 'classique' | 'hardcore' | 'defi', difficulte: string, jour?: string, perso?: string }} Tableau */
 
 /** Tableau de la partie, ou `null` si elle ne compte pas (entraînement, skin aux règles spéciales). */
 export function tableauDePartie(scene) {
@@ -42,20 +42,25 @@ const poster = (chemin, corps) =>
         body: JSON.stringify(corps),
     });
 
-/** À appeler en début de partie. La promesse vaut `null` hors ligne. */
+const commencer = (tableau) => ({
+    tableau,
+    publiee: false,
+    jeton: poster('api/partie', {}).then(
+        ({ jeton }) => jeton,
+        () => null
+    ),
+});
+
+/** À appeler en début de partie. Le jeton vaut `null` hors ligne. */
 export function ouvrirPartie(scene) {
-    scene.round.partieEnLigne = null;
-    if (!classementActif()) return;
-    const tableau = tableauDePartie(scene);
-    if (!tableau) return;
-    scene.round.partieEnLigne = {
-        tableau,
-        publiee: false,
-        jeton: poster('api/partie', {}).then(
-            ({ jeton }) => jeton,
-            () => null
-        ),
-    };
+    const tableau = classementActif() ? tableauDePartie(scene) : null;
+    scene.round.partieEnLigne = tableau && commencer(tableau);
+}
+
+/** La même chose avec un personnage de l'aventure : chacun a son classement. */
+export function ouvrirPartieLibre({ libre, difficulte, hardcore, ralenti }) {
+    if (!classementActif() || isDevUsed() || ralenti !== 1) return null;
+    return commencer({ mode: hardcore ? 'hardcore' : 'classique', difficulte, perso: libre });
 }
 
 /** @param {Tableau} tableau */

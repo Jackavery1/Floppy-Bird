@@ -14,9 +14,7 @@ const BANDES = ['escarbille', 'boulonbat', 'metrognome'];
 /** Trois lieux gris s'allument quand leur musicien joue. @type {Plan} */
 export const FONCTIONS = {
     duree: 7600,
-    legende: t(
-        'Une note, et le volcan chauffe, l’usine tourne, l’horloge avance. Sans musique, tout s’arrête.'
-    ),
+    legende: t('Dans ce pays, tout marche grâce à la musique : le volcan, l’usine, l’horloge.'),
     sons: BANDES.flatMap((nom, i) =>
         [0, 1, 2, 3].map((n) => [0.1 + i * 0.2 + n * 0.03, [nom, n * 2]])
     ),
@@ -58,9 +56,7 @@ export const FONCTIONS = {
 /** Avant la dispute : le Silence borde le pays, et c'est doux. @type {Plan} */
 export const PAUSE = {
     duree: 7600,
-    legende: t(
-        'Entre deux notes vit le Silence. Grâce à lui, le pays se repose. Personne ne lui dit merci.'
-    ),
+    legende: t('Entre les notes, il y a le Silence. Grâce à lui, le pays se repose.'),
     creer(o, scene) {
         o.decor('hurlotte');
         const nuit = o.objet(scene.add.rectangle(L / 2, H / 2, L, H, 0x14204a, 0.5));
@@ -92,9 +88,7 @@ export const PAUSE = {
 /** La faute de Maestro : il veut jouer sans jamais s'arrêter. @type {Plan} */
 export const RATURE = {
     duree: 8200,
-    legende: t(
-        'Maestro veut toujours plus de notes. Un jour, il raye tous les silences de la partition.'
-    ),
+    legende: t('Un jour, Maestro veut plus de notes. Il raye tous les silences de sa partition.'),
     sons: [0, 1, 2, 3, 4, 5].map((i) => [0.17 + i * 0.083, SOUND.SCRATCH]),
     creer(o) {
         o.decor('couchant');
@@ -132,9 +126,7 @@ export const RATURE = {
 /** Le Silence trouve ceux que le bruit a usés. Ce sont les futurs boss. @type {Plan} */
 export const RALLIEMENT = {
     duree: 8400,
-    legende: t(
-        'Chassé, il rallie les objets épuisés par le bruit. « Avec moi, vous aurez enfin la paix. »'
-    ),
+    legende: t('Le Silence est chassé. Il rassemble tous ceux que le bruit a épuisés.'),
     sons: [
         [0.16, SOUND.WAVE],
         [0.36, SOUND.WAVE],

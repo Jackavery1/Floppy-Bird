@@ -22,7 +22,7 @@ const COULEURS = [0xffd45a, 0xff4d6d, 0x5ff2ff, 0xc9f26b];
 /** Trois lieux, un musicien dans chacun : on comprend que la musique fait vivre le pays. @type {Plan} */
 const PAYS = {
     duree: 8400,
-    legende: t('Décibec. Ici, la musique fait vivre chaque lieu, même très tôt le matin.'),
+    legende: t('Décibec, le pays de la musique.'),
     creer(o) {
         playMusic('menu');
         const lieux = ['xylofaon', 'grondin', 'orguepe'].map((nom) => ({
@@ -49,7 +49,7 @@ const PAYS = {
 /** Le maître lève sa baguette et la couleur part d'elle. @type {Plan} */
 const MAESTRO = {
     duree: 6600,
-    legende: t('Maestro la dirige d’un coup de baguette. C’est le meilleur. Il le dit souvent.'),
+    legende: t('Maestro en est le chef d’orchestre.'),
     creer(o) {
         o.decor('couchant', true);
         const couleurs = o.decor('couchant');
@@ -123,20 +123,15 @@ const presenter = (noms, legende) => ({
 const PRESENTATIONS = [
     presenter(
         Object.keys(NUMEROS).slice(0, 6),
-        t('Voici ses élèves. Ils ont tous un don. On cherche encore lequel.')
+        t('Il a douze élèves, chacun avec son instrument.')
     ),
-    presenter(
-        Object.keys(NUMEROS).slice(6),
-        t('Ils répètent ensemble tous les jours. Le pays a fini par s’habituer.')
-    ),
+    presenter(Object.keys(NUMEROS).slice(6), t('Ils répètent ensemble tous les jours.')),
 ];
 
 /** Il passe entre les piliers sans effort, les élèves n'en perdent rien. @type {Plan} */
 const LECON = {
     duree: 7000,
-    legende: t(
-        'Maestro leur montre comment voler entre les piliers. Facile, quand on est Maestro.'
-    ),
+    legende: t('Maestro leur apprend à voler entre les piliers.'),
     creer(o) {
         o.decor('couchant');
         const centres = [250, 180, 290, 200, 260, 220];
@@ -177,7 +172,7 @@ const LECON = {
 /** Les élèves essaient : c'est drôle, et on voit ce qu'il reste à apprendre. @type {Plan} */
 const ESSAIS = {
     duree: 5400,
-    legende: t('À leur tour ! Les piliers, eux, n’ont pas bougé.'),
+    legende: t('À leur tour d’essayer.'),
     sons: [
         [0.12, SOUND.BUMP],
         [0.34, SOUND.BUMP],
@@ -226,7 +221,7 @@ const ESSAIS = {
 /** Le même lieu qu'au début s'éteint : on voit ce que le Silence fait. @type {Plan} */
 const PRESAGE = {
     duree: 7000,
-    legende: t('Un soir, le Silence revient, immense. Il avale les notes, puis les couleurs.'),
+    legende: t('Un soir, le Silence revient. Il avale les notes, puis les couleurs.'),
     sons: [
         [0.2, SOUND.WAVE],
         [0.5, SOUND.ROAR],
@@ -266,7 +261,7 @@ const PRESAGE = {
 /** Il part seul, trop sûr de lui, et ses notes ne font rien. @type {Plan} */
 const DUEL = {
     duree: 7600,
-    legende: t('Maestro l’affronte seul, sûr de lui. Ses notes disparaissent une à une.'),
+    legende: t('Maestro l’affronte seul. Ses notes disparaissent une à une.'),
     creer(o) {
         o.decor('couchant');
         const gris = o.decor('couchant', true);
@@ -311,7 +306,7 @@ const DUEL = {
 /** @type {Plan} */
 const ENLEVEMENT = {
     duree: 5600,
-    legende: t('Le Silence l’emporte dans une cage. Sa baguette tombe.'),
+    legende: t('Le Silence l’enferme dans une cage. Sa baguette tombe.'),
     creer(o) {
         o.decor('couchant', true);
         const masse = o.image('silence', L / 2, 140, 1.6);
@@ -345,7 +340,7 @@ const ENLEVEMENT = {
 /** Pourquoi chacun est perdu dans son coin du pays. @type {Plan} */
 const TEMPETE = {
     duree: 6000,
-    legende: t('Une tempête disperse ses élèves aux quatre coins du pays. Riffbec s’accroche.'),
+    legende: t('Une tempête emporte ses élèves aux quatre coins du pays.'),
     sons: [0.05, 0.25, 0.45, 0.65].map((part) => [part, SOUND.WAVE]),
     creer(o) {
         o.decor('couchant', true);
@@ -384,7 +379,7 @@ const TEMPETE = {
 /** Seul, il prend la baguette : un cercle de couleur renaît autour de lui. @type {Plan} */
 const ETINCELLE = {
     duree: 7400,
-    legende: t('Riffbec reste seul. Il ramasse la baguette… et un peu de couleur revient.'),
+    legende: t('Riffbec est le seul à être resté. Il ramasse la baguette.'),
     sons: [0, 2, 4, 5].map((n, i) => [0.56 + i * 0.05, ['riffbec', n]]),
     creer(o, scene) {
         o.decor('couchant', true);
@@ -426,7 +421,7 @@ const ETINCELLE = {
 /** Le but du jeu, sur une carte : douze lieux éteints, et la cage tout en haut. @type {Plan} */
 const CARTE = {
     duree: 9600,
-    legende: t('Retrouver ses amis, ranimer chaque lieu, délivrer Maestro. L’aventure commence !'),
+    legende: t('Il part retrouver ses amis, puis délivrer Maestro.'),
     creer(o) {
         playMusic('jeu', { restart: true });
         o.forme().fillStyle(0x150b22).fillRect(0, 0, L, H);

@@ -6,6 +6,21 @@ const SECONDES_PAR_POINT = 0.6;
 const DUREE_JETON_MS = 2 * 3600 * 1000;
 const APPELS_PAR_MINUTE = 30;
 const SCORE_MAX = 9999;
+/** Riffbec et Floppy ont le même tableau, sans nom : c'est le premier du jeu. */
+const PERSOS = [
+    'boulonbat',
+    'escarbille',
+    'hurlotte',
+    'grondin',
+    'orguepe',
+    'theremite',
+    'accordillo',
+    'xylofaon',
+    'cornemouette',
+    'contrebasset',
+    'metrognome',
+    'maestro',
+];
 const DIFFICULTES = ['easy', 'normal', 'hard'];
 const INTERDITS =
     /merde|putain|connard|connasse|salope|encul|batard|fuck|shit|bitch|nazi|hitler|porn/;
@@ -95,10 +110,12 @@ function lireJour(jour, maintenant) {
     return jour;
 }
 
-/** Clé du tableau : `classique:normal`, `hardcore:hard` ou `defi:2026-12-23:easy`. */
-export function lireTableau({ mode, difficulte, jour }, maintenant = Date.now()) {
+/** Clé du tableau : `classique:normal`, `hardcore:hard:boulonbat` ou `defi:2026-12-23:easy`. */
+export function lireTableau({ mode, difficulte, jour, perso }, maintenant = Date.now()) {
     if (!DIFFICULTES.includes(difficulte)) throw new Refus(400, 'tableau');
     if (mode === 'defi') return `defi:${lireJour(jour, maintenant)}:${difficulte}`;
-    if (mode === 'classique' || mode === 'hardcore') return `${mode}:${difficulte}`;
+    if (perso !== undefined && !PERSOS.includes(perso)) throw new Refus(400, 'tableau');
+    if (mode === 'classique' || mode === 'hardcore')
+        return [mode, difficulte, ...(perso ? [perso] : [])].join(':');
     throw new Refus(400, 'tableau');
 }

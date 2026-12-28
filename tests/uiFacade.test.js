@@ -47,9 +47,11 @@ vi.mock('../src/ui/menu/uiMenuOptions.js', () => ({
     toggleMenuOptions: vi.fn(),
     refreshHardcoreLockState: vi.fn(),
 }));
-vi.mock('../src/ui/menu/uiMenuScoresPanel.js', () => ({ toggleMenuScores: vi.fn() }));
-vi.mock('../src/ui/menu/uiMenuSkinsPanel.js', () => ({ toggleMenuSkins: vi.fn() }));
-vi.mock('../src/ui/menu/uiMenuSkinCycle.js', () => ({ cycleMenuSkin: vi.fn() }));
+vi.mock('../src/ui/menu/uiMenuPicker.js', () => ({
+    ouvrirScores: vi.fn(),
+    ouvrirPersos: vi.fn(),
+    changerPerso: vi.fn(),
+}));
 vi.mock('../src/ui/core/uiPause.js', () => ({
     showPause: vi.fn(() => ({ elements: [] })),
     showResumeCount: vi.fn(),
@@ -60,6 +62,7 @@ vi.mock('../src/ui/gameOver/uiGameOverLoader.js', () => ({
 }));
 vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn(() => 0),
+    loadBestScore: vi.fn(() => 0),
     loadBestScoreAny: vi.fn(() => 0),
     loadBestHardcoreScore: vi.fn(() => 0),
 }));
@@ -67,9 +70,7 @@ vi.mock('../src/highScores.js', () => ({
 import { UI } from '../src/ui/core/ui.js';
 import { UI_FACADE_METHODS } from '../src/ui/core/uiFacadeBind.js';
 import { toggleMenuOptions, refreshHardcoreLockState } from '../src/ui/menu/uiMenuOptions.js';
-import { toggleMenuScores } from '../src/ui/menu/uiMenuScoresPanel.js';
-import { toggleMenuSkins } from '../src/ui/menu/uiMenuSkinsPanel.js';
-import { cycleMenuSkin } from '../src/ui/menu/uiMenuSkinCycle.js';
+import { changerPerso, ouvrirPersos, ouvrirScores } from '../src/ui/menu/uiMenuPicker.js';
 import { buildGameOverUI } from '../src/ui/gameOver/uiGameOverLoader.js';
 
 describe('UI façade — délégation', () => {
@@ -120,17 +121,17 @@ describe('UI façade — délégation', () => {
         expect(menu.refreshHighScore).toHaveBeenCalledWith(ui, DIFFICULTY.HARD, true, 'classic');
     });
 
-    it('délègue les panneaux et skins', () => {
+    it('délègue les panneaux et personnages', () => {
         ui.toggleMenuOptionsPanel();
-        ui.toggleMenuScoresPanel();
-        ui.toggleMenuSkinsPanel();
-        ui.cycleMenuSkin(1);
+        ui.ouvrirScores();
+        ui.ouvrirPersos();
+        ui.changerPerso(1);
         ui.refreshHardcoreLockState();
 
         expect(toggleMenuOptions).toHaveBeenCalledWith(ui);
-        expect(toggleMenuScores).toHaveBeenCalledWith(ui);
-        expect(toggleMenuSkins).toHaveBeenCalledWith(ui);
-        expect(cycleMenuSkin).toHaveBeenCalledWith(ui, 1);
+        expect(ouvrirScores).toHaveBeenCalledWith(ui);
+        expect(ouvrirPersos).toHaveBeenCalledWith(ui);
+        expect(changerPerso).toHaveBeenCalledWith(ui, 1);
         expect(refreshHardcoreLockState).toHaveBeenCalledWith(ui);
     });
 

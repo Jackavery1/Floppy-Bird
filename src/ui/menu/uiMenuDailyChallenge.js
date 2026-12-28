@@ -49,7 +49,7 @@ export function buildMenuDailyChallenge(ui, elements, layout, difficulty) {
     ui._dailyBtnLabel = addCenteredText(
         ui.scene,
         GAME_CONFIG.centerX,
-        layout.dailyBtn,
+        layout.dailyBtn - 7,
         formatDailyMenuButtonLabel(difficulty),
         DAILY_BTN_STYLE,
         DEPTH.MENU_BTN_BG
@@ -66,7 +66,7 @@ export function buildMenuDailyChallenge(ui, elements, layout, difficulty) {
     ui._dailyBtnSubtitle = addCenteredText(
         ui.scene,
         GAME_CONFIG.centerX,
-        layout.dailySubtitle,
+        layout.dailyBtn + 13,
         formatDailyMenuSubtitle(difficulty),
         DAILY_SUBTITLE_STYLE,
         DEPTH.MENU_BTN_BG

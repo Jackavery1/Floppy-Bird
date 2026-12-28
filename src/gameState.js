@@ -15,7 +15,7 @@ export function canHandlePrimaryAction(state) {
 
 /** Un panneau secondaire du menu bloque le lancement par tap/espace. */
 export function isMenuPanelOpen(ui) {
-    return Boolean(ui?._optionsOpen || ui?._scoresOpen || ui?._skinsOpen);
+    return Boolean(ui?._optionsOpen);
 }
 
 /** Faut-il démarrer une partie sur l'action primaire ? */

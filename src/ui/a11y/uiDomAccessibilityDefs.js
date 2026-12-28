@@ -8,13 +8,14 @@ export const MENU_CONTROL_KEYS = Object.freeze([
     'menuDiffHard',
     'menuAdventure',
     'menuEndless',
-    'menuBird',
     'menuBack',
+    'menuPersoPrev',
+    'menuPersoNext',
+    'menuPersos',
     'menuStart',
     'menuDaily',
     'menuScores',
     'menuOptions',
-    'menuSkins',
 ]);
 
 const OPTIONS_TAB_CONTROL_KEYS = Object.freeze([
@@ -32,17 +33,6 @@ export const OPTIONS_CONTROL_KEYS = Object.freeze([
     'menuHaptics',
     'menuLanguage',
     'menuOptionsClose',
-]);
-
-export const SCORES_PANEL_CONTROL_KEYS = Object.freeze([
-    ...(classementActif() ? ['menuScoresWorld'] : []),
-    'menuScoresClose',
-]);
-
-export const SKINS_PANEL_CONTROL_KEYS = Object.freeze([
-    'menuSkinsPrev',
-    'menuSkinsNext',
-    'menuSkinsClose',
 ]);
 
 export const GAME_OVER_CONTROL_KEYS = Object.freeze([

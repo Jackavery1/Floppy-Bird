@@ -47,7 +47,7 @@ export function createMenuPanelController(ui, cfg) {
                 labelFit.style,
                 labelFit.maxWidth
             );
-            equalizeFontSizes([ui._scoresBtnLabel, ui._optionsBtnLabel, ui._skinsBtnLabel]);
+            equalizeFontSizes([ui._scoresBtnLabel, ui._optionsBtnLabel]);
         } else {
             ui[cfg.btnLabelKey].setText(text);
         }

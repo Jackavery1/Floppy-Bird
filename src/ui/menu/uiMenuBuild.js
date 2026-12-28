@@ -92,8 +92,6 @@ export function playMenuIntroTween(ui, title) {
         ui._scoresBtnBg,
         ui._optionsBtnLabel,
         ui._optionsBtnBg,
-        ui._skinsBtnLabel,
-        ui._skinsBtnBg,
         ui._dailyBtnLabel,
         ui._dailyBtnBg,
         ui._dailyBtnSubtitle,

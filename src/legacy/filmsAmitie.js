@@ -14,9 +14,7 @@ const NOMS = Object.keys(MONDES);
 /** Quatre amis, un feu, une promesse. @type {Plan} */
 const PROMESSE = {
     duree: 7800,
-    legende: t(
-        'Quatre amis autour d’un feu. Ils se font une promesse : personne ne rentre sans Maestro.'
-    ),
+    legende: t('Ils sont quatre. Ils ne rentreront pas sans Maestro.'),
     sons: NOMS.slice(0, 4).map((nom, i) => [0.58 + i * 0.05, [nom, i * 2]]),
     creer(o, scene) {
         playMusic('menu');
@@ -82,9 +80,7 @@ const PROMESSE = {
 /** À sept, la leçon du début, en mieux. @type {Plan} */
 const REPETITION = {
     duree: 7600,
-    legende: t(
-        'À sept, ils refont la leçon de Maestro. Cette fois, plus personne ne se cogne. Ou presque.'
-    ),
+    legende: t('Ils sont sept. Ils refont l’exercice de Maestro, et cette fois ça passe.'),
     sons: [
         [0.46, SOUND.BUMP],
         [0.62, SOUND.LAUGH],
@@ -129,9 +125,7 @@ const REPETITION = {
 /** Il a le temps de relire sa partition. @type {Plan} */
 const REMORDS = {
     duree: 7600,
-    legende: t(
-        'Dans sa cage, Maestro relit sa partition. Tous ces silences rayés… Il comprend enfin.'
-    ),
+    legende: t('Dans sa cage, Maestro relit sa partition. Il avait rayé tous les silences.'),
     sons: [[0.6, SOUND.SCRATCH]],
     creer(o) {
         o.decor('silence');
@@ -161,7 +155,7 @@ const REMORDS = {
 /** Les douze victoires : chaque boss a lâché prise, et son lieu rejoue. @type {Plan} */
 const VICTOIRES = {
     duree: 8200,
-    legende: t('Douze boss battus, douze lieux réveillés. Et chaque boss dort enfin tranquille.'),
+    legende: t('Les douze lieux ont retrouvé leur musique.'),
     sons: NOMS.flatMap((nom, i) => [
         [0.07 + i * 0.055, SOUND.BUMP],
         [0.09 + i * 0.055, [nom, i % 8]],
@@ -209,7 +203,7 @@ const VICTOIRES = {
 export const UNISSON = {
     duree: 9000,
     legende: t(
-        'Les douze jouent ensemble. Puis ils s’arrêtent : une mesure, rien que pour le Silence.'
+        'Les douze jouent ensemble, puis s’arrêtent une mesure. Le Silence reprend sa place.'
     ),
     sons: [
         ...NOMS.map((nom, i) => [0.04 + i * 0.03, [nom, i % 8]]),

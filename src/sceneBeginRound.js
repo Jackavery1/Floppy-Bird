@@ -66,6 +66,8 @@ export function beginRound(scene, { resetBird = false } = {}) {
         incrementRoundsStarted();
         scene.bird.reset(GAME_CONFIG.bird.startX, GAME_CONFIG.centerY);
         scene.bird.setSkin(skinId);
+        // Le menu le cache.
+        scene.bird.sprite?.setVisible?.(true);
     }
 
     scene.pipes.reset();

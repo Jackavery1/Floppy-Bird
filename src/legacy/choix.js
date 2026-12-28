@@ -19,7 +19,7 @@ import {
 import { EPREUVES, estOuvert, ficheDe, MONDES } from './niveaux.js';
 import { marquerAide } from './progression.js';
 import { DATES } from './tournee.js';
-import { BIOS } from './paroles.js';
+import { NOTES } from './paroles.js';
 import { VOLS } from './vols.js';
 
 const REGLAGES = { easy: t('Facile'), normal: t('Normal'), hard: t('Difficile') };
@@ -185,6 +185,7 @@ export function choisirEpreuve(scene, monde, progression, suites) {
     const reussies = [...gagnes, ...passees];
     const final = monde === 'final';
     const { nom, role, lieu, vol, dessin } = ficheDe(final ? 'riffbec' : monde);
+    const note = NOTES[final && gagnes.includes('final') ? 'apaise' : monde];
     const retour = () => choisirMonde(scene, progression, suites);
     const actions = epreuvesDe(monde).map(({ niveau, index }) => ({
         texte: niveau.titre,
@@ -200,10 +201,7 @@ export function choisirEpreuve(scene, monde, progression, suites) {
             element('div', { className: 'legacy-portrait' }, [
                 portrait(scene, final ? 'lg-regard' : `lg-${dessin ?? monde}`),
             ]),
-            element('p', {
-                className: 'legacy-clin',
-                textContent: BIOS[final && gagnes.includes('final') ? 'apaise' : monde],
-            }),
+            ...(note ? [element('p', { className: 'legacy-clin', textContent: note })] : []),
             element('p', {
                 textContent: final
                     ? t('Les douze se relaient : chaque note passe la main au suivant.')

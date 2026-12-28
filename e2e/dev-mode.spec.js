@@ -25,7 +25,7 @@ test.describe('mode développeur', () => {
         await ouvrir();
         await panneau.getByLabel('Épreuve').selectOption({ label: 'Xylofaon · La gamme' });
         await panneau.getByRole('button', { name: 'Jouer' }).first().click();
-        await expect(annonce).toContainText('Xylofaon grimpe');
+        await expect(annonce).toContainText('Xylofaon, au xylophone');
         await page.getByRole('button', { name: 'Passer' }).click();
         await expect(annonce).toContainText('La gamme');
 
@@ -36,7 +36,7 @@ test.describe('mode développeur', () => {
         await ouvrir();
         await panneau.getByLabel('Scène du film d’ouverture').selectOption({ index: 14 });
         await panneau.getByRole('button', { name: 'Lire d’ici' }).click();
-        await expect(annonce).toContainText('Riffbec reste seul');
+        await expect(annonce).toContainText('le seul à être resté');
 
         await ouvrir();
         await panneau.getByRole('button', { name: 'Jouer' }).last().click();
@@ -46,12 +46,12 @@ test.describe('mode développeur', () => {
 
         await ouvrir();
         await panneau.getByRole('button', { name: 'Tout gagné, Floppy trouvé' }).click();
-        await expect(page.locator('#a11y-bird')).toBeAttached({ timeout: 20_000 });
-        await expect(page.locator('#a11y-bird')).toBeVisible();
+        await expect(page.locator('#a11y-endless')).toBeAttached({ timeout: 20_000 });
+        await expect(page.locator('#a11y-endless')).toBeVisible();
 
         await ouvrir();
         await panneau.getByRole('button', { name: 'Recommencer le jeu' }).click();
-        await expect(page.locator('#a11y-bird')).toBeHidden({ timeout: 20_000 });
+        await expect(page.locator('#a11y-endless')).toBeHidden({ timeout: 20_000 });
         await expect(page.locator('#a11y-adventure')).toBeVisible();
         const progression = () => localStorage.getItem('legacy-progression');
         expect(await page.evaluate(progression)).toBeNull();

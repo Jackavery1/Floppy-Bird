@@ -16,9 +16,9 @@ export const BOSS = {
         vitesse: 2.3,
         ecart: 170,
         phases: [
-            ['onde', 'note', 'rayon', 'note'],
-            ['onde', 'rayon', 'note', 'disques', 'note'],
-            ['rayon', 'disques', 'note', 'onde', 'rayon', 'note'],
+            ['vibre', 'note', 'rayon', 'note'],
+            ['vibre', 'disques', 'note', 'rayon', 'note'],
+            ['rayon', 'vibre', 'note', 'disques', 'vibre', 'note'],
         ],
     },
     pilon: {
@@ -29,9 +29,9 @@ export const BOSS = {
         vitesse: 2.3,
         ecart: 204,
         phases: [
-            ['etau', 'note', 'charge', 'note'],
-            ['etau', 'charge', 'note', 'etau', 'note'],
-            ['charge', 'etau', 'note', 'charge', 'note'],
+            ['presse', 'note', 'enclumes', 'note'],
+            ['secousse', 'presse', 'note', 'enclumes', 'note'],
+            ['charge', 'secousse', 'note', 'enclumes', 'presse', 'note'],
         ],
     },
     fusion: {
@@ -42,9 +42,9 @@ export const BOSS = {
         vitesse: 2.5,
         ecart: 160,
         phases: [
-            ['bombes', 'note', 'rayon', 'note'],
-            ['bombes', 'rayon', 'note', 'bombes', 'note'],
-            ['rayon', 'bombes', 'note', 'onde', 'bombes', 'note'],
+            ['geysers', 'note', 'bombes', 'note'],
+            ['meteore', 'geysers', 'note', 'bombes', 'note'],
+            ['geysers', 'meteore', 'note', 'rayon', 'bombes', 'note'],
         ],
     },
     congere: {
@@ -55,9 +55,9 @@ export const BOSS = {
         vitesse: 2.4,
         ecart: 168,
         phases: [
-            ['tete', 'note', 'onde', 'note'],
-            ['tete', 'onde', 'note', 'tete', 'note'],
-            ['onde', 'tete', 'note', 'bombes', 'note'],
+            ['stalactites', 'note', 'boule', 'note'],
+            ['bourrasque', 'note', 'stalactites', 'note'],
+            ['boule', 'bourrasque', 'note', 'stalactites', 'tete', 'note'],
         ],
     },
     abysse: {
@@ -68,9 +68,9 @@ export const BOSS = {
         vitesse: 2.3,
         ecart: 152,
         phases: [
-            ['serpent', 'note', 'charge', 'note'],
-            ['serpent', 'charge', 'note', 'serpent', 'note'],
-            ['charge', 'serpent', 'note', 'charge', 'note'],
+            ['tentacules', 'note', 'bulles', 'note'],
+            ['encre', 'tentacules', 'note', 'charge', 'note'],
+            ['bulles', 'encre', 'tentacules', 'note', 'charge', 'note'],
         ],
     },
     cantor: {
@@ -81,9 +81,9 @@ export const BOSS = {
         vitesse: 2.4,
         ecart: 172,
         phases: [
-            ['grille', 'note', 'onde', 'note'],
-            ['grille', 'onde', 'note', 'grille', 'note'],
-            ['onde', 'grille', 'note', 'rayon', 'note'],
+            ['gamme', 'note', 'grille', 'note'],
+            ['accords', 'gamme', 'note', 'grille', 'note'],
+            ['grille', 'accords', 'note', 'gamme', 'gamme', 'note'],
         ],
     },
     courtjus: {
@@ -94,9 +94,9 @@ export const BOSS = {
         vitesse: 2.9,
         ecart: 130,
         phases: [
-            ['double', 'note', 'disques', 'note'],
-            ['double', 'disques', 'note', 'double', 'note'],
-            ['tete', 'double', 'note', 'disques', 'double', 'note'],
+            ['eclairs', 'note', 'etincelles', 'note'],
+            ['double', 'eclairs', 'note', 'etincelles', 'note'],
+            ['etincelles', 'eclairs', 'note', 'double', 'eclairs', 'note'],
         ],
     },
     crotale: {
@@ -105,11 +105,11 @@ export const BOSS = {
         vague: [40, 0.024],
         pause: 118,
         vitesse: 2.3,
-        ecart: 190,
+        ecart: 206,
         phases: [
-            ['serpent', 'note', 'bombes', 'note'],
-            ['serpent', 'note', 'moitie', 'note'],
-            ['moitie', 'serpent', 'note', 'bombes', 'note'],
+            ['machoires', 'note', 'serpent', 'note'],
+            ['sable', 'note', 'machoires', 'note'],
+            ['serpent', 'sable', 'note', 'machoires', 'machoires', 'note'],
         ],
     },
     grandpic: {
@@ -120,9 +120,9 @@ export const BOSS = {
         vitesse: 2.3,
         ecart: 170,
         phases: [
-            ['pics', 'note', 'tete', 'note'],
-            ['pics', 'tete', 'note', 'pics', 'note'],
-            ['tete', 'pics', 'note', 'charge', 'note'],
+            ['pics', 'note', 'plumes', 'note'],
+            ['charge', 'plumes', 'note', 'pics', 'note'],
+            ['plumes', 'pics', 'note', 'charge', 'pics', 'note'],
         ],
     },
     brume: {
@@ -133,9 +133,9 @@ export const BOSS = {
         vitesse: 2.3,
         ecart: 180,
         phases: [
-            ['boomerang', 'note', 'onde', 'note'],
-            ['boomerang', 'onde', 'note', 'boomerang', 'note'],
-            ['onde', 'boomerang', 'note', 'moitie', 'note'],
+            ['sirene', 'note', 'boomerang', 'note'],
+            ['brouillard', 'note', 'sirene', 'note'],
+            ['boomerang', 'brouillard', 'note', 'sirene', 'note'],
         ],
     },
     rideau: {
@@ -146,9 +146,9 @@ export const BOSS = {
         vitesse: 2.5,
         ecart: 176,
         phases: [
-            ['moitie', 'note', 'moitie', 'note'],
-            ['moitie', 'boomerang', 'note', 'moitie', 'note'],
-            ['moitie', 'moitie', 'note', 'serpent', 'note'],
+            ['projecteur', 'note', 'moitie', 'note'],
+            ['masques', 'note', 'projecteur', 'note'],
+            ['moitie', 'masques', 'note', 'projecteur', 'moitie', 'note'],
         ],
     },
     coucou: {
@@ -159,9 +159,9 @@ export const BOSS = {
         vitesse: 2.2,
         ecart: 196,
         phases: [
-            ['boomerang', 'note', 'charge', 'note'],
-            ['boomerang', 'charge', 'note', 'etau', 'note'],
-            ['charge', 'boomerang', 'note', 'etau', 'note'],
+            ['engrenages', 'note', 'coucous', 'note'],
+            ['boomerang', 'engrenages', 'note', 'coucous', 'note'],
+            ['coucous', 'engrenages', 'note', 'etau', 'boomerang', 'note'],
         ],
     },
     silence: {
@@ -172,9 +172,9 @@ export const BOSS = {
         vitesse: 2.6,
         ecart: 186,
         phases: [
-            ['moitie', 'note', 'onde', 'note'],
-            ['serpent', 'note', 'moitie', 'note'],
-            ['charge', 'note', 'boomerang', 'note', 'moitie', 'note'],
+            ['moitie', 'note', 'sirene', 'note'],
+            ['encre', 'serpent', 'note', 'projecteur', 'note'],
+            ['tentacules', 'note', 'moitie', 'brouillard', 'note', 'charge', 'note'],
         ],
     },
 };

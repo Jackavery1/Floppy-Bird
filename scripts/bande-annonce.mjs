@@ -20,7 +20,7 @@ const PLANS = [
     { film: 8, debut: 110, mesures: 1.5, texte: 'rature' },
     { film: 10, debut: 150, mesures: 1.5, texte: 'silence' },
     { epreuve: 'riffbec-1', debut: 330, mesures: 1, texte: 'heros' },
-    { epreuve: 'boulonbat-1', debut: 380, mesures: 1 },
+    { epreuve: 'boulonbat-3', debut: 380, mesures: 1 },
     { epreuve: 'escarbille-1', debut: 340, mesures: 1 },
     { epreuve: 'hurlotte-1', debut: 360, mesures: 1, texte: 'vols' },
     { epreuve: 'grondin-1', debut: 350, mesures: 1 },
@@ -31,10 +31,10 @@ const PLANS = [
     { epreuve: 'cornemouette-1', debut: 360, mesures: 0.5 },
     { epreuve: 'contrebasset-1', debut: 360, mesures: 0.5 },
     { epreuve: 'metrognome-1', debut: 360, mesures: 0.5 },
-    { film: 0, nom: 'duel-riffbec-boss', debut: 0, mesures: 1, texte: 'boss' },
-    { epreuve: 'riffbec-boss', debut: 420, mesures: 1 },
-    { epreuve: 'cornemouette-boss', debut: 340, mesures: 1 },
-    { epreuve: 'escarbille-boss', debut: 700, mesures: 1 },
+    { film: 0, nom: 'duel-escarbille-boss', debut: 0, mesures: 1, texte: 'boss' },
+    { epreuve: 'escarbille-boss', debut: 130, mesures: 1 },
+    { epreuve: 'grondin-boss', debut: 130, mesures: 1 },
+    { epreuve: 'metrognome-boss', debut: 120, mesures: 1 },
     { film: 0, nom: 'duel-final', debut: 0, mesures: 1, texte: 'finale' },
     { epreuve: 'final', debut: 1000, mesures: 2 },
 ];
@@ -168,15 +168,11 @@ async function tourner(studio, langue, dossier) {
     let derniere;
     for (const { film, nom, epreuve, debut, mesures } of PLANS) {
         const nombre = secondes(mesures) * IMAGES_PAR_S;
-        let appuis = [];
-        if (epreuve) appuis = await tournage.epreuve(epreuve, debut + nombre * PAS_PAR_IMAGE);
+        if (epreuve) await tournage.epreuve(epreuve, debut + nombre * PAS_PAR_IMAGE);
         else await tournage.film(film, nom);
-        await tournage.avancer(debut, appuis);
-        for (let i = 0; i < nombre; i++) {
-            const pas = debut + i * PAS_PAR_IMAGE;
-            const suite = appuis.slice(pas, pas + PAS_PAR_IMAGE);
-            derniere = await ecrire(await tournage.image(PAS_PAR_IMAGE, suite, 'image/jpeg'));
-        }
+        await tournage.avancer(debut);
+        for (let i = 0; i < nombre; i++)
+            derniere = await ecrire(await tournage.image(PAS_PAR_IMAGE, 'image/jpeg'));
     }
     for (let i = 0; i < secondes(FIN_MESURES) * IMAGES_PAR_S; i++)
         await ecrire(derniere.toString('base64'));

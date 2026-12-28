@@ -56,7 +56,7 @@ export function setMenuPanelVisible(elements, visible, scene) {
 
 /** @param {import('../core/ui.js').UI} ui */
 export function syncMenuChromeVisibility(ui) {
-    const panelOpen = ui._optionsOpen || ui._scoresOpen || ui._skinsOpen;
+    const panelOpen = ui._optionsOpen;
     ui._menuChromeElements?.forEach((el) => el?.setVisible?.(!panelOpen));
 }
 

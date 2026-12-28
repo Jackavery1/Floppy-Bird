@@ -3,7 +3,7 @@
  * grand score en mode sans fin. D'ici là, Riffbec vole à sa place, avec les mêmes règles.
  */
 import { DIFFICULTY } from './config.js';
-import { loadBestHardcoreScore, loadHighScore } from './highScores.js';
+import { loadBestHardcoreScore, loadBestScore } from './highScores.js';
 import { loadSelectedSkin } from './metaStorage.js';
 
 /** En normal, en difficile ou en hardcore. Le mode facile ne compte pas. */
@@ -12,8 +12,8 @@ export const HERO_LOOK = 'riffbec';
 
 export function isBirdFound() {
     const best = Math.max(
-        loadHighScore(DIFFICULTY.NORMAL, false),
-        loadHighScore(DIFFICULTY.HARD, false),
+        loadBestScore(DIFFICULTY.NORMAL, false),
+        loadBestScore(DIFFICULTY.HARD, false),
         loadBestHardcoreScore()
     );
     return best >= HIDDEN_BIRD_SCORE;

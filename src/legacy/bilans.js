@@ -3,10 +3,11 @@ import { ACHIEVEMENTS } from '../achievements.js';
 import { t } from '../i18n.js';
 import { unlockAchievement } from '../metaStorage.js';
 import { garderLaPartie } from '../sauvegarde.js';
+import { announceAccessibility } from '../ui/a11y/uiDomAccessibilityControls.js';
 import { CINEMATIQUES } from './cinematiques.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { dessinEtoiles, gagner, objectifs, totalEtoiles } from './etoiles.js';
-import { ANNONCES, bravo, encouragement } from './paroles.js';
+import { ANNONCES } from './paroles.js';
 import {
     lireProgression,
     marquerAide,
@@ -15,7 +16,9 @@ import {
     marquerTournee,
     resumeAventure,
 } from './progression.js';
-import { DATES, duree, terminerDate } from './tournee.js';
+import { creerPartie } from './logique.js';
+import { NIVEAUX } from './niveaux.js';
+import { DATES, duree, preparer, terminerDate } from './tournee.js';
 import { VOLS } from './vols.js';
 
 /** Personne ne reste bloqué par une façon de voler qui ne lui convient pas. */
@@ -23,7 +26,6 @@ const ECHECS_AVANT_PASSE = 4;
 /** Avant de passer, on propose de continuer sans risque. */
 const ECHECS_AVANT_AIDE = 2;
 
-const clin = (phrase) => element('p', { className: 'legacy-clin', textContent: phrase });
 const texte = (contenu) => element('p', { textContent: contenu });
 
 /** Trophées d'aventure gagnés à l'instant, une ligne chacun. */
@@ -76,9 +78,21 @@ function montrerEchec(scene, { id, type }, actions) {
     }
     ouvrirFenetre({
         titre: t('Raté !'),
-        contenu: [clin(encouragement()), texte(VOLS[scene.partie.vol].consigne)],
+        contenu: [texte(VOLS[scene.partie.vol].consigne)],
         actions,
         onEchap: actions[1].action,
+    });
+}
+
+/** Boss suivant de la tournée, avec les cœurs qui restent. @param {any} scene */
+export function jouerDate(scene) {
+    scene.index = DATES[scene.tournee.date];
+    const niveau = NIVEAUX[scene.index];
+    const partie = creerPartie(niveau, scene.difficulte);
+    preparer(scene.tournee, partie);
+    scene.enchainer([`duel-${niveau.id}`], () => {
+        scene.demarrer(partie);
+        announceAccessibility(`${niveau.titre}. ${VOLS[partie.vol].consigne}`);
     });
 }
 
@@ -86,7 +100,7 @@ function montrerEchec(scene, { id, type }, actions) {
 export function bilanTournee(scene) {
     const resultat = terminerDate(scene.tournee, scene.partie);
     if (!resultat) {
-        scene.jouerDate();
+        jouerDate(scene);
         return;
     }
     scene.tournee = null;
@@ -165,7 +179,7 @@ export function montrerBilan(scene) {
         };
         ouvrirFenetre({
             titre: niveau.type === 'boss' ? t('Vaincu !') : t('Réussi !'),
-            contenu: [clin(bravo()), etoiles],
+            contenu: [etoiles],
             actions: [{ texte: t('Voir la suite'), action: raconter }],
             onEchap: raconter,
         });
@@ -181,7 +195,7 @@ export function montrerBilan(scene) {
     });
     ouvrirFenetre({
         titre: t('Réussi !'),
-        contenu: [clin(bravo()), etoiles, ...(notes.length ? [texte(bilan)] : []), ...trophees],
+        contenu: [etoiles, ...(notes.length ? [texte(bilan)] : []), ...trophees],
         actions: [...suite, choisir, rejouer],
         onEchap: choisir.action,
     });

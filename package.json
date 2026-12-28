@@ -1,8 +1,9 @@
 {
     "name": "floppy-bird",
     "version": "2.0.0",
-    "description": "Maestro Legacy — Phaser 3, PWA, scores locaux",
+    "description": "Maestro Legacy — jeu d'adresse musical, Phaser 3, PWA",
     "private": true,
+    "license": "UNLICENSED",
     "type": "module",
     "scripts": {
         "dev": "vite",

@@ -41,18 +41,20 @@ test.describe('cibles tactiques ≥ 44 px', () => {
         expect(await minA11yButtonScreenPx(page, 'a11y-daily')).toBeGreaterThanOrEqual(48);
     });
 
-    test('boutons menu secondaires SCORES / OPT. / SKINS après letterbox', async ({
+    test('boutons menu secondaires SCORES / OPTIONS après letterbox', async ({
         page,
     }, testInfo) => {
         test.skip(!isMobilePortraitProject(testInfo.project.name), 'portrait tactile uniquement');
         await waitForGameReady(page);
-        for (const id of ['a11y-scores', 'a11y-options', 'a11y-skins']) {
+        for (const id of ['a11y-scores', 'a11y-options']) {
             const minPx = await minA11yButtonScreenPx(page, id);
             expect(minPx, id).toBeGreaterThanOrEqual(48);
         }
     });
 
-    test('boutons panneaux options et skins après ouverture', async ({ page }, testInfo) => {
+    test('boutons du panneau options et des fenêtres après ouverture', async ({
+        page,
+    }, testInfo) => {
         test.skip(!isMobilePortraitProject(testInfo.project.name), 'portrait tactile uniquement');
         await waitForGameReady(page);
 
@@ -80,16 +82,16 @@ test.describe('cibles tactiques ≥ 44 px', () => {
         }
 
         await page.locator('#a11y-options-close').tap({ force: true });
-        await page.locator('#a11y-scores').tap({ force: true });
-        await expect(page.locator('#a11y-scores-close')).toBeVisible();
-        expect(await minA11yButtonScreenPx(page, 'a11y-scores-close')).toBeGreaterThanOrEqual(44);
-        await page.locator('#a11y-scores-close').tap({ force: true });
-
-        await page.locator('#a11y-skins').tap({ force: true });
-        await expect(page.locator('#a11y-skins-close')).toBeVisible();
-        for (const id of ['a11y-skin-prev', 'a11y-skin-next', 'a11y-skins-close']) {
-            const minPx = await minA11yButtonScreenPx(page, id);
-            expect(minPx, id).toBeGreaterThanOrEqual(44);
+        const boutons = page.locator('#legacy-fenetre button:visible');
+        for (const id of ['a11y-scores', 'a11y-persos']) {
+            await page.locator(`#${id}`).tap({ force: true });
+            await expect(boutons.first()).toBeVisible();
+            for (const boite of await boutons.evaluateAll((liste) =>
+                liste.map((bouton) => bouton.getBoundingClientRect().height)
+            ))
+                expect(boite, id).toBeGreaterThanOrEqual(44);
+            await boutons.last().tap();
+            await expect(boutons).toHaveCount(0);
         }
     });
 

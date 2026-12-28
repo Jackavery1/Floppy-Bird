@@ -6,8 +6,6 @@ import {
     initAccessibilityLayer,
     setAccessibilityControlVisible,
     setOptionsPanelAccessibility,
-    setScoresPanelAccessibility,
-    setSkinsPanelAccessibility,
     setupGameOverAccessibility,
     setupMenuAccessibility,
     syncAccessibilityLayer,
@@ -212,75 +210,6 @@ describe('uiDomAccessibility', () => {
         setOptionsPanelAccessibility(scene, false);
         expect(buttons['a11y-start'].hidden).toBe(true);
         expect(buttons['a11y-options'].hidden).toBe(true);
-    });
-
-    it('setScoresPanelAccessibility masque toute la rangée menu et affiche le retour dédié', () => {
-        const ids = [
-            'a11y-start',
-            'a11y-scores',
-            'a11y-options',
-            'a11y-skin-prev',
-            'a11y-scores-close',
-        ];
-        const buttons = Object.fromEntries(ids.map((id) => [id, { hidden: true, style: {} }]));
-        vi.stubGlobal('document', {
-            getElementById: vi.fn((id) => buttons[id] ?? null),
-        });
-
-        const scene = {
-            state: 'menu',
-            game: {
-                canvas: {
-                    getBoundingClientRect: () => ({
-                        left: 0,
-                        top: 0,
-                        width: GAME_CONFIG.width,
-                        height: GAME_CONFIG.height,
-                    }),
-                },
-            },
-        };
-
-        setScoresPanelAccessibility(scene, true);
-        expect(buttons['a11y-start'].hidden).toBe(true);
-        expect(buttons['a11y-scores'].hidden).toBe(true);
-        expect(buttons['a11y-skin-prev'].hidden).toBe(true);
-        expect(buttons['a11y-scores-close'].hidden).toBe(false);
-    });
-
-    it('setSkinsPanelAccessibility affiche prev/next skins et masque la rangée menu', () => {
-        const ids = [
-            'a11y-start',
-            'a11y-skins',
-            'a11y-skin-prev',
-            'a11y-skin-next',
-            'a11y-skins-close',
-        ];
-        const buttons = Object.fromEntries(ids.map((id) => [id, { hidden: true, style: {} }]));
-        vi.stubGlobal('document', {
-            getElementById: vi.fn((id) => buttons[id] ?? null),
-        });
-
-        const scene = {
-            state: 'menu',
-            game: {
-                canvas: {
-                    getBoundingClientRect: () => ({
-                        left: 0,
-                        top: 0,
-                        width: GAME_CONFIG.width,
-                        height: GAME_CONFIG.height,
-                    }),
-                },
-            },
-        };
-
-        setSkinsPanelAccessibility(scene, true);
-        expect(buttons['a11y-start'].hidden).toBe(true);
-        expect(buttons['a11y-skins'].hidden).toBe(true);
-        expect(buttons['a11y-skin-prev'].hidden).toBe(false);
-        expect(buttons['a11y-skin-next'].hidden).toBe(false);
-        expect(buttons['a11y-skins-close'].hidden).toBe(false);
     });
 
     it('setupGameOverAccessibility active rejouer et menu', () => {

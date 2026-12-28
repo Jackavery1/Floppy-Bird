@@ -8,7 +8,7 @@ export const ETOILES = 3;
 const PART_NOTES = 0.8;
 const [FINI, SANS_CHOC, DEFI] = [1, 2, 4];
 /** Étoiles de l'histoire à réunir pour que Maestro remonte sur scène. */
-export const POUR_LE_RAPPEL = 60;
+export const POUR_LE_RAPPEL = 110;
 export const TOTAL = NIVEAUX.length * ETOILES;
 
 const notesVoulues = (total) => Math.ceil(total * PART_NOTES);

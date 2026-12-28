@@ -1,5 +1,5 @@
 import { DIFFICULTY } from './config.js';
-import { loadBestHardcoreScore, loadBestScoreAny, loadHighScore } from './highScores.js';
+import { loadBestHardcoreScore, loadBestScore, loadBestScoreAny } from './highScores.js';
 import { listUnlockedSkins } from './skins/index.js';
 import { isHardcoreUnlocked } from './hardcoreUnlock.js';
 import { isBirdFound } from './hiddenBird.js';
@@ -41,9 +41,9 @@ export function buildMetaContext(scene) {
             scene.round.score >= scene.dailyGoal,
         bestScoreAny,
         bestHardcoreScore,
-        bestEasyScore: loadHighScore(DIFFICULTY.EASY, false),
-        bestNormalScore: loadHighScore(DIFFICULTY.NORMAL, false),
-        bestHardScore: loadHighScore(DIFFICULTY.HARD, false),
+        bestEasyScore: loadBestScore(DIFFICULTY.EASY, false),
+        bestNormalScore: loadBestScore(DIFFICULTY.NORMAL, false),
+        bestHardScore: loadBestScore(DIFFICULTY.HARD, false),
         bestTrainingScore: loadBestTrainingScore(),
         dailyCompletionsTotal: 0,
         dailyStreak: 0,

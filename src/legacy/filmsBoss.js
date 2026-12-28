@@ -32,72 +32,56 @@ const BOSS_FILMS = {
     larsen: {
         entree: 'allume',
         legende: t(
-            'Larsen, un ampli poussé à fond chaque soir. Il garde la scène pour dormir, enfin.'
+            'Larsen, un ampli usé par les concerts. Il ne laisse plus personne monter sur scène.'
         ),
     },
     pilon: {
         entree: 'tombe',
-        legende: t(
-            'Marteau-Pilon a battu la mesure trente ans. Jamais un merci. Alors il arrête l’usine.'
-        ),
+        legende: t('Marteau-Pilon a travaillé trente ans sans une pause. Il a arrêté l’usine.'),
     },
     fusion: {
         entree: 'surgit',
-        legende: t(
-            'Fusion, le cœur du volcan. On lui disait toujours « moins fort ». Il l’a mal pris.'
-        ),
+        legende: t('Fusion, le cœur du volcan. Il veut rester éteint.'),
     },
     congere: {
         entree: 'surgit',
-        legende: t(
-            'Congère dormait sous la neige. Hurlotte l’a réveillée cent fois. Cent une, c’est trop.'
-        ),
+        legende: t('Congère hibernait ici. Le bruit l’a réveillée.'),
     },
     abysse: {
         entree: 'surgit',
-        legende: t(
-            'L’Abyssal aime le calme du fond. Depuis dix ans, la basse de Grondin secoue ses murs.'
-        ),
+        legende: t('L’Abyssal garde l’épave et chasse tous ceux qui font du bruit.'),
     },
     cantor: {
         entree: 'tombe',
-        legende: t('Cantor, le grand orgue. Orguêpe jouait sur lui et gardait tous les bravos.'),
+        legende: t('Cantor, le grand orgue. Il ne veut plus qu’on joue sur lui.'),
     },
     courtjus: {
         entree: 'allume',
-        legende: t(
-            'Court-Jus, une bobine toujours branchée. Le Silence lui a montré l’interrupteur.'
-        ),
+        legende: t('Court-Jus alimentait tout le laboratoire. Il garde le courant pour lui.'),
     },
     crotale: {
         entree: 'ondule',
         legende: t(
-            'Castagnettes joue très bien. Mais son public s’enfuit toujours. Il ne veut plus de public.'
+            'Castagnettes jouait seul au désert. Il ne veut partager la place avec personne.'
         ),
     },
     grandpic: {
         entree: 'vole',
-        legende: t(
-            'Grand Pic cherche un arbre tranquille. Xylofaon saute sur toutes les branches.'
-        ),
+        legende: t('Grand Pic cherchait un arbre tranquille. Il a pris toute la clairière.'),
     },
     brume: {
         entree: 'glisse',
         legende: t(
-            'Corne de Brume guidait les bateaux avant Cornemouette. On ne l’a même pas prévenue.'
+            'Corne de Brume guidait les bateaux avant Cornemouette. Elle veut reprendre sa place.'
         ),
     },
     rideau: {
         entree: 'deroule',
-        legende: t(
-            'Le Rideau attend la fin, chaque soir, sans voir le spectacle. Cette fois, c’est lui qui décide.'
-        ),
+        legende: t('Le Rideau s’est fermé le soir de la tempête. Il refuse de se rouvrir.'),
     },
     coucou: {
         entree: 'jaillit',
-        legende: t(
-            'Coucou se lève toutes les heures depuis cent ans. Il a bloqué l’horloge pour une sieste.'
-        ),
+        legende: t('Coucou devait sortir toutes les heures. Il a bloqué l’horloge pour dormir.'),
     },
 };
 
@@ -167,9 +151,7 @@ const NOMS = Object.keys(MONDES);
 /** Le sommet : la cage, et celui qui la garde. @type {Plan} */
 const SOMMET = {
     duree: 7200,
-    legende: t(
-        'Les douze arrivent au sommet. Maestro est là, dans sa cage. Et quelqu’un ne dort pas.'
-    ),
+    legende: t('Au sommet, Maestro est enfermé dans sa cage. Le Silence le garde.'),
     sons: [
         [0.52, SOUND.WAVE],
         [0.78, SOUND.ALERT],
@@ -206,9 +188,7 @@ const SOMMET = {
 /** Ce qu'il veut vraiment. @type {Plan} */
 const RANCUNE = {
     duree: 8200,
-    legende: t(
-        'Le Silence ne déteste pas la musique : elle l’a chassé. Plus on l’ignore, plus il grandit.'
-    ),
+    legende: t('On l’a chassé de la musique. Depuis, il ne cesse de grandir.'),
     sons: [...[0, 1, 2, 3, 4, 5].map((i) => [0.14 + i * 0.045, SOUND.SCRATCH]), [0.82, SOUND.ROAR]],
     creer(o) {
         o.forme().fillStyle(0x07050d).fillRect(0, 0, L, H);

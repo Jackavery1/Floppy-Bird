@@ -141,12 +141,12 @@ describe('règles du mode aventure', () => {
         });
     }
 
-    it('donne à chaque monde sa façon de voler, deux niveaux et son boss', () => {
+    it('donne à chaque monde sa façon de voler, cinq niveaux et son boss', () => {
         const mondes = Object.keys(MONDES);
         expect(new Set(mondes.map((monde) => MONDES[monde].vol)).size).toBe(12);
         for (const monde of mondes) {
             const types = NIVEAUX.filter((n) => n.monde === monde && !n.relais).map((n) => n.type);
-            expect(types).toEqual(['parcours', 'parcours', 'boss']);
+            expect(types).toEqual([...Array(5).fill('parcours'), 'boss']);
             expect(VOLS[MONDES[monde].vol].consigne).toBeTruthy();
         }
         expect(new Set(NIVEAUX.map(({ boss }) => boss).filter(Boolean)).size).toBe(13);

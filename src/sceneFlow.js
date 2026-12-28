@@ -18,6 +18,7 @@ import { resetCoyoteTime } from './sceneCoyote.js';
 import { requestJump } from './sceneJumpBuffer.js';
 import { beginRound } from './sceneBeginRound.js';
 import { getMenuPage } from './menuPage.js';
+import { estClassique, persoChoisi } from './persos.js';
 import { isModeOpen } from './unlocks.js';
 import { openMainMenu } from './sceneMenuSync.js';
 import {
@@ -156,6 +157,10 @@ export function handlePrimaryAction(scene) {
     if (shouldStartGameOnPrimary(scene.state, scene.ui)) {
         if (scene.state === GAME_STATE.MENU && getMenuPage() === 'home') {
             scene.launchAdventure();
+            return;
+        }
+        if (scene.state === GAME_STATE.MENU && !estClassique(persoChoisi())) {
+            scene.launchFreePlay();
             return;
         }
         restartFromPrimary(scene);

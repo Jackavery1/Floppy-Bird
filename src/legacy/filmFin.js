@@ -34,7 +34,7 @@ export function creerFloppy(o, scene) {
 /** @type {Plan} */
 const LIBERATION = {
     duree: 7800,
-    legende: t('Le Silence ouvre la cage. Riffbec tend la baguette à Maestro… qui la lui rend.'),
+    legende: t('Maestro est libre. Riffbec lui tend la baguette ; Maestro la lui laisse.'),
     creer(o) {
         playMusic('menu');
         o.decor('silence');
@@ -98,9 +98,7 @@ const LIBERATION = {
 /** Le miroir de l'ouverture : les élèves volent, le maître regarde. @type {Plan} */
 const HERITAGE = {
     duree: 9000,
-    legende: t(
-        'Chaque dimanche, ils volent ensemble. Maestro admire. Au loin passe une silhouette…'
-    ),
+    legende: t('Ils volent de nouveau tous ensemble. Au loin passe une silhouette.'),
     creer(o, scene) {
         playMusic('jeu', { restart: true });
         o.decor('couchant');
@@ -202,9 +200,7 @@ const chezEux = (noms, legende) => ({
 /** Autrefois, en couleurs passées : le grand Maestro apprenait. @type {Plan} */
 const SOUVENIR = {
     duree: 9400,
-    legende: t(
-        'Floppy, un vieil ami ! C’est lui qui a appris à Maestro à voler. Entre des tuyaux.'
-    ),
+    legende: t('C’est Floppy. Il a appris à Maestro à voler, entre des tuyaux.'),
     sons: [
         [0.3, SOUND.BUMP],
         [0.52, SOUND.BUMP],
@@ -271,7 +267,7 @@ const SOUVENIR = {
 /** Le maître devient tout rouge, les élèves n'en peuvent plus. @type {Plan} */
 const GENE = {
     duree: 8200,
-    legende: t('Maestro avait oublié d’en parler. Ses élèves, eux, ne l’oublieront plus jamais.'),
+    legende: t('Maestro le présente à ses élèves.'),
     sons: [0.34, 0.5, 0.66, 0.82].map((part) => [part, SOUND.LAUGH]),
     creer(o, scene) {
         o.decor('couchant');
@@ -323,7 +319,7 @@ const GENE = {
 /** Le titre, avec tout le monde. @type {Plan} */
 const RIDEAU = {
     duree: 10000,
-    legende: t('Floppy vole encore, en mode sans fin. On dit qu’à {n} points, il vient te voir.', {
+    legende: t('Fais {n} points en partie libre, et Floppy jouera avec toi.', {
         n: HIDDEN_BIRD_SCORE,
     }),
     creer(o, scene) {
@@ -371,14 +367,8 @@ const RIDEAU = {
 export const FINALE = [
     UNISSON,
     LIBERATION,
-    chezEux(
-        NOMS.slice(0, 6),
-        t('Chacun rentre chez soi. La scène, l’usine, le volcan : tout rejoue, comme avant.')
-    ),
-    chezEux(
-        NOMS.slice(6),
-        t('Les boss aussi ont retrouvé une place. Coucou a même droit à sa sieste.')
-    ),
+    chezEux(NOMS.slice(0, 6), t('Chacun rentre chez soi. La musique est revenue partout.')),
+    chezEux(NOMS.slice(6), t('Les boss aussi ont retrouvé leur place.')),
     HERITAGE,
     SOUVENIR,
     GENE,

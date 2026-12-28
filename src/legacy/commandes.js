@@ -126,7 +126,12 @@ export function ouvrirPause(scene) {
             { texte: t('Recommencer'), action: () => scene.recommencer() },
             lecon
                 ? { texte: t('Passer le tutoriel'), action: () => scene.finirTutoriel() }
-                : { texte: t('Choisir une épreuve'), action: () => scene.choisir() },
+                : scene.libre
+                  ? {
+                        texte: t('Changer de personnage'),
+                        action: () => scene.onQuitter('endless'),
+                    }
+                  : { texte: t('Choisir une épreuve'), action: () => scene.choisir() },
         ],
         onEchap: () => scene.reprendre(),
     });

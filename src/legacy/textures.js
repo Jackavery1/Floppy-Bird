@@ -1,23 +1,9 @@
 /** Dessine une fois pour toutes les personnages et les objets du mode aventure. */
-import { AILES, PALETTE_AILES } from './dessinRiffbec.js';
-import { DESSINS } from './dessins.js';
+import { creerObjetsAttaques } from './dessinsAttaques.js';
 import { creerBoss } from './dessinsBoss.js';
 import { creerObstacles } from './obstacles.js';
+import { creerPersonnages } from './personnages.js';
 import { bloc, creer, disque, lettres, polygone, semer } from './pinceaux.js';
-
-function creerPersonnages(scene) {
-    for (const [nom, { lignes, palette }] of Object.entries(DESSINS)) {
-        const largeur = Math.max(...lignes.map((ligne) => ligne.length));
-        creer(scene, `lg-${nom}`, largeur, lignes.length, (c) => lettres(c, lignes, palette));
-    }
-    const { lignes, palette } = DESSINS.riffbec;
-    for (const [nom, aile] of Object.entries(AILES)) {
-        creer(scene, `lg-riffbec-${nom}`, 28, lignes.length, (c) => {
-            lettres(c, lignes, palette);
-            lettres(c, aile.lignes, PALETTE_AILES, aile.x, aile.y);
-        });
-    }
-}
 
 /** Le Silence : une masse noire, avec un symbole « pause » en guise de regard. */
 function creerSilence(scene) {
@@ -131,5 +117,6 @@ export function creerTexturesLegacy(scene) {
     creerSilence(scene);
     creerObjets(scene);
     creerBoss(scene);
+    creerObjetsAttaques(scene);
     creerObstacles(scene);
 }

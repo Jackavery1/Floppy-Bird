@@ -5,17 +5,7 @@ import {
     bindMenuAccessibilityFocusVisuals,
     bindOptionsAccessibilityFocusVisuals,
     bindPlayingAccessibilityFocusVisuals,
-    bindScoresAccessibilityFocusVisuals,
-    bindSkinsAccessibilityFocusVisuals,
 } from '../src/ui/a11y/uiDomAccessibilityFocusVisuals.js';
-
-vi.mock('../src/metaStorage.js', () => ({
-    loadSelectedSkin: vi.fn(() => 'classic'),
-}));
-
-vi.mock('../src/ui/menu/uiMenuSkinsRefresh.js', () => ({
-    refreshSkinsTab: vi.fn(),
-}));
 
 function clearHandlers() {
     for (const key of Object.keys(focusHandlers)) delete focusHandlers[key];
@@ -72,8 +62,6 @@ describe('uiDomAccessibilityFocusVisuals', () => {
 
     it('bindOptionsAccessibilityFocusVisuals ignore un ui incomplet', () => {
         expect(() => bindOptionsAccessibilityFocusVisuals(null)).not.toThrow();
-        expect(() => bindScoresAccessibilityFocusVisuals(null)).not.toThrow();
-        expect(() => bindSkinsAccessibilityFocusVisuals(null)).not.toThrow();
         expect(() => bindPlayingAccessibilityFocusVisuals(null)).not.toThrow();
     });
 
@@ -88,16 +76,6 @@ describe('uiDomAccessibilityFocusVisuals', () => {
         expect(ui.scoreText.setScale).toHaveBeenCalledWith(1);
     });
 
-    it('bindScoresAccessibilityFocusVisuals relie le bouton fermer', () => {
-        const paint = vi.fn();
-        const hit = { on: vi.fn() };
-        bindScoresAccessibilityFocusVisuals({ _scoresCloseHit: hit, _scoresClosePaint: paint });
-        focusHandlers['a11y-scores-close']?.();
-        blurHandlers['a11y-scores-close']?.();
-        expect(paint).toHaveBeenCalledTimes(2);
-        expect(hit.on).toHaveBeenCalledWith('pointerover', expect.any(Function));
-    });
-
     it('bindOptionsAccessibilityFocusVisuals relie le bouton fermer', () => {
         const paint = vi.fn();
         const hit = { on: vi.fn() };
@@ -105,23 +83,6 @@ describe('uiDomAccessibilityFocusVisuals', () => {
         focusHandlers['a11y-options-close']?.();
         blurHandlers['a11y-options-close']?.();
         expect(paint).toHaveBeenCalledTimes(2);
-    });
-
-    it('bindSkinsAccessibilityFocusVisuals surligne le skin sélectionné au cycle', async () => {
-        const { loadSelectedSkin } = await import('../src/metaStorage.js');
-        const { refreshSkinsTab } = await import('../src/ui/menu/uiMenuSkinsRefresh.js');
-        const frame = { setStrokeStyle: vi.fn() };
-        const ui = {
-            _skinCells: [{ skinId: 'classic', frame }],
-        };
-
-        bindSkinsAccessibilityFocusVisuals(ui);
-        focusHandlers['a11y-skin-prev']?.();
-        blurHandlers['a11y-skin-prev']?.();
-
-        expect(loadSelectedSkin).toHaveBeenCalled();
-        expect(frame.setStrokeStyle).toHaveBeenCalled();
-        expect(refreshSkinsTab).toHaveBeenCalledWith(ui);
     });
 
     it('bindAccessibilityFocus enregistre focus et blur', async () => {

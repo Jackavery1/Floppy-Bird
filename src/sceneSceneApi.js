@@ -1,4 +1,4 @@
-import { launchAdventure } from './adventure.js';
+import { launchAdventure, launchFreePlay } from './adventure.js';
 import { beginRound } from './sceneBeginRound.js';
 import { triggerDeath as runDeath } from './sceneDeath.js';
 import {
@@ -27,6 +27,7 @@ export function bindSceneFlowApi(scene) {
     scene.cycleTrainingSpeed = () => cycleTrainingSpeed(scene);
     scene.launchDailyChallenge = () => launchDailyChallenge(scene);
     scene.launchAdventure = () => launchAdventure(scene);
+    scene.launchFreePlay = () => launchFreePlay(scene);
     scene.showMenu = () => showMenu(scene);
     scene.beginRound = (opts) => beginRound(scene, opts);
     scene.startGame = () => startGame(scene);

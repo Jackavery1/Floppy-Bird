@@ -6,6 +6,7 @@ import { createRoundState } from '../src/roundState.js';
 
 vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn(() => 0),
+    loadBestScore: vi.fn(() => 0),
     loadBestScoreAny: vi.fn(() => 0),
     loadBestHardcoreScore: vi.fn(() => 0),
 }));

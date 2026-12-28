@@ -32,7 +32,8 @@ Maestro Legacy est un clone arcade 2D construit avec **Phaser 3** et **Vite**, d
 | Textes | `i18n.js`, `langues/` | Français dans le code, traductions par langue ; `t('texte français')` |
 | Décor | `skyThemes.js`, `renderScale.js`, `adaptiveResolution.js` | Ciel qui change tous les 15 points, netteté sur écrans denses, résolution baissée si l’appareil ne suit pas |
 | Page | `autoPause.js`, `resumeCountdown.js`, `shareScore.js`, `friendChallenge.js` | Pause en arrière-plan, décompte de reprise, partage du score, défi entre amis lu dans l'adresse |
-| Classement mondial | `classement/service.js`, `classement/dialogue.js`, `api/` | Jeton signé au départ, publication, fenêtre HTML ; masqué si `VITE_CLASSEMENT` est vide |
+| Classement mondial | `classement/service.js`, `classement/publication.js`, `api/` | Jeton signé au départ, publication ; masqué si `VITE_CLASSEMENT` est vide |
+| Fenêtres HTML | `fenetres/scores.js`, `fenetres/persos.js`, `persos.js` | Scores de l'appareil et du monde ensemble, choix du personnage ; chargées à la demande |
 | PWA | `pwaInstall.js`, `public/*`, VitePWA | Install, offline, manifest |
 | Tests | `tests/`, `e2e/` | Vitest / Playwright |
 
@@ -161,7 +162,7 @@ uiIndex.js → ui/core/ui.js (façade SceneContext)
 | **Cycles**          | `npm run cycles` (madge) en CI — garde-fou imports circulaires `src/`                                                                   |
 | **Découpage build** | Chunk `ui` (menu/HUD/a11y + skins) ; chunk async `ui-gameover` (hors loader)                                                            |
 
-Cibles tactiles menu : hauteur **48 px** (`MENU_SECONDARY_HIT` / `MIN_CTA_TOUCH`) pour SCORES / OPTIONS / SKINS ; **44 px** (`MIN_TOUCH`) pour les autres secondaires ; **48 px** pour les CTA primaires (démarrer, sauter, rejouer, pause). Boutons rangée secondaire **80 px** de large (`menuBtnW`) pour les libellés **SCORES / OPTIONS / SKINS** (`applyFittedLabel` dans `ui/menu/uiMenuPanel.js` et `uiMenuPanelController.js`). Raccourcis clavier desktop : panneau **OPTIONS → onglet COMMANDES** (`optionsControlRows` dans `device.js`, rendu par `uiMenuOptionsControls.js`).
+Cibles tactiles menu : hauteur **48 px** (`MENU_SECONDARY_HIT` / `MIN_CTA_TOUCH`) pour SCORES / OPTIONS ; **44 px** (`MIN_TOUCH`) pour les autres secondaires ; **48 px** pour les CTA primaires (démarrer, sauter, rejouer, pause). Boutons rangée secondaire **100 px** de large (`menuBtnW`) pour les libellés **SCORES / OPTIONS** (`applyFittedLabel` dans `ui/menu/uiMenuPanel.js` et `uiMenuPanelController.js`). Raccourcis clavier desktop : panneau **OPTIONS → onglet COMMANDES** (`optionsControlRows` dans `device.js`, rendu par `uiMenuOptionsControls.js`).
 
 #### Index modules `ui*`
 
@@ -197,7 +198,7 @@ uiDomAccessibility.js              ← barrel (appBootstrap, tests)
 ├── uiDomAccessibilityLayer.js     ← overlay DOM #a11y-controls
 ├── uiDomAccessibilityControls.js  ← feuille : bindUnifiedInteractiveFocus, aria
 ├── uiDomAccessibilityMenuToggles.js ← toggles difficulté / modes (menu)
-├── uiDomAccessibilityPanelFlows.js  ← panneaux scores / skins / options
+├── uiDomAccessibilityPanelFlows.js  ← panneau options
 ├── uiDomAccessibilityFlows.js     ← setup menu + game over
 │   └── uiMenuOptionsTabs.js
 │       └── uiMenuPanelChrome.js
@@ -212,7 +213,7 @@ Règle : les modules UI Phaser (`uiMenu*`, `uiGameOver*`, `uiHud*`, `uiPause`), 
 depuis `uiDomAccessibilityFlows.js` (feuille), pas le barrel.
 
 Panneaux menu : `uiMenuPanel.js` (visibilité, toggle, backdrop) + `uiMenuPanelController.js`
-(controller + shell) + `uiMenuSecondaryPanel.js` (factory scores/skins) + `uiMenuPanels.js`
+(controller + shell) + `uiMenuPanels.js`
 (orchestration fermeture/rebuild). Overlays scène :
 `sceneFlowOverlays.js`. Tokens shell : `shellTokenDefaults.js` (aligné `public/shell-tokens.css`).
 Garde-fous CSS : `tests/cssShellClasses.test.js`, `tests/cssStaticPages.test.js`.
@@ -356,7 +357,7 @@ Versions et rôles des packages : [package.json](package.json). Lint, format, te
 
 ---
 
-Last updated: 2026-07-17
+Last updated: 2026-12-28
 
 ## Retour, manette et application Android
 
@@ -371,17 +372,19 @@ Last updated: 2026-07-17
 | Fichier | Rôle |
 | --- | --- |
 | `vols.js` | Une façon de voler par personnage : c'est ici qu'on règle les sensations |
-| `niveaux.js` | Les 12 mondes et 37 épreuves, sous forme de données |
-| `boss.js`, `attaques.js` | Les 13 boss et leurs attaques |
+| `niveaux.js` | Les 12 mondes et 73 épreuves, sous forme de données (`niveauxSuite.js` : les niveaux 3 à 5) |
+| `parcours.js` | Pose les obstacles et les notes, section par section ; courants, vitesse |
+| `infini.js`, `libre.js` | La partie libre : parcours sans fin, puis score et record |
+| `boss.js`, `lancers.js`, `attaques.js` | Les 13 boss, le départ de leurs attaques, puis leur course et leurs coups |
 | `logique.js` | Règles sans affichage ni hasard, par pas de 1/60 s |
-| `vue.js`, `vueAttaques.js`, `vueFin.js` | Affichent l'état, ne le modifient jamais ; `vueFin.js` montre la victoire ou la chute |
+| `vue.js`, `vueParcours.js`, `vueAttaques.js`, `vueNoir.js`, `vueFin.js` | Affichent l'état, ne le modifient jamais ; `vueFin.js` montre la victoire ou la chute |
 | `cinematiques.js`, `filmOutils.js`, `filmActeurs.js` | Lecteur de films, outils et acteurs communs ; positions calculées selon le temps |
 | `filmOuverture.js`, `filmContexte.js` | Le début : le pays, le Silence, la faute de Maestro |
 | `filmsPersonnages.js`, `filmsBoss.js` | Présentation des héros, arrivée des boss, affiches « contre » |
 | `filmsPassage.js`, `filmsAmitie.js`, `filmFin.js` | Après les boss, la vie de la bande, la fin |
 | `entrees.js`, `cinematheque.js` | Quel film précède une épreuve ; revoir les films |
 | `ecoute.js` | Doigt, souris et clavier |
-| `paroles.js` | Les clins d'œil : présentations, encouragements, annonces |
+| `paroles.js` | Les annonces des modes ouverts |
 | `ambianceSonore.js`, `sons.js` | Musique étouffée qui s'éclaircit avec l'épreuve, sons des événements |
 | `bilans.js` | Fenêtres d'après l'épreuve, trophées de l'aventure |
 | `etoiles.js` | Trois étoiles par épreuve, et le seuil qui ouvre le rappel de Maestro (`filmsRappel.js`) |
@@ -389,11 +392,15 @@ Last updated: 2026-07-17
 | `tournee.js` | La tournée des boss, ouverte après le Silence |
 | `decompte.js` | Compte à rebours avant l'épreuve |
 | `tutoriel.js` | Le premier vol : trois gestes, sans pouvoir perdre |
-| `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
+| `dessins.js`, `dessinRiffbec.js`, `dessinsBoss.js`, `dessinsAttaques.js`, `dessinsMurs.js`, `personnages.js`, `decors.js`, `obstacles.js`, `textures.js` | Pixels |
 | `choix.js`, `commandes.js` | Choix du monde et de l'épreuve, boutons et fenêtres HTML |
 | `progression.js` | Films vus, épreuves gagnées ou passées, notes |
 
 Ajouter un monde demande un dessin, un décor, un obstacle, un vol, un boss, un film et une entrée dans `niveaux.js`. `tests/legacyLogique.test.js` cherche alors un trajet sans choc dans les trois difficultés : une épreuve infranchissable fait échouer les tests.
+
+Un niveau peut enchaîner plusieurs `sections`, chacune avec ses règles : `blocs`, `deux` ouvertures, `melodie`, `balancement`, `pulsation`. Autour, `piege`, `courants`, `noir`, `elan` et `course` changent tout le niveau.
+
+En partie libre, un « fantôme » vole en avance avec la même façon de voler ; les ouvertures se posent là où il passe, donc tout se franchit.
 
 Chaque épreuve ouvre la suivante ; après quatre échecs, on peut la passer. Dix notes attrapées rendent un cœur perdu.
 
@@ -407,8 +414,8 @@ La case « Cœurs infinis » (`aide` dans la progression) laisse suivre l'histoi
 
 ### Ce que le menu propose
 
-`src/unlocks.js` et `src/menuPage.js`. À la première visite : film, premier vol, puis « La répétition ». L'accueil ne montre que l'aventure et les options. Larsen ouvre le mode sans fin (difficulté, scores, classement en ligne), Marteau-Pilon le défi du jour. L'oiseau caché a ensuite son propre bouton. Un joueur qui avait des parties avant l'aventure, ou qui arrive par le lien d'un ami, trouve tout ouvert.
+`src/unlocks.js` et `src/menuPage.js`. À la première visite : film, premier vol, puis « La répétition ». L'accueil montre l'aventure, les scores et les options. Larsen ouvre la partie libre, Marteau-Pilon le défi du jour. Un personnage rejoint la partie libre dès que son premier niveau est réussi, Maestro après la fin. Un joueur qui avait des parties avant l'aventure, ou qui arrive par le lien d'un ami, trouve tout ouvert.
 
 ### L'oiseau caché, Floppy
 
-`src/hiddenBird.js` : Riffbec vole à la place du premier héros du jeu jusqu'à 50 points en mode sans fin (normal, difficile ou hardcore). L'oiseau et ses apparences arrivent alors ensemble. Les identifiants et les records enregistrés n'ont pas changé.
+`src/hiddenBird.js` : Riffbec vole à la place du premier héros du jeu jusqu'à 50 points en partie libre, avec n'importe quel personnage (normal, difficile ou hardcore). L'oiseau et ses apparences arrivent alors ensemble. Les identifiants et les records enregistrés n'ont pas changé.

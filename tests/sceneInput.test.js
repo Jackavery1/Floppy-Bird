@@ -146,35 +146,35 @@ describe('sceneInput', () => {
 
     it('S ouvre les scores au menu', () => {
         const scene = makeScene(GAME_STATE.MENU);
-        scene.ui = { toggleMenuScoresPanel: vi.fn() };
+        scene.ui = { ouvrirScores: vi.fn() };
         setupSceneInput(scene);
         scene._handlers['keydown-S']();
-        expect(scene.ui.toggleMenuScoresPanel).toHaveBeenCalled();
+        expect(scene.ui.ouvrirScores).toHaveBeenCalled();
     });
 
-    it('K ouvre les skins au menu', () => {
+    it('K ouvre les personnages au menu', () => {
         const scene = makeScene(GAME_STATE.MENU);
-        scene.ui = { toggleMenuSkinsPanel: vi.fn() };
+        scene.ui = { ouvrirPersos: vi.fn() };
         setupSceneInput(scene);
         scene._handlers['keydown-K']();
-        expect(scene.ui.toggleMenuSkinsPanel).toHaveBeenCalled();
+        expect(scene.ui.ouvrirPersos).toHaveBeenCalled();
     });
 
-    it('flèches cyclent les skins quand le panneau est ouvert', () => {
+    it('flèches changent de personnage sur la page de la partie libre', () => {
         const scene = makeScene(GAME_STATE.MENU);
-        scene.ui = { _skinsOpen: true, cycleMenuSkin: vi.fn() };
+        scene.ui = { changerPerso: vi.fn() };
         setupSceneInput(scene);
         scene._handlers['keydown-LEFT']();
         scene._handlers['keydown-RIGHT']();
-        expect(scene.ui.cycleMenuSkin).toHaveBeenCalledWith(-1);
-        expect(scene.ui.cycleMenuSkin).toHaveBeenCalledWith(1);
+        expect(scene.ui.changerPerso).toHaveBeenCalledWith(-1);
+        expect(scene.ui.changerPerso).toHaveBeenCalledWith(1);
     });
 
-    it('flèches ignorées si panneau skins fermé', () => {
+    it('flèches ignorées si un panneau est ouvert', () => {
         const scene = makeScene(GAME_STATE.MENU);
-        scene.ui = { _skinsOpen: false, cycleMenuSkin: vi.fn() };
+        scene.ui = { _optionsOpen: true, changerPerso: vi.fn() };
         setupSceneInput(scene);
         scene._handlers['keydown-LEFT']();
-        expect(scene.ui.cycleMenuSkin).not.toHaveBeenCalled();
+        expect(scene.ui.changerPerso).not.toHaveBeenCalled();
     });
 });

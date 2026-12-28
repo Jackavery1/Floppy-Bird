@@ -1,16 +1,12 @@
 import { DESIGN_TOKENS, hexVersPhaser } from '../../designTokens.js';
-import { loadSelectedSkin } from '../../metaStorage.js';
 import { DIFFICULTY } from '../../config.js';
 import { drawDiffButtons } from '../menu/uiMenuLayout.js';
 import {
     bindAccessibilityFocus,
     bindUnifiedInteractiveFocus,
 } from './uiDomAccessibilityControls.js';
-import { refreshSkinsTab } from '../menu/uiMenuSkinsRefresh.js';
 import { MENU_BTN_COLOR } from '../shared/uiLayout.js';
 
-const SCORES_BTN_COLOR = hexVersPhaser(DESIGN_TOKENS.boutonScores);
-const SCORES_BTN_HOVER = hexVersPhaser(DESIGN_TOKENS.boutonScoresHover);
 const OPTIONS_BTN_HOVER = hexVersPhaser(DESIGN_TOKENS.boutonMenuHover);
 
 /** @param {import('../core/ui.js').UI} ui */
@@ -60,24 +56,6 @@ export function bindMenuAccessibilityFocusVisuals(ui) {
     bindDifficultyFocusVisuals(ui);
 }
 
-/** @param {import('../core/ui.js').UI} ui */
-function bindSkinCycleFocusVisuals(ui) {
-    const accent = hexVersPhaser(DESIGN_TOKENS.accent);
-
-    const highlight = () => {
-        const selected = loadSelectedSkin();
-        const cell = ui._skinCells?.find(({ skinId }) => skinId === selected);
-        cell?.frame?.setStrokeStyle?.(3, accent);
-    };
-
-    const restore = () => {
-        refreshSkinsTab(ui);
-    };
-
-    bindAccessibilityFocus('menuSkinsPrev', highlight, restore);
-    bindAccessibilityFocus('menuSkinsNext', highlight, restore);
-}
-
 /**
  * Focus panneau options — onglets et toggles via bindUnifiedInteractiveFocus au build ;
  * re-lie le bouton fermer si le panneau vient d’être construit.
@@ -90,25 +68,6 @@ export function bindOptionsAccessibilityFocusVisuals(ui) {
         () => ui._optionsClosePaint(OPTIONS_BTN_HOVER, 0.95),
         () => ui._optionsClosePaint(MENU_BTN_COLOR, 0.9)
     ).attachHit(ui._optionsCloseHit);
-}
-
-/**
- * Focus panneau scores — re-lie le bouton fermer après ouverture.
- * @param {import('../core/ui.js').UI} ui
- */
-export function bindScoresAccessibilityFocusVisuals(ui) {
-    if (!ui?._scoresCloseHit || !ui._scoresClosePaint) return;
-    bindUnifiedInteractiveFocus(
-        'menuScoresClose',
-        () => ui._scoresClosePaint(SCORES_BTN_HOVER, 0.95),
-        () => ui._scoresClosePaint(SCORES_BTN_COLOR, 0.9)
-    ).attachHit(ui._scoresCloseHit);
-}
-
-/** @param {import('../core/ui.js').UI} ui */
-export function bindSkinsAccessibilityFocusVisuals(ui) {
-    if (!ui) return;
-    bindSkinCycleFocusVisuals(ui);
 }
 
 /** @param {import('../core/ui.js').UI} ui */

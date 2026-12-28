@@ -7,6 +7,7 @@ import { createBaseScene } from './helpers/phaserMock.js';
 vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn(() => 12),
     saveHighScore: vi.fn((s) => s),
+    loadBestScore: vi.fn(() => 0),
     loadBestScoreAny: vi.fn(() => 12),
     loadBestHardcoreScore: vi.fn(() => 0),
 }));

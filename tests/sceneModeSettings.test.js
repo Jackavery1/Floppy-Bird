@@ -21,6 +21,7 @@ vi.mock('../src/hardcoreStorage.js', () => ({
 
 vi.mock('../src/highScores.js', () => ({
     loadHighScore: vi.fn(() => 25),
+    loadBestScore: vi.fn(() => 0),
     loadBestScoreAny: vi.fn(() => 25),
     loadBestHardcoreScore: vi.fn(() => 0),
 }));

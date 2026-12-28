@@ -52,38 +52,34 @@ const RENCONTRES = {
     riffbec: {
         pose: { teinte: 0x55606a, angle: Math.PI },
         geste: 'coup',
-        legende: t(
-            'Boulonbat est en panne. Riffbec le rallume d’un coup de baguette et la lui confie.'
-        ),
+        legende: t('Boulonbat est en panne. Riffbec le relance et lui confie la baguette.'),
     },
     boulonbat: {
         pose: { teinte: 0x5a4650, sx: 0.8, sy: 0.6 },
         geste: 'coup',
-        legende: t(
-            'Escarbille s’éteint. Une étincelle de Boulonbat la ranime. Il lui confie la baguette.'
-        ),
+        legende: t('Escarbille s’éteint. Boulonbat la rallume et lui confie la baguette.'),
     },
     escarbille: {
         pose: { teinte: 0x9fc4e6 },
         entrave: 'glace',
         geste: 'coup',
         legende: t(
-            'Hurlotte est prise dans la glace. Escarbille la fait fondre et lui confie la baguette.'
+            'Hurlotte est prise dans la glace. Escarbille la libère et lui confie la baguette.'
         ),
     },
     hurlotte: {
         pose: { teinte: 0x8a8a9a, angle: 0.5 },
         entrave: 'filet',
         geste: 'cri',
-        legende: t(
-            'Grondin dort dans un filet. Hurlotte crie : il se réveille. Elle lui confie la baguette.'
-        ),
+        legende: t('Grondin est pris dans un filet. Hurlotte le libère et lui confie la baguette.'),
     },
     grondin: {
         pose: { y: -110, flotte: true },
         entrave: 'bulle',
         geste: 'coup',
-        legende: t('Orguêpe dérive dans une bulle. Grondin la perce et lui confie la baguette.'),
+        legende: t(
+            'Orguêpe est coincé dans une bulle. Grondin la perce et lui confie la baguette.'
+        ),
     },
     orguepe: {
         pose: { teinte: 0x9ab8a0 },
@@ -97,7 +93,7 @@ const RENCONTRES = {
         pose: { angle: 2.4, sx: 0.8, sy: 0.8, roule: true },
         geste: 'cri',
         legende: t(
-            'Accordillo roule sans pouvoir s’arrêter. Thérémite le freine et lui confie la baguette.'
+            'Accordillo ne peut plus s’arrêter de rouler. Thérémite le freine et lui confie la baguette.'
         ),
     },
     accordillo: {
@@ -105,27 +101,25 @@ const RENCONTRES = {
         perchoir: true,
         geste: 'tremplin',
         legende: t(
-            'Xylofaon n’ose pas descendre. Accordillo lui sert de tremplin et lui confie la baguette.'
+            'Xylofaon n’arrive plus à descendre. Accordillo l’aide et lui confie la baguette.'
         ),
     },
     xylofaon: {
         pose: { sx: 1.35, sy: 0.3 },
         geste: 'saut',
-        legende: t(
-            'Cornemouette est à plat. Xylofaon la regonfle en sautant et lui confie la baguette.'
-        ),
+        legende: t('Cornemouette est à plat. Xylofaon la regonfle et lui confie la baguette.'),
     },
     cornemouette: {
         pose: { y: -330, retourne: true },
         geste: 'cri',
         legende: t(
-            'Contrebasset est collé au plafond. Cornemouette souffle, il retombe. Il reçoit la baguette.'
+            'Contrebasset est coincé au plafond. Cornemouette le décroche et lui confie la baguette.'
         ),
     },
     contrebasset: {
         pose: { teinte: 0x77778a, angle: 0.6 },
         geste: 'coup',
-        legende: t('Métrognome s’est arrêté. Contrebasset le relance et lui confie la baguette.'),
+        legende: t('Métrognome s’est arrêté. Contrebasset le remonte et lui confie la baguette.'),
     },
 };
 
@@ -249,9 +243,7 @@ function passage(heros, ami, boss) {
 /** Les douze sont réunis : le Silence les attend. @type {Plan} */
 const REUNION = {
     duree: 7600,
-    legende: t(
-        'Les douze sont réunis et battent la mesure. Au-dessus d’eux, le Silence ouvre les yeux.'
-    ),
+    legende: t('Les douze sont réunis. Il reste le Silence.'),
     creer(o) {
         playMusic('menu');
         const jour = o.decor('metrognome');

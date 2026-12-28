@@ -39,9 +39,7 @@ import {
     refreshHighScore as refreshMenuHighScore,
 } from '../menu/uiMenu.js';
 import { toggleMenuOptions, refreshHardcoreLockState } from '../menu/uiMenuOptions.js';
-import { toggleMenuScores } from '../menu/uiMenuScoresPanel.js';
-import { toggleMenuSkins } from '../menu/uiMenuSkinsPanel.js';
-import { cycleMenuSkin } from '../menu/uiMenuSkinCycle.js';
+import { changerPerso, ouvrirPersos, ouvrirScores } from '../menu/uiMenuPicker.js';
 import { showPause, showResumeCount } from './uiPause.js';
 import {
     clearOverlay,
@@ -89,9 +87,9 @@ const MENU_METHODS = {
 
 const PANEL_METHODS = {
     toggleMenuOptionsPanel: toggleMenuOptions,
-    toggleMenuScoresPanel: toggleMenuScores,
-    toggleMenuSkinsPanel: toggleMenuSkins,
-    cycleMenuSkin,
+    ouvrirScores,
+    ouvrirPersos,
+    changerPerso,
     refreshHardcoreLockState,
 };
 

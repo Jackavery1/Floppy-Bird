@@ -10,12 +10,10 @@ export const EN = Object.freeze({
     'Installer l’appli': 'Install the app',
     Crédits: 'Credits',
     Confidentialité: 'Privacy',
-
     // Difficultés
     FACILE: 'EASY',
     NORMAL: 'NORMAL',
     DIFFICILE: 'HARD',
-
     // Menu
     'APPUYER POUR JOUER': 'PRESS TO PLAY',
     'Première partie : touche l’écran pour jouer': 'First game: tap the screen to play',
@@ -27,7 +25,6 @@ export const EN = Object.freeze({
     OPTIONS: 'OPTIONS',
     SKINS: 'SKINS',
     '< RETOUR': '< BACK',
-
     // Options
     COMMANDES: 'CONTROLS',
     'SON · {level}': 'SOUND · {level}',
@@ -47,7 +44,6 @@ export const EN = Object.freeze({
     'HARDCORE · ON': 'HARDCORE · ON',
     'HARDCORE · OFF': 'HARDCORE · OFF',
     'HARDCORE · dès {min} points': 'HARDCORE · from {min} points',
-
     // Commandes
     PASSER: 'SKIP',
     DÉFI: 'DAILY',
@@ -62,8 +58,6 @@ export const EN = Object.freeze({
     difficulté: 'difficulty',
     entraînement: 'training',
     'pause · reprendre': 'pause · resume',
-    'scores · options · skins': 'scores · options · skins',
-
     // Aides
     'TAP : sauter': 'TAP: jump',
     'ESPACE : sauter': 'SPACE: jump',
@@ -84,13 +78,10 @@ export const EN = Object.freeze({
     'TAP : passer': 'TAP: skip',
     'P : passer': 'P: skip',
     'Options — touche O': 'Options — O key',
-    'Tap une case pour choisir': 'Tap a tile to choose',
-    '← → : apparence précédente / suivante': '← →: previous / next skin',
     'Difficulté facile': 'Easy difficulty',
     'Difficulté normale': 'Normal difficulty',
     'Difficulté difficile': 'Hard difficulty',
     '{label} — touche {key}': '{label} — {key} key',
-
     // Tutoriel
     '↑  TAP pour sauter': '↑  TAP to jump',
     '↑  ESPACE pour sauter': '↑  SPACE to jump',
@@ -106,7 +97,6 @@ export const EN = Object.freeze({
         'Hardcore: tight gaps, heavy fall,\nseparate leaderboard',
     'Hardcore : gaps serrés, gravité et vitesse +\nTOP hardcore séparé (≠ difficulté Difficile)':
         'Hardcore: tight gaps, more gravity and speed\nseparate leaderboard (≠ Hard difficulty)',
-
     // En jeu
     'ENTRAÎNEMENT · sans record': 'TRAINING · no records',
     HARDCORE: 'HARDCORE',
@@ -126,12 +116,10 @@ export const EN = Object.freeze({
     '{kind} : {title}': '{kind}: {title}',
     Skin: 'Skin',
     Trophée: 'Trophy',
-
     // Pause
     PAUSE: 'PAUSE',
     REPRENDRE: 'RESUME',
     MENU: 'MENU',
-
     // Fin de partie
     'Collision ampli': 'Hit an amp',
     'Touché le sol': 'Hit the ground',
@@ -163,17 +151,8 @@ export const EN = Object.freeze({
         'I scored {score} in Maestro Legacy ({mode}). Can you beat it?',
     'Défi du jour #{code} de Maestro Legacy : {score}/{goal}. À toi !':
         'Maestro Legacy daily challenge #{code}: {score}/{goal}. Your turn!',
-
     // Scores
-    'MEILLEURS SCORES': 'BEST SCORES',
-    'HARDCORE {difficulty} · {score}': 'HARDCORE {difficulty} · {score}',
-    '★ TROPHÉES · {n}/{total} ›': '★ TROPHIES · {n}/{total} ›',
-
     // Apparence
-    APPARENCE: 'APPEARANCE',
-    '{n}/{total} débloqués': '{n}/{total} unlocked',
-    '{skin} · verrouillé : {hint}': '{skin} · locked: {hint}',
-    'Apparence sélectionnée : {skin}': 'Selected skin: {skin}',
     Classique: 'Classic',
     'Toujours disponible': 'Always available',
     'Meilleur score ≥ 5': 'Best score ≥ 5',
@@ -207,7 +186,6 @@ export const EN = Object.freeze({
     'Chaos · chute lourde': 'Chaos · heavy fall',
     'Apesanteur lunaire': 'Moon gravity',
     'Vitesse cyber': 'Cyber speed',
-
     // Trophées
     'Premier vol': 'First flight',
     'Marquer 1 point': 'Score 1 point',
@@ -224,7 +202,6 @@ export const EN = Object.freeze({
     '3 skins débloqués': '3 skins unlocked',
     'Légende néon': 'Neon legend',
     'Débloquer les {n} skins': 'Unlock all {n} skins',
-
     // Lecteur d'écran
     'Contrôles du jeu': 'Game controls',
     'Appuyer pour jouer': 'Press to play',
@@ -239,11 +216,7 @@ export const EN = Object.freeze({
     'Volume sonore': 'Sound volume',
     Musique: 'Music',
     Vibration: 'Vibration',
-    'Apparence précédente': 'Previous skin',
-    'Apparence suivante': 'Next skin',
     'Fermer les options': 'Close options',
-    'Fermer les scores': 'Close scores',
-    'Fermer l’apparence': 'Close appearance',
     Rejouer: 'Play again',
     'Retour au menu': 'Back to menu',
     'Mettre en pause': 'Pause',
@@ -254,10 +227,6 @@ export const EN = Object.freeze({
     partie: 'game',
     'Partie terminée. Score {score}. {mode}. Rejouer ou retour au menu.':
         'Game over. Score {score}. {mode}. Play again or go back to the menu.',
-    'Panneau scores ouvert': 'Scores panel open',
-    'Panneau scores fermé': 'Scores panel closed',
-    'Panneau apparence ouvert. {hint}': 'Appearance panel open. {hint}',
-    'Panneau apparence fermé': 'Appearance panel closed',
     'Panneau options ouvert': 'Options panel open',
     'Panneau options fermé': 'Options panel closed',
     'Menu principal': 'Main menu',
@@ -280,14 +249,12 @@ export const EN = Object.freeze({
     'Impossible de démarrer le jeu.': 'The game could not start.',
     'Vérifie que WebGL ou Canvas est disponible, puis recharge la page.':
         'Check that WebGL or Canvas is available, then reload the page.',
-
     // Défi entre amis
     'Ami battu ! Partage ton score': 'Friend beaten! Share your score',
     'Défi du jour : bats ton ami, {score} pts': 'Daily challenge: beat your friend, {score} pts',
     'Bats ton ami : {score} pts ({mode})': 'Beat your friend: {score} pts ({mode})',
     'À BATTRE : {score} pts': 'TO BEAT: {score} pts',
     'AMI BATTU !': 'FRIEND BEATEN!',
-
     // Classement mondial
     'CLASSEMENT MONDIAL': 'WORLD RANKING',
     'Classement mondial': 'World ranking',
@@ -310,7 +277,6 @@ export const EN = Object.freeze({
     'Score déjà publié.': 'Score already posted.',
     'Trop de demandes : réessaie dans une minute.': 'Too many requests: try again in a minute.',
     'Classement indisponible pour le moment.': 'Ranking unavailable right now.',
-
     // Mode aventure
     Pause: 'Pause',
     Passer: 'Skip',
@@ -358,13 +324,8 @@ export const EN = Object.freeze({
     'Glisse le doigt : il suit ta main': 'Slide your finger: he follows it',
     'Maintiens pour plonger et rebondir haut': 'Hold to dive and bounce high',
     Secret: 'Secret',
-    'Un très grand score le fera sortir.': 'A very high score will bring him out.',
-    'Quelqu’un se cache ici…': 'Someone is hiding here…',
     COMMENCER: 'START',
-    'SANS FIN': 'ENDLESS',
     'Appuie n’importe où pour commencer': 'Tap anywhere to start',
-    'Bats Larsen, le premier boss, pour ouvrir un nouveau mode':
-        'Beat Larsen, the first boss, to open a new mode',
     'Mode sans fin': 'Endless mode',
     'Retour à l’accueil': 'Back to the home screen',
     'Un appui, une note plus haut. Attends pour redescendre':
@@ -428,97 +389,6 @@ export const EN = Object.freeze({
     'Presque ! On recommence': 'Almost! Let’s try again',
     'Tu sais voler !': 'You can fly!',
     'Floppy est sorti de l’ombre !': 'Floppy is out of the shadows!',
-    '« Une prestation courte. C’est sa principale qualité. »':
-        '“A short performance. That is its main quality.”',
-    '« L’artiste a rencontré le décor. Le décor a gagné. »':
-        '“The artist met the scenery. The scenery won.”',
-    '« Audacieux : jouer sans arriver au refrain. »':
-        '“Bold: playing without ever reaching the chorus.”',
-    '« Le public en redemande. Du silence, surtout. »':
-        '“The audience wants more. Mostly silence.”',
-    '« On sent le travail. On aurait préféré l’entendre. »':
-        '“You can feel the work. We would rather have heard it.”',
-    '« Une chute remarquable, au sens propre. »': '“A remarkable fall, literally.”',
-    '« Prometteur, écrivions-nous déjà la dernière fois. »':
-        '“Promising, as we already wrote last time.”',
-    'par Maestro': 'by Maestro',
-    'Décibec. Ici, la musique fait vivre chaque lieu, même très tôt le matin.':
-        'Decibec. Here, music keeps every place alive, even very early in the morning.',
-    'Maestro la dirige d’un coup de baguette. C’est le meilleur. Il le dit souvent.':
-        'Maestro conducts it with his baton. He is the best. He says so often.',
-    'Voici ses élèves. Ils ont tous un don. On cherche encore lequel.':
-        'Meet his pupils. Each has a gift. We are still looking for it.',
-    'Ils répètent ensemble tous les jours. Le pays a fini par s’habituer.':
-        'They rehearse together every day. The land has got used to it.',
-    'Maestro leur montre comment voler entre les piliers. Facile, quand on est Maestro.':
-        'Maestro shows them how to fly between the pillars. Easy, when you are Maestro.',
-    'À leur tour ! Les piliers, eux, n’ont pas bougé.':
-        'Their turn! The pillars, at least, stayed still.',
-    'Maestro l’affronte seul, sûr de lui. Ses notes disparaissent une à une.':
-        'Maestro faces it alone, sure of himself. His notes vanish one by one.',
-    'Le Silence l’emporte dans une cage. Sa baguette tombe.':
-        'The Silence carries him off in a cage. His baton falls.',
-    'Une tempête disperse ses élèves aux quatre coins du pays. Riffbec s’accroche.':
-        'A storm scatters his pupils to the four corners of the land. Riffbec holds on.',
-    'Riffbec reste seul. Il ramasse la baguette… et un peu de couleur revient.':
-        'Riffbec is left alone. He picks up the baton… and a little colour comes back.',
-    'Retrouver ses amis, ranimer chaque lieu, délivrer Maestro. L’aventure commence !':
-        'Find his friends, revive every place, free Maestro. The adventure begins!',
-    'Toujours partant. Souvent le premier à se cogner.':
-        'Always up for it. Often the first to hit something.',
-    'Tape sur tout. Parfois en rythme.': 'Hits everything. Sometimes in time.',
-    'Met le feu à chaque concert. Désolée pour les rideaux.':
-        'Sets every concert on fire. Sorry about the curtains.',
-    'Murmure rarement. Même en secret.': 'Rarely whispers. Even for secrets.',
-    'Très calme. Peut-être qu’il dort.': 'Very calm. Possibly asleep.',
-    'Joue de grandes choses. Le fait savoir.': 'Plays great music. Makes sure you know.',
-    'Joue sans toucher son instrument. Personne ne sait comment.':
-        'Plays without touching his instrument. Nobody knows how.',
-    'Se met en boule pour un rien. Et rebondit.': 'Curls up over nothing. Then bounces back.',
-    'Saute d’une note à l’autre. En rate quelques-unes.': 'Jumps from note to note. Misses a few.',
-    'Beaucoup de souffle. Beaucoup trop.': 'Plenty of breath. Far too much.',
-    'Vit la tête en bas. Trouve que ce sont les autres.':
-        'Lives upside down. Thinks it is everyone else.',
-    'Toujours à l’heure. Et il te le rappelle.': 'Always on time. And he reminds you.',
-    'Il n’aime pas la musique. Ni le bruit. Ni toi.': 'It does not like music. Or noise. Or you.',
-    'Le décor n’a rien senti, lui.': 'The scenery did not feel a thing.',
-    'Presque ! De loin, c’était très beau.': 'Almost! From a distance, it looked great.',
-    'Riffbec dit qu’il l’a fait exprès.': 'Riffbec says he did it on purpose.',
-    'Maestro n’a rien vu. Recommence vite.': 'Maestro did not see. Quick, try again.',
-    'Même les légendes ont un peu mal au bec.': 'Even legends get a sore beak.',
-    'Même Maestro aurait applaudi.': 'Even Maestro would have clapped.',
-    'Les couleurs reviennent, la musique aussi.':
-        'The colours are coming back, and so is the music.',
-    'Et presque sans se cogner !': 'And you hardly hit anything!',
-    'Le public en redemande.': 'The audience wants more.',
-    'Boulonbat est en panne. Riffbec le rallume d’un coup de baguette et la lui confie.':
-        'Boulonbat has broken down. Riffbec restarts him with a tap of the baton and hands it to him.',
-    'Escarbille s’éteint. Une étincelle de Boulonbat la ranime. Il lui confie la baguette.':
-        'Escarbille is going out. A spark from Boulonbat revives her. He hands her the baton.',
-    'Hurlotte est prise dans la glace. Escarbille la fait fondre et lui confie la baguette.':
-        'Hurlotte is trapped in ice. Escarbille melts it and hands her the baton.',
-    'Grondin dort dans un filet. Hurlotte crie : il se réveille. Elle lui confie la baguette.':
-        'Grondin sleeps in a net. Hurlotte howls and he wakes up. She hands him the baton.',
-    'Orguêpe dérive dans une bulle. Grondin la perce et lui confie la baguette.':
-        'Orguêpe drifts in a bubble. Grondin pops it and hands her the baton.',
-    'Thérémite est enfermé dans un bocal. Orguêpe le casse et lui confie la baguette.':
-        'Thérémite is locked in a jar. Orguêpe breaks it and hands him the baton.',
-    'Accordillo roule sans pouvoir s’arrêter. Thérémite le freine et lui confie la baguette.':
-        'Accordillo is rolling and cannot stop. Thérémite slows him down and hands him the baton.',
-    'Xylofaon n’ose pas descendre. Accordillo lui sert de tremplin et lui confie la baguette.':
-        'Xylofaon is afraid to climb down. Accordillo acts as a springboard and hands him the baton.',
-    'Cornemouette est à plat. Xylofaon la regonfle en sautant et lui confie la baguette.':
-        'Cornemouette is deflated. Xylofaon jumps to pump her up and hands her the baton.',
-    'Contrebasset est collé au plafond. Cornemouette souffle, il retombe. Il reçoit la baguette.':
-        'Contrebasset is stuck to the ceiling. Cornemouette blows and he drops down. He receives the baton.',
-    'Métrognome s’est arrêté. Contrebasset le relance et lui confie la baguette.':
-        'Métrognome has stopped. Contrebasset sets him going again and hands him the baton.',
-    'Les douze sont réunis et battent la mesure. Au-dessus d’eux, le Silence ouvre les yeux.':
-        'The twelve are together, beating time. Above them, the Silence opens its eyes.',
-    'Le mode sans fin est ouvert : choisis ta difficulté et bats ton record. Il t’attend au menu.':
-        'Endless mode is open: pick your difficulty and beat your best score. It is waiting in the menu.',
-    'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans le mode sans fin.':
-        'The daily challenge is open: a new course every day, in endless mode.',
     Lavande: 'Lavender',
     Rubis: 'Ruby',
     Ambre: 'Amber',
@@ -551,121 +421,10 @@ export const EN = Object.freeze({
     'En tournée': 'On tour',
     'Battre les treize boss d’affilée': 'Beat all thirteen bosses in a row',
     'Nouveau record !': 'New record!',
-
     // Films : contexte, personnages, boss et fin
-    'Une note, et le volcan chauffe, l’usine tourne, l’horloge avance. Sans musique, tout s’arrête.':
-        'One note, and the volcano warms up, the factory runs, the clock ticks. Without music, it all stops.',
-    'Entre deux notes vit le Silence. Grâce à lui, le pays se repose. Personne ne lui dit merci.':
-        'Between two notes lives the Silence. Thanks to him, the land can rest. Nobody ever thanks him.',
-    'Maestro veut toujours plus de notes. Un jour, il raye tous les silences de la partition.':
-        'Maestro always wants more notes. One day, he crosses out every rest in the score.',
-    'Chassé, il rallie les objets épuisés par le bruit. « Avec moi, vous aurez enfin la paix. »':
-        'Cast out, he rallies all the things worn out by noise. “With me, you will finally have peace.”',
-    'Un soir, le Silence revient, immense. Il avale les notes, puis les couleurs.':
-        'One evening the Silence returns, enormous. He swallows the notes, then the colours.',
-    'Riffbec fonce d’abord. Il réfléchit après, quand il a le temps.':
-        'Riffbec charges in first. He thinks afterwards, if there is time.',
-    'Il a donné son premier concert ici. Plus un son : il commence par rallumer la scène.':
-        'He played his first gig here. Not a sound left: he starts by lighting up the stage again.',
-    'Boulonbat tape sur tout. Si ça ne bouge pas, il tape une deuxième fois.':
-        'Boulonbat hits everything. If it does not move, he hits it again.',
-    'L’usine l’a vu naître. La tempête l’y a ramené, et les machines ne répondent plus.':
-        'He was born in this factory. The storm brought him back, and the machines no longer answer.',
-    'Escarbille est timide. Elle parle peu : ses flammes s’en chargent.':
-        'Escarbille is shy. She says little: her flames do the talking.',
-    'Son volcan chauffait tout le pays. Il refroidit, et elle seule ose y entrer.':
-        'Her volcano kept the whole land warm. It is cooling down, and only she dares go in.',
-    'Hurlotte ne sait pas murmurer. Elle a essayé une fois. Il y a eu des dégâts.':
-        'Hurlotte cannot whisper. She tried once. There was damage.',
-    'Elle répétait en forêt pour ne gêner personne. Le gel a figé sa voix dans les arbres.':
-        'She rehearsed in the forest so as not to bother anyone. The frost froze her voice in the trees.',
-    'Grondin est très calme. Souvent, il dort, et personne n’ose vérifier.':
-        'Grondin is very calm. Often he is asleep, and nobody dares check.',
-    'Il aimait l’épave pour sa paix. Mais ce silence-là ne berce plus : il étouffe.':
-        'He loved the wreck for its peace. But this silence no longer soothes: it smothers.',
-    'Orguêpe salue avant de jouer, pendant, et longtemps après.':
-        'Orguêpe takes a bow before playing, during, and long after.',
-    'La cathédrale portait sa musique jusqu’aux nuages. On lui a volé son écho.':
-        'The cathedral carried this music up to the clouds. Someone stole the echo.',
-    'Thérémite joue sans rien toucher. Il a bien trop peur de casser.':
-        'Thérémite plays without touching anything. He is far too afraid of breaking it.',
-    'Son labo inventait des sons neufs. Tout s’est éteint. Il va falloir toucher un bouton.':
-        'His lab invented brand-new sounds. Everything went dark. He will have to touch a button.',
-    'Accordillo se met en boule au moindre bruit. Puis il rebondit. Toujours.':
-        'Accordillo curls into a ball at the slightest noise. Then he bounces back. Always.',
-    'Au désert, personne ne le voyait rater. Aujourd’hui, ses amis le regardent. Il y va.':
-        'In the desert, nobody saw him fail. Today his friends are watching. He goes anyway.',
-    'Xylofaon grimpe de lame en lame. Il a le vertige, mais garde-le pour toi.':
-        'Xylofaon climbs from bar to bar. He is afraid of heights, but keep that to yourself.',
-    'Sa clairière chantait à chaque pas. C’est la première que le Silence a avalée.':
-        'His glade sang at every step. It was the first place the Silence swallowed.',
-    'Cornemouette a du souffle pour douze, et de la voix pour trente.':
-        'Cornemouette has breath for twelve, and voice for thirty.',
-    'Du haut de la falaise, elle guidait les bateaux. Sans elle, ils tournent en rond.':
-        'From the clifftop, she guided the ships. Without her, they go round in circles.',
-    'Contrebasset vit au plafond. D’après lui, c’est toi qui es à l’envers.':
-        'Contrebasset lives on the ceiling. According to him, you are the one upside down.',
-    'L’opéra a fermé un soir de première. Il en connaît les coulisses, surtout par le haut.':
-        'The opera closed on an opening night. He knows it backstage, mostly from above.',
-    'Métrognome n’est jamais en retard. Il a déjà fini de lire cette phrase.':
-        'Métrognome is never late. He has already finished reading this sentence.',
-    'Son horloge donnait l’heure au pays. Sans elle, impossible de jouer ensemble.':
-        'His clock gave the land its time. Without it, nobody can play together.',
-    'Larsen, un ampli poussé à fond chaque soir. Il garde la scène pour dormir, enfin.':
-        'Larsen, an amp cranked to the max every night. He guards the stage so he can sleep, at last.',
-    'Marteau-Pilon a battu la mesure trente ans. Jamais un merci. Alors il arrête l’usine.':
-        'Power Hammer kept time for thirty years. Never a thank-you. So he stopped the factory.',
-    'Fusion, le cœur du volcan. On lui disait toujours « moins fort ». Il l’a mal pris.':
-        'Meltdown, the heart of the volcano. Always told to “keep it down”. He took it badly.',
-    'Congère dormait sous la neige. Hurlotte l’a réveillée cent fois. Cent une, c’est trop.':
-        'Snowdrift slept under the snow. Hurlotte woke her a hundred times. A hundred and one is too many.',
-    'L’Abyssal aime le calme du fond. Depuis dix ans, la basse de Grondin secoue ses murs.':
-        'The Abyssal loves the quiet of the deep. For ten years, Grondin’s bass has shaken his walls.',
-    'Cantor, le grand orgue. Orguêpe jouait sur lui et gardait tous les bravos.':
-        'Cantor, the great organ. Orguêpe played on him and kept all the applause.',
-    'Court-Jus, une bobine toujours branchée. Le Silence lui a montré l’interrupteur.':
-        'Short-Circuit, a coil that was never unplugged. The Silence showed him the switch.',
-    'Castagnettes joue très bien. Mais son public s’enfuit toujours. Il ne veut plus de public.':
-        'Castanets plays very well. But his audience always runs away. He wants no more audience.',
-    'Grand Pic cherche un arbre tranquille. Xylofaon saute sur toutes les branches.':
-        'Great Woodpecker is looking for a quiet tree. Xylofaon jumps on every branch.',
-    'Corne de Brume guidait les bateaux avant Cornemouette. On ne l’a même pas prévenue.':
-        'Foghorn guided the ships before Cornemouette. Nobody even told her she was replaced.',
-    'Le Rideau attend la fin, chaque soir, sans voir le spectacle. Cette fois, c’est lui qui décide.':
-        'The Curtain waits for the end every night, never seeing the show. This time, he decides.',
-    'Coucou se lève toutes les heures depuis cent ans. Il a bloqué l’horloge pour une sieste.':
-        'Cuckoo has got up every hour for a hundred years. He jammed the clock to take a nap.',
-    'Les douze arrivent au sommet. Maestro est là, dans sa cage. Et quelqu’un ne dort pas.':
-        'The twelve reach the summit. Maestro is there, in his cage. And someone is wide awake.',
-    'Le Silence ne déteste pas la musique : elle l’a chassé. Plus on l’ignore, plus il grandit.':
-        'The Silence does not hate music: he was cast out of it. Until someone listens, he keeps growing.',
     'Les douze': 'The twelve',
     '{heros} contre {boss} !': '{heros} versus {boss}!',
-    'Quatre amis autour d’un feu. Ils se font une promesse : personne ne rentre sans Maestro.':
-        'Four friends around a fire. They make a promise: nobody goes home without Maestro.',
-    'À sept, ils refont la leçon de Maestro. Cette fois, plus personne ne se cogne. Ou presque.':
-        'Now seven, they redo Maestro’s lesson. This time nobody hits anything. Well, almost.',
-    'Dans sa cage, Maestro relit sa partition. Tous ces silences rayés… Il comprend enfin.':
-        'In his cage, Maestro rereads his score. All those crossed-out rests… Now he understands.',
-    'Douze boss battus, douze lieux réveillés. Et chaque boss dort enfin tranquille.':
-        'Twelve bosses beaten, twelve places awake. And every boss finally sleeps in peace.',
-    'Les douze jouent ensemble. Puis ils s’arrêtent : une mesure, rien que pour le Silence.':
-        'The twelve play together. Then they stop: one bar, just for the Silence.',
-    'Le Silence ouvre la cage. Riffbec tend la baguette à Maestro… qui la lui rend.':
-        'The Silence opens the cage. Riffbec offers Maestro the baton… and gets it back.',
-    'Chacun rentre chez soi. La scène, l’usine, le volcan : tout rejoue, comme avant.':
-        'Everyone goes home. The stage, the factory, the volcano: all playing, as before.',
-    'Les boss aussi ont retrouvé une place. Coucou a même droit à sa sieste.':
-        'The bosses found their place too. Cuckoo even gets his nap.',
-    'Chaque dimanche, ils volent ensemble. Maestro admire. Au loin passe une silhouette…':
-        'Every Sunday, they fly together. Maestro looks on. Far off, a shape goes by…',
-    'Floppy, un vieil ami ! C’est lui qui a appris à Maestro à voler. Entre des tuyaux.':
-        'Floppy, an old friend! He is the one who taught Maestro to fly. Between pipes.',
     'Il y a longtemps…': 'Long ago…',
-    'Maestro avait oublié d’en parler. Ses élèves, eux, ne l’oublieront plus jamais.':
-        'Maestro had forgotten to mention it. His pupils will never, ever forget it.',
-    'Floppy vole encore, en mode sans fin. On dit qu’à {n} points, il vient te voir.':
-        'Floppy still flies, in endless mode. They say that at {n} points, he comes to see you.',
     '{nom} se présente': 'Meet {nom}',
     '{boss} débarque': '{boss} arrives',
     'La fin de l’histoire': 'The end of the story',
@@ -703,18 +462,234 @@ export const EN = Object.freeze({
     'Charger un code remplace la partie de cet appareil.':
         'Loading a code replaces the save on this device.',
     'Le salut de Maestro': 'Maestro takes a bow',
-    'A tout appris d’un petit oiseau jaune. Préfère ne pas en parler.':
-        'Learned everything from a little yellow bird. Would rather not discuss it.',
     'Voler avec Maestro entre les tuyaux': 'Fly with Maestro between the pipes',
     'Cent étoiles': 'A hundred stars',
     'Réunir 100 étoiles dans l’aventure': 'Collect 100 stars in the adventure',
-    '« Un rappel ! » Le public veut voir Maestro voler. Entre les tuyaux, bien sûr.':
-        '“Encore!” The crowd wants to see Maestro fly. Between the pipes, of course.',
     'ENCORE !': 'ENCORE!',
-    'Maestro n’a presque rien touché. Floppy est très fier de son élève.':
-        'Maestro hit almost nothing. Floppy is very proud of his pupil.',
-    'Il a retrouvé sa place : entre deux notes. Il rejoue pour s’amuser.':
-        'He has his place back: between two notes. He plays again for fun.',
     'Un secret, après la fin de l’histoire': 'A secret, after the end of the story',
     'Suite : {lieu}': 'Next: {lieu}',
+    // Histoire
+    'Riffbec, le guitariste de la bande.': 'Riffbec, the band’s guitarist.',
+    'C’est ici qu’il a donné son premier concert. La salle est éteinte depuis la tempête.':
+        'This is where he played his first gig. The venue has been dark since the storm.',
+    'Boulonbat, le batteur.': 'Boulonbat, the drummer.',
+    'Il a grandi dans cette usine. Les machines se sont arrêtées avec la musique.':
+        'He grew up in this factory. The machines stopped when the music did.',
+    'Escarbille, aux effets de scène.': 'Escarbille, on stage effects.',
+    'Son volcan chauffait tout le pays. Depuis la tempête, il refroidit.':
+        'Her volcano kept the whole land warm. Since the storm, it has been cooling down.',
+    'Hurlotte, la chanteuse.': 'Hurlotte, the singer.',
+    'Elle venait répéter dans cette forêt. Le gel a tout recouvert.':
+        'She used to rehearse in this forest. Frost has covered everything.',
+    'Grondin, le bassiste.': 'Grondin, the bass player.',
+    'Il vit près de cette épave. On n’y entend plus rien, pas même la mer.':
+        'He lives by this wreck. You can’t hear a thing here any more, not even the sea.',
+    'Orguêpe, aux claviers.': 'Orguêpe, on keyboards.',
+    'Il jouait chaque soir dans cette cathédrale. Le grand orgue s’est tu.':
+        'He played in this cathedral every night. The great organ has gone quiet.',
+    'Thérémite, au thérémine.': 'Thérémite, on theremin.',
+    'C’est son laboratoire. La tempête a grillé toutes ses machines.':
+        'This is her lab. The storm blew every machine.',
+    'Accordillo, l’accordéoniste.': 'Accordillo, the accordionist.',
+    'Il s’entraînait seul dans ce désert. Le vent ne s’est pas arrêté depuis.':
+        'He used to practise alone in this desert. The wind hasn’t stopped since.',
+    'Xylofaon, au xylophone.': 'Xylofaon, on xylophone.',
+    'Sa clairière résonnait à chaque pas. Elle est devenue muette.':
+        'Her clearing used to ring with every step. Now it is mute.',
+    'Cornemouette, à la cornemuse.': 'Cornemouette, on bagpipes.',
+    'Sa musique guidait les bateaux jusqu’au port. Ils se perdent en mer.':
+        'Her music guided ships to harbour. Now they get lost at sea.',
+    'Contrebasset, à la contrebasse.': 'Contrebasset, on double bass.',
+    'L’opéra a fermé le soir de la tempête, en pleine représentation.':
+        'The opera house closed on the night of the storm, mid-performance.',
+    'Métrognome, qui donne le tempo.': 'Métrognome, who keeps time.',
+    'Son horloge donnait l’heure à tout le pays. Elle s’est arrêtée à minuit.':
+        'His clock kept time for the whole land. It stopped at midnight.',
+    'Larsen, un ampli usé par les concerts. Il ne laisse plus personne monter sur scène.':
+        'Larsen, an amp worn out by gigs. He lets no one on stage any more.',
+    'Marteau-Pilon a travaillé trente ans sans une pause. Il a arrêté l’usine.':
+        'Power Hammer worked thirty years without a break. He shut the factory down.',
+    'Fusion, le cœur du volcan. Il veut rester éteint.':
+        'Meltdown, the heart of the volcano. He wants to stay cold.',
+    'Congère hibernait ici. Le bruit l’a réveillée.':
+        'Snowdrift was hibernating here. The noise woke her up.',
+    'L’Abyssal garde l’épave et chasse tous ceux qui font du bruit.':
+        'The Abyssal guards the wreck and drives off anyone who makes noise.',
+    'Cantor, le grand orgue. Il ne veut plus qu’on joue sur lui.':
+        'Cantor, the great organ. He no longer wants to be played.',
+    'Court-Jus alimentait tout le laboratoire. Il garde le courant pour lui.':
+        'Short-Circuit powered the whole lab. Now he keeps the current to himself.',
+    'Castagnettes jouait seul au désert. Il ne veut partager la place avec personne.':
+        'Castanets played alone in the desert. He won’t share the place with anyone.',
+    'Grand Pic cherchait un arbre tranquille. Il a pris toute la clairière.':
+        'Great Woodpecker was looking for a quiet tree. He took the whole clearing.',
+    'Corne de Brume guidait les bateaux avant Cornemouette. Elle veut reprendre sa place.':
+        'Foghorn guided the ships before Cornemouette. She wants her place back.',
+    'Le Rideau s’est fermé le soir de la tempête. Il refuse de se rouvrir.':
+        'The Curtain closed on the night of the storm. It refuses to open again.',
+    'Coucou devait sortir toutes les heures. Il a bloqué l’horloge pour dormir.':
+        'Cuckoo had to come out every hour. He jammed the clock so he could sleep.',
+    'Au sommet, Maestro est enfermé dans sa cage. Le Silence le garde.':
+        'At the summit, Maestro is locked in his cage. The Silence stands guard.',
+    'On l’a chassé de la musique. Depuis, il ne cesse de grandir.':
+        'He was driven out of the music. He has been growing ever since.',
+    'Boulonbat est en panne. Riffbec le relance et lui confie la baguette.':
+        'Boulonbat has broken down. Riffbec restarts him and hands him the baton.',
+    'Escarbille s’éteint. Boulonbat la rallume et lui confie la baguette.':
+        'Escarbille is going out. Boulonbat relights her and hands her the baton.',
+    'Hurlotte est prise dans la glace. Escarbille la libère et lui confie la baguette.':
+        'Hurlotte is trapped in ice. Escarbille frees her and hands her the baton.',
+    'Grondin est pris dans un filet. Hurlotte le libère et lui confie la baguette.':
+        'Grondin is caught in a net. Hurlotte frees him and hands him the baton.',
+    'Orguêpe est coincé dans une bulle. Grondin la perce et lui confie la baguette.':
+        'Orguêpe is stuck in a bubble. Grondin pops it and hands him the baton.',
+    'Thérémite est enfermé dans un bocal. Orguêpe le casse et lui confie la baguette.':
+        'Thérémite is shut in a jar. Orguêpe breaks it and hands over the baton.',
+    'Accordillo ne peut plus s’arrêter de rouler. Thérémite le freine et lui confie la baguette.':
+        'Accordillo can’t stop rolling. Thérémite slows him down and hands him the baton.',
+    'Xylofaon n’arrive plus à descendre. Accordillo l’aide et lui confie la baguette.':
+        'Xylofaon can’t get down. Accordillo helps and hands over the baton.',
+    'Cornemouette est à plat. Xylofaon la regonfle et lui confie la baguette.':
+        'Cornemouette is flat. Xylofaon pumps her up and hands her the baton.',
+    'Contrebasset est coincé au plafond. Cornemouette le décroche et lui confie la baguette.':
+        'Contrebasset is stuck to the ceiling. Cornemouette gets him down and hands him the baton.',
+    'Métrognome s’est arrêté. Contrebasset le remonte et lui confie la baguette.':
+        'Métrognome has stopped. Contrebasset winds him up and hands him the baton.',
+    'Les douze sont réunis. Il reste le Silence.':
+        'The twelve are together. Only the Silence is left.',
+    'Ils sont quatre. Ils ne rentreront pas sans Maestro.':
+        'There are four of them now. They won’t go home without Maestro.',
+    'Ils sont sept. Ils refont l’exercice de Maestro, et cette fois ça passe.':
+        'There are seven of them. They try Maestro’s exercise again, and this time it works.',
+    'Dans sa cage, Maestro relit sa partition. Il avait rayé tous les silences.':
+        'In his cage, Maestro rereads his score. He had crossed out every rest.',
+    'Les douze lieux ont retrouvé leur musique.': 'All twelve places have their music back.',
+    'Les douze jouent ensemble, puis s’arrêtent une mesure. Le Silence reprend sa place.':
+        'The twelve play together, then stop for one bar. The Silence takes his place again.',
+    'Dans ce pays, tout marche grâce à la musique : le volcan, l’usine, l’horloge.':
+        'In this land, everything runs on music: the volcano, the factory, the clock.',
+    'Entre les notes, il y a le Silence. Grâce à lui, le pays se repose.':
+        'Between the notes, there is the Silence. Thanks to him, the land can rest.',
+    'Un jour, Maestro veut plus de notes. Il raye tous les silences de sa partition.':
+        'One day, Maestro wants more notes. He crosses out every rest in his score.',
+    'Le Silence est chassé. Il rassemble tous ceux que le bruit a épuisés.':
+        'The Silence is driven out. He gathers everyone worn out by the noise.',
+    'Décibec, le pays de la musique.': 'Décibec, the land of music.',
+    'Maestro en est le chef d’orchestre.': 'Maestro is its conductor.',
+    'Il a douze élèves, chacun avec son instrument.':
+        'He has twelve students, each with their own instrument.',
+    'Ils répètent ensemble tous les jours.': 'They rehearse together every day.',
+    'Maestro leur apprend à voler entre les piliers.':
+        'Maestro teaches them to fly between the pillars.',
+    'À leur tour d’essayer.': 'Now it’s their turn to try.',
+    'Un soir, le Silence revient. Il avale les notes, puis les couleurs.':
+        'One evening, the Silence returns. He swallows the notes, then the colours.',
+    'Maestro l’affronte seul. Ses notes disparaissent une à une.':
+        'Maestro faces him alone. His notes vanish one by one.',
+    'Le Silence l’enferme dans une cage. Sa baguette tombe.':
+        'The Silence locks him in a cage. His baton falls.',
+    'Une tempête emporte ses élèves aux quatre coins du pays.':
+        'A storm carries his students to the four corners of the land.',
+    'Riffbec est le seul à être resté. Il ramasse la baguette.':
+        'Riffbec is the only one left. He picks up the baton.',
+    'Il part retrouver ses amis, puis délivrer Maestro.':
+        'He sets off to find his friends, then to free Maestro.',
+    'Maestro est libre. Riffbec lui tend la baguette ; Maestro la lui laisse.':
+        'Maestro is free. Riffbec holds out the baton; Maestro lets him keep it.',
+    'Ils volent de nouveau tous ensemble. Au loin passe une silhouette.':
+        'They all fly together again. In the distance, a figure goes by.',
+    'C’est Floppy. Il a appris à Maestro à voler, entre des tuyaux.':
+        'It’s Floppy. He taught Maestro to fly, between pipes.',
+    'Maestro le présente à ses élèves.': 'Maestro introduces him to his students.',
+    'Fais {n} points en partie libre, et Floppy jouera avec toi.':
+        'Score {n} points in free play and Floppy will join you.',
+    'Chacun rentre chez soi. La musique est revenue partout.':
+        'Everyone goes home. The music is back everywhere.',
+    'Les boss aussi ont retrouvé leur place.': 'The bosses have found their place again too.',
+    'Le public réclame un rappel. Maestro monte sur scène.':
+        'The audience wants an encore. Maestro takes the stage.',
+    'Maestro salue. Floppy est fier de son élève.':
+        'Maestro takes a bow. Floppy is proud of his student.',
+    'La partie libre est ouverte : vole sans fin avec tes personnages et bats ton record. Elle t’attend au menu.':
+        'Free play is open: fly endlessly with your characters and beat your best score. Find it in the menu.',
+    'Le défi du jour est ouvert : un nouveau parcours chaque jour, dans la partie libre.':
+        'The daily challenge is open: a new course every day, in free play.',
+
+    // Niveaux ajoutés, partie libre et scores
+    PERSONNAGES: 'CHARACTERS',
+    'choisir qui joue': 'choose who plays',
+    'scores · options · persos': 'scores · options · characters',
+    personnage: 'character',
+    'cette partie': 'this run',
+    '{n}/{total} points en Normal ou plus': '{n}/{total} points on Normal or above',
+    'Finis l’aventure': 'Finish the adventure',
+    'Réussis le premier niveau d’un personnage dans l’aventure pour l’avoir ici.':
+        'Clear a character’s first level in the adventure to get them here.',
+    'Les apparences de Floppy': 'Floppy’s skins',
+    'Entre les amplis, avec les règles d’origine': 'Between the amps, with the original rules',
+    Personnages: 'Characters',
+    Valider: 'Done',
+    'Dans le monde': 'Worldwide',
+    Personnage: 'Character',
+    '{nom} : tes meilleures parties': '{nom}: your best runs',
+    'Pas encore de score dans cette difficulté.': 'No score yet at this difficulty.',
+    Toi: 'You',
+    'Objectif du jour : {n} points': 'Today’s goal: {n} points',
+    'Réussi aujourd’hui, avec {n} points': 'Completed today, with {n} points',
+    'Dernier essai du jour : {n} points': 'Last try today: {n} points',
+    'Pas encore joué aujourd’hui': 'Not played yet today',
+    '{n} défis réussis, {jours} jours de suite': '{n} challenges completed, {jours} days in a row',
+    'Partie libre': 'Free play',
+    'Changer de personnage': 'Change character',
+    'Partie terminée': 'Game over',
+    '{nom} · record {n}': '{nom} · best {n}',
+    'Entraînement : le score n’est pas enregistré.': 'Training: the score is not saved.',
+    'Floppy rejoint les personnages de la partie libre.': 'Floppy joins the free play characters.',
+    'Publier mon score': 'Publish my score',
+    'Les balances': 'Soundcheck',
+    'Panne de courant': 'Power Cut',
+    'Le grand soir': 'The Big Night',
+    'Les pistons': 'The Pistons',
+    'Le tapis roulant': 'The Conveyor Belt',
+    'Les heures sup': 'Overtime',
+    'Pluie de braises': 'Rain of Embers',
+    'Les courants chauds': 'Hot Draughts',
+    'Le cratère': 'The Crater',
+    'La grotte': 'The Cave',
+    'Nuit polaire': 'Polar Night',
+    'Le sommet': 'The Peak',
+    'Le courant': 'The Current',
+    'Les abysses': 'The Deep',
+    'Le grand fond': 'The Sea Floor',
+    'Le contrepoint': 'Counterpoint',
+    'La soufflerie': 'The Bellows',
+    Toccata: 'Toccata',
+    'Le labyrinthe': 'The Maze',
+    'Court-circuit': 'Short Circuit',
+    'L’expérience': 'The Experiment',
+    'Le mirage': 'The Mirage',
+    'La tempête de sable': 'The Sandstorm',
+    'La cavale': 'On the Run',
+    'Le glissando': 'Glissando',
+    'Les branches': 'The Branches',
+    'Le grand arpège': 'The Grand Arpeggio',
+    'Les ascendances': 'The Updraughts',
+    'Le banc de brume': 'The Fog Bank',
+    'Le gros temps': 'Heavy Weather',
+    'La trappe': 'The Trapdoor',
+    'Les coulisses': 'Backstage',
+    'La première': 'Opening Night',
+    'Les rouages': 'The Cogs',
+    'Le contretemps': 'Offbeat',
+    'Il a appris à voler avec Floppy.': 'He learned to fly with Floppy.',
+    'Il garde Maestro.': 'He is guarding Maestro.',
+    'Il a retrouvé sa place entre les notes. Il rejoue pour le plaisir.':
+        'He has his place between the notes again. He plays for the fun of it.',
+    'Personnage précédent': 'Previous character',
+    'Personnage suivant': 'Next character',
+    'Choisir un personnage': 'Choose a character',
+    'Bats Larsen, le premier boss, pour ouvrir la partie libre':
+        'Beat Larsen, the first boss, to open free play',
+    'PARTIE LIBRE': 'FREE PLAY',
+    'Personnage : {nom}': 'Character: {nom}',
 });

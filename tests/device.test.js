@@ -140,13 +140,13 @@ describe('device', () => {
         );
         expect(rows.some((r) => r.key === 'P' && r.action === 'passer le tutoriel')).toBe(true);
         expect(rows.some((r) => r.key === 'ESC' && r.action === 'pause · reprendre')).toBe(true);
-        expect(rows.some((r) => r.key === '←·→' && r.action === 'apparence')).toBe(true);
+        expect(rows.some((r) => r.key === '←·→' && r.action === 'personnage')).toBe(true);
         expect(rows.some((r) => r.key === 'ESC·ESP')).toBe(false);
         expect(rows.some((r) => r.key === 'D' && r.action === 'défi du jour')).toBe(true);
         expect(rows.some((r) => r.key === 'T' && r.action === 'entraînement')).toBe(true);
-        expect(rows.some((r) => r.key === 'S·O·K' && r.action === 'scores · options · skins')).toBe(
-            true
-        );
+        expect(
+            rows.some((r) => r.key === 'S·O·K' && r.action === 'scores · options · persos')
+        ).toBe(true);
     });
 
     it('optionsControlRows adapte le tactile', async () => {

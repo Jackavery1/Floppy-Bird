@@ -32,15 +32,9 @@ function createUiStub() {
         _dailyBtnLabel: { setY: vi.fn() },
         _dailyBtnBg: { setY: vi.fn() },
         _dailyBtnHit: { setY: vi.fn() },
-        _scoresBtnLabel: { setY: vi.fn(), setX: vi.fn() },
-        _scoresBtnHit: { setY: vi.fn(), x: 0 },
-        _scoresBtnBg: { setY: vi.fn(), x: 0 },
-        _optionsBtnLabel: { setY: vi.fn(), setX: vi.fn() },
-        _optionsBtnHit: { setY: vi.fn(), x: 0 },
-        _optionsBtnBg: { setY: vi.fn(), x: 0 },
-        _skinsBtnLabel: { setY: vi.fn(), setX: vi.fn() },
-        _skinsBtnHit: { setY: vi.fn(), x: 0 },
-        _skinsBtnBg: { setY: vi.fn(), x: 0 },
+        _optionsBtnLabel: { setPosition: vi.fn() },
+        _optionsBtnHit: { setPosition: vi.fn() },
+        _optionsBtnBg: { setPosition: vi.fn() },
     };
 }
 
@@ -57,7 +51,10 @@ describe('uiMenuLayout', () => {
         applyMenuLayout(ui, 'hard');
         expect(ui._menuLayout).toEqual(UI_LAYOUT.menu);
         expect(ui._startText.setY).toHaveBeenCalledWith(UI_LAYOUT.menu.start);
-        expect(ui._scoresBtnBg.x).toBe(UI_LAYOUT.menu.scoresBtn);
+        expect(ui._optionsBtnBg.setPosition).toHaveBeenCalledWith(
+            UI_LAYOUT.menu.optionsBtn,
+            UI_LAYOUT.menu.menuRow
+        );
     });
 
     it('bestScoreLabel distingue classique et hardcore', () => {

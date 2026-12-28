@@ -54,14 +54,8 @@ export function createTextureStore() {
         },
         createCanvas: vi.fn((key, w, h) => {
             store._register(key, w, h);
-            return {
-                context: {
-                    clearRect: vi.fn(),
-                    fillRect: vi.fn(),
-                    fillStyle: '',
-                },
-                refresh: vi.fn(),
-            };
+            const context = { clearRect: vi.fn(), fillRect: vi.fn(), fillStyle: '' };
+            return { context, getContext: () => context, refresh: vi.fn() };
         }),
     };
     return store;
@@ -170,6 +164,7 @@ export function createBaseScene(overrides = {}) {
     return {
         add: {
             sprite: vi.fn(() => sprite),
+            image: vi.fn(() => createSpriteMock()),
             rectangle: vi.fn(makeInteractable),
             text: vi.fn(makeInteractable),
             graphics: vi.fn(() => createGraphicsMock()),

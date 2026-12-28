@@ -47,6 +47,20 @@ describe('API du classement mondial', () => {
         expect((await lu.json()).lignes).toHaveLength(2);
     });
 
+    it('chaque personnage a son classement', async () => {
+        await publier({ ...partie, perso: 'boulonbat', jeton: await jouer(20) });
+        const lire = async (suite) =>
+            (
+                await (
+                    await GET(requete(`classement?mode=classique&difficulte=normal${suite}`))
+                ).json()
+            ).lignes;
+        expect(await lire('&perso=boulonbat')).toHaveLength(1);
+        expect(await lire('')).toHaveLength(0);
+        const inconnu = await GET(requete('classement?mode=classique&difficulte=normal&perso=x'));
+        expect(inconnu.status).toBe(400);
+    });
+
     it('garde le meilleur score du pseudo', async () => {
         await publier({ ...partie, jeton: await jouer(20) });
         const corps = await (await publier({ ...partie, score: 3, jeton: await jouer(20) })).json();

@@ -12,7 +12,6 @@ import {
     bindAccessibilityAction,
     bindUnifiedInteractiveFocus,
 } from '../a11y/uiDomAccessibilityControls.js';
-import { ouvrirClassement } from '../../classement/dialogue.js';
 import { classementActif } from '../../classement/service.js';
 import { shareRound } from '../../shareScore.js';
 import { buildPanelPillButton } from '../menu/uiMenuPanelChrome.js';
@@ -168,9 +167,10 @@ function buildWorldButton(scene, ui, cx, P, { finalScore, isDaily }) {
     const elements = [];
     const partie = scene.round?.partieEnLigne ?? null;
     const ouvrir = () =>
-        ouvrirClassement({
-            mode: isDaily ? 'defi' : scene.hardcoreMode ? 'hardcore' : 'classique',
-            difficulte: ui._currentDifficulty,
+        scene.ui.ouvrirScores({
+            onglet: isDaily ? 'defi' : 'libre',
+            // Une apparence aux règles spéciales ne se classe pas : son record reste sur l'appareil.
+            perso: 'riffbec',
             partie,
             score: finalScore,
         });

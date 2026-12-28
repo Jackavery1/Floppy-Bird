@@ -1,21 +1,34 @@
-MIT License
+Maestro Legacy
+Copyright (c) 2026 Joris Martinez. Tous droits réservés.
 
-Copyright (c) 2026 Joris Martinez
+Le code, les images, les textes, les personnages, les musiques et le nom du jeu
+appartiennent à leur auteur. Le dépôt est visible, mais il n'est pas libre.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Sans l'accord écrit de l'auteur, il est interdit de :
+  - copier, modifier, traduire ou redistribuer tout ou partie du jeu ;
+  - le publier ailleurs, sous ce nom ou sous un autre ;
+  - le vendre, ou s'en servir dans un autre projet, gratuit ou payant ;
+  - s'en servir pour entraîner un modèle d'intelligence artificielle.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Il est permis de jouer sur les adresses publiées par l'auteur, de filmer ses
+parties et de les partager. Les droits que les conditions de GitHub donnent à
+ses utilisateurs (voir le dépôt, en faire une copie sur GitHub) restent valables.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Les bibliothèques et les polices d'autres auteurs gardent leur propre licence :
+voir public/licences.txt.
+
+Le jeu est fourni tel quel, sans garantie.
+
+--------------------------------------------------------------------------------
+
+Maestro Legacy
+Copyright (c) 2026 Joris Martinez. All rights reserved.
+
+The code, art, texts, characters, music and name of the game belong to their
+author. This repository is public to view; it is not open source. Without the
+author's written permission you may not copy, modify, redistribute, republish,
+sell or reuse any part of it, nor use it to train an artificial intelligence
+model. You may play on the addresses published by the author, and record and
+share your play. Rights granted to users by GitHub's terms of service still
+apply. Third-party libraries and fonts keep their own licences: see
+public/licences.txt. The game is provided as is, without warranty.

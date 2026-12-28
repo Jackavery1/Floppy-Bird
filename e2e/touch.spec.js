@@ -86,26 +86,19 @@ test.describe('touch mobile portrait', () => {
         await expectGameState(page, 'menu');
     });
 
-    test('ouvre le panneau scores via tap', async ({ page }, testInfo) => {
-        test.skip(!isMobilePortraitProject(testInfo.project.name), 'mobile portrait uniquement');
-        const usesTouch = projectUsesTouch(testInfo);
-        await waitForGameReady(page);
-        const { menuScores } = TOUCH_TARGETS;
-        await pointerGameCoord(page, menuScores.x, menuScores.y, usesTouch);
-        await expect.poll(() => getMenuPanels(page).then((p) => p?.scores)).toBe(true);
-    });
-
-    test('le bouton RETOUR referme le panneau scores (sans repasser par la rangée du menu)', async ({
+    test('les scores s’ouvrent et se referment au doigt, sans repasser par le menu', async ({
         page,
     }, testInfo) => {
         test.skip(!isMobilePortraitProject(testInfo.project.name), 'mobile portrait uniquement');
         const usesTouch = projectUsesTouch(testInfo);
         await waitForGameReady(page);
-        const { menuScores, menuScoresClose } = TOUCH_TARGETS;
+        const { menuScores } = TOUCH_TARGETS;
         await pointerGameCoord(page, menuScores.x, menuScores.y, usesTouch);
-        await expect.poll(() => getMenuPanels(page).then((p) => p?.scores)).toBe(true);
-        await pointerGameCoord(page, menuScoresClose.x, menuScoresClose.y, usesTouch);
-        await expect.poll(() => getMenuPanels(page).then((p) => p?.scores)).toBe(false);
+        const fenetre = page.locator('#legacy-fenetre');
+        await expect(fenetre).toContainText('Scores');
+        await fenetre.getByRole('button', { name: 'Fermer' }).tap();
+        await expect(fenetre).toHaveCount(0);
+        await expectGameState(page, 'menu');
     });
 
     test('ouvre le panneau options via tap', async ({ page }, testInfo) => {
@@ -117,13 +110,13 @@ test.describe('touch mobile portrait', () => {
         await expect.poll(() => getMenuPanels(page).then((p) => p?.options)).toBe(true);
     });
 
-    test('ouvre le panneau skins via tap', async ({ page }, testInfo) => {
+    test('ouvre les personnages via tap', async ({ page }, testInfo) => {
         test.skip(!isMobilePortraitProject(testInfo.project.name), 'mobile portrait uniquement');
         const usesTouch = projectUsesTouch(testInfo);
         await waitForGameReady(page);
-        const { menuSkins } = TOUCH_TARGETS;
-        await pointerGameCoord(page, menuSkins.x, menuSkins.y, usesTouch);
-        await expect.poll(() => getMenuPanels(page).then((p) => p?.skins)).toBe(true);
+        const { menuPersos } = TOUCH_TARGETS;
+        await pointerGameCoord(page, menuPersos.x, menuPersos.y, usesTouch);
+        await expect(page.locator('#legacy-fenetre')).toContainText('Personnages');
     });
 
     test('sélectionne la difficulté facile via tap', async ({ page }, testInfo) => {
