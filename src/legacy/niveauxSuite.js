@@ -80,7 +80,7 @@ export const SUITE = Object.freeze({
                     balancement: 34,
                     rythme: 0.04,
                     passages: [
-                        196, 329, 103, 158, 310, 168, 326, 175, 333, 109, 308, 235, 201, 141,
+                        196, 329, 420, 158, 310, 420, 226, 420, 333, 109, 420, 235, 420, 141,
                     ],
                 },
             ],
@@ -181,13 +181,13 @@ export const SUITE = Object.freeze({
     ],
     hurlotte: [
         suite('hurlotte-3', t('La grotte'), 'jeu', {
-            vitesse: 2.2,
+            vitesse: 2,
             sections: [
                 {
                     espacement: 44,
                     notesTous: 3,
                     notesPar: 1,
-                    ecart: 240,
+                    ecart: 262,
                     passages: [
                         278, 293, 256, 297, 298, 234, 161, 131, 131, 115, 143, 207, 221, 220, 210,
                         260, 241, 257, 245, 217, 273, 281, 303, 303, 314, 289, 223, 171, 164, 145,
@@ -341,7 +341,7 @@ export const SUITE = Object.freeze({
             vitesse: 2.6,
             sections: [
                 {
-                    ecart: 136,
+                    ecart: 150,
                     espacement: 112,
                     passages: [
                         273, 133, 119, 290, 247, 279, 321, 232, 245, 114, 240, 240, 130, 223, 353,
@@ -376,7 +376,7 @@ export const SUITE = Object.freeze({
                     espacement: 44,
                     notesTous: 3,
                     notesPar: 1,
-                    ecart: 142,
+                    ecart: 176,
                     passages: [
                         228, 228, 228, 228, 228, 261, 303, 310, 311, 311, 295, 276, 274, 274, 274,
                         263, 254, 252, 252, 252, 255, 259, 259, 259, 259, 299, 354, 367, 369, 369,
@@ -384,7 +384,7 @@ export const SUITE = Object.freeze({
                     ],
                 },
                 {
-                    ecart: 112,
+                    ecart: 136,
                     espacement: 160,
                     balancement: 34,
                     rythme: 0.045,
@@ -441,11 +441,11 @@ export const SUITE = Object.freeze({
                     notesPar: 1,
                     passages: [
                         313, 318, 318, 305, 318, 249, 175, 165, 187, 159, 173, 223, 258, 262, 268,
-                        273, 315, 312, 318, 318, 249, 218, 203, 218, 218, 204, 218, 218, 217, 218,
-                        223, 223, 223, 223, 223, 265, 262, 268, 268, 268, 235, 218, 209, 218, 218,
-                        218, 244, 279, 323, 323, 210, 107, 118, 118, 101, 129, 173, 223,
+                        273, 315, 312, 318, 318, 249, 218, 203, 218, 218, 204, 218, 244, 279, 323,
+                        323, 210, 107, 118, 118, 101, 129, 173, 223,
                     ],
                 },
+                { blocs: true, ecart: 110, espacement: 190, passages: [415, 213, 415, 163, 415] },
             ],
         }),
         suite('xylofaon-4', t('Les branches'), 'defi', {
@@ -456,7 +456,7 @@ export const SUITE = Object.freeze({
                     ecart: 110,
                     espacement: 178,
                     passages: [
-                        213, 271, 162, 213, 301, 296, 333, 163, 295, 213, 223, 283, 191, 163, 163,
+                        213, 271, 415, 213, 301, 415, 233, 163, 415, 213, 323, 415, 191, 163, 415,
                         259,
                     ],
                 },
@@ -575,10 +575,10 @@ export const SUITE = Object.freeze({
             sections: [
                 {
                     blocs: true,
-                    ecart: 104,
+                    ecart: 120,
                     espacement: 214,
                     passages: [
-                        210, 210, 260, 260, 260, 260, 260, 260, 260, 260, 260, 260, 260, 260,
+                        328, 189, 144, 345, 260, 132, 345, 232, 120, 138, 285, 293, 120, 275,
                     ],
                 },
             ],
@@ -587,10 +587,10 @@ export const SUITE = Object.freeze({
             vitesse: 2.3,
             sections: [
                 {
-                    ecart: 152,
-                    espacement: 228,
-                    deux: 200,
-                    passages: [292, 292, 342, 342, 342, 342, 342, 342, 342, 342, 342, 342, 342],
+                    ecart: 128,
+                    espacement: 232,
+                    deux: 170,
+                    passages: [390, 360, 170, 152, 313, 390, 369, 198, 80, 99, 262, 390, 251],
                 },
             ],
         }),
@@ -600,12 +600,12 @@ export const SUITE = Object.freeze({
             sections: [
                 {
                     ecart: 166,
-                    espacement: 230,
+                    espacement: 236,
                     balancement: 12,
-                    passages: [292, 292, 342, 342, 342, 342],
+                    passages: [350, 350, 257, 132, 120, 217],
                 },
-                { blocs: true, ecart: 100, espacement: 216, passages: [262, 262, 262, 262, 262] },
-                { ecart: 158, espacement: 228, passages: [342, 342, 342, 342] },
+                { blocs: true, ecart: 100, espacement: 216, passages: [340, 314, 163, 110, 184] },
+                { ecart: 158, espacement: 236, passages: [350, 268, 145, 120] },
             ],
         }),
     ],

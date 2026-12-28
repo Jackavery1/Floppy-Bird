@@ -18,6 +18,8 @@ const INFO_WARN_THRESHOLDS = Object.freeze({
     performance: 0.45,
 });
 
+const PERFORMANCE_RUNS = 5;
+
 async function waitForServer(url, attempts = 40) {
     for (let i = 0; i < attempts; i++) {
         try {
@@ -46,11 +48,21 @@ async function runLighthouseAudit() {
         await waitForServer(URL);
         chrome = await chromeLauncher.launch({ chromeFlags: ['--headless', '--no-sandbox'] });
         const categories = [...Object.keys(THRESHOLDS), ...INFO_CATEGORIES];
-        const result = await lighthouse(URL, {
-            port: chrome.port,
-            onlyCategories: categories,
-            output: 'json',
-        });
+        const auditer = (onlyCategories) =>
+            lighthouse(URL, { port: chrome.port, onlyCategories, output: 'json' });
+        const result = await auditer(categories);
+
+        // Sans carte graphique, le même code varie de 20 points : on retient la médiane.
+        const mesures = [result.lhr.categories.performance?.score ?? 0];
+        while (mesures.length < PERFORMANCE_RUNS) {
+            const { lhr } = await auditer([...INFO_CATEGORIES]);
+            mesures.push(lhr.categories.performance?.score ?? 0);
+        }
+        mesures.sort((a, b) => a - b);
+        const mediane = mesures[Math.floor(mesures.length / 2)];
+        console.log(
+            `ℹ performance, ${mesures.length} mesures : ${mesures.map((m) => Math.round(m * 100)).join(', ')}`
+        );
 
         let failed = false;
         for (const [category, minScore] of Object.entries(THRESHOLDS)) {
@@ -62,7 +74,7 @@ async function runLighthouseAudit() {
             if (!ok) failed = true;
         }
         for (const category of INFO_CATEGORIES) {
-            const score = result.lhr.categories[category]?.score ?? 0;
+            const score = mediane;
             const pct = Math.round(score * 100);
             const warnMin = INFO_WARN_THRESHOLDS[category];
             const warnPct = warnMin != null ? Math.round(warnMin * 100) : null;

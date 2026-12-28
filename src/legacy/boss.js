@@ -105,11 +105,11 @@ export const BOSS = {
         vague: [40, 0.024],
         pause: 118,
         vitesse: 2.3,
-        ecart: 206,
+        ecart: 240,
         phases: [
             ['machoires', 'note', 'serpent', 'note'],
             ['sable', 'note', 'machoires', 'note'],
-            ['serpent', 'sable', 'note', 'machoires', 'machoires', 'note'],
+            ['serpent', 'sable', 'note', 'machoires', 'note'],
         ],
     },
     grandpic: {

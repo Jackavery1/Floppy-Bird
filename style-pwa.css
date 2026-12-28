@@ -44,6 +44,14 @@ html[data-game-state='menu'] .liens-legaux {
     display: flex;
 }
 
+/* Écran large : les liens vont dans la marge, pas sur le bouton « Retour » du menu. */
+@media (min-aspect-ratio: 5/4) {
+    .liens-legaux {
+        justify-content: flex-start;
+        padding-left: calc(8px + env(safe-area-inset-left));
+    }
+}
+
 .liens-legaux a {
     display: inline-flex;
     align-items: center;

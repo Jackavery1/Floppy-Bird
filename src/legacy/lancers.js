@@ -196,7 +196,7 @@ export const CREER = {
     // Castagnettes : clac.
     machoires: (_etat, { x, tour, vitesse, ecart }) =>
         [0, 1].map((i) =>
-            mur('machoire', x + i * 200, vitesse * 0.92, {
+            mur('machoire', x + i * 240, vitesse * 0.92, {
                 larg: 30,
                 y: hauteur(tour + i),
                 ecart: ecart * 1.05,

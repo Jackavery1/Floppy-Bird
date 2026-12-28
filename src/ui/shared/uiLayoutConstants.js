@@ -108,7 +108,7 @@ export const UI_LAYOUT = {
         endlessBtn: 332,
         /** Page « Partie libre ». */
         backBtn: { x: 52, y: 30, width: 84 },
-        picker: { y: 146, name: 176, arrowX: 104 },
+        picker: { y: 142, name: 171, arrowX: 104 },
         persosBtn: 206,
         difficulty: 256,
         start: 306,

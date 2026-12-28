@@ -161,9 +161,16 @@ html.legacy.game-ready body::after {
     background: #8c1f3a;
 }
 
+/* « Cornemouette » est le nom le plus long : il doit tenir dans un tiers de petit écran. */
 @media (max-width: 379px) {
+    .legacy-grille {
+        gap: 6px;
+    }
+
     .legacy-grille button {
+        padding-inline: 0;
         font-size: 12px;
+        letter-spacing: -0.02em;
     }
 }
 
