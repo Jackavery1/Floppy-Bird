@@ -49,7 +49,7 @@ describe('phaserBootstrap', () => {
         vi.stubGlobal('document', {
             getElementById: vi.fn((id) => (id === 'loading' ? loading : null)),
         });
-        Phaser.Game = vi.fn(() => {
+        Phaser.Game = vi.fn(function () {
             throw new Error('WebGL unavailable');
         });
         const { initGame } = await import('../src/phaserBootstrap.js');
