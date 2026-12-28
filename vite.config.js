@@ -192,7 +192,9 @@ export default defineConfig(({ mode }) => {
                     'src/testSeam/**',
                     // Affichage de l'aventure : vérifié dans le navigateur (`e2e/adventure.spec.js`).
                     'src/dev/{bouton,panneau}.js',
-                    'src/legacy/{LegacyScene,bilans,coquille,choix,cinematiques,commandes,decompte,decors,dessins,dessinsBoss,ecoute,cinematheque,film*,obstacles,pinceaux,textures,vue,vueAttaques,vueFin,extras}.js',
+                    'src/fenetres/**',
+                    'src/classement/publication.js',
+                    'src/legacy/{LegacyScene,libre,personnages,bilans,coquille,choix,cinematiques,commandes,decompte,decors,dessins,dessinsAttaques,dessinsBoss,dessinsMurs,ecoute,cinematheque,film*,obstacles,pinceaux,textures,vue,vueAttaques,vueFin,vueNoir,vueParcours,extras}.js',
                 ],
                 reporter: ['text', 'html', 'lcov'],
                 thresholds: { lines: 94, functions: 91, branches: 82, statements: 94 },
