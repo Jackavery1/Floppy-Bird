@@ -96,7 +96,7 @@ const portrait = (nom) => ({
     legende: HISTOIRES[nom][0],
     sons: [0, 2, 4, 5, 4, 7].map((n, i) => [0.16 + i * 0.045, [nom, n]]),
     creer(o) {
-        playMusic('menu');
+        playMusic('histoire');
         const [claire, sombre] = TEINTES[nom];
         o.forme().fillStyle(sombre).fillRect(0, 0, L, H);
         const fond = o.forme();

@@ -17,7 +17,7 @@ const MENU_FADE_IN_SEC = 1.5;
 /** En dessous, un échantillon est du silence d'encodage MP3 et non de la musique. */
 const SILENCE_THRESHOLD = 0.0008;
 
-/** @typedef {'menu' | 'jeu' | 'hardcore' | 'defi'} TrackId */
+/** @typedef {'menu' | 'histoire' | 'jeu' | 'hardcore' | 'defi'} TrackId */
 
 /** Seuls les fichiers présents dans `src/musiques/` sont embarqués. */
 const FILES = import.meta.glob('./musiques/*.mp3', {
@@ -80,7 +80,10 @@ function connectWithTone(ctx, node, output) {
 /** @param {TrackId} id */
 export function resolveTrack(id) {
     if (tracks[id]) return id;
-    return id !== 'menu' && tracks.jeu ? 'jeu' : null;
+    // Le menu et les moments graves des films partagent la même piste s'il n'y en a qu'une.
+    if (id === 'menu') return tracks.histoire ? 'histoire' : null;
+    if (id === 'histoire') return tracks.menu ? 'menu' : null;
+    return tracks.jeu ? 'jeu' : null;
 }
 
 /** `monde-<nom>.mp3` s'il existe, sinon la piste commune. @param {string} monde @param {TrackId} commune @returns {any} */
@@ -123,9 +126,10 @@ export function findLoopBounds(buffer) {
 
 /** Un morceau décodé pèse environ 50 Mo : on garde celui du menu et un seul de partie. */
 function forgetOtherTracks(track) {
-    if (track === 'menu' || track.startsWith(FINALE_PREFIX)) return;
+    const menu = resolveTrack('menu');
+    if (track === menu || track.startsWith(FINALE_PREFIX)) return;
     for (const key of buffers.keys()) {
-        if (key !== 'menu' && key !== track && !key.startsWith(FINALE_PREFIX)) buffers.delete(key);
+        if (key !== menu && key !== track && !key.startsWith(FINALE_PREFIX)) buffers.delete(key);
     }
 }
 
@@ -139,6 +143,13 @@ function loadBuffer(ctx, track) {
         buffers.set(track, loading);
     }
     return buffers.get(track);
+}
+
+/** Télécharge la piste d'un lieu avant d'y jouer. @param {any} piste */
+export function prechargerMusique(piste) {
+    const track = resolveTrack(piste);
+    const ctx = track && isMusicEnabled() ? getAudioContext() : null;
+    if (ctx) loadBuffer(ctx, track).catch(() => {});
 }
 
 function stopSource(fadeSec) {
@@ -213,7 +224,8 @@ export async function endMusic() {
     rate?.linearRampToValueAtTime(TAPE_STOP_RATE, ctx.currentTime + TAPE_STOP_SEC);
     stopSource(TAPE_STOP_SEC);
     if (!tracks[finale]) {
-        wanted = null;
+        // Les pistes des mondes n'ont pas de conclusion : l'ambiance du menu prend la suite.
+        playMusic('menu', { fadeInSec: MENU_FADE_IN_SEC });
         return;
     }
     wanted = finale;

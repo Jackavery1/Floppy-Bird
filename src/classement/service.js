@@ -1,6 +1,7 @@
 /** Appels au classement mondial. Absent de l'hébergement ? Le jeu n'affiche rien. */
 import { isDevUsed } from '../devMode.js';
 import { isSpecialSkin } from '../skins/index.js';
+import { STORAGE_KEYS } from '../storageKeys.js';
 
 const DELAI_MS = 8000;
 
@@ -68,10 +69,31 @@ export function lireClassement(tableau) {
     return appeler(`api/classement?${new URLSearchParams(tableau)}`);
 }
 
+/** Clé tirée au hasard : elle prouve que le pseudo est bien le sien. */
+function cleDuJoueur() {
+    const nouvelle = () =>
+        Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
+            n.toString(16).padStart(2, '0')
+        ).join('');
+    try {
+        const cle = localStorage.getItem(STORAGE_KEYS.playerKey) ?? nouvelle();
+        localStorage.setItem(STORAGE_KEYS.playerKey, cle);
+        return cle;
+    } catch {
+        return nouvelle();
+    }
+}
+
 export async function publier(partie, score, nom) {
     const jeton = await partie.jeton;
     if (!jeton) throw new Error('hors-ligne');
-    const resultat = await poster('api/classement', { ...partie.tableau, score, nom, jeton });
+    const resultat = await poster('api/classement', {
+        ...partie.tableau,
+        score,
+        nom,
+        jeton,
+        cle: cleDuJoueur(),
+    });
     partie.publiee = true;
     return resultat;
 }

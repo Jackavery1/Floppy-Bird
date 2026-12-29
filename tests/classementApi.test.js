@@ -16,7 +16,13 @@ async function jouer(secondes) {
     vi.advanceTimersByTime(secondes * 1000);
     return jeton;
 }
-const partie = { mode: 'classique', difficulte: 'normal', nom: 'Joris', score: 10 };
+const partie = {
+    mode: 'classique',
+    difficulte: 'normal',
+    nom: 'Joris',
+    score: 10,
+    cle: 'cle-de-joris-0001',
+};
 const publier = (corps) => POST(requete('classement', corps));
 const erreurDe = async (reponse) => [reponse.status, (await reponse.json()).erreur];
 
@@ -59,6 +65,17 @@ describe('API du classement mondial', () => {
         expect(await lire('')).toHaveLength(0);
         const inconnu = await GET(requete('classement?mode=classique&difficulte=normal&perso=x'));
         expect(inconnu.status).toBe(400);
+    });
+
+    it('un pseudo appartient au premier qui publie, sans compter la partie refusée', async () => {
+        await publier({ ...partie, jeton: await jouer(20) });
+        const jeton = await jouer(20);
+        const autre = { ...partie, cle: 'cle-d-un-autre-02', jeton };
+        for (const nom of ['Joris', 'JORIS', 'jorîs'])
+            expect(await erreurDe(await publier({ ...autre, nom }))).toEqual([409, 'nom-pris']);
+        expect((await publier({ ...autre, nom: 'Jo' })).status).toBe(200);
+        const sansCle = { ...partie, cle: undefined, jeton: await jouer(20) };
+        expect(await erreurDe(await publier(sansCle))).toEqual([400, 'cle']);
     });
 
     it('garde le meilleur score du pseudo', async () => {
@@ -133,6 +150,7 @@ describe('API du classement mondial', () => {
         vi.stubEnv('KV_REST_API_URL', 'https://redis.test');
         vi.stubEnv('KV_REST_API_TOKEN', 'secret');
         const envois = [];
+        let titulaire;
         const reponses = { INCR: 1, EXPIRE: 1, ZADD: 1, ZREMRANGEBYRANK: 0, ZREVRANK: 0 };
         vi.stubGlobal('fetch', async (url, { body, headers }) => {
             expect(url).toBe('https://redis.test/pipeline');
@@ -140,7 +158,11 @@ describe('API du classement mondial', () => {
             const commandes = JSON.parse(body);
             envois.push(...commandes);
             return Response.json(
-                commandes.map(([nom]) => ({ result: reponses[nom] ?? ['Joris', '10'] }))
+                commandes.map(([nom, , valeur]) => {
+                    if (nom === 'SET') titulaire = valeur;
+                    const lu = nom === 'GET' ? titulaire : reponses[nom];
+                    return { result: lu ?? ['Joris', '10'] };
+                })
             );
         });
         const jeton = await jouer(20);
@@ -158,5 +180,6 @@ describe('API du classement mondial', () => {
             'Joris',
         ]);
         expect(JSON.stringify(envois)).not.toContain('1.2.3.4');
+        expect(JSON.stringify(envois)).not.toContain(partie.cle);
     });
 });

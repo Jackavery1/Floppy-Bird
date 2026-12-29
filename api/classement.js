@@ -1,14 +1,16 @@
 import {
     lireNom,
+    lireProprietaire,
     lireScore,
     lireTableau,
     limiter,
     proteger,
+    pseudoReserve,
     Refus,
     repondre,
     verifierJeton,
 } from './_commun.js';
-import { compter, lireTableauScores, publierScore } from './_stockage.js';
+import { compter, lireTableauScores, publierScore, reserverPseudo } from './_stockage.js';
 
 export function GET(requete) {
     return proteger(async () => {
@@ -28,7 +30,11 @@ export function POST(requete) {
         const tableau = lireTableau(corps);
         const score = lireScore(corps.score);
         const nom = lireNom(corps.nom);
+        const proprietaire = lireProprietaire(corps.cle);
         const { id } = verifierJeton(corps.jeton, score);
+        // Avant de compter la partie : on peut réessayer avec un autre pseudo.
+        if (!(await reserverPseudo(pseudoReserve(nom), proprietaire)))
+            throw new Refus(409, 'nom-pris');
         // Une partie, une publication.
         if ((await compter(`partie:${id}`, 7200)) > 1) throw new Refus(409, 'deja-publie');
         return repondre({ nom, ...(await publierScore(tableau, nom, score)) });

@@ -23,6 +23,7 @@ export const STORAGE_KEYS = Object.freeze({
     language: 'floppy-bird-language',
     music: 'floppy-bird-music',
     playerName: 'floppy-bird-player-name',
+    playerKey: 'floppy-bird-player-key',
     legacy: 'legacy-progression',
     /** « 1 » : le joueur avait déjà des parties avant l'aventure, tout reste ouvert. */
     veteran: 'legacy-ancien-joueur',

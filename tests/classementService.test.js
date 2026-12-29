@@ -51,6 +51,7 @@ describe('classement mondial, côté jeu', () => {
             score: 7,
             nom: 'Joris',
             jeton: 'abc',
+            cle: expect.stringMatching(/^[0-9a-f]{32}$/),
         });
         expect(round.partieEnLigne.publiee).toBe(true);
     });

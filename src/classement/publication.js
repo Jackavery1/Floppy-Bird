@@ -8,6 +8,7 @@ const NOM_MAX = 12;
 
 const MESSAGES = {
     nom: t('Pseudo refusé : 2 à 12 lettres ou chiffres.'),
+    'nom-pris': t('Pseudo déjà pris : choisis-en un autre.'),
     'hors-ligne': t('Partie commencée hors ligne : score non publiable.'),
     expire: t('Partie trop ancienne : score non publiable.'),
     'deja-publie': t('Score déjà publié.'),

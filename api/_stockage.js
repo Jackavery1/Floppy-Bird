@@ -5,6 +5,8 @@
 const TAILLE_TABLEAU = 100;
 const LIGNES_AFFICHEES = 10;
 const DUREE_DEFI_S = 3 * 24 * 3600;
+/** Un pseudo reste réservé un an après la dernière publication. */
+const DUREE_PSEUDO_S = 365 * 24 * 3600;
 const PREFIXE = 'floppy:';
 
 const env = (nom) => globalThis.process?.env?.[nom];
@@ -33,11 +35,12 @@ async function redis(...commandes) {
     });
 }
 
-const memoire = { compteurs: new Map(), tableaux: new Map() };
+const memoire = { compteurs: new Map(), tableaux: new Map(), pseudos: new Map() };
 
 export function viderMemoire() {
     memoire.compteurs.clear();
     memoire.tableaux.clear();
+    memoire.pseudos.clear();
 }
 
 /** Nombre d'appels pour cette clé, oubliée après deux minutes. */
@@ -49,6 +52,22 @@ export async function compter(cle, dureeS = 120) {
     }
     const [total] = await redis(['INCR', PREFIXE + cle], ['EXPIRE', PREFIXE + cle, String(dureeS)]);
     return total;
+}
+
+/** Le premier à publier sous un pseudo le garde. @returns {Promise<boolean>} faux s'il est à un autre */
+export async function reserverPseudo(pseudo, proprietaire) {
+    if (enMemoire()) {
+        if (!memoire.pseudos.has(pseudo)) memoire.pseudos.set(pseudo, proprietaire);
+        return memoire.pseudos.get(pseudo) === proprietaire;
+    }
+    const cle = `${PREFIXE}pseudo:${pseudo}`;
+    const [, titulaire] = await redis(
+        ['SET', cle, proprietaire, 'NX', 'EX', String(DUREE_PSEUDO_S)],
+        ['GET', cle]
+    );
+    if (titulaire !== proprietaire) return false;
+    await redis(['EXPIRE', cle, String(DUREE_PSEUDO_S)]);
+    return true;
 }
 
 const enLignes = (plat) => {

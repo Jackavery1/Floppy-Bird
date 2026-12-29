@@ -128,6 +128,7 @@ const REMORDS = {
     legende: t('Dans sa cage, Maestro relit sa partition. Il avait rayé tous les silences.'),
     sons: [[0.6, SOUND.SCRATCH]],
     creer(o) {
+        playMusic('histoire');
         o.decor('silence');
         const silence = creerSilence(o);
         const cage = o.image('cage', L / 2, 372, 1.9);

@@ -187,14 +187,15 @@ export function playRiff(ctx) {
     playNoise(ctx, { duration: 0.2, peakGain: 0.3, filterFreq: 900 });
 }
 
+/** Annonce une attaque : elle doit passer au-dessus de la musique des boss. */
 export function playAlert(ctx) {
     for (const delay of [0, 0.16, 0.32]) {
-        playTone(ctx, { type: 'square', freqAt: 880, duration: 0.07, peakGain: 0.07, delay });
+        playTone(ctx, { type: 'square', freqAt: 880, duration: 0.09, peakGain: 0.2, delay });
     }
 }
 
 export function playWave(ctx) {
-    playTone(ctx, { type: 'sawtooth', freqAt: 90, freqRamp: 320, duration: 0.3, peakGain: 0.1 });
+    playTone(ctx, { type: 'sawtooth', freqAt: 90, freqRamp: 320, duration: 0.3, peakGain: 0.2 });
 }
 
 /** Cri de boss : deux dents de scie désaccordées qui descendent, dans un souffle. */
@@ -212,15 +213,15 @@ export function playRoar(ctx) {
 
 /** Affiche d'un duel : un coup sourd, puis un accord qui claque. */
 export function playClash(ctx) {
-    playNoise(ctx, { duration: 0.5, peakGain: 0.5, filterFreq: 2600 });
-    playTone(ctx, { type: 'sine', freqAt: 130, freqRamp: 38, duration: 0.5, peakGain: 0.5 });
+    playNoise(ctx, { duration: 0.5, peakGain: 0.24, filterFreq: 2600 });
+    playTone(ctx, { type: 'sine', freqAt: 130, freqRamp: 38, duration: 0.5, peakGain: 0.3 });
     for (const freqAt of [82.4, 123.5, 164.8, 247])
-        playTone(ctx, { type: 'sawtooth', freqAt, duration: 1.1, peakGain: 0.1, delay: 0.03 });
+        playTone(ctx, { type: 'sawtooth', freqAt, duration: 1.1, peakGain: 0.055, delay: 0.03 });
 }
 
 /** Un trait de crayon rageur. */
 export function playScratch(ctx) {
-    playNoise(ctx, { duration: 0.16, peakGain: 0.26, filterFreq: 3800 });
+    playNoise(ctx, { duration: 0.16, peakGain: 0.42, filterFreq: 3800 });
 }
 
 /** On se cogne, sans se faire mal. */
@@ -237,7 +238,7 @@ export function playLaugh(ctx) {
             freqAt,
             freqRamp: freqAt * 0.86,
             duration: 0.09,
-            peakGain: 0.16,
+            peakGain: 0.28,
             delay: i * 0.12,
         })
     );

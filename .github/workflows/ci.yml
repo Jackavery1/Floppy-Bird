@@ -104,7 +104,11 @@ jobs:
             - run: npm ci
             - run: npm run icons
             - run: npm run icons:optimize
-            - run: npx playwright install --with-deps chromium webkit
+            # Seulement le moteur testé : les paquets système de WebKit prennent parfois 15 minutes.
+            - if: startsWith(matrix.project, 'chromium')
+              run: npx playwright install chromium
+            - if: startsWith(matrix.project, 'webkit')
+              run: npx playwright install --with-deps webkit
             - run: npm run build
               env:
                   BASE_PATH: /Floppy-Bird/

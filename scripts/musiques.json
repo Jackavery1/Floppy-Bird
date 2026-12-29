@@ -1,5 +1,5 @@
 {
-    "menu": { "bpm": 90, "mesures": 16, "debut": 53.516 },
+    "histoire": { "bpm": 90, "mesures": 16, "debut": 53.516 },
     "jeu": {
         "bpm": 150,
         "mesures": 40,

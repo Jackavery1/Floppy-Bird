@@ -53,7 +53,7 @@ Projet personnel développé avec **Phaser 3** et **Vite**, déployé en **PWA**
 | **Décors** | Jour, crépuscule, nuit, aurore : le ciel change tous les 15 points |
 | **Aventure** | Douze personnages, douze façons de voler, 60 niveaux et 13 boss, trois étoiles à gagner par épreuve, puis une tournée des boss et un rappel secret ; option « Cœurs infinis » ; une petite scène relie chaque monde au suivant ([règles](ARCHITECTURE.md#mode-aventure)) |
 | **Classement mondial** | Par personnage, mode et difficulté, dans la même fenêtre que les scores de l'appareil, avec un pseudo ; actif sur Vercel seulement ([mise en place](CONTRIBUTING.md#vercel-et-classement-mondial)) |
-| **Musique** | 4 pistes métal (menu, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
+| **Musique** | 4 pistes métal (accueil et films, jeu, hardcore, défi) dans `src/musiques/` ; en classique et en défi, le morceau démarre du début et monte avec la partie — [prompts et mode d'emploi](docs/MUSIQUES-SUNO.md) |
 | **Langues** | Français et anglais (langue du navigateur, modifiable dans OPTIONS) |
 | **Responsive** | Letterbox 288×512, mobile / tablette / desktop, safe-area, CTA primaires 48 px |
 | **Accessibilité** | WCAG 2.1 AA, clavier complet, overlay DOM, lecteurs d'écran |

@@ -34,6 +34,7 @@ export {
     duckMusic,
     endMusic,
     musiqueDuMonde,
+    prechargerMusique,
     hasMusic,
     isMusicEnabled,
     playMusic,

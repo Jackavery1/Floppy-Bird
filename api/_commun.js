@@ -102,6 +102,15 @@ export function lireNom(valeur) {
     return nom;
 }
 
+/** « Zoé », « zoe » et « ZOE » sont le même pseudo. */
+export const pseudoReserve = (nom) => nom.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+/** La clé reste dans le navigateur du joueur ; on ne garde que son empreinte. */
+export function lireProprietaire(cle) {
+    if (!/^[\w-]{16,64}$/.test(String(cle ?? ''))) throw new Refus(400, 'cle');
+    return signer(`joueur:${cle}`);
+}
+
 /** Le jour vient du joueur : accepté à un jour près, à cause des fuseaux horaires. */
 function lireJour(jour, maintenant) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) throw new Refus(400, 'tableau');

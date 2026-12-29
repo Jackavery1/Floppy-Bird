@@ -4,7 +4,8 @@
  *   npm run musiques            toutes les pistes trouvées dans musiques-brutes/
  *   npm run musiques -- jeu     une seule piste
  *
- * Réglages par piste dans scripts/musiques.json :
+ * Sans réglage, le tempo et la boucle sont trouvés tout seuls, et le début du morceau est joué
+ * une fois avant la boucle. Pour corriger à la main, réglages par piste dans scripts/musiques.json :
  *   debut    seconde du premier temps fort à garder
  *   bpm      tempo réel du morceau généré
  *   mesures  longueur de la boucle, en mesures à 4 temps
@@ -28,6 +29,7 @@ import {
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CADENCE, trouverBoucle } from './analyser-musique.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INPUT_DIR = path.join(root, 'musiques-brutes');
@@ -41,7 +43,20 @@ const FINALE_FADE_SEC = 1.5;
 /** Sous le volume des bruitages du jeu. */
 const LOUDNESS = 'loudnorm=I=-16:TP=-1.5:LRA=11';
 
-export function loopSeconds({ bpm, mesures }) {
+const HEROS = [
+    ...['riffbec', 'boulonbat', 'escarbille', 'hurlotte', 'grondin', 'orguepe'],
+    ...['theremite', 'accordillo', 'xylofaon', 'cornemouette', 'contrebasset', 'metrognome'],
+];
+/** Toutes les pistes que le jeu sait jouer. */
+export const PISTES = [
+    ...['menu', 'histoire', 'jeu', 'hardcore', 'defi', 'monde-boss', 'monde-final'],
+    ...HEROS.map((nom) => `monde-${nom}`),
+];
+const FORMATS = /\.(mp3|wav|m4a|flac)$/i;
+
+/** `duree` vient de l'analyse, `bpm` et `mesures` d'un réglage à la main. */
+export function loopSeconds({ bpm, mesures, duree }) {
+    if (duree) return duree;
     return (mesures * 4 * 60) / bpm;
 }
 
@@ -79,15 +94,34 @@ function prepareFinale(name, { debut, duree }, source) {
     console.log(`✓ fin-${name}.mp3 : ${duree} s`);
 }
 
-function prepare(name, settings) {
-    const file = readdirSync(INPUT_DIR).find(
-        (f) => /\.(mp3|wav|m4a|flac)$/i.test(f) && path.parse(f).name === name
+/** Le son en mono, pour l'analyse. */
+function lireSon(fichier) {
+    const { stdout, status } = spawnSync(
+        'ffmpeg',
+        [
+            ...['-v', 'error', '-i', fichier, '-ac', '1', '-ar', String(CADENCE)],
+            ...['-f', 'f32le', '-'],
+        ],
+        { maxBuffer: 1024 ** 3 }
     );
+    if (status !== 0) throw new Error('morceau illisible');
+    return new Float32Array(new Uint8Array(stdout).buffer);
+}
+
+function analyser(nom, fichier) {
+    const { bpm, mesures, debut, duree } = trouverBoucle(lireSon(fichier));
+    console.log(`  ${nom} : ${bpm} à la minute, boucle de ${mesures} mesures dès ${debut} s`);
+    return { debut, duree, intro: true };
+}
+
+function prepare(name, reglage) {
+    const file = readdirSync(INPUT_DIR).find((f) => FORMATS.test(f) && path.parse(f).name === name);
     if (!file) {
         console.log(`· ${name} : aucun fichier dans musiques-brutes/`);
         return;
     }
     const input = path.join(INPUT_DIR, file);
+    const settings = reglage ?? analyser(name, input);
     const output = path.join(OUTPUT_DIR, `${name}.mp3`);
     const total = Number(
         run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', input])
@@ -127,13 +161,18 @@ function prepare(name, settings) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const settings = JSON.parse(readFileSync(path.join(root, 'scripts', 'musiques.json'), 'utf8'));
     const only = process.argv[2];
-    if (only && !settings[only]) {
-        console.error(`Piste inconnue : ${only}. Pistes : ${Object.keys(settings).join(', ')}`);
+    if (only && !PISTES.includes(only)) {
+        console.error(`Piste inconnue : ${only}. Pistes : ${PISTES.join(', ')}`);
         process.exit(1);
     }
     if (!existsSync(INPUT_DIR)) mkdirSync(INPUT_DIR);
     mkdirSync(OUTPUT_DIR, { recursive: true });
-    for (const name of only ? [only] : Object.keys(settings)) {
+    const deposees = readdirSync(INPUT_DIR)
+        .filter((f) => FORMATS.test(f))
+        .map((f) => path.parse(f).name);
+    for (const nom of deposees.filter((nom) => !PISTES.includes(nom)))
+        console.warn(`? ${nom} : nom inconnu, ignoré. Noms possibles : ${PISTES.join(', ')}`);
+    for (const name of only ? [only] : PISTES.filter((nom) => deposees.includes(nom))) {
         try {
             prepare(name, settings[name]);
         } catch (error) {

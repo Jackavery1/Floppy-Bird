@@ -269,6 +269,7 @@ export const EN = Object.freeze({
     'Aucun score : la première place est libre.': 'No score yet: first place is up for grabs.',
     'Publié ! Tu es à la place {rang}.': 'Posted! You are number {rang}.',
     'Publié, mais hors des 100 premiers.': 'Posted, but outside the top 100.',
+    'Pseudo déjà pris : choisis-en un autre.': 'Name already taken: choose another one.',
     'Pseudo refusé : 2 à 12 lettres ou chiffres.': 'Nickname refused: 2 to 12 letters or digits.',
     'Partie commencée hors ligne : score non publiable.':
         'This game started offline: the score cannot be posted.',

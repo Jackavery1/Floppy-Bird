@@ -245,7 +245,7 @@ const REUNION = {
     duree: 7600,
     legende: t('Les douze sont réunis. Il reste le Silence.'),
     creer(o) {
-        playMusic('menu');
+        playMusic('histoire');
         const jour = o.decor('metrognome');
         const nuit = o.decor('silence');
         const boom = chuteDuBoss(o, 'coucou');

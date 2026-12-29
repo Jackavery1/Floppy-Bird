@@ -1,5 +1,7 @@
 /** Choix du monde, puis de l'épreuve. */
+import { prechargerMusique } from '../audio.js';
 import { t } from '../i18n.js';
+import { pisteDe } from './ambianceSonore.js';
 import { choisirFilm } from './cinematheque.js';
 import { element, ouvrirFenetre } from './commandes.js';
 import { montrerSauvegarde, montrerTrophees } from './extras.js';
@@ -181,6 +183,7 @@ export function choisirMonde(scene, progression, suites) {
 
 /** @param {any} scene @param {string} monde @param {any} progression @param {Suites} suites */
 export function choisirEpreuve(scene, monde, progression, suites) {
+    prechargerMusique(pisteDe(epreuvesDe(monde)[0].niveau).piste);
     const { gagnes, passees } = progression;
     const reussies = [...gagnes, ...passees];
     const final = monde === 'final';

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import http from 'node:http';
 import net from 'node:net';
-import { compter, lireTableauScores, publierScore } from '../api/_stockage.js';
+import { compter, lireTableauScores, publierScore, reserverPseudo } from '../api/_stockage.js';
 
 /**
  * Le classement sur un vrai Redis, derrière la même API HTTP qu'Upstash.
@@ -111,6 +111,14 @@ describe.skipIf(!installe)('classement sur un vrai Redis', () => {
         const { lignes } = await lireTableauScores('hardcore:hard');
         expect(lignes).toHaveLength(10);
         expect(lignes[0]).toEqual({ nom: 'joueur105', score: 105 });
+    });
+
+    it('réserve un pseudo au premier, pour un an', async () => {
+        expect(await reserverPseudo('ali', 'a')).toBe(true);
+        expect(await reserverPseudo('ali', 'b')).toBe(false);
+        expect(await reserverPseudo('ali', 'a')).toBe(true);
+        const [{ result: duree }] = await envoyer([['TTL', 'floppy:pseudo:ali']]);
+        expect(duree).toBeGreaterThan(364 * 24 * 3600);
     });
 
     it('oublie les défis et les compteurs après leur durée', async () => {
