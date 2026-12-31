@@ -28,7 +28,11 @@ async function ouvrir(telephone) {
     await page.waitForSelector('html.game-ready', { state: 'attached', timeout: 60_000 });
     return page;
 }
+const ACCUEIL = 'com.google.android.apps.nexuslauncher';
 const retour = async () => {
+    // S'il est bloqué, l'accueil du téléphone affiche un message qui avalerait la touche Retour.
+    adb('shell', 'am', 'force-stop', ACCUEIL);
+    await attendre(500);
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
     await attendre(1200);
 };
