@@ -116,6 +116,8 @@ try {
 
     // À l'accueil, Retour quitte.
     await retour();
+    // L'accueil du téléphone, relancé à l'instant, met quelques secondes à s'afficher.
+    for (let i = 0; i < 20 && auPremierPlan(); i++) await attendre(1000);
     assert(!auPremierPlan(), "Retour à l'accueil doit quitter");
     console.log("✓ L'application marche sur Android");
 } catch (erreur) {
