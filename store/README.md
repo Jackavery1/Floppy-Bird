@@ -2,13 +2,15 @@
 
 Une simulation : rien n'est publié. Tout est prêt à déposer, sauf les points de la dernière partie.
 
-| Dossier | Contenu |
-| --- | --- |
-| `google-play/<langue>/` | Titre, descriptions, huit captures 1080 × 1920 |
-| `google-play/banniere.png` | Bannière 1024 × 500 |
-| `itch/` | Couverture 630 × 500, réglages de la page |
-| `QUESTIONNAIRES.md` | Classification du contenu, sécurité des données |
-| `paquets/` | Fabriqué à la demande, hors du dépôt : ZIP itch.io, bandes-annonces |
+| Dossier                    | Contenu                                                                             |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| `LANCEMENT.md`             | Les étapes jusqu'à la sortie, dans l'ordre                                          |
+| `TESTEURS.md`              | Message d'invitation, questions aux testeurs, réponses à préparer pour Google       |
+| `google-play/<langue>/`    | Titre, descriptions, notes de version, huit captures de téléphone, cinq de tablette |
+| `google-play/banniere.png` | Bannière 1024 × 500                                                                 |
+| `itch/`                    | Couverture 630 × 500, réglages de la page                                           |
+| `QUESTIONNAIRES.md`        | Classification du contenu, sécurité des données                                     |
+| `paquets/`                 | Fabriqué à la demande, hors du dépôt : ZIP itch.io, bandes-annonces                 |
 
 L'icône 512 × 512 est `public/icons/icon-512.png`.
 
@@ -28,6 +30,20 @@ npm run android:web && cd android && ./gradlew assembleDebug   # l'application A
 
 Le numéro de version vient de `package.json` : l'augmenter avant chaque dépôt.
 
+### Créer la clé et faire signer l'application
+
+À faire une seule fois, sur ton ordinateur, hors du dossier du jeu :
+
+```bash
+keytool -genkeypair -v -keystore maestro-legacy.jks -alias maestro -keyalg RSA -keysize 4096 -validity 10000
+```
+
+1. Garde le fichier et son mot de passe à deux endroits sûrs.
+2. Transforme le fichier en texte. Sous PowerShell : `[Convert]::ToBase64String([IO.File]::ReadAllBytes("maestro-legacy.jks")) | Set-Clipboard`
+3. Sur GitHub, « Settings », « Secrets and variables », « Actions », crée `CLE_BASE64` (le texte copié), `CLE_ALIAS` (`maestro`) et `CLE_MOT_DE_PASSE`.
+
+Au prochain envoi sur `main`, GitHub ajoute `maestro-legacy-signe.aab`, prêt à déposer. Sans ces secrets, rien ne change.
+
 `tests/store.test.js` vérifie la longueur des textes et la taille des images.
 
 ## Avant une vraie sortie
@@ -37,5 +53,5 @@ Le numéro de version vient de `package.json` : l'augmenter avant chaque dépôt
 - **Licence :** le jeu est « tous droits réservés » depuis décembre 2026. Les copies prises avant restent sous licence MIT, et le code d'un dépôt public reste lisible par tous. Passer le dépôt en privé le cache, mais arrête GitHub Pages sur un compte gratuit.
 - **Adresse :** le site s'appelle encore `Floppy-Bird`.
 - **Google Play :**
-  - l'application vise déjà Android 16 (API 36), comme demandé : <https://support.google.com/googleplay/android-developer/answer/11926878> ;
-  - pour un compte personnel récent, douze testeurs pendant quatorze jours : <https://support.google.com/googleplay/android-developer/answer/14151465>.
+    - l'application vise déjà Android 16 (API 36), comme demandé : <https://support.google.com/googleplay/android-developer/answer/11926878> ;
+    - pour un compte personnel récent, douze testeurs pendant quatorze jours : <https://support.google.com/googleplay/android-developer/answer/14151465>.

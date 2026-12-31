@@ -12,6 +12,7 @@ export function createGraphicsMock() {
         generateTexture: vi.fn(),
         destroy: vi.fn(),
         clear: vi.fn(),
+        setY: vi.fn(),
         lineStyle: vi.fn(),
         lineBetween: vi.fn(),
         strokeRect: vi.fn(),

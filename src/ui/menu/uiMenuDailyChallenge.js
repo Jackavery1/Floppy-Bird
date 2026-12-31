@@ -18,6 +18,8 @@ import {
     stopUiEvent,
 } from '../shared/uiLayout.js';
 
+import { drawPanelPillButton } from '../shared/uiPhaserComponents.js';
+
 const DAILY_BTN_COLOR = hexVersPhaser(DESIGN_TOKENS.boutonDaily);
 const DAILY_BTN_HOVER = hexVersPhaser(DESIGN_TOKENS.boutonDailyHover);
 
@@ -34,16 +36,12 @@ const DAILY_SUBTITLE_STYLE = menuHomeTextStyle({
 });
 
 export function buildMenuDailyChallenge(ui, elements, layout, difficulty) {
-    ui._dailyBtnBg = ui.scene.add.rectangle(
-        GAME_CONFIG.centerX,
-        layout.dailyBtn,
-        228,
-        MIN_CTA_TOUCH,
-        DAILY_BTN_COLOR,
-        0.9
-    );
-    ui._dailyBtnBg.setDepth(DEPTH.MENU_BTN_BG);
-    ui._dailyBtnBg.setStrokeStyle(2, DAILY_BTN_HOVER, 0.7);
+    const bg = ui.scene.add.graphics().setDepth(DEPTH.MENU_BTN_BG);
+    bg.setPosition(GAME_CONFIG.centerX, layout.dailyBtn);
+    const paint = (color, alpha) =>
+        drawPanelPillButton(bg, 0, 0, 228, MIN_CTA_TOUCH, color, alpha, DAILY_BTN_HOVER, 0.7);
+    paint(DAILY_BTN_COLOR, 0.9);
+    ui._dailyBtnBg = bg;
     elements.push(ui._dailyBtnBg);
 
     ui._dailyBtnLabel = addCenteredText(
@@ -92,8 +90,8 @@ export function buildMenuDailyChallenge(ui, elements, layout, difficulty) {
     ui._dailyBtnHit.setInteractive({ useHandCursor: true });
     bindUnifiedInteractiveFocus(
         'menuDaily',
-        () => ui._dailyBtnBg.setFillStyle(DAILY_BTN_HOVER, 0.95),
-        () => ui._dailyBtnBg.setFillStyle(DAILY_BTN_COLOR, 0.9)
+        () => paint(DAILY_BTN_HOVER, 0.95),
+        () => paint(DAILY_BTN_COLOR, 0.9)
     ).attachHit(ui._dailyBtnHit);
     ui._dailyBtnHit.on('pointerdown', (_p, _lx, _ly, event) => {
         stopUiEvent(event);

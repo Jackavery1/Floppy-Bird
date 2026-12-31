@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { launchAdventure, leaveAdventure } from '../src/adventure.js';
 import {
+    changerAventure,
+    dejaFaites,
     marquerAide,
     marquerTournee,
     resumeAventure,
@@ -8,6 +10,7 @@ import {
     marquerGagne,
     marquerIntroVue,
     marquerPassee,
+    nouvelleAventure,
 } from '../src/legacy/progression.js';
 import { STORAGE_KEYS } from '../src/storageKeys.js';
 
@@ -39,6 +42,8 @@ describe('progression du mode aventure', () => {
             tournee: null,
             films: [],
             etoiles: { 'riffbec-1': 1 },
+            acquis: [],
+            autre: null,
         });
     });
 
@@ -49,6 +54,36 @@ describe('progression du mode aventure', () => {
         expect(marquerTournee({ boss: 4, pas: 8000 })).toBe(true);
         expect(lireProgression()).toMatchObject({ aide: true, tournee: { boss: 4, pas: 8000 } });
         expect(resumeAventure()).toMatchObject({ tournee: 4, notes: 0 });
+    });
+
+    it('une nouvelle aventure repart au début, sans rien refermer ni effacer', () => {
+        marquerIntroVue();
+        marquerGagne('riffbec-1', 12, 3);
+        marquerPassee('riffbec-2');
+        marquerTournee({ boss: 4, pas: 9000 });
+        nouvelleAventure();
+        expect(lireProgression()).toMatchObject({ vue: false, tuto: true, gagnes: [], notes: {} });
+        expect(lireProgression().tournee).toEqual({ boss: 4, pas: 9000 });
+        expect(dejaFaites()).toEqual(['riffbec-1', 'riffbec-2']);
+
+        marquerGagne('riffbec-1', 2);
+        changerAventure();
+        expect(lireProgression()).toMatchObject({
+            vue: true,
+            gagnes: ['riffbec-1'],
+            passees: ['riffbec-2'],
+            notes: { 'riffbec-1': 12 },
+            etoiles: { 'riffbec-1': 3 },
+        });
+        changerAventure();
+        expect(lireProgression().notes).toEqual({ 'riffbec-1': 2 });
+        expect(lireProgression().autre.autre).toBeUndefined();
+    });
+
+    it('sans autre aventure, il n’y a rien à échanger', () => {
+        marquerGagne('riffbec-1', 12);
+        changerAventure();
+        expect(lireProgression().gagnes).toEqual(['riffbec-1']);
     });
 
     it('repart de zéro si la sauvegarde est illisible', () => {
@@ -64,6 +99,8 @@ describe('progression du mode aventure', () => {
                 tournee: null,
                 films: [],
                 etoiles: {},
+                acquis: [],
+                autre: null,
             });
         }
     });

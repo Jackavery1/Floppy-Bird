@@ -4,7 +4,7 @@
  */
 import { getRival } from './friendChallenge.js';
 import { MONDES, NIVEAUX } from './legacy/niveaux.js';
-import { lireProgression } from './legacy/progression.js';
+import { dejaFaites, lireProgression } from './legacy/progression.js';
 import { noteStorageWriteFailure } from './storageFail.js';
 import { STORAGE_KEYS } from './storageKeys.js';
 import { loadRoundsStarted } from './tutorialStorage.js';
@@ -30,8 +30,7 @@ function isVeteran() {
 export function isModeOpen(mode) {
     // Le lien d'un ami mène droit à la partie à battre.
     if (isVeteran() || getRival()) return true;
-    const { gagnes, passees } = lireProgression();
-    return [...gagnes, ...passees].includes(OPENED_BY[mode]);
+    return dejaFaites().includes(OPENED_BY[mode]);
 }
 
 export function isStoryStarted() {

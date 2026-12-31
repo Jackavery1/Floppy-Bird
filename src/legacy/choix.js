@@ -19,7 +19,8 @@ import {
     totalEtoiles,
 } from './etoiles.js';
 import { EPREUVES, estOuvert, ficheDe, MONDES } from './niveaux.js';
-import { marquerAide } from './progression.js';
+import { proposerAventures } from './nouvelleAventure.js';
+import { dejaFaites, marquerAide } from './progression.js';
 import { DATES } from './tournee.js';
 import { NOTES } from './paroles.js';
 import { VOLS } from './vols.js';
@@ -45,6 +46,7 @@ export function creerSuites(scene) {
         partirEnTournee: () => scene.partirEnTournee(),
         difficulte: scene.difficulte,
         quitter: () => scene.onQuitter(),
+        repartir: () => scene.repartir(),
     };
 }
 
@@ -103,7 +105,7 @@ function detailDe(progression, niveau) {
 }
 
 /**
- * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, aide: () => boolean, aider: (aide: boolean) => void, partirEnTournee: () => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void }} Suites
+ * @typedef {{ jouer: (index: number) => void, revoir: (film: string) => void, aide: () => boolean, aider: (aide: boolean) => void, partirEnTournee: () => void, apprendre: () => void, regler: (difficulte: string) => void, difficulte: string, quitter: () => void, repartir: () => void }} Suites
  * @param {any} scene @param {ReturnType<typeof import('./progression.js').lireProgression>} progression
  * @param {Suites} suites
  */
@@ -154,7 +156,7 @@ export function choisirMonde(scene, progression, suites) {
         titre: 'MAESTRO LEGACY',
         contenu: [reglage(suites), caseAide(suites), total, grille],
         actions: [
-            ...(gagnes.includes('final')
+            ...(dejaFaites(progression).includes('final')
                 ? [
                       {
                           texte: progression.tournee
@@ -174,6 +176,7 @@ export function choisirMonde(scene, progression, suites) {
             },
             { texte: t('Trophées'), action: () => montrerTrophees(() => scene.choisir()) },
             { texte: t('Refaire le tutoriel'), action: suites.apprendre },
+            ...proposerAventures(progression, suites, () => scene.choisir()),
             { texte: t('Sauvegarde'), action: () => montrerSauvegarde(() => scene.choisir()) },
         ],
         onEchap: suites.quitter,

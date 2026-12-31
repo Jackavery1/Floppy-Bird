@@ -49,7 +49,6 @@ export function buildOptionsContent(ui, elements) {
         hoverColor: hexVersPhaser(DESIGN_TOKENS.boutonMenuHover),
         labelText: t('< RETOUR'),
         labelStroke: DESIGN_TOKENS.contourOptions,
-        rounded: true,
         focusKey: 'menuOptionsClose',
         onToggle: () => ui._optionsPanelController?.setOpen(false),
     });

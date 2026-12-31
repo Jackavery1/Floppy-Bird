@@ -34,7 +34,6 @@ function createUiStub() {
         _dailyBtnHit: { setY: vi.fn() },
         _optionsBtnLabel: { setPosition: vi.fn() },
         _optionsBtnHit: { setPosition: vi.fn() },
-        _optionsBtnBg: { setPosition: vi.fn() },
     };
 }
 
@@ -51,10 +50,7 @@ describe('uiMenuLayout', () => {
         applyMenuLayout(ui, 'hard');
         expect(ui._menuLayout).toEqual(UI_LAYOUT.menu);
         expect(ui._startText.setY).toHaveBeenCalledWith(UI_LAYOUT.menu.start);
-        expect(ui._optionsBtnBg.setPosition).toHaveBeenCalledWith(
-            UI_LAYOUT.menu.optionsBtn,
-            UI_LAYOUT.menu.menuRow
-        );
+        expect(ui._dailyBtnBg.setY).toHaveBeenCalledWith(UI_LAYOUT.menu.dailyBtn);
     });
 
     it('bestScoreLabel distingue classique et hardcore', () => {

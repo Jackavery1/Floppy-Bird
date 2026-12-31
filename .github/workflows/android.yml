@@ -40,6 +40,18 @@ jobs:
                   cp android/app/build/outputs/apk/debug/app-debug.apk sortie/maestro-legacy-essai.apk
                   cp android/app/build/outputs/bundle/release/app-release.aab sortie/maestro-legacy-non-signe.aab
                   ls -l sortie
+            # Seulement si Joris a rangé sa clé dans les secrets du dépôt (voir store/README.md).
+            - env:
+                  CLE_BASE64: ${{ secrets.CLE_BASE64 }}
+                  CLE_ALIAS: ${{ secrets.CLE_ALIAS }}
+                  CLE_MOT_DE_PASSE: ${{ secrets.CLE_MOT_DE_PASSE }}
+                  CLE_FICHIER: ${{ runner.temp }}/cle.jks
+              if: env.CLE_BASE64 != '' && github.ref == 'refs/heads/main'
+              run: |
+                  echo "$CLE_BASE64" | base64 -d > "$CLE_FICHIER"
+                  (cd android && ./gradlew --no-daemon bundleRelease)
+                  cp android/app/build/outputs/bundle/release/app-release.aab sortie/maestro-legacy-signe.aab
+                  rm "$CLE_FICHIER"
             - uses: actions/upload-artifact@v6
               with:
                   name: application-android

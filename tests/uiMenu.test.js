@@ -95,7 +95,7 @@ describe('uiMenu', () => {
         expect(ui._optionsPanelBuilt).toBe(false);
         expect(ui._optionsPanelRoot).toBeFalsy();
         expect(ui._startText.visible).toBe(true);
-        expect(ui._optionsBtnBg.visible).toBe(true);
+        expect(ui._optionsBtnBg.setVisible).toHaveBeenLastCalledWith(true);
         expect(ui._scoresBtnLabel.visible).toBe(true);
     });
 

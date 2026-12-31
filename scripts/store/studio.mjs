@@ -44,10 +44,10 @@ export async function ouvrirStudio() {
             await navigateur.close();
             await new Promise((fini) => serveur.httpServer.close(fini));
         },
-        /** Un téléphone 9:16, la forme exacte du monde du jeu. */
-        async telephone(locale, densite) {
+        /** Un téléphone 9:16, la forme exacte du monde du jeu, sauf si l'on donne une autre taille. */
+        async telephone(locale, densite, viewport = { width: 360, height: 640 }) {
             const contexte = await navigateur.newContext({
-                viewport: { width: 360, height: 640 },
+                viewport,
                 deviceScaleFactor: densite,
                 isMobile: true,
                 hasTouch: true,
@@ -123,6 +123,12 @@ function creerTournage(page) {
                 },
                 [pas, type]
             ),
+        /** Avance, puis photographie toute la page : le jeu et ce qui l'entoure. */
+        async photo(pas) {
+            await page.evaluate((n) => window.__avancer(n), pas);
+            // Sans carte graphique, toutes les images passées se dessinent d'abord.
+            return page.screenshot({ timeout: 300_000 });
+        },
         /** Dessins des douze personnages, de Maestro et du Silence, tels que le jeu les fabrique. */
         personnages: () =>
             page.evaluate(

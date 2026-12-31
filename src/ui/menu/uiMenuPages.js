@@ -40,7 +40,6 @@ export function buildPageButton(ui, elements, { colors, ...cfg }) {
         stroke: hexVersPhaser(stroke),
         hoverColor: hexVersPhaser(hoverColor),
         labelStroke,
-        rounded: true,
         activateOn: 'pointerup',
         ...cfg,
     });

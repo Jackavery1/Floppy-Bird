@@ -31,6 +31,29 @@ test.describe('mode aventure', () => {
         await expect(page.locator(fenetre)).toContainText('Pause');
     });
 
+    test('nouvelle aventure, puis retour à la première', async ({ page }) => {
+        await ouvrirAventure(page, {
+            vue: true,
+            tuto: true,
+            gagnes: ['riffbec-1', 'riffbec-2'],
+            etoiles: { 'riffbec-1': 7 },
+            films: ['arrivee-riffbec'],
+        });
+        await page.getByRole('button', { name: 'Nouvelle aventure' }).click();
+        await expect(page.locator(fenetre)).toContainText('tu pourras la reprendre');
+        await page.getByRole('button', { name: 'Commencer' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('le pays de la musique');
+        // Le film d'ouverture, puis Riffbec se présente : pas de tutoriel la deuxième fois.
+        await page.getByRole('button', { name: 'Passer' }).click();
+        await expect(page.locator('#ui-announcer')).toContainText('le guitariste de la bande');
+        await page.getByRole('button', { name: 'Passer' }).click();
+        await page.getByRole('button', { name: 'Pause' }).click();
+        await page.getByRole('button', { name: 'Choisir une épreuve' }).click();
+        await expect(page.locator('.legacy-total')).toContainText('★ 0');
+        await page.getByRole('button', { name: /Reprendre l’autre aventure/ }).click();
+        await expect(page.locator('.legacy-total')).toContainText('★ 4');
+    });
+
     test('film, épreuve, pause, reprise et retour au menu', async ({ page }) => {
         const erreurs = [];
         page.on('pageerror', (erreur) => erreurs.push(erreur.message));

@@ -75,7 +75,7 @@ export function buildStyledPanelBackdrop(scene, panel, theme) {
  * @param {import('phaser').GameObjects.GameObject[]} elements
  * @param {{
  *   cx: number, cy: number, width: number, depth: number,
- *   height?: number, minHeight?: number,
+ *   height?: number, minHeight?: number, hitHeight?: number,
  *   color: number, stroke: number, hoverColor?: number,
  *   labelText: string, labelStroke: string,
  *   labelStyle?: Phaser.Types.GameObjects.Text.TextStyle,
@@ -118,7 +118,7 @@ export function buildPanelPillButton(scene, elements, cfg) {
         : null;
     if (subtitle) elements.push(subtitle);
 
-    const hit = scene.add.rectangle(cfg.cx, cfg.cy, touchW, h, 0x000000, 0);
+    const hit = scene.add.rectangle(cfg.cx, cfg.cy, touchW, cfg.hitHeight ?? h, 0x000000, 0);
     hit.setDepth(cfg.depth + 2);
     hit.setInteractive({ useHandCursor: true });
     const onFocus = () => paint(hoverColor, 0.95);

@@ -1,12 +1,4 @@
-import { DESIGN_TOKENS, panelChromeTextStyle } from '../../designTokens.js';
-import { bindUnifiedInteractiveFocus } from '../a11y/uiDomAccessibilityControls.js';
-import {
-    addCenteredText,
-    applyFittedLabel,
-    MENU_BTN_HOVER,
-    MIN_TOUCH,
-    stopUiEvent,
-} from '../shared/uiLayout.js';
+import { DESIGN_TOKENS } from '../../designTokens.js';
 import { buildStyledPanelBackdrop, buildPanelPillButton } from './uiMenuPanelChrome.js';
 import { prefersReducedMotion, sceneTween } from '../../motion.js';
 
@@ -72,51 +64,5 @@ export function buildMenuPanelBackdrop(scene, panel, theme) {
     });
 }
 
-/**
- * @param {import('phaser').Scene} scene
- * @param {import('phaser').GameObjects.GameObject[]} elements
- * @param {{ cx: number, cy: number, width: number, depth: number, color: number, stroke: number, labelText: string, labelStroke: string, labelStyle?: Phaser.Types.GameObjects.Text.TextStyle, rounded?: boolean, hoverColor?: number, focusKey?: keyof typeof import('../a11y/uiDomAccessibilityControlDefs.js').CONTROL_DEFS, onFocus?: () => void, onBlur?: () => void, onToggle: () => void }} cfg
- */
-export function buildMenuToggleButton(scene, elements, cfg) {
-    if (cfg.rounded) {
-        return buildPanelPillButton(scene, elements, cfg);
-    }
-
-    const visualH = cfg.height ?? MIN_TOUCH;
-    const hitH = cfg.hitHeight ?? visualH;
-    const touchW = Math.max(cfg.width, MIN_TOUCH);
-    const bg = scene.add.rectangle(cfg.cx, cfg.cy, cfg.width, visualH, cfg.color, 0.88);
-    bg.setDepth(cfg.depth);
-    bg.setStrokeStyle(2, cfg.stroke, 0.6);
-    elements.push(bg);
-
-    const labelStyle =
-        cfg.labelStyle ??
-        panelChromeTextStyle({
-            fill: DESIGN_TOKENS.texteMenu,
-            stroke: cfg.labelStroke,
-        });
-    const labelMaxWidth = cfg.width - 8;
-    const label = addCenteredText(scene, cfg.cx, cfg.cy, cfg.labelText, labelStyle, cfg.depth + 1);
-    applyFittedLabel(scene, label, cfg.labelText, labelStyle, labelMaxWidth);
-    elements.push(label);
-
-    const hit = scene.add.rectangle(cfg.cx, cfg.cy, touchW, hitH, 0x000000, 0);
-    hit.setDepth(cfg.depth + 2);
-    hit.setInteractive({ useHandCursor: true });
-    const onFocus = cfg.onFocus ?? (() => bg.setFillStyle(cfg.hoverColor ?? MENU_BTN_HOVER, 0.88));
-    const onBlur = cfg.onBlur ?? (() => bg.setFillStyle(cfg.color, 0.88));
-    if (cfg.focusKey) {
-        bindUnifiedInteractiveFocus(cfg.focusKey, onFocus, onBlur).attachHit(hit);
-    } else {
-        hit.on('pointerover', onFocus);
-        hit.on('pointerout', onBlur);
-    }
-    hit.on('pointerdown', (_p, _lx, _ly, event) => {
-        stopUiEvent(event);
-        cfg.onToggle();
-    });
-    elements.push(hit);
-
-    return { bg, label, hit };
-}
+/** Tous les boutons du menu ont les mêmes coins arrondis. */
+export { buildPanelPillButton as buildMenuToggleButton };

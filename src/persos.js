@@ -3,7 +3,7 @@ import { getRival } from './friendChallenge.js';
 import { HERO_LOOK, isBirdFound } from './hiddenBird.js';
 import { loadHighScore } from './highScores.js';
 import { MONDES } from './legacy/niveaux.js';
-import { lireProgression } from './legacy/progression.js';
+import { dejaFaites } from './legacy/progression.js';
 import { loadLastBirdSkin, loadSelectedSkin } from './metaStorage.js';
 import { applySelectedSkin } from './skins/skinSelection.js';
 import { noteStorageWriteFailure } from './storageFail.js';
@@ -23,8 +23,7 @@ export const nomDe = (perso) =>
 export function estDisponible(perso) {
     if (perso === HERO_LOOK) return true;
     if (perso === 'floppy') return isBirdFound();
-    const { gagnes, passees } = lireProgression();
-    const faites = [...gagnes, ...passees];
+    const faites = dejaFaites();
     if (perso === 'maestro') return faites.includes('final');
     return faites.some((id) => id.startsWith(`${perso}-`));
 }

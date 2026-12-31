@@ -49,7 +49,4 @@ export function applyMenuLayout(ui, difficulty) {
     ui._dailyBtnHit?.setY(layout.dailyBtn);
     ui._dailyBtnLabel?.setY(layout.dailyBtn - 7);
     ui._dailyBtnSubtitle?.setY(layout.dailyBtn + 13);
-    // Le bouton des scores est dessiné à sa place ; celui des options est un rectangle à poser.
-    for (const part of ['Bg', 'Label', 'Hit'])
-        ui[`_optionsBtn${part}`]?.setPosition?.(layout.optionsBtn, layout.menuRow);
 }

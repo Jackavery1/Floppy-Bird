@@ -43,9 +43,14 @@ describe('uiMenuPanel', () => {
         const outHandler = hit.on.mock.calls.find(([evt]) => evt === 'pointerout')?.[1];
         expect(overHandler).toBeTypeOf('function');
         overHandler();
-        expect(bg.setFillStyle).toHaveBeenCalled();
+        expect(bg.fillStyle).toHaveBeenLastCalledWith(
+            hexVersPhaser(DESIGN_TOKENS.boutonMenuHover),
+            0.95
+        );
         outHandler();
-        expect(bg.setFillStyle).toHaveBeenCalledWith(MENU_BTN_COLOR, 0.88);
+        expect(bg.fillStyle).toHaveBeenLastCalledWith(MENU_BTN_COLOR, 0.9);
+        // Tous les boutons du menu ont des coins arrondis.
+        expect(bg.fillRoundedRect).toHaveBeenCalled();
     });
 
     it('createMenuPanelController ouvre et ferme', () => {

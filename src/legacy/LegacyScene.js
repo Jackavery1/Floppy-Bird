@@ -57,8 +57,6 @@ export class LegacyScene extends Phaser.Scene {
         this.vue = null;
         /** @type {ReturnType<typeof commencer> | null} */
         this.tournee = null;
-        /** Cœurs infinis, au choix du joueur. */
-        this.aide = lireProgression().aide;
         this.index = 0;
         this.commandes = { appui: false, tenu: false, cible: 230 };
         this.reste = 0;
@@ -80,11 +78,8 @@ export class LegacyScene extends Phaser.Scene {
         this.fleches = ecouter(this);
         // La scène est retirée du jeu en sortant : Phaser annonce alors « destroy », pas « shutdown ».
         this.events.once('destroy', () => this.nettoyer());
-        const { vue, tuto } = lireProgression();
         if (this.libre) partirLibre(this);
-        else if (!vue) this.lancerFilm('ouverture', () => this.apprendre());
-        else if (!tuto) this.apprendre();
-        else this.choisir();
+        else this.repartir();
     }
 
     nettoyer() {
@@ -176,6 +171,17 @@ export class LegacyScene extends Phaser.Scene {
         const progression = lireProgression();
         if (monde) choisirEpreuve(this, monde, progression, suites);
         else choisirMonde(this, progression, suites);
+    }
+
+    /** Là où en est l'aventure : le film d'ouverture, le premier vol ou le choix des mondes. */
+    repartir() {
+        this.interrompre();
+        const { vue, tuto, aide } = lireProgression();
+        // Cœurs infinis, au choix du joueur.
+        this.aide = aide;
+        if (!vue) this.lancerFilm('ouverture', () => (tuto ? this.entrer(0) : this.apprendre()));
+        else if (!tuto) this.apprendre();
+        else this.choisir();
     }
 
     /** Le premier vol, puis l'histoire commence. */
@@ -329,17 +335,13 @@ export class LegacyScene extends Phaser.Scene {
         marquerTuto();
         markTutorialSeen();
         // Refait par curiosité : retour au choix des mondes.
-        if (lireProgression().gagnes.length) this.choisir();
-        else this.entrer(0);
+        lireProgression().gagnes.length ? this.choisir() : this.entrer(0);
     }
 
     montrerBilan() {
         this.mode = 'attente';
-        if (this.partie.lecon) {
-            this.finirTutoriel();
-            return;
-        }
-        if (this.libre) bilanLibre(this);
+        if (this.partie.lecon) this.finirTutoriel();
+        else if (this.libre) bilanLibre(this);
         else if (this.tournee) bilanTournee(this);
         else montrerBilan(this);
     }

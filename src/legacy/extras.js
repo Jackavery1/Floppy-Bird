@@ -4,13 +4,13 @@ import { t } from '../i18n.js';
 import { loadUnlockedAchievements } from '../metaStorage.js';
 import { appliquerCode, creerCode } from '../sauvegarde.js';
 import { element, ouvrirFenetre } from './commandes.js';
-import { lireProgression } from './progression.js';
+import { dejaFaites } from './progression.js';
 
 /** Tous les trophées, gagnés ou non, avec ce qu'ils demandent. */
 export function listeTrophees() {
     const gagnes = loadUnlockedAchievements();
     // Le rappel dévoilerait la fin de l'histoire.
-    const fini = lireProgression().gagnes.includes('final');
+    const fini = dejaFaites().includes('final');
     const lignes = ACHIEVEMENTS.map(({ id, title, desc }) => {
         const gagne = gagnes.includes(id);
         const secret = id === 'legacy_encore' && !fini;

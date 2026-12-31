@@ -1,6 +1,6 @@
 {
     "name": "floppy-bird",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Maestro Legacy — jeu d'adresse musical, Phaser 3, PWA",
     "private": true,
     "license": "UNLICENSED",
@@ -39,7 +39,7 @@
     },
     "dependencies": {
         "@fontsource/press-start-2p": "^5.2.7",
-        "phaser": "^3.80.1"
+        "phaser": "^3.90.0"
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",

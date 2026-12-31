@@ -33,5 +33,5 @@ android/.gradle/
 android/build/
 android/app/build/
 android/app/src/main/assets/
-android/app/src/main/res/drawable-nodpi/icone.png
+android/app/src/main/res/drawable-nodpi/icone*.png
 android/local.properties

@@ -20,6 +20,18 @@ const SCENES = [
     ['7-corne-de-brume', 'cornemouette-boss', 196, 260],
     ['8-silence', 'final', 1060, 1160],
 ];
+/** Une tablette couchée, en 16:9 : Google Play demande au moins quatre images. */
+const TABLETTE = { width: 1280, height: 720 };
+const CAPTURE_TABLETTE = { width: 1920, height: 1080 };
+const SCENES_TABLETTE = [
+    ['1-riffbec', 'riffbec-1', 350],
+    ['2-xylofaon', 'xylofaon-1', 350],
+    ['3-fusion', 'escarbille-boss', 172, 260],
+    ['4-abysses', 'grondin-boss', 176, 260],
+    ['5-corne-de-brume', 'cornemouette-boss', 196, 260],
+];
+/** `npm run store:visuels -- tablette` refait seulement ces images-là. */
+const SEULEMENT_TABLETTE = process.argv.includes('tablette');
 const DUEL = { film: 'duel-hurlotte-boss', pas: 100 };
 const PRESENTATION = { scene: 4, pas: 300 };
 
@@ -37,6 +49,19 @@ const enregistrer = (image, fichier, taille) => {
 const studio = await ouvrirStudio();
 try {
     for (const langue of LANGUES) {
+        const tablette = await studio.telephone(langue, 1.5, TABLETTE);
+        await tablette.aventure();
+        for (const [nom, id, pas, fin = pas] of SCENES_TABLETTE) {
+            await tablette.epreuve(id, fin);
+            const image = await tablette.photo(pas);
+            await enregistrer(
+                image,
+                `google-play/${langue}/captures-tablette/${nom}.png`,
+                CAPTURE_TABLETTE
+            );
+        }
+        await tablette.page.context().close();
+        if (SEULEMENT_TABLETTE) continue;
         const tournage = await studio.telephone(langue, 3);
         await tournage.aventure();
         const garder = async (nom, pas) => {

@@ -5,7 +5,12 @@ import { crc32, creerZip } from '../scripts/zip.mjs';
 
 const PLAY = 'store/google-play';
 /** Longueurs maximales sur Google Play. */
-const TEXTES = { titre: 30, 'description-courte': 80, 'description-longue': 4000 };
+const TEXTES = {
+    titre: 30,
+    'description-courte': 80,
+    'description-longue': 4000,
+    'notes-de-version': 500,
+};
 
 function png(fichier) {
     const octets = readFileSync(fichier);
@@ -28,6 +33,10 @@ describe('fiche store', () => {
             expect(png(fichier), nom).toEqual([1080, 1920, false]);
             expect(statSync(fichier).size).toBeLessThan(8 * 1024 * 1024);
         }
+        const tablette = readdirSync(`${PLAY}/${langue}/captures-tablette`);
+        expect(tablette.length).toBeGreaterThanOrEqual(4);
+        for (const nom of tablette)
+            expect(png(`${PLAY}/${langue}/captures-tablette/${nom}`)).toEqual([1920, 1080, false]);
     });
 
     it('bannière, couverture et icône', () => {

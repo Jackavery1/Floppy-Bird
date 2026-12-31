@@ -5,4 +5,6 @@
         <!-- L'image « maskable » du site occupe exactement la partie visible de l'icône. -->
         <inset android:drawable="@drawable/icone" android:inset="16.67%" />
     </foreground>
+    <!-- Pour les icônes teintées aux couleurs du téléphone (Android 13 et plus). -->
+    <monochrome android:drawable="@drawable/icone_teintee" />
 </adaptive-icon>

@@ -451,6 +451,16 @@ export const EN = Object.freeze({
     'Voir la suite': 'See what happens next',
     'Trophées · {n}/{total}': 'Trophies · {n}/{total}',
     Trophées: 'Trophies',
+    'Nouvelle aventure': 'New adventure',
+    'L’histoire reprend au tout début. Tes personnages, tes scores et tes trophées restent là.':
+        'The story starts over from the very beginning. You keep your characters, scores and trophies.',
+    'L’aventure en cours (★ {n}) prend la place de celle mise de côté (★ {m}), qui sera effacée.':
+        'Your current adventure (★ {n}) replaces the one set aside (★ {m}), which will be erased.',
+    'L’aventure en cours (★ {n}) est mise de côté : tu pourras la reprendre.':
+        'Your current adventure (★ {n}) is set aside: you can go back to it.',
+    'Reprendre l’autre aventure · ★ {n}': 'Back to the other adventure · ★ {n}',
+    Annuler: 'Cancel',
+    Commencer: 'Start',
     Sauvegarde: 'Save data',
     'Code de sauvegarde': 'Save code',
     'Code copié.': 'Code copied.',

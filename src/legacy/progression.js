@@ -3,7 +3,10 @@ import { noteStorageWriteFailure } from '../storageFail.js';
 import { STORAGE_KEYS } from '../storageKeys.js';
 import { estMeilleure } from './tournee.js';
 
-/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number>, aide: boolean, tournee: null | { boss: number, pas: number }, films: string[], etoiles: Record<string, number> }} */
+/** Ce qui repart de zéro avec une nouvelle aventure. Trophées, scores et records restent. */
+const PARTIE = ['gagnes', 'passees', 'notes', 'films', 'etoiles', 'vue', 'aide'];
+
+/** @returns {{ vue: boolean, tuto: boolean, gagnes: string[], passees: string[], notes: Record<string, number>, aide: boolean, tournee: null | { boss: number, pas: number }, films: string[], etoiles: Record<string, number>, acquis: string[], autre: null | Record<string, any> }} */
 export function lireProgression() {
     try {
         const lu = JSON.parse(localStorage.getItem(STORAGE_KEYS.legacy) ?? '{}') ?? {};
@@ -18,6 +21,8 @@ export function lireProgression() {
             tournee: Number.isInteger(lu.tournee?.boss) ? lu.tournee : null,
             films: Array.isArray(lu.films) ? lu.films : [],
             etoiles: lu.etoiles && typeof lu.etoiles === 'object' ? lu.etoiles : {},
+            acquis: Array.isArray(lu.acquis) ? lu.acquis : [],
+            autre: Array.isArray(lu.autre?.gagnes) ? lu.autre : null,
         };
     } catch {
         return {
@@ -30,6 +35,8 @@ export function lireProgression() {
             tournee: null,
             films: [],
             etoiles: {},
+            acquis: [],
+            autre: null,
         };
     }
 }
@@ -40,6 +47,36 @@ function enregistrer(progression) {
     } catch {
         noteStorageWriteFailure();
     }
+}
+
+/** Épreuves faites, dans cette aventure ou une autre : ce qu'elles ont ouvert le reste. */
+export function dejaFaites({ gagnes, passees, acquis } = lireProgression()) {
+    return [...new Set([...gagnes, ...passees, ...acquis])];
+}
+
+const partieDe = (progression) => Object.fromEntries(PARTIE.map((cle) => [cle, progression[cle]]));
+
+/** L'histoire reprend au début ; l'aventure en cours est mise de côté. */
+export function nouvelleAventure() {
+    const { tournee, ...progression } = lireProgression();
+    enregistrer({
+        tuto: true,
+        tournee,
+        acquis: dejaFaites(progression),
+        autre: partieDe(progression),
+    });
+}
+
+/** Échange l'aventure en cours et celle mise de côté. */
+export function changerAventure() {
+    const progression = lireProgression();
+    if (!progression.autre) return;
+    enregistrer({
+        ...progression,
+        ...partieDe(progression.autre),
+        acquis: dejaFaites(progression),
+        autre: partieDe(progression),
+    });
 }
 
 export function marquerIntroVue() {

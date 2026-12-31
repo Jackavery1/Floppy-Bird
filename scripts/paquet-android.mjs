@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
+import { BUSTE, pixelsDeMaestro } from './maestroIcone.mjs';
 
 const racine = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ressources = path.join(racine, 'android/app/src/main');
@@ -26,4 +28,17 @@ fs.writeFileSync(page, fs.readFileSync(page, 'utf8').replace(/\s*<link rel="mani
 const icone = path.join(ressources, 'res/drawable-nodpi/icone.png');
 fs.mkdirSync(path.dirname(icone), { recursive: true });
 fs.copyFileSync(path.join(racine, 'public/icons/icon-maskable-512.png'), icone);
+
+// Silhouette pour les icônes teintées d'Android 13 : le système choisit la couleur.
+const { largeur, hauteur, pixels } = pixelsDeMaestro(BUSTE);
+const cote = Math.max(largeur, hauteur) * 1.9;
+const carres = pixels.map(({ x, y }) => `<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`);
+const cadre = [(largeur - cote) / 2, (hauteur - cote) / 2, cote, cote].join(' ');
+await sharp(
+    Buffer.from(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="${cadre}">${carres.join('')}</svg>`
+    )
+)
+    .png()
+    .toFile(path.join(ressources, 'res/drawable-nodpi/icone_teintee.png'));
 console.log('✓ Jeu copié dans android/app/src/main/assets/www');
