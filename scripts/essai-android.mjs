@@ -30,9 +30,15 @@ async function ouvrir(telephone) {
 }
 const ACCUEIL = 'com.google.android.apps.nexuslauncher';
 const retour = async () => {
-    // S'il est bloqué, l'accueil du téléphone affiche un message qui avalerait la touche Retour.
-    adb('shell', 'am', 'force-stop', ACCUEIL);
-    await attendre(500);
+    // Bloqué, l'accueil du téléphone virtuel affiche un message qui avalerait la touche Retour.
+    if (/Not Responding/.test(adb('shell', 'dumpsys', 'window', 'windows').toString())) {
+        console.log('Accueil du téléphone bloqué : on le relance');
+        adb('shell', 'am', 'force-stop', ACCUEIL);
+        adb('shell', 'input', 'keyevent', 'KEYCODE_HOME');
+        await attendre(5000);
+        adb('shell', 'am', 'start', '-W', '-n', ECRAN);
+        await attendre(2000);
+    }
     adb('shell', 'input', 'keyevent', 'KEYCODE_BACK');
     await attendre(1200);
 };
@@ -116,7 +122,7 @@ try {
 
     // À l'accueil, Retour quitte.
     await retour();
-    // L'accueil du téléphone, relancé à l'instant, met quelques secondes à s'afficher.
+    // L'accueil du téléphone met parfois quelques secondes à s'afficher.
     for (let i = 0; i < 20 && auPremierPlan(); i++) await attendre(1000);
     assert(!auPremierPlan(), "Retour à l'accueil doit quitter");
     console.log("✓ L'application marche sur Android");
