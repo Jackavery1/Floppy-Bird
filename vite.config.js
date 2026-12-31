@@ -194,7 +194,7 @@ export default defineConfig(({ mode }) => {
                     'src/dev/{bouton,panneau}.js',
                     'src/fenetres/**',
                     'src/classement/publication.js',
-                    'src/legacy/{LegacyScene,libre,personnages,bilans,coquille,choix,cinematiques,commandes,decompte,decors,dessins,dessinsAttaques,dessinsBoss,dessinsMurs,ecoute,cinematheque,film*,obstacles,pinceaux,textures,vue,vueAttaques,vueFin,vueNoir,vueParcours,extras}.js',
+                    'src/legacy/{LegacyScene,libre,personnages,bilans,coquille,choix,cinematiques,commandes,decompte,decors,dessins,dessinsAttaques,dessinsBoss,dessinsMurs,ecoute,cinematheque,nouvelleAventure,film*,obstacles,pinceaux,textures,vue,vueAttaques,vueFin,vueNoir,vueParcours,extras}.js',
                 ],
                 reporter: ['text', 'html', 'lcov'],
                 // Vitest 5 compte chaque petite fonction : 92 % devient 87 %, à tests identiques.
